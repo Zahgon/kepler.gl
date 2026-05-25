@@ -19,11 +19,7 @@ export function setFilterGpuMode(filter: Filter, filters: Filter[]) {
   // TODO: refactor filter so we don't keep an array of everything
 
   filter.dataId.forEach(dataId => {
-    const gpuFilters = filters.filter(f => f.dataId.includes(dataId) && f.gpu);
-
-    if (filter.gpu && gpuFilters.length === MAX_GPU_FILTERS) {
-      set(['gpu'], false, filter);
-    }
+      throw new Error("STUB");
   });
 
   return filter;
@@ -33,17 +29,7 @@ export function setFilterGpuMode(filter: Filter, filters: Filter[]) {
  * Scan though all filters and assign gpu chanel to gpu filter
  */
 export function assignGpuChannels(allFilters: Filter[]) {
-  return allFilters.reduce((accu, f, index) => {
-    let filters = accu;
-
-    // if gpu is true assign and validate gpu Channel
-    if (f.gpu) {
-      f = assignGpuChannel(f, accu);
-      filters = set([index], f, accu);
-    }
-
-    return filters;
-  }, allFilters);
+    throw new Error("STUB");
 }
 /**
  * Assign a new gpu filter a channel based on first availability
@@ -57,30 +43,7 @@ export function assignGpuChannel(filter: Filter, filters: Filter[]) {
   const gpuChannel = filter.gpuChannel || [];
 
   filter.dataId.forEach((dataId, datasetIdx) => {
-    const findGpuChannel = channel => f => {
-      const dataIdx = toArray(f.dataId).indexOf(dataId);
-      return (
-        f.id !== filter.id && dataIdx > -1 && f.gpu && toArray(f.gpuChannel)[dataIdx] === channel
-      );
-    };
-
-    if (
-      Number.isFinite(gpuChannel[datasetIdx]) &&
-      !filters.find(findGpuChannel(gpuChannel[datasetIdx]))
-    ) {
-      // if value is already assigned and valid
-      return;
-    }
-
-    let i = 0;
-
-    while (i < MAX_GPU_FILTERS) {
-      if (!filters.find(findGpuChannel(i))) {
-        gpuChannel[datasetIdx] = i;
-        return;
-      }
-      i++;
-    }
+      throw new Error("STUB");
   });
 
   // if cannot find channel for all dataid, set gpu back to false
@@ -102,35 +65,14 @@ export function assignGpuChannel(filter: Filter, filters: Filter[]) {
  * X number of gpu filers can coexist.
  */
 export function resetFilterGpuMode(filters: Filter[]): Filter[] {
-  const gpuPerDataset = {};
-
-  return filters.map(f => {
-    if (f.gpu) {
-      let gpu = true;
-      toArray(f.dataId).forEach(dataId => {
-        const count = gpuPerDataset[dataId];
-
-        if (count === MAX_GPU_FILTERS) {
-          gpu = false;
-        } else {
-          gpuPerDataset[dataId] = count ? count + 1 : 1;
-        }
-      });
-
-      if (!gpu) {
-        return set(['gpu'], false, f);
-      }
-    }
-
-    return f;
-  });
+    throw new Error("STUB");
 }
 
 /**
  * Initial filter uniform
  */
 function getEmptyFilterRange() {
-  return new Array(MAX_GPU_FILTERS).fill(0).map(() => [0, 0]);
+  return new Array(MAX_GPU_FILTERS).fill(0).map(() => { throw new Error("STUB"); });
 }
 
 /**
@@ -138,7 +80,7 @@ function getEmptyFilterRange() {
  * @param {any} d Data element with row index info.
  * @returns number
  */
-const defaultGetIndex = d => d.index;
+const defaultGetIndex = d => { throw new Error("STUB"); };
 
 /**
  * Returns value at the specified row from the data container.
@@ -148,58 +90,13 @@ const defaultGetIndex = d => d.index;
  * @returns
  */
 const defaultGetData = (dc: DataContainerInterface, d: any, fieldIndex: number) => {
-  return dc.valueAt(d.index, fieldIndex);
+    throw new Error("STUB");
 };
 
 const getFilterValueAccessor =
   (channels: (Filter | undefined)[], dataId: string, fields: any[]) =>
   (dc: DataContainerInterface) =>
-  (getIndex = defaultGetIndex, getData = defaultGetData) =>
-  (d, objectInfo?: {index: number}) => {
-    // for empty channel, value is 0 and min max would be [0, 0]
-    const channelValues = channels.map(filter => {
-      if (!filter) {
-        return 0;
-      }
-      const fieldIndex = getDatasetFieldIndexForFilter(dataId, filter);
-      const field = fields[fieldIndex];
-
-      let value;
-      // d can be undefined when called from attribute updater from deck,
-      // when data is an ArrowTable, so use objectInfo instead.
-      const data = getData(dc, d || objectInfo, fieldIndex);
-      if (typeof data === 'function') {
-        value = data(field);
-      } else {
-        value =
-          filter.type === FILTER_TYPES.timeRange
-            ? field.filterProps && Array.isArray(field.filterProps.mappedValue)
-              ? field.filterProps.mappedValue[getIndex(d)]
-              : moment.utc(data).valueOf()
-            : data;
-      }
-
-      return notNullorUndefined(value)
-        ? Array.isArray(value)
-          ? value.map(v => v - filter.domain?.[0])
-          : value - filter.domain?.[0]
-        : Number.MIN_SAFE_INTEGER;
-    });
-
-    // TODO: can we refactor the above to avoid the transformation below?
-    const arrChannel = channelValues.find(v => Array.isArray(v));
-    if (Array.isArray(arrChannel)) {
-      // Convert info form supported by DataFilterExtension (relevant for TripLayer)
-      const vals: number[][] = [];
-      // if there are multiple arrays, they should have the same length
-      for (let i = 0; i < arrChannel.length; i++) {
-        vals.push(channelValues.map(v => (Array.isArray(v) ? v[i] : v)));
-      }
-      return vals;
-    }
-
-    return channelValues;
-  };
+  { throw new Error("STUB"); };
 
 function isFilterTriggerEqual(a, b) {
   return a === b || (a?.name === b?.name && a?.domain0 === b?.domain0);
@@ -223,10 +120,7 @@ export function getGpuFilterProps(
   for (let i = 0; i < MAX_GPU_FILTERS; i++) {
     const filter = filters.find(
       f =>
-        f.gpu &&
-        f.dataId.includes(dataId) &&
-        f.gpuChannel &&
-        f.gpuChannel[f.dataId.indexOf(dataId)] === i
+        { throw new Error("STUB"); }
     );
 
     filterRange[i][0] = filter ? filter.value[0] - filter.domain?.[0] : 0;

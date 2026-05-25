@@ -35,14 +35,14 @@ const StyledItem = styled.div`
   font-size: 12px;
   line-height: 14px;
   padding: 8px 16px 8px 8px;
-  min-height: ${props => props.theme.actionPanelHeight}px;
+  min-height: ${props => { throw new Error("STUB"); }}px;
   text-transform: capitalize;
-  background-color: ${props => props.theme.dropdownListBgd};
+  background-color: ${props => { throw new Error("STUB"); }};
   max-width: 200px;
   position: relative;
 
-  ${props => (props.color ? `border-left: 3px solid rgb(${props.color});` : '')} &:hover {
-    color: ${props => props.theme.textColorHl};
+  ${props => { throw new Error("STUB"); }} &:hover {
+    color: ${props => { throw new Error("STUB"); }};
     .nested-group {
       display: block;
     }
@@ -68,7 +68,7 @@ const StyledItem = styled.div`
     max-width: 200px;
     overflow: hidden;
     display: none;
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
     position: absolute;
     left: 100%;
     top: 0px;
@@ -84,32 +84,23 @@ const StyledItem = styled.div`
 const StyledCheckedbox = styled(Checkbox)`
   label {
     margin-bottom: 0;
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
     padding-left: 20px;
     line-height: 12px;
 
     &:before {
       width: 12px;
       height: 12px;
-      background-color: ${props => props.theme.dropdownListBgd};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     &:hover {
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
 
 const renderChildren = (child: ReactNode, index: number) =>
-  child &&
-  React.isValidElement<any>(child) &&
-  React.cloneElement(child, {
-    onClick: () => {
-      if (child.props.onClick) {
-        child.props.onClick(index);
-      }
-    },
-    className: classnames('action-panel-item', child.props.className)
-  });
+  { throw new Error("STUB"); };
 
 export const ActionPanelItem = React.memo(
   ({
@@ -125,63 +116,8 @@ export const ActionPanelItem = React.memo(
     tooltipText,
     style
   }: ActionPanelItemProps) => {
-    const onClickCallback = useCallback(
-      event => {
-        if (isDisabled) {
-          return;
-        }
-        event.preventDefault();
-        event.stopPropagation();
-        onClick?.();
-      },
-      [onClick, isDisabled]
-    );
-
-    const content = (
-      <StyledItem
-        className={className}
-        onClick={onClickCallback}
-        color={color}
-        style={{
-          ...(isDisabled ? {cursor: 'not-allowed', opacity: 0.5} : {cursor: 'pointer'}),
-          ...style
-        }}
-      >
-        {Icon ? (
-          <div className="icon">
-            <Icon height="16px" />
-          </div>
-        ) : null}
-        {isSelection ? (
-          <StyledCheckedbox
-            type="checkbox"
-            checked={Boolean(isActive)}
-            disabled={Boolean(isDisabled)}
-            id={`switch-${label}`}
-            secondary
-            label={label}
-          />
-        ) : (
-          <span className="label">{label}</span>
-        )}
-        {children ? (
-          <div>
-            <div className="label-icon">
-              <ArrowRight height="16px" />
-            </div>
-            {!isDisabled ? (
-              <div className="nested-group">{React.Children.map(children, renderChildren)}</div>
-            ) : null}
-          </div>
-        ) : null}
-      </StyledItem>
-    );
-    return tooltipText ? (
-      <TippyTooltip render={() => <div>{tooltipText}</div>}>{content}</TippyTooltip>
-    ) : (
-      content
-    );
-  }
+        throw new Error("STUB");
+    }
 );
 
 ActionPanelItem.displayName = 'ActionPanelItem';
@@ -195,16 +131,14 @@ const StyledActionPanel: IStyledComponent<
   StyledActionPanelProps
 > = styled.div<StyledActionPanelProps>`
   display: flex;
-  flex-direction: ${props => props.direction};
-  box-shadow: ${props => props.theme.dropdownListShadow};
-  transition: ${props => props.theme.transitionSlow};
-  color: ${props => props.theme.textColor};
+  flex-direction: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  transition: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
 
   .action-panel-item {
     ${props =>
-      props.direction === 'column'
-        ? `border-bottom: 1px solid ${props.theme.panelHeaderIcon}`
-        : `border-right: 1px solid ${props.theme.panelHeaderIcon}`} &:last-of-type {
+      { throw new Error("STUB"); }} &:last-of-type {
       border-bottom: 0;
     }
   }
@@ -212,11 +146,7 @@ const StyledActionPanel: IStyledComponent<
 
 // React compound element https://medium.com/@Dane_s/react-js-compound-components-a6e54b5c9992
 // @ts-expect-error looks like not valid default value for direction prop
-const ActionPanel = ({children, className, direction = 'column'}: ActionPanelProps) => (
-  <StyledActionPanel className={className} direction={direction}>
-    {React.Children.map(children, renderChildren)}
-  </StyledActionPanel>
-);
+const ActionPanel = ({children, className, direction = 'column'}: ActionPanelProps) => { throw new Error("STUB"); };
 
 ActionPanel.displayName = 'ActionPanel';
 

@@ -9,10 +9,8 @@ import {TruncatedTitleText} from '../styled-components';
 import {getError} from '@kepler.gl/utils';
 import {FileLoadingProgress} from '@kepler.gl/types';
 
-const StyledFileProgress = styled.div.attrs(props => ({
-  className: classnames('file-upload__progress', props.className)
-}))`
-  color: ${props => props.theme.textColorLT};
+const StyledFileProgress = styled.div.attrs(props => { throw new Error("STUB"); })`
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
   margin-top: 12px;
   border-image: initial;
@@ -66,25 +64,7 @@ interface UploadProgressProps {
  * @param {object} params.theme
  */
 const UploadProgress = ({message, fileName, percent, error, theme}: UploadProgressProps) => {
-  const percentStr = formatPercent(percent);
-  const barColor = error ? theme.errorColor : theme.activeColorLT;
-
-  return (
-    <StyledFileProgress className="file-upload-progress__message">
-      <div className="top-row">
-        <TruncatedTitleText className="file-name" title={fileName}>
-          {fileName}
-        </TruncatedTitleText>
-        <div className="percent">{percentStr}</div>
-      </div>
-      <div className="middle-row">
-        <ProgressBar percent={percentStr} barColor={barColor} isLoading theme={theme} />
-      </div>
-      <div className="bottom-row" style={{color: error ? theme.errorColor : theme.textColorLT}}>
-        {error ? getError(error) : message}
-      </div>
-    </StyledFileProgress>
-  );
+    throw new Error("STUB");
 };
 
 type FileUploadProgressProps = {
@@ -95,14 +75,6 @@ type FileUploadProgressProps = {
 const FileUploadProgress: React.FC<FileUploadProgressProps> = ({
   fileLoadingProgress,
   theme
-}: FileUploadProgressProps) => (
-  <StyledContainer>
-    <StyledProgressWrapper>
-      {Object.values(fileLoadingProgress).map(item => (
-        <UploadProgress {...item} key={item.fileName} theme={theme} />
-      ))}
-    </StyledProgressWrapper>
-  </StyledContainer>
-);
+}: FileUploadProgressProps) => { throw new Error("STUB"); };
 
 export default withTheme(FileUploadProgress) as React.FC<FileUploadProgressProps>;

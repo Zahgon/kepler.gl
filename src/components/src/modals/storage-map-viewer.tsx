@@ -36,7 +36,7 @@ const StyledAssetItem = styled.div.attrs({
   .asset__title {
     font-size: 12px;
     font-weight: 500;
-    color: ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
     line-height: 18px;
     height: 32px;
   }
@@ -76,7 +76,7 @@ const StyledAssetItem = styled.div.attrs({
 
   .asset__last-updated {
     font-size: 11px;
-    color: ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -84,7 +84,7 @@ const BackLink = styled.div`
   display: flex;
   font-size: 14px;
   align-items: center;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
   margin-bottom: 40px;
 
@@ -122,23 +122,7 @@ interface AssetItemProps {
   onClick: React.MouseEventHandler<HTMLDivElement>;
 }
 
-const AssetItem: React.FC<AssetItemProps> = ({asset, onClick}) => (
-  <StyledAssetItem>
-    <div className="asset__image" onClick={onClick}>
-      {asset.imageUrl && <img src={asset.imageUrl} />}
-    </div>
-    <div className="asset__title">{asset.label || asset.title}</div>
-    <div className="asset__image__caption">{asset.description}</div>
-    {asset.lastUpdated ? (
-      <div className="asset__last-updated">
-        <FormattedMessage
-          id={'modal.storageMapViewer.lastModified'}
-          values={{lastUpdated: getDuration(asset.lastUpdated)}}
-        />
-      </div>
-    ) : null}
-  </StyledAssetItem>
-);
+const AssetItem: React.FC<AssetItemProps> = ({asset, onClick}) => { throw new Error("STUB"); };
 
 interface StorageAssetsViewerProps {
   assets: Asset[];
@@ -161,9 +145,7 @@ class StorageAssetsViewer extends React.Component<StorageAssetsViewerProps> {
         </BackLink>
         {error && <StyledError>{error.message}</StyledError>}
         <StyledAssetGallery>
-          {assets.map(sp => (
-            <AssetItem asset={sp} key={sp.id} onClick={() => onLoadAsset(sp)} />
-          ))}
+          {assets.map(sp => { throw new Error("STUB"); })}
         </StyledAssetGallery>
       </div>
     );

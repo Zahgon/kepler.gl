@@ -5,22 +5,7 @@ import type {Texture} from '@luma.gl/core';
 import {GetUniformsOutput, ShaderModule} from '../types';
 
 function getUniforms(opts: {imageBands?: Texture[]} = {}): GetUniformsOutput {
-  const {imageBands} = opts;
-
-  if (!imageBands || imageBands.length === 0) {
-    return null;
-  }
-
-  const [bitmapTextureR, bitmapTextureG, bitmapTextureB, bitmapTextureA] = imageBands;
-
-  // return default values to prevent deck.gl validation warnings.
-  // Note: all bands must be set for the shadow effect to work as expected.
-  return {
-    bitmapTextureR: bitmapTextureR || bitmapTextureR,
-    bitmapTextureG: bitmapTextureG || bitmapTextureR,
-    bitmapTextureB: bitmapTextureB || bitmapTextureR,
-    bitmapTextureA: bitmapTextureA || bitmapTextureR
-  };
+    throw new Error("STUB");
 }
 
 const fs1 = `\

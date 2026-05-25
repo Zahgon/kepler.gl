@@ -55,11 +55,7 @@ export const removeCustomMapStyle: ({
   RemoveCustomMapStyleUpdaterAction,
   {type: typeof ActionTypes.REMOVE_CUSTOM_MAP_STYLE}
 > = createAction(ActionTypes.REMOVE_CUSTOM_MAP_STYLE, ({id}) => {
-  return {
-    payload: {
-      id
-    }
-  };
+    throw new Error("STUB");
 });
 
 /** INPUT_MAP_STYLE */
@@ -90,12 +86,7 @@ export const inputMapStyle: (
   (
     inputStyle: InputMapStyleUpdaterAction['payload']['inputStyle'],
     mapState: InputMapStyleUpdaterAction['payload']['mapState']
-  ) => ({
-    payload: {
-      inputStyle,
-      mapState
-    }
-  })
+  ) => { throw new Error("STUB"); }
 );
 
 /** MAP_CONFIG_CHANGE */
@@ -116,7 +107,7 @@ export const mapConfigChange: (
 ) => Merge<MapConfigChangeUpdaterAction, {type: typeof ActionTypes.MAP_CONFIG_CHANGE}> =
   createAction(
     ActionTypes.MAP_CONFIG_CHANGE,
-    (mapStyle: MapConfigChangeUpdaterAction['payload']) => ({payload: mapStyle})
+    (mapStyle: MapConfigChangeUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 type OnLoadMapStyleSuccessCallback = (payload: {styleType: string}) => any;
@@ -150,7 +141,7 @@ export const requestMapStyles: (
     (
       mapStyles: RequestMapStylesUpdaterAction['payload']['mapStyles'],
       onSuccess?: RequestMapStylesUpdaterAction['payload']['onSuccess']
-    ) => ({payload: {mapStyles, onSuccess}})
+    ) => { throw new Error("STUB"); }
   );
 
 /** LOAD_MAP_STYLES */
@@ -174,7 +165,7 @@ export const loadMapStyles: (
   (
     newStyles: LoadMapStylesUpdaterAction['payload']['newStyles'],
     onSuccess?: LoadMapStylesUpdaterAction['payload']['onSuccess']
-  ) => ({payload: {newStyles, onSuccess}})
+  ) => { throw new Error("STUB"); }
 );
 
 /** LOAD_MAP_STYLE_ERR */
@@ -200,7 +191,7 @@ export const loadMapStyleErr: (
     (
       ids: LoadMapStyleErrUpdaterAction['payload']['ids'],
       error: LoadMapStyleErrUpdaterAction['payload']['error']
-    ) => ({payload: {ids, error}})
+    ) => { throw new Error("STUB"); }
   );
 
 /** MAP_STYLE_CHANGE */
@@ -225,7 +216,7 @@ export const mapStyleChange: (
   (
     styleType: MapStyleChangeUpdaterAction['payload']['styleType'],
     onSuccess?: MapStyleChangeUpdaterAction['payload']['onSuccess']
-  ) => ({payload: {styleType, onSuccess}})
+  ) => { throw new Error("STUB"); }
 );
 
 /** LOAD_CUSTOM_MAP_STYLE */
@@ -250,7 +241,7 @@ export const loadCustomMapStyle: (
 ) => Merge<LoadCustomMapStyleUpdaterAction, {type: typeof ActionTypes.LOAD_CUSTOM_MAP_STYLE}> =
   createAction(
     ActionTypes.LOAD_CUSTOM_MAP_STYLE,
-    (customMapStyle: LoadCustomMapStyleUpdaterAction['payload']) => ({payload: customMapStyle})
+    (customMapStyle: LoadCustomMapStyleUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_3D_BUILDING_COLOR */
@@ -269,7 +260,7 @@ export const set3dBuildingColor: (
 ) => Merge<Set3dBuildingColorUpdaterAction, {type: typeof ActionTypes.SET_3D_BUILDING_COLOR}> =
   createAction(
     ActionTypes.SET_3D_BUILDING_COLOR,
-    (color: Set3dBuildingColorUpdaterAction['payload']) => ({payload: color})
+    (color: Set3dBuildingColorUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_BACKGROUND_COLOR */
@@ -286,7 +277,7 @@ export type SetBackgroundColorUpdaterAction = {
 export const setBackgroundColor: (
   color: SetBackgroundColorUpdaterAction['payload']
 ) => Merge<SetBackgroundColorUpdaterAction, {type: typeof ActionTypes.SET_BACKGROUND_COLOR}> =
-  createAction(ActionTypes.SET_BACKGROUND_COLOR, (color: RGBColor) => ({payload: color}));
+  createAction(ActionTypes.SET_BACKGROUND_COLOR, (color: RGBColor) => { throw new Error("STUB"); });
 
 /**
  * Actions handled mostly by  `mapStyle` reducer.

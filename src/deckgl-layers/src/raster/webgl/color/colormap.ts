@@ -41,31 +41,7 @@ function getUniforms(
     maxPixelValue?: number;
   } = {}
 ): GetUniformsOutput {
-  const {
-    imageColormap,
-    minCategoricalBandValue,
-    maxCategoricalBandValue,
-    dataTypeMaxValue,
-    maxPixelValue
-  } = opts;
-
-  if (!imageColormap) {
-    return null;
-  }
-
-  const isSupportedDataType = Number.isFinite(dataTypeMaxValue);
-  const isCategorical =
-    isSupportedDataType &&
-    Number.isFinite(maxPixelValue) &&
-    Number.isFinite(minCategoricalBandValue) &&
-    Number.isFinite(maxCategoricalBandValue);
-  return {
-    uColormapTexture: imageColormap,
-    hasCategoricalColors: isCategorical ? 1 : 0,
-    categoricalMinValue: Number.isFinite(minCategoricalBandValue) ? minCategoricalBandValue : 0,
-    categoricalMaxValue: Number.isFinite(maxCategoricalBandValue) ? maxCategoricalBandValue : 0,
-    maxPixelValue: Number.isFinite(maxPixelValue) ? maxPixelValue : 0
-  };
+    throw new Error("STUB");
 }
 
 export const colormap: ShaderModule = {

@@ -29,12 +29,7 @@ export type TreeProps<T> = {
  * @param renderNode - A function that renders a tree node.
  */
 export function Tree<T>(props: TreeProps<T>): React.ReactElement {
-  const {treeData, renderNode} = props;
-  return (
-    <div className="flex flex-col">
-      <TreeNode<T> treeData={treeData} renderNode={renderNode} />
-    </div>
-  );
+    throw new Error("STUB");
 }
 
 export type TreeNodeProps<T> = {
@@ -52,35 +47,7 @@ const StyledCollapsibleTriggerContent = styled.div`
  * Component that renders a tree node.
  */
 function TreeNode<T>(props: TreeNodeProps<T>): JSX.Element | null {
-  const {treeData, renderNode} = props;
-  const {children} = treeData;
-  const [isOpen, setIsOpen] = useState(Boolean(treeData.isOpen));
-  useEffect(() => {
-    setIsOpen(Boolean(treeData.isOpen));
-  }, [treeData.isOpen]);
-  if (!children) {
-    return renderNode(treeData, isOpen);
-  }
-  return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-      <CollapsibleTrigger className="w-full" asChild>
-        <StyledCollapsibleTriggerContent>
-          <Icons.ArrowRight
-            className={classNames('flex-shrink-0 text-gray-500', {'rotate-90 transform': isOpen})}
-            height="18px"
-          />
-          {renderNode(treeData, isOpen)}
-        </StyledCollapsibleTriggerContent>
-      </CollapsibleTrigger>
-      <CollapsibleContent className="pl-4">
-        {isOpen
-          ? children.map(child => (
-              <TreeNode<T> key={child.key} treeData={child} renderNode={renderNode} />
-            ))
-          : null}
-      </CollapsibleContent>
-    </Collapsible>
-  );
+    throw new Error("STUB");
 }
 
 const StyledDatasetNode = styled.div`
@@ -88,7 +55,7 @@ const StyledDatasetNode = styled.div`
 `;
 
 export const DatasetNode = ({node}) => {
-  return <StyledDatasetNode>{node.object.tableName}</StyledDatasetNode>;
+    throw new Error("STUB");
 };
 
 const StyledColumnNode = styled.div`
@@ -102,10 +69,5 @@ const StyledColumnNode = styled.div`
   }
 `;
 export const ColumnNode = ({node}) => {
-  return (
-    <StyledColumnNode>
-      <FieldToken type={node.object.fieldType} />
-      <div className="column-name">{node.object.name}</div>
-    </StyledColumnNode>
-  );
+    throw new Error("STUB");
 };

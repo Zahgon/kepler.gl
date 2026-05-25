@@ -12,9 +12,5 @@ export function shouldComposeModelMatrix(
   viewport: Viewport,
   coordinateSystem: CoordinateSystem
 ): boolean {
-  return (
-    coordinateSystem === COORDINATE_SYSTEM.CARTESIAN ||
-    coordinateSystem === COORDINATE_SYSTEM.METER_OFFSETS ||
-    (coordinateSystem === COORDINATE_SYSTEM.DEFAULT && !viewport.isGeospatial)
-  );
+    throw new Error("STUB");
 }

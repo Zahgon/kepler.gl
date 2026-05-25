@@ -58,7 +58,7 @@ const StyledImagePreview = styled.div.attrs({
   .preview-image--error {
     font-size: 12px;
     padding: 12px;
-    color: ${props => props.theme.errorColor};
+    color: ${props => { throw new Error("STUB"); }};
     text-align: center;
     position: absolute;
     top: 0;
@@ -84,40 +84,7 @@ interface ImagePreviewProps {
  * @param {boolean} [props.showDimension]
  */
 const ImagePreview = ({exportImage, showDimension = false}: ImagePreviewProps) => {
-  const {
-    error,
-    imageDataUri,
-    processing,
-    imageSize: {imageW = 0, imageH = 0} = {}
-  } = exportImage || {};
-
-  // Calculate aspect ratio percentage for padding-bottom trick
-  const aspectRatio = imageW && imageH ? (imageH / imageW) * 100 : 75; // default to 4:3 if no dimensions
-
-  return (
-    <StyledImagePreview style={{'--aspect-ratio': `${aspectRatio}%`} as React.CSSProperties}>
-      {showDimension ? (
-        <div className="dimension">
-          {imageW} pixel x {imageH} pixel
-        </div>
-      ) : null}
-      <div className="preview-image">
-        <div className="preview-image-container">
-          {processing ? (
-            <div className="preview-image-spinner">
-              <LoadingSpinner />
-            </div>
-          ) : error ? (
-            <div className="preview-image--error">
-              <span>{error.message || 'Generate map image failed!'}</span>
-            </div>
-          ) : (
-            <img className="preview-image-placeholder" src={imageDataUri} alt="Map preview" />
-          )}
-        </div>
-      </div>
-    </StyledImagePreview>
-  );
+    throw new Error("STUB");
 };
 
 export default ImagePreview;

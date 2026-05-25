@@ -22,29 +22,10 @@ export type DatasetInfoProps = {
 
 const StyledDataRowCount = styled.div`
   font-size: 11px;
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
   padding-left: 19px;
 `;
 
 export default function DatasetInfoFactory() {
-  const DatasetInfo: React.FC<DatasetInfoProps> = ({dataset}: DatasetInfoProps) => (
-    <StyledDataRowCount className="source-data-rows">
-      <FormattedMessage
-        id={
-          dataset.type === DatasetType.VECTOR_TILE
-            ? 'datasetInfo.vectorTile'
-            : dataset.type === DatasetType.RASTER_TILE
-            ? 'datasetInfo.rasterTile'
-            : dataset.type === DatasetType.WMS_TILE
-            ? 'datasetInfo.wmsTile'
-            : dataset.type === DatasetType.TILE_3D
-            ? 'datasetInfo.tile3d'
-            : 'datasetInfo.rowCount'
-        }
-        values={{rowCount: numFormat(dataset.dataContainer.numRows())}}
-      />
-    </StyledDataRowCount>
-  );
-
-  return DatasetInfo;
+    throw new Error("STUB");
 }

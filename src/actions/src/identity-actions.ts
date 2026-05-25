@@ -41,9 +41,7 @@ export type RenameEntryUpdaterAction = {
 export const registerEntry: (entry: RegisterEntryUpdaterAction['payload']) => {
   type: typeof ActionTypes.REGISTER_ENTRY;
   payload: RegisterEntryUpdaterAction['payload'];
-} = createAction(ActionTypes.REGISTER_ENTRY, (payload: RegisterEntryUpdaterAction['payload']) => ({
-  payload
-}));
+} = createAction(ActionTypes.REGISTER_ENTRY, (payload: RegisterEntryUpdaterAction['payload']) => { throw new Error("STUB"); });
 
 /**
  *
@@ -57,7 +55,7 @@ export const registerEntry: (entry: RegisterEntryUpdaterAction['payload']) => {
 export const deleteEntry: (id: string) => {
   type: typeof ActionTypes.DELETE_ENTRY;
   payload: {id: string};
-} = createAction(ActionTypes.DELETE_ENTRY, (id: string) => ({payload: {id: id}}));
+} = createAction(ActionTypes.DELETE_ENTRY, (id: string) => { throw new Error("STUB"); });
 
 /**
  *
@@ -74,12 +72,7 @@ export const renameEntry: (
 ) => {
   type: typeof ActionTypes.RENAME_ENTRY;
   payload: RenameEntryUpdaterAction['payload'];
-} = createAction(ActionTypes.RENAME_ENTRY, (oldId: string, newId: string) => ({
-  payload: {
-    oldId,
-    newId
-  }
-}));
+} = createAction(ActionTypes.RENAME_ENTRY, (oldId: string, newId: string) => { throw new Error("STUB"); });
 
 /**
  * This declaration is needed to group actions in docs

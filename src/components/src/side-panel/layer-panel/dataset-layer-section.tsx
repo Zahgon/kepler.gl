@@ -38,72 +38,7 @@ function DatasetLayerSectionFactory(
   SourceDataCatalog: ReturnType<typeof SourceDataCatalogFactory>,
   LayerList: ReturnType<typeof LayerListFactory>
 ) {
-  const DatasetLayerSection: React.FC<DatasetLayerSectionProps> = props => {
-    const {
-      dataset,
-      datasets,
-      showDatasetTable,
-      layers,
-      updateTableColor,
-      showDeleteDataset,
-      removeDataset,
-      layerOrder,
-      layerClasses,
-      uiStateActions,
-      visStateActions,
-      mapStateActions
-    } = props;
-
-    const datasetCatalog = useMemo(() => {
-      return {[dataset.id]: dataset};
-    }, [dataset]);
-
-    // temp patch to hide layers that are in development
-    const enableRasterTileLayer = getApplicationConfig().enableRasterTileLayer;
-    const enableWMSLayer = getApplicationConfig().enableWMSLayer;
-    const enableFlowLayer = getApplicationConfig().enableFlowLayer;
-
-    const filteredLayerClasses = useMemo(() => {
-      let filteredClasses = layerClasses;
-      if (!enableRasterTileLayer) {
-        const {rasterTile: _rasterTile, ...rest} = filteredClasses;
-        filteredClasses = rest as LayerClassesType;
-      }
-      if (!enableWMSLayer) {
-        const {wms: _wms, ...rest} = filteredClasses;
-        filteredClasses = rest as LayerClassesType;
-      }
-      if (!enableFlowLayer) {
-        const {flow: _flow, ...rest} = filteredClasses;
-        filteredClasses = rest as LayerClassesType;
-      }
-      return filteredClasses as LayerClassesType;
-    }, [enableRasterTileLayer, enableWMSLayer, enableFlowLayer, layerClasses]);
-
-    return (
-      <DatasetLayerSectionWrapper>
-        <SourceDataCatalog
-          datasets={datasetCatalog}
-          showDatasetTable={showDatasetTable}
-          updateTableColor={updateTableColor}
-          removeDataset={removeDataset}
-          showDeleteDataset={showDeleteDataset}
-        />
-        <LayerList
-          datasets={datasets}
-          layerOrder={layerOrder}
-          layers={layers}
-          layerClasses={filteredLayerClasses}
-          uiStateActions={uiStateActions}
-          visStateActions={visStateActions}
-          mapStateActions={mapStateActions}
-          isSortable={false}
-        />
-      </DatasetLayerSectionWrapper>
-    );
-  };
-
-  return DatasetLayerSection;
+    throw new Error("STUB");
 }
 
 export default DatasetLayerSectionFactory;

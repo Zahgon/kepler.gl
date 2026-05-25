@@ -25,6 +25,6 @@ export default {
   fs,
   inject,
   getUniforms: () => {
-    return;
+      throw new Error("STUB");
   }
 };

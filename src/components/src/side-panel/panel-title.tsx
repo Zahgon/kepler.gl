@@ -5,12 +5,10 @@ import React, {PropsWithChildren} from 'react';
 import styled from 'styled-components';
 import classnames from 'classnames';
 
-const StyledPanelTitle = styled.div.attrs(props => ({
-  className: classnames('panel-title', props.className)
-}))`
-  color: ${props => props.theme.titleTextColor};
-  font-size: ${props => props.theme.sidePanelTitleFontsize};
-  line-height: ${props => props.theme.sidePanelTitleLineHeight};
+const StyledPanelTitle = styled.div.attrs(props => { throw new Error("STUB"); })`
+  color: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  line-height: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
   letter-spacing: 1.25px;
 `;
@@ -31,14 +29,7 @@ export type PanelTitleProps = PropsWithChildren<{
 }>;
 
 const PanelTitleFactory = () => {
-  const PanelTitle: React.FC<PanelTitleProps> = ({title, className, children}) => (
-    <PanelHeaderRow>
-      <StyledPanelTitle className={className || 'panel-title'}>{title}</StyledPanelTitle>
-      {children}
-    </PanelHeaderRow>
-  );
-
-  return PanelTitle;
+    throw new Error("STUB");
 };
 
 export default PanelTitleFactory;

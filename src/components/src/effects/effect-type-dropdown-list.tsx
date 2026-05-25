@@ -23,8 +23,8 @@ export type EffectTypeDropdownListProps = {
 };
 
 const DropdownListWrapper = styled.div`
-  ${props => props.theme.dropdownList};
-  background-color: ${props => props.theme.dropdownListBgd};
+  ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
@@ -44,50 +44,13 @@ const StyledDropdownListItem = styled.div`
   &:hover {
     cursor: pointer;
     .effect-type-selector__item__label {
-      color: ${props => props.theme.effectPanelTextMain};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
 
 export function EffectTypeDropdownListFactory() {
-  const EffectTypeDropdownList: React.FC<EffectTypeDropdownListProps> = ({
-    onOptionSelected,
-    options,
-    selectedItems,
-    selectionIndex,
-    customListItemComponent
-  }: EffectTypeDropdownListProps) => {
-    const onSelectOption = useCallback(
-      (e, value) => {
-        e.preventDefault();
-        onOptionSelected(value);
-      },
-      [onOptionSelected]
-    );
-
-    const ListItemComponent = customListItemComponent;
-
-    return (
-      <DropdownListWrapper className={classList.list}>
-        {options.map((value, i) => (
-          <StyledDropdownListItem
-            className={classNames('effect-type-selector__item', {
-              selected: selectedItems.find(it => it.type === value.type),
-              hover: selectionIndex === i,
-              disabled: value.disabled
-            })}
-            key={`${value.type}_${i}`}
-            onMouseDown={e => onSelectOption(e, value)}
-            onClick={e => onSelectOption(e, value)}
-          >
-            <ListItemComponent value={value} isTile />
-          </StyledDropdownListItem>
-        ))}
-      </DropdownListWrapper>
-    );
-  };
-
-  return EffectTypeDropdownList;
+    throw new Error("STUB");
 }
 
 export default EffectTypeDropdownListFactory;

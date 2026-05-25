@@ -15,13 +15,13 @@ import FloatingTimeDisplayFactory from './floating-time-display';
 const SLIDER_MARGIN_PALM = 6;
 
 const AnimationControlContainer = styled.div`
-  padding: ${props => `${props.theme.bottomInnerPdVert}px ${props.theme.bottomInnerPdSide}px`};
+  padding: ${props => { throw new Error("STUB"); }};
   position: relative;
-  margin-top: ${props => props.theme.bottomPanelGap}px;
+  margin-top: ${props => { throw new Error("STUB"); }}px;
 
   ${media.portable`
-    border-top: 1px solid ${props => props.theme.panelBorderColor};
-    border-left: 1px solid ${props => props.theme.panelBorderColor};
+    border-top: 1px solid ${props => { throw new Error("STUB"); }};
+    border-left: 1px solid ${props => { throw new Error("STUB"); }};
     padding: 12px 12px;
     margin-top: 0;
   `}
@@ -96,76 +96,7 @@ function AnimationControlFactory(
   FloatingTimeDisplay: ReturnType<typeof FloatingTimeDisplayFactory>,
   TimelineSlider: ReturnType<typeof TimelineSliderFactory>
 ) {
-  const AnimationControl: React.FC<AnimationControlProps> = ({
-    filter,
-    className,
-    style,
-    isAnimatable,
-    isAnimating,
-    resetAnimation,
-    toggleAnimation = () => {
-      return;
-    },
-    exportAnimation,
-    updateAnimationSpeed = () => {
-      return;
-    },
-    setTimelineValue,
-    setAnimationWindow,
-    timeline,
-    showTimeline = true,
-    showControls = true,
-    showTimeDisplay = true
-  }) => {
-    if (!timeline) {
-      return null;
-    }
-
-    const {animationWindow, value, speed, defaultTimeFormat, timeFormat, timezone} = timeline;
-
-    return (
-      <AnimationControlContainer
-        style={style}
-        className={classnames('animation-control-container', className)}
-      >
-        <AnimationWidgetInner className="animation-widget--inner">
-          {showTimeline ? (
-            <TimelineSlider
-              style={TIMELINE_PLAYBACK_STYLE}
-              timeline={timeline}
-              setTimelineValue={setTimelineValue}
-            />
-          ) : null}
-          {showControls ? (
-            <PlaybackControls
-              className="animation-control-playpause"
-              filter={filter}
-              isAnimatable={isAnimatable}
-              startAnimation={toggleAnimation}
-              isAnimating={isAnimating}
-              pauseAnimation={toggleAnimation}
-              resetAnimation={resetAnimation}
-              exportAnimation={exportAnimation}
-              speed={speed}
-              updateAnimationSpeed={updateAnimationSpeed}
-              setFilterAnimationWindow={setAnimationWindow}
-              animationWindow={animationWindow}
-            />
-          ) : null}
-        </AnimationWidgetInner>
-        {showTimeDisplay ? (
-          <FloatingTimeDisplay
-            currentTime={value}
-            defaultTimeFormat={defaultTimeFormat}
-            timeFormat={timeFormat}
-            timezone={timezone}
-          />
-        ) : null}
-      </AnimationControlContainer>
-    );
-  };
-
-  return AnimationControl;
+    throw new Error("STUB");
 }
 
 export default AnimationControlFactory;

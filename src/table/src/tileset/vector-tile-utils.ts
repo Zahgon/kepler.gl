@@ -82,38 +82,20 @@ type TilesetFunction = {
 };
 // https://github.com/mapbox/tilejson-spec/tree/master/2.2.0
 function isLat(num: any): boolean {
-  return Number.isFinite(num) && num <= 90 && num >= -90;
+    throw new Error("STUB");
 }
 function isLng(num: any): boolean {
-  return Number.isFinite(num) && num <= 180 && num >= -180;
+    throw new Error("STUB");
 }
 function isZoom(num: any): boolean {
-  return Number.isFinite(num) && num >= 0 && num <= 22;
+    throw new Error("STUB");
 }
 function fromArrayOrString(data: string | number[]): number[] | null {
-  if (typeof data === 'string') {
-    return data.split(',').map(parseFloat);
-  } else if (Array.isArray(data)) {
-    return data;
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 function parseCenter(center: string | number[]): number[] | null {
-  // supported formats
-  // string: "-96.657715,40.126127,-90.140061,43.516689",
-  // array: [-91.505127,41.615442,14]
-  const result = fromArrayOrString(center);
-  if (
-    Array.isArray(result) &&
-    result.length === 3 &&
-    isLng(result[0]) &&
-    isLat(result[1]) &&
-    isZoom(result[2])
-  ) {
-    return result;
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 /**
@@ -121,20 +103,7 @@ function parseCenter(center: string | number[]): number[] | null {
  * @param {*} bounds
  */
 function parseBounds(bounds: string | number[]): number[] | null {
-  // supported formats
-  // string: "-96.657715,40.126127,-90.140061,43.516689",
-  // array: [ -180, -85.05112877980659, 180, 85.0511287798066 ]
-  const result = fromArrayOrString(bounds);
-  // validate bounds
-  if (
-    Array.isArray(result) &&
-    result.length === 4 &&
-    [result[0], result[2]].every(isLng) &&
-    [result[1], result[3]].every(isLat)
-  ) {
-    return result;
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 const X_PATT = /\{x\}/;
@@ -142,7 +111,7 @@ const Y_PATT = /\{y\}/;
 const Z_PATT = /\{z\}/;
 
 function isFullyQualifiedTileUrl(tileUrl: string): boolean {
-  return X_PATT.test(tileUrl) && Y_PATT.test(tileUrl) && Z_PATT.test(tileUrl);
+    throw new Error("STUB");
 }
 
 /**
@@ -217,34 +186,15 @@ export function parseVectorMetadata(
 const MAPBOX_URL_PATT = /\/\{z\}\/\{x\}\/\{y\}\.mvt/;
 
 function getMetaUrlMapbox(tileUrl = ''): string {
-  return tileUrl.replace(MAPBOX_URL_PATT, '.json');
+    throw new Error("STUB");
 }
 
 function parseMetadataTileJSON(metadata: PMTilesMetadata | TileJSON): TilesetMetadata | null {
-  const parsed = parseMetadataTippecanoeFromDataSource(metadata);
-  if (!parsed) return null;
-
-  // PMTiles can potentially be in RasterTile format
-  const mimeType = (metadata as PMTilesMetadata).tileMIMEType;
-  if (mimeType) {
-    parsed.pmtilesType =
-      mimeType === 'application/vnd.mapbox-vector-tile' ? PMTilesType.MVT : PMTilesType.RASTER;
-  }
-
-  // Fields already parsed from `json` property
-  if (parsed.fields?.length) {
-    return parsed;
-  }
-
-  return parsed;
+    throw new Error("STUB");
 }
 
 function getMetaUrlTippecanoe(tileUrl) {
-  const url = getTileUrl(tileUrl);
-  if (!url) return null;
-  // assumes the structure <url_base>/{z}...
-  const baseUrl = url.split(Z_PATT)[0].replace(/\/$/, '');
-  return `${baseUrl}/metadata.json`;
+    throw new Error("STUB");
 }
 
 /**
@@ -255,86 +205,15 @@ function getMetaUrlTippecanoe(tileUrl) {
 function parseMetadataTippecanoeFromDataSource(
   metadata: PMTilesMetadata | TileJSON | null
 ): TilesetMetadata | null {
-  if (!metadata || typeof metadata !== 'object') {
-    return null;
-  }
-
-  let result: TilesetMetadata = {
-    attributions: [],
-    metaJson: null,
-    bounds: null,
-    center: null,
-    maxZoom: null,
-    minZoom: null,
-    fields: []
-  };
-
-  const mvtMetadata = metadata as TileJSON;
-  const pmTileMetadata = metadata as PMTilesMetadata;
-
-  // try to parse metaJson
-  if (typeof mvtMetadata.metaJson === 'string') {
-    try {
-      result.metaJson = JSON.parse(mvtMetadata.metaJson);
-    } catch (err) {
-      // do nothing
-    }
-  } else if (typeof mvtMetadata.metaJson === 'object') {
-    result.metaJson = mvtMetadata.metaJson;
-  }
-
-  result.bounds = parseBounds(
-    Array.isArray(metadata.boundingBox) ? metadata.boundingBox.flat() : ''
-  );
-
-  // PMTileSource has centerZoom and center [lon, lat], MVTSource - [lon, lat, zoom]
-  const center =
-    pmTileMetadata.centerZoom !== undefined && Array.isArray(metadata.center)
-      ? [...metadata.center, pmTileMetadata.centerZoom]
-      : metadata.center;
-  result.center = parseCenter(center || '');
-
-  result.maxZoom = safeParseFloat(metadata.maxZoom);
-  result.minZoom = safeParseFloat(metadata.minZoom);
-  result.name = metadata.name || '';
-  result.description = mvtMetadata.description || pmTileMetadata.tilejson?.description || '';
-
-  if (Array.isArray(pmTileMetadata.tilejson?.layers)) {
-    const layers = pmTilesLayerToTippecanoeLayer(pmTileMetadata.tilejson?.layers);
-    result.fields = collectAttributes(layers);
-  } else if (Array.isArray(mvtMetadata.layers)) {
-    const layers = pmTilesLayerToTippecanoeLayer(mvtMetadata.layers);
-    result.fields = collectAttributes(layers);
-  }
-
-  result = {
-    ...result,
-    attributions:
-      pmTileMetadata.attributions ||
-      (mvtMetadata.htmlAttribution ? [mvtMetadata.htmlAttribution] : undefined) ||
-      [],
-    ...parseMetaJson(result.metaJson)
-  };
-
-  return result;
+    throw new Error("STUB");
 }
 
 function safeParseFloat(input: unknown): number | null {
-  const result =
-    typeof input === 'string' ? parseFloat(input) : typeof input === 'number' ? input : null;
-  return result === null || isNaN(result) ? null : result;
+    throw new Error("STUB");
 }
 
 function parseMetaJson(metaJson: any): {fields: VectorTileField[]} | null {
-  if (!metaJson || typeof metaJson !== 'object') {
-    return null;
-  }
-
-  if (metaJson.tilestats && Array.isArray(metaJson.tilestats.layers)) {
-    // we are in luck!
-    return {fields: collectAttributes(metaJson.tilestats.layers)};
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 function getTimeAnimationDomain(mappedValue: number[]): {
@@ -343,15 +222,7 @@ function getTimeAnimationDomain(mappedValue: number[]): {
   mappedValue: number[];
   duration: number;
 } {
-  const timeSteps = uniq(mappedValue).sort(ascending).filter(notNullOrUndefined);
-
-  const domain = [timeSteps[0], timeSteps[timeSteps.length - 1]];
-
-  // if taks 10 * 1000 ms to finish the entire animation
-  const duration = 10000 / timeSteps.length;
-  const clamped = clamp([100, 2000], duration);
-
-  return {domain, timeSteps, duration: clamped, mappedValue};
+    throw new Error("STUB");
 }
 
 const pmTileTypeToAttrMap: Record<string, string> = {
@@ -378,72 +249,15 @@ const pmTileTypeToAttrMap: Record<string, string> = {
  * Transform TileJSON['layers'] back to TippecanoeLayer
  */
 function pmTilesLayerToTippecanoeLayer(layers: TileJSON['layers']): TippecanoeLayer[] {
-  if (!layers) return [];
-
-  const outLayers: TippecanoeLayer[] = [];
-  for (const layer of layers) {
-    const {fields = []} = layer || {};
-    for (const pmField of fields) {
-      const mappedType = pmTileTypeToAttrMap[pmField.type];
-      const attribute = {
-        attribute: pmField.name,
-        type: mappedType || pmField.type || 'string',
-        count: pmField.uniqueValueCount,
-        values: (pmField.values ?? []) as number[] | string[],
-        min: pmField.min,
-        max: pmField.max
-      };
-
-      outLayers.push({
-        attributes: [attribute]
-      });
-    }
-  }
-  return outLayers;
+    throw new Error("STUB");
 }
 
 function collectAttributes(layers: TippecanoeLayer[] = []): VectorTileField[] {
-  const fields = {};
-  const indexedAttributes: {[key: string]: TippecanoeLayerAttribute[]} = {};
-
-  for (const layer of layers) {
-    const {attributes = []} = layer || {};
-    for (const attr of attributes) {
-      const name = attr.attribute;
-      if (typeof name === 'string') {
-        // eslint-disable-next-line max-depth
-        if (name.split('|').length > 1) {
-          // indexed field
-          const fname = name.split('|')[0];
-          indexedAttributes[fname] = indexedAttributes[fname] || [];
-          indexedAttributes[fname].push(attr);
-        } else if (!fields[name]) {
-          fields[name] = attributeToField(attr);
-        } else {
-          mergeAttributeDomain(fields[name], attr);
-        }
-      }
-    }
-  }
-
-  // parse indexed attribute, and put index key unidentified back as normal field
-  for (const [name, attrs] of Object.entries(indexedAttributes)) {
-    const {indexedField, unidentified} = parseIndexedField(name, attrs);
-    fields[indexedField.name] = indexedField;
-    for (const unidentifiedAttr of unidentified) {
-      if (unidentifiedAttr.attribute) {
-        fields[unidentifiedAttr.attribute] =
-          fields[unidentifiedAttr.attribute] || attributeToField(unidentifiedAttr);
-        mergeAttributeDomain(fields[unidentifiedAttr.attribute], unidentifiedAttr);
-      }
-    }
-  }
-
-  return Object.values(fields);
+    throw new Error("STUB");
 }
 
 function getIndexKeyFromFieldName(name: string): string | null {
-  return name && name.split('|').length > 1 ? name.split('|')[1] : null;
+    throw new Error("STUB");
 }
 
 export type FieldIndexBy = {
@@ -461,59 +275,11 @@ function parseIndexedField(
   unidentified: TippecanoeLayerAttribute[];
   indexedField: VectorTileField;
 } {
-  const unidentified: TippecanoeLayerAttribute[] = [];
-  // analyze time format
-  let field;
-
-  for (const attr of attrs) {
-    const fieldName = attr.attribute;
-    const indexKey = getIndexKeyFromFieldName(fieldName || '');
-    const analyzedType = indexKey && containValidTime([indexKey]);
-    if (analyzedType) {
-      field = field || {
-        ...attributeToField(attr),
-        // overide name and id to truncated name
-        name,
-        id: name,
-        indexBy: {
-          format: analyzedType.format,
-          type: analyzerTypeToFieldType(analyzedType.type),
-          mappedValue: {}
-        }
-      };
-      mergeAttributeDomain(field, attr);
-      // save epoch time in mappedValue
-      let fieldTs: string | number | null = indexKey;
-      if (analyzedType.format === 'x' || analyzedType.format === 'X') {
-        fieldTs = Number(indexKey);
-      }
-      const epoch = timeToUnixMilli(fieldTs, analyzedType.format);
-      if (epoch) {
-        field.indexBy.mappedValue[epoch] = fieldName;
-      }
-    } else {
-      // key is not valid timestamp
-      unidentified.push(attr);
-    }
-  }
-
-  if (field.indexBy && field.indexBy.type === ALL_FIELD_TYPES.timestamp) {
-    field.indexBy.timeDomain = getTimeAnimationDomain(
-      Object.keys(field.indexBy.mappedValue).map(Number)
-    );
-  }
-
-  return {unidentified, indexedField: field};
+    throw new Error("STUB");
 }
 
 function compare(num1: number | undefined, num2: number | undefined, operator: string): number {
-  return Number.isFinite(num1) && Number.isFinite(num2)
-    ? Math[operator](num1 as number, num2 as number)
-    : Number.isFinite(num1)
-    ? (num1 as number)
-    : Number.isFinite(num2)
-    ? (num2 as number)
-    : NaN;
+    throw new Error("STUB");
 }
 
 export function getFilterProps(
@@ -569,19 +335,7 @@ export function getFilterProps(
 }
 
 function attributeToField(attribute: TippecanoeLayerAttribute = {values: []}): VectorTileField {
-  // attribute: "_season_peaks_color"
-  // count: 1000
-  // max: 0.95
-  // min: 0.24375
-  // type: "number"
-  const fieldTypes = attributeTypeToFieldType(attribute.type);
-  return {
-    name: attribute.attribute as string,
-    id: attribute.attribute as string,
-    format: '',
-    filterProps: getFilterProps(fieldTypes.type, attribute),
-    ...fieldTypes
-  };
+    throw new Error("STUB");
 }
 
 function getAttributeDomain(type: string | null, attribute: TippecanoeLayerAttribute): number[] {
@@ -604,19 +358,7 @@ function getAttributeDomain(type: string | null, attribute: TippecanoeLayerAttri
  * @param field This function mutates the field parameter
  */
 function mergeAttributeDomain(field: KeplerField, attribute: TippecanoeLayerAttribute): void {
-  switch (field.type) {
-    case ALL_FIELD_TYPES.real:
-    case ALL_FIELD_TYPES.integer: {
-      const domain = field.metadata?.domain || field.filterProps?.domain;
-      if (domain) {
-        domain.min = compare(attribute.min, domain[0], 'min');
-        domain.max = compare(attribute.max, domain[1], 'max');
-      }
-      return;
-    }
-    default:
-      return;
-  }
+    throw new Error("STUB");
 }
 
 // possible types https://github.com/mapbox/tippecanoe#modifying-feature-attributes
@@ -660,15 +402,7 @@ const attrTypeMap = {
 };
 
 function attributeTypeToFieldType(aType?: string): {type: string; analyzerType: string} {
-  const type = aType?.toLowerCase();
-  if (!type || !attrTypeMap[type]) {
-    Console.warn(
-      `cannot convert attribute type ${type} to kepler.gl data type, use string by default`
-    );
-    return attrTypeMap.string;
-  }
-
-  return attrTypeMap[type];
+    throw new Error("STUB");
 }
 
 /**
@@ -742,11 +476,7 @@ export const getFieldsFromTile = async ({
           : PMTilesSource.createDataSource(tilesetUrl, {});
       const tile = await tileSource.getTileData({index: tileIndices} as any);
       const updatedFields = tileToFields(tile).map(f => {
-        return {
-          ...f,
-          analyzerType: f.analyzerType || ALL_FIELD_TYPES.string,
-          id: f.id || f.name
-        };
+          throw new Error("STUB");
       });
 
       metadata.fields = updatedFields;
@@ -765,25 +495,13 @@ const tileToFields = (tile: {features: Feature[]}): KeplerField[] => {
   if (tile?.features?.length > 0) {
     const header = Object.keys(tile.features[0].properties);
     const output = tile.features.map(f => {
-      const obj = {};
-      header.forEach(columnName => {
-        obj[columnName] = f.properties[columnName];
-      });
-      return obj;
+        throw new Error("STUB");
     });
 
     const fields = getFieldsFromData(output, header);
     // extra transformation of strings to numbers for tiles isn't implemented, so use string, not computed types
     return fields.map(f => {
-      const forceString =
-        (f.type === 'integer' || f.type === 'float') &&
-        typeof tile.features[0].properties[f.name] === 'string';
-
-      return {
-        ...f,
-        analyzerType: forceString ? ANALYZER_DATA_TYPES.STRING : f.analyzerType,
-        type: forceString ? 'string' : f.type
-      };
+        throw new Error("STUB");
     });
   }
   return [];

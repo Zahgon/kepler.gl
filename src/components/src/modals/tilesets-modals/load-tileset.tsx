@@ -22,14 +22,14 @@ import TilesetTile3DForm from './tileset-tile3d-form';
 const WIDTH_ICON = '70px';
 
 const LoadTilesetTabContainer = styled.div`
-  color: ${props => props.theme.AZURE};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const Container = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-gap: 20px;
-  background-color: ${props => props.theme.WHITE};
+  background-color: ${props => { throw new Error("STUB"); }};
 `;
 
 const TilesetTypeContainer = styled.div`
@@ -42,7 +42,7 @@ const TilesetTypeContainer = styled.div`
 const MetaContainer = styled.div`
   display: flex;
   max-height: 400px;
-  background-color: ${({theme}) => theme.editorBackground};
+  background-color: ${({theme}) => { throw new Error("STUB"); }};
 `;
 
 export interface MetaInnerContainerProps {
@@ -52,7 +52,7 @@ export interface MetaInnerContainerProps {
 
 const MetaInnerContainer = styled.div<MetaInnerContainerProps>`
   position: relative;
-  border: 1px solid ${props => props.theme.selectBorderColorLT};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
   background-color: white;
   border-radius: 2px;
   display: inline-block;
@@ -64,11 +64,11 @@ const MetaInnerContainer = styled.div<MetaInnerContainerProps>`
   overflow-x: auto;
   white-space: pre-wrap;
   word-wrap: break-word;
-  height: ${props => props.height}px;
-  width: ${props => props.width}px;
-  color: ${props => props.theme.textColorLT};
+  height: ${props => { throw new Error("STUB"); }}px;
+  width: ${props => { throw new Error("STUB"); }}px;
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
-  font-family: ${props => props.theme.fontFamily};
+  font-family: ${props => { throw new Error("STUB"); }};
   max-width: 600px;
 `;
 
@@ -107,89 +107,11 @@ const TILE_TYPES = [
 ];
 
 function isReady(response) {
-  return response.dataset && !response.loading && !response.error;
+    throw new Error("STUB");
 }
 
 function LoadTilesetTabFactory() {
-  const LoadTilesetTab: React.FC<LoadTilesetTabProps> = ({onTilesetAdded, isAddingDatasets}) => {
-    const [typeIndex, setTypeIndex] = useState<number>(0);
-    const [response, setResponse] = useState<MetaResponse>({});
-
-    const error = response.error;
-    const loading = response.loading;
-    const data = response.metadata;
-    const jsonDataText = useMemo(() => JSON.stringify(data, null, 2), [data]);
-
-    const createTileDataset = useCallback(() => {
-      const {dataset, metadata} = response;
-      if (dataset) {
-        onTilesetAdded(dataset, metadata);
-      }
-    }, [onTilesetAdded, response]);
-
-    // temp patch to hide raster tile layer while in development
-    const enableRasterTileLayer = getApplicationConfig().enableRasterTileLayer;
-    const enableWMSLayer = getApplicationConfig().enableWMSLayer;
-
-    // Filter tile types based on application config
-    const tileTypes = useMemo(() => {
-      const types = TILE_TYPES.filter(tileType => {
-        if (tileType.id === 'rasterTile') {
-          return enableRasterTileLayer;
-        }
-        if (tileType.id === 'wms') {
-          return enableWMSLayer;
-        }
-        return true; // Include all other types by default
-      });
-      return types;
-    }, [enableRasterTileLayer, enableWMSLayer]);
-
-    const CurrentForm = tileTypes[typeIndex].Component;
-
-    return (
-      <LoadTilesetTabContainer>
-        <Container>
-          <div>
-            <TilesetTypeContainer className="tileset-type">
-              {tileTypes.map((tileType, index) => (
-                <TilesetIcon
-                  key={tileType.label}
-                  name={tileType.label}
-                  Icon={<tileType.Icon height={WIDTH_ICON} />}
-                  onClick={() => setTypeIndex(index)}
-                  selected={typeIndex === index}
-                />
-              ))}
-            </TilesetTypeContainer>
-            <div>
-              <CurrentForm setResponse={setResponse} />
-            </div>
-          </div>
-          <MetaContainer>
-            {data && (
-              <AutoSizer>
-                {({height, width}) => (
-                  <MetaInnerContainer height={height} width={width}>
-                    <JSONPretty id="json-pretty" json={jsonDataText} />
-                  </MetaInnerContainer>
-                )}
-              </AutoSizer>
-            )}
-          </MetaContainer>
-        </Container>
-        <LoadDataFooter
-          disabled={Boolean(error) || !isReady(response)}
-          isLoading={loading || isAddingDatasets}
-          onConfirm={createTileDataset}
-          confirmText="tilesetSetup.addTilesetText"
-          errorText={error && getError(error)}
-        />
-      </LoadTilesetTabContainer>
-    );
-  };
-
-  return LoadTilesetTab;
+    throw new Error("STUB");
 }
 
 export default LoadTilesetTabFactory;

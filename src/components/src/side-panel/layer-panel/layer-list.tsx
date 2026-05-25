@@ -46,18 +46,18 @@ interface SortableStyledItemProps {
 }
 
 const SortableStyledItem = styled.div<SortableStyledItemProps>`
-  transition: ${props => props.$transition};
-  transform: ${props => props.$transform};
+  transition: ${props => { throw new Error("STUB"); }};
+  transform: ${props => { throw new Error("STUB"); }};
   &.sorting {
     opacity: 0.3;
     pointer-events: none;
   }
   &.sorting-layers .layer-panel__header {
-    background-color: ${props => props.theme.panelBackgroundHover};
-    font-family: ${props => props.theme.fontFamily};
-    font-weight: ${props => props.theme.fontWeight};
-    font-size: ${props => props.theme.fontSize};
-    line-height: ${props => props.theme.lineHeight};
+    background-color: ${props => { throw new Error("STUB"); }};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-weight: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
+    line-height: ${props => { throw new Error("STUB"); }};
     *,
     *:before,
     *:after {
@@ -65,7 +65,7 @@ const SortableStyledItem = styled.div<SortableStyledItemProps>`
     }
     .layer__drag-handle {
       opacity: 1;
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -75,136 +75,6 @@ const INITIAL_LAYERS_TO_SHOW: Layer[] = [];
 LayerListFactory.deps = [LayerPanelFactory];
 
 function LayerListFactory(LayerPanel: ReturnType<typeof LayerPanelFactory>) {
-  // By wrapping layer panel using a sortable element we don't have to implement the drag and drop logic into the panel itself;
-  // Developers can provide any layer panel implementation and it will still be sortable
-  const SortableItem = ({layer, idx, panelProps, layerActions, disabled}) => {
-    const {attributes, listeners, setNodeRef, isDragging, transform, transition} = useSortable({
-      id: layer.id,
-      data: {
-        type: SORTABLE_LAYER_TYPE,
-        parent: SORTABLE_SIDE_PANEL_TYPE
-      },
-      disabled
-    });
-
-    return (
-      <SortableStyledItem
-        ref={setNodeRef}
-        className={classnames(
-          {[dataTestIds.sortableLayerItem]: !disabled},
-          {[dataTestIds.staticLayerItem]: disabled},
-          {sorting: isDragging}
-        )}
-        data-testid={disabled ? dataTestIds.staticLayerItem : dataTestIds.sortableLayerItem}
-        $transform={CSS.Transform.toString(transform)}
-        $transition={transition}
-        {...attributes}
-      >
-        <LayerPanel
-          {...panelProps}
-          {...layerActions}
-          key={layer.id}
-          idx={idx}
-          layer={layer}
-          listeners={listeners}
-          isDraggable={!disabled}
-        />
-      </SortableStyledItem>
-    );
-  };
-
-  const LayerList: React.FC<LayerListProps> = props => {
-    const {
-      layers,
-      datasets,
-      layerOrder,
-      uiStateActions,
-      visStateActions,
-      mapStateActions,
-      layerClasses,
-      isSortable = true,
-      splitMap
-    } = props;
-    const {toggleModal: openModal} = uiStateActions;
-
-    const layersToShow = useMemo(() => {
-      return layerOrder.reduce((acc, layerId) => {
-        const layer = findById(layerId)(layers.filter(Boolean));
-        if (!layer) {
-          return acc;
-        }
-        return !layer.config.hidden ? [...acc, layer] : acc;
-      }, INITIAL_LAYERS_TO_SHOW);
-    }, [layers, layerOrder]);
-
-    const sidePanelDndItems = useMemo(() => {
-      return layersToShow.map(({id}) => id);
-    }, [layersToShow]);
-
-    const layerTypeOptions = useMemo(
-      () =>
-        Object.keys(layerClasses).map(key => {
-          const layer = new layerClasses[key]({dataId: ''});
-          return {
-            id: key,
-            label: layer.name,
-            icon: layer.layerIcon,
-            requireData: layer.requireData
-          };
-        }),
-      [layerClasses]
-    );
-
-    const layerActions = useMemo(
-      () => ({
-        layerColorUIChange: visStateActions.layerColorUIChange,
-        layerConfigChange: visStateActions.layerConfigChange,
-        layerVisualChannelConfigChange: visStateActions.layerVisualChannelConfigChange,
-        layerToggleVisibility: visStateActions.layerToggleVisibility,
-        layerTypeChange: visStateActions.layerTypeChange,
-        layerVisConfigChange: visStateActions.layerVisConfigChange,
-        layerTextLabelChange: visStateActions.layerTextLabelChange,
-        removeLayer: visStateActions.removeLayer,
-        zoomToLayer: mapStateActions.fitBounds,
-        duplicateLayer: visStateActions.duplicateLayer,
-        layerSetIsValid: visStateActions.layerSetIsValid
-      }),
-      [visStateActions, mapStateActions]
-    );
-
-    const panelProps = useMemo(
-      () => ({
-        datasets,
-        openModal,
-        layerTypeOptions,
-        splitMap
-      }),
-      [datasets, openModal, layerTypeOptions, splitMap]
-    );
-
-    return (
-      <Container>
-        <SortableContext
-          id={SORTABLE_SIDE_PANEL_TYPE}
-          items={sidePanelDndItems}
-          strategy={verticalListSortingStrategy}
-          disabled={!isSortable}
-        >
-          {/* warning: containerId should be similar to the first key in dndItems defined in kepler-gl.js*/}
-          {layersToShow.map(layer => (
-            <SortableItem
-              key={layer.id}
-              layer={layer}
-              idx={layers.findIndex(l => l?.id === layer.id)}
-              panelProps={panelProps}
-              layerActions={layerActions}
-              disabled={!isSortable}
-            />
-          ))}
-        </SortableContext>
-      </Container>
-    );
-  };
-  return LayerList;
+    throw new Error("STUB");
 }
 export default LayerListFactory;

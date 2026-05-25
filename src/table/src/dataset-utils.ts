@@ -48,8 +48,8 @@ const datasetColors = [
 
 export function getNewDatasetColor(datasets: Datasets): RGBColor {
   const presetColors = datasetColors.map(String);
-  const usedColors = uniq(Object.values(datasets).map(d => String(d.color))).filter(c =>
-    presetColors.includes(c)
+  const usedColors = uniq(Object.values(datasets).map(d => { throw new Error("STUB"); })).filter(c =>
+    { throw new Error("STUB"); }
   );
 
   if (usedColors.length === presetColors.length) {
@@ -103,8 +103,7 @@ export function createNewDataEntry(
 }
 
 async function updateTable({table, data}) {
-  const updated = await table.update(data); // Assuming `table` has an `update` method
-  return updated;
+    throw new Error("STUB");
 }
 
 type CreateTableProps = {
@@ -117,33 +116,7 @@ type CreateTableProps = {
 };
 
 async function createTable(datasetInfo: CreateTableProps) {
-  const {info, color, opts, data} = datasetInfo;
-
-  // update metadata for remote tiled datasets
-  const refreshedMetadata = await refreshRemoteData(datasetInfo);
-  let metadata = opts.metadata;
-  if (refreshedMetadata) {
-    metadata = {...opts.metadata, ...refreshedMetadata};
-    if (metadata.fields) {
-      data.fields = metadata.fields;
-    }
-  }
-
-  const TableClass = getApplicationConfig().table ?? KeplerTable;
-  const table = new TableClass({
-    info,
-    color,
-    ...opts,
-    metadata
-  });
-  try {
-    await table.importData({data});
-  } catch (error) {
-    console.error('Failed to create table', error);
-    throw error;
-  }
-
-  return table;
+    throw new Error("STUB");
 }
 const UPDATE_TABLE_TASK = Task.fromPromise(updateTable, 'UPDATE_TABLE_TASK');
 const CREATE_TABLE_TASK = Task.fromPromise(createTable, 'CREATE_TABLE_TASK');
@@ -154,113 +127,21 @@ const CREATE_TABLE_TASK = Task.fromPromise(createTable, 'CREATE_TABLE_TASK');
  * @returns
  */
 async function refreshRemoteData(datasetInfo: CreateTableProps): Promise<object | null> {
-  const {type} = datasetInfo.info;
-  switch (type) {
-    case DatasetType.VECTOR_TILE:
-      return await refreshVectorTileMetadata(datasetInfo);
-    case DatasetType.RASTER_TILE:
-      return await refreshRasterTileMetadata(datasetInfo);
-    case DatasetType.WMS_TILE:
-      return await refreshWMSMetadata(datasetInfo);
-    case DatasetType.TILE_3D:
-      return null;
-    default:
-      return null;
-  }
+    throw new Error("STUB");
 }
 
 async function refreshVectorTileMetadata(
   datasetInfo: CreateTableProps
 ): Promise<VectorTileMetadata | null> {
-  const {remoteTileFormat, tilesetMetadataUrl, tilesetDataUrl} =
-    (datasetInfo.opts.metadata as VectorTileDatasetMetadata) || {};
-
-  if (
-    !(remoteTileFormat === RemoteTileFormat.PMTILES || remoteTileFormat === RemoteTileFormat.MVT) ||
-    typeof tilesetMetadataUrl !== 'string' ||
-    typeof tilesetDataUrl !== 'string'
-  ) {
-    return null;
-  }
-
-  try {
-    let rawMetadata: PMTilesMetadata | TileJSON | null = null;
-    if (remoteTileFormat === RemoteTileFormat.MVT) {
-      rawMetadata = await getMVTMetadata(tilesetMetadataUrl);
-    } else {
-      const tileSource = PMTilesSource.createDataSource(tilesetMetadataUrl, {});
-      rawMetadata = await tileSource.metadata;
-    }
-
-    if (rawMetadata) {
-      const metadata = parseVectorMetadata(rawMetadata);
-
-      await getFieldsFromTile({
-        remoteTileFormat,
-        tilesetUrl: tilesetDataUrl,
-        metadataUrl: tilesetMetadataUrl,
-        metadata
-      });
-
-      return metadata;
-    }
-  } catch (err) {
-    // ignore for now, and use old metadata
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 async function refreshRasterTileMetadata(datasetInfo: CreateTableProps): Promise<any | null> {
-  const {metadataUrl, pmtilesType} = (datasetInfo.opts.metadata as RasterTileDatasetMetadata) || {};
-
-  if (typeof metadataUrl !== 'string') {
-    return null;
-  }
-
-  try {
-    if (pmtilesType === PMTilesType.RASTER) {
-      const tileSource = PMTilesSource.createDataSource(metadataUrl, {});
-      const rawMetadata: PMTilesMetadata = await tileSource.metadata;
-
-      if (rawMetadata) {
-        return parseVectorMetadata(rawMetadata);
-      }
-    } else {
-      // it's stac raster tiles
-      const response = await fetch(metadataUrl);
-      if (!response.ok) {
-        throw new Error(`Failed Fetch ${metadataUrl}`);
-      }
-      const rawMetadata = await response.json();
-
-      const metadata = parseRasterMetadata(rawMetadata, {allowCollections: true});
-      if (metadata instanceof Error) {
-        throw new Error(`Failed to parse metadata ${metadata.message}`);
-      }
-
-      return metadata;
-    }
-  } catch (err) {
-    // ignore for now, and use old metadata
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 async function refreshWMSMetadata(datasetInfo: CreateTableProps): Promise<any | null> {
-  const {remoteTileFormat, tilesetDataUrl} =
-    (datasetInfo.opts.metadata as WMSDatasetMetadata) || {};
-
-  if (remoteTileFormat !== RemoteTileFormat.WMS || typeof tilesetDataUrl !== 'string') {
-    return null;
-  }
-
-  try {
-    const data = await getWMSCapabilities(tilesetDataUrl);
-    return wmsCapabilitiesToDatasetMetadata(data);
-  } catch (err) {
-    // ignore for now, and use old metadata
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 export async function getWMSCapabilities(wsmUrl: string): Promise<WMSCapabilities> {
@@ -273,28 +154,13 @@ export async function getWMSCapabilities(wsmUrl: string): Promise<WMSCapabilitie
 export function wmsCapabilitiesToDatasetMetadata(capabilities: WMSCapabilities): any | null {
   // Flatten layers if they are nested
   const layers = capabilities.layers.flatMap(layer => {
-    if (layer.layers && layer.layers.length > 0) {
-      return layer.layers;
-    }
-    return layer;
+      throw new Error("STUB");
   });
 
   let availableLayers: WMSDatasetMetadata['layers'] = [];
   if (Array.isArray(layers)) {
     availableLayers = layers.map((layer: any) => {
-      const bb = layer.geographicBoundingBox;
-
-      let boundingBox: number[] | null = null;
-      if (Array.isArray(bb) && Array.isArray(bb[0]) && Array.isArray(bb[1])) {
-        boundingBox = [bb[0][0], bb[0][1], bb[1][0], bb[1][1]];
-      }
-
-      return {
-        name: layer.name,
-        title: layer.title || layer.name,
-        boundingBox,
-        queryable: layer.queryable
-      };
+        throw new Error("STUB");
     });
   }
 

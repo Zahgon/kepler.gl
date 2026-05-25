@@ -26,17 +26,7 @@ const TopRow = styled.div`
   justify-content: space-between;
 `;
 
-const Separator = styled(({children, className}: BaseComponentProps) => (
-  <div className={className}>
-    <div className="separator-line-cell">
-      <div className="separator-line" />
-    </div>
-    <div className="separator-content">{children}</div>
-    <div className="separator-line-cell">
-      <div className="separator-line" />
-    </div>
-  </div>
-))`
+const Separator = styled(({children, className}: BaseComponentProps) => { throw new Error("STUB"); })`
   display: flex;
   flex-direction: row;
   & > * + * {
@@ -48,11 +38,11 @@ const Separator = styled(({children, className}: BaseComponentProps) => (
     align-items: center;
   }
   & > .separator-content {
-    color: ${props => props.theme.labelColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
   & > .separator-line-cell > .separator-line {
     display: flex;
-    border-bottom: 1px solid ${props => props.theme.labelColor};
+    border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
     width: 100%;
     line-height: 1px;
     height: 1px;
@@ -66,13 +56,13 @@ const ConfigPanesContainer = styled.div`
     margin-top: 10px;
   }
   fieldset {
-    border: 1px solid ${props => props.theme.labelColor};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
     margin: 0;
   }
   legend {
     display: flex;
     label {
-      color: ${props => props.theme.labelColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -110,92 +100,9 @@ export function ColumnModeConfigFactory(
     columns,
     renderColumnConfig,
     selectColumnMode,
-    getHelpHandler = () => null
+    getHelpHandler = () => { throw new Error("STUB"); }
   }: ColumnModeConfigProps) => {
-    const columnModes = useMemo(
-      () =>
-        supportedColumnModes
-          ? supportedColumnModes.map(({key, label, requiredColumns, optionalColumns}) => {
-              const allColumns = (requiredColumns || [])
-                .concat(optionalColumns || [])
-                .reduce((acc, k) => {
-                  acc[k] = columns[k];
-                  return acc;
-                }, {});
-              return {key, label, columns: allColumns};
-            })
-          : Object.keys(columns).length > 0
-          ? [{key: 'default', label: '', columns}]
-          : [],
-      [supportedColumnModes, columns]
-    );
-
-    return (
-      <>
-        {columnModes.length > 0 ? (
-          <TopRow>
-            <PanelLabel>
-              <FormattedMessage id={'columns.title'} />
-            </PanelLabel>
-            <PanelLabel>
-              <FormattedMessage id="layer.required" />
-            </PanelLabel>
-          </TopRow>
-        ) : null}
-        <ConfigPanesContainer>
-          {columnModes.map((modeConfig, i) => {
-            const {key: columnMode, label} = modeConfig;
-
-            const isSelected = selectedColumnMode === columnMode || columnModes.length === 1;
-            const columnPanel = renderColumnConfig(modeConfig, isSelected);
-            const helpHandler = getHelpHandler(modeConfig);
-            const selectColumnModeHandler = () => selectColumnMode(modeConfig);
-
-            return (
-              <Fragment key={columnMode}>
-                {i > 0 ? (
-                  <Separator>
-                    <FormattedMessage id="layer.columnModesSeparator" />
-                  </Separator>
-                ) : null}
-                {columnModes.length > 1 ? (
-                  <div className="layer-column-mode-panel">
-                    <StyledPanelHeader className="interaction-panel__header">
-                      <PanelHeaderContent className="interaction-panel__header__content">
-                        <Checkbox
-                          type="radio"
-                          name={`layer-${id}-input-modes`}
-                          checked={isSelected}
-                          id={`${id}-input-column-${columnMode}`}
-                          label={label}
-                          onChange={selectColumnModeHandler}
-                        />
-                      </PanelHeaderContent>
-                      {helpHandler ? (
-                        <div className="interaction-panel__header__actions">
-                          <PanelHeaderAction
-                            id={`${id}-help-button`}
-                            className="layer__help-button"
-                            tooltip={'layerConfiguration.howTo'}
-                            onClick={helpHandler}
-                            IconComponent={Help}
-                          />
-                        </div>
-                      ) : null}
-                    </StyledPanelHeader>
-                    <PanelContent className="interaction-panel__content">
-                      {columnPanel}
-                    </PanelContent>
-                  </div>
-                ) : (
-                  columnPanel
-                )}
-              </Fragment>
-            );
-          })}
-        </ConfigPanesContainer>
-      </>
-    );
+      throw new Error("STUB");
   };
 
   return ColumnModeConfig;
@@ -229,61 +136,7 @@ function LayerColumnModeConfigFactory(
     openModal,
     updateLayerConfig
   }: LayerColumnModeConfigProps) => {
-    const {columns} = layerConfig;
-
-    const selectColumnMode = useCallback(
-      ({key: columnMode}) => {
-        updateLayerConfig({columnMode});
-      },
-      [updateLayerConfig]
-    );
-
-    const renderColumnConfig = useCallback(
-      ({key: columnMode, columns: cols}, isSelected) => (
-        <LayerColumnConfig
-          columnPairs={layer.columnPairs}
-          columns={cols}
-          assignColumnPairs={layer.assignColumnPairs.bind(layer)}
-          assignColumn={layer.assignColumn.bind(layer)}
-          columnLabels={layer.columnLabels}
-          fields={fields}
-          fieldPairs={fieldPairs}
-          updateLayerConfig={config =>
-            updateLayerConfig({
-              ...config,
-              // if column mode not currently selected
-              // set column mode along with the columns
-              ...(!isSelected && columnMode !== 'defaut' ? {columnMode} : {})
-            })
-          }
-          isActive={isSelected}
-        />
-      ),
-      [layer, updateLayerConfig, fieldPairs, fields]
-    );
-
-    const getHelpHandler = useCallback(
-      ({key: columnMode}) => {
-        const modal = layer.layerInfoModal?.[columnMode];
-        if (modal) {
-          return () => openModal(modal);
-        }
-        return null;
-      },
-      [layer, openModal]
-    );
-
-    return (
-      <ColumnModeConfig
-        id={id}
-        supportedColumnModes={supportedColumnModes}
-        selectedColumnMode={layerConfig.columnMode}
-        columns={columns}
-        selectColumnMode={selectColumnMode}
-        renderColumnConfig={renderColumnConfig}
-        getHelpHandler={getHelpHandler}
-      />
-    );
+      throw new Error("STUB");
   };
 
   return LayerColumnModeConfig;

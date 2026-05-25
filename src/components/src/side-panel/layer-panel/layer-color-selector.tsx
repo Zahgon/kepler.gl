@@ -42,25 +42,7 @@ export function LayerColorSelectorFactory(ColorSelector) {
     property = 'color',
     setColorUI
   }: LayerColorSelectorProps) => {
-    const onSetColorUI = useCallback(
-      newConfig => setColorUI(property, newConfig),
-      [setColorUI, property]
-    );
-
-    return (
-      <SidePanelSection>
-        <ColorSelector
-          colorSets={[
-            {
-              selectedColor: selectedColor || layer.config.color,
-              setColor: (rgbValue: RGBColor) => onChange({[property]: rgbValue})
-            }
-          ]}
-          colorUI={layer.config.colorUI[property]}
-          setColorUI={onSetColorUI}
-        />
-      </SidePanelSection>
-    );
+      throw new Error("STUB");
   };
   return LayerColorSelector;
 }
@@ -73,26 +55,7 @@ export function LayerColorRangeSelectorFactory(ColorSelector) {
     property = 'colorRange',
     setColorUI
   }: LayerColorRangeSelectorProps) => {
-    const onSetColorUI = useCallback(
-      newConfig => setColorUI(property, newConfig),
-      [setColorUI, property]
-    );
-
-    return (
-      <SidePanelSection>
-        <ColorSelector
-          colorSets={[
-            {
-              selectedColor: layer.config.visConfig[property],
-              isRange: true,
-              setColor: (colorRange: ColorRange) => onChange({[property]: colorRange})
-            }
-          ]}
-          colorUI={layer.config.colorUI[property]}
-          setColorUI={onSetColorUI}
-        />
-      </SidePanelSection>
-    );
+      throw new Error("STUB");
   };
   return LayerColorRangeSelector;
 }
@@ -106,31 +69,7 @@ export function ArcLayerColorSelectorFactory(ColorSelector) {
     property = 'color',
     setColorUI
   }: ArcLayerColorSelectorProps) => {
-    const onSetColorUI = useCallback(
-      newConfig => setColorUI(property, newConfig),
-      [setColorUI, property]
-    );
-
-    return (
-      <SidePanelSection>
-        <ColorSelector
-          colorSets={[
-            {
-              selectedColor: layer.config.color,
-              setColor: (rgbValue: RGBColor) => onChangeConfig({color: rgbValue}),
-              label: 'Source'
-            },
-            {
-              selectedColor: layer.config.visConfig.targetColor || layer.config.color,
-              setColor: (rgbValue: RGBColor) => onChangeVisConfig({targetColor: rgbValue}),
-              label: 'Target'
-            }
-          ]}
-          colorUI={layer.config.colorUI[property]}
-          setColorUI={onSetColorUI}
-        />
-      </SidePanelSection>
-    );
+      throw new Error("STUB");
   };
   return ArcLayerColorSelector;
 }

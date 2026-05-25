@@ -13,7 +13,7 @@ interface StyledBarProps {
 const StyledBar = styled.span.attrs({
   className: 'progress-bar__bar'
 })<StyledBarProps>`
-  background-color: ${props => props.barColor || props.theme.progressBarColor};
+  background-color: ${props => { throw new Error("STUB"); }};
   /* transition: width 200ms; */
   display: block;
 `;
@@ -25,7 +25,7 @@ interface StyledTrackProps {
 const StyledTrack = styled.div.attrs({
   className: 'progress-bar'
 })<StyledTrackProps>`
-  background-color: ${props => props.trackColor || props.theme.progressBarTrackColor};
+  background-color: ${props => { throw new Error("STUB"); }};
 `;
 
 export type ProgressBarProps = {
@@ -45,13 +45,6 @@ const ProgressBar = ({
   barColor,
   trackColor,
   theme
-}: ProgressBarProps) => (
-  <StyledTrack trackColor={trackColor} theme={theme}>
-    <StyledBar
-      barColor={barColor}
-      style={{width: percent, height: `${height}px`, opacity: isLoading ? 1 : 0}}
-    />
-  </StyledTrack>
-);
+}: ProgressBarProps) => { throw new Error("STUB"); };
 
 export default ProgressBar;

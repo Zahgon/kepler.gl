@@ -70,23 +70,15 @@ export const MAX_ZOOM_LEVEL = 18;
 
 export const pointPosAccessor =
   ({lat, lng}: HeatmapLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  (d: {index: number}): number[] =>
-    [dc.valueAt(d.index, lng.fieldIdx), dc.valueAt(d.index, lat.fieldIdx)];
+  { throw new Error("STUB"); };
 
 export const geoarrowPosAccessor =
   ({geoarrow}: HeatmapLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  (d: {index: number}): number[] => {
-    const row = dc.valueAt(d.index, geoarrow.fieldIdx);
-    return [row.get(0), row.get(1)];
-  };
+  { throw new Error("STUB"); };
 
 export const geojsonAccessor =
   ({geojson}: HeatmapLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  (d: {index: number}) =>
-    dc.valueAt(d.index, geojson.fieldIdx);
+  { throw new Error("STUB"); };
 
 /**
  * Compute the centroid [lng, lat] of a GeoJSON geometry.
@@ -140,13 +132,7 @@ export const pointColResolver = (
   {lat, lng, geoarrow, geojson}: HeatmapLayerColumnsConfig,
   columnMode
 ) => {
-  if (columnMode === COLUMN_MODE_POINTS) {
-    return `${lat.fieldIdx}-${lng.fieldIdx}`;
-  }
-  if (columnMode === COLUMN_MODE_GEOJSON) {
-    return `geojson-${geojson.fieldIdx}`;
-  }
-  return `geoarrow-${geoarrow.fieldIdx}`;
+    throw new Error("STUB");
 };
 
 export const HEATMAP_AGGREGATION_TYPES = {
@@ -226,8 +212,7 @@ const SUPPORTED_COLUMN_MODES = [
 const DEFAULT_COLUMN_MODE = COLUMN_MODE_POINTS;
 
 function toColorRamp(colors: HexColor[]): RGBColor[] {
-  if (!colors.length) return [];
-  return [colors[0], ...colors, colors[colors.length - 1]].map(hexToRgb);
+    throw new Error("STUB");
 }
 
 function interpolateByZoom(
@@ -237,10 +222,7 @@ function interpolateByZoom(
   maxZoom: number,
   valueAtMaxZoom: number
 ): number {
-  const value =
-    valueAtMinZoom +
-    ((currentZoom - minZoom) / (maxZoom - minZoom)) * (valueAtMaxZoom - valueAtMinZoom);
-  return Math.min(Math.max(value, valueAtMinZoom), valueAtMaxZoom);
+    throw new Error("STUB");
 }
 
 class HeatmapLayer extends Layer {
@@ -253,46 +235,27 @@ class HeatmapLayer extends Layer {
   private _geojsonBounds: [number, number, number, number] | null = null;
 
   constructor(props) {
-    super(props);
-    this.registerVisConfig(heatmapVisConfigs);
-
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) => {
-      switch (this.config.columnMode) {
-        case COLUMN_MODE_GEOARROW:
-          return geoarrowPosAccessor(this.config.columns)(dataContainer);
-        case COLUMN_MODE_GEOJSON:
-          return geojsonAccessor(this.config.columns)(dataContainer);
-        default:
-          return pointPosAccessor(this.config.columns)(dataContainer);
-      }
-    };
+      throw new Error("STUB");
   }
 
   get type(): 'heatmap' {
-    return 'heatmap';
+      throw new Error("STUB");
   }
 
   get isAggregated(): true {
-    return true;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return [
-      ...super.noneLayerDataAffectingProps,
-      'colorRange',
-      'radius',
-      'intensity',
-      'threshold',
-      'aggregation'
-    ];
+      throw new Error("STUB");
   }
 
   hasAllColumns() {
@@ -312,11 +275,9 @@ class HeatmapLayer extends Layer {
     const geojsonColumns = dataset.fields
       .filter(
         f =>
-          (f.type === 'geojson' || f.type === 'geoarrow') &&
-          f.analyzerType &&
-          SUPPORTED_ANALYZER_TYPES[f.analyzerType]
+          { throw new Error("STUB"); }
       )
-      .map(f => f.name);
+      .map(f => { throw new Error("STUB"); });
 
     const defaultColumns = {
       geojson: [...(GEOJSON_FIELDS.geojson || []), ...geojsonColumns]
@@ -326,11 +287,7 @@ class HeatmapLayer extends Layer {
     if (foundColumns?.length) {
       const {label} = dataset;
       altProps.push(
-        ...foundColumns.map(columns => ({
-          label: (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || 'heatmap',
-          columns,
-          columnMode: COLUMN_MODE_GEOJSON
-        }))
+        ...foundColumns.map(columns => { throw new Error("STUB"); })
       );
     }
 
@@ -341,23 +298,11 @@ class HeatmapLayer extends Layer {
   }
 
   get visualChannels(): VisualChannels {
-    return {
-      // @ts-expect-error
-      weight: {
-        property: 'weight',
-        field: 'weightField',
-        scale: 'weightScale',
-        domain: 'weightDomain',
-        key: 'weight',
-        defaultMeasure: 'property.density',
-        supportedFieldTypes: [ALL_FIELD_TYPES.real, ALL_FIELD_TYPES.integer],
-        channelScaleType: CHANNEL_SCALES.size
-      }
-    };
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return HeatmapLayerIcon;
+      throw new Error("STUB");
   }
 
   getHoverData(): null {
@@ -540,18 +485,18 @@ class HeatmapLayer extends Layer {
     const isGeojsonMode = this.config.columnMode === COLUMN_MODE_GEOJSON;
 
     const getPosition = isGeojsonMode
-      ? (d: {position: number[]}) => d.position
+      ? (d: {position: number[]}) => { throw new Error("STUB"); }
       : this.getPositionAccessor(dataContainer);
 
     const hasFilter = Object.values(gpuFilter.filterRange).some((arr: any) =>
-      arr.some(v => v !== 0)
+      { throw new Error("STUB"); }
     );
 
     let filteredData = data;
     if (hasFilter) {
       const getFilterValue = gpuFilter.filterValueAccessor(dataContainer)(
-        (d: {index: number}) => d.index,
-        (dc, d, fieldIndex) => dc.valueAt(d.index, fieldIndex)
+        (d: {index: number}) => { throw new Error("STUB"); },
+        (dc, d, fieldIndex) => { throw new Error("STUB"); }
       );
       const filterFunc = getFilterDataFunc(gpuFilter.filterRange, getFilterValue);
       filteredData = data.filter(filterFunc);
@@ -562,7 +507,7 @@ class HeatmapLayer extends Layer {
       const weightRange = [0, 1];
       const scaleFunc = this.getVisChannelScale(weightScale, weightDomain, weightRange);
       getWeight = (d: {index: number}) =>
-        this.getEncodedChannelValue(scaleFunc || (x => x), d as any, weightField, 0 as any);
+        { throw new Error("STUB"); };
     }
 
     return {
@@ -574,14 +519,7 @@ class HeatmapLayer extends Layer {
   }
 
   getDefaultDeckLayerProps(opts) {
-    const baseProp = super.getDefaultDeckLayerProps(opts);
-    return {
-      ...baseProp,
-      // gpu data filtering via DataFilterExtension is not supported in aggregation layers
-      extensions: [],
-      // heatmap is not pickable
-      pickable: false
-    };
+      throw new Error("STUB");
   }
 
   renderLayer(opts: {
@@ -593,43 +531,7 @@ class HeatmapLayer extends Layer {
     idx: number;
     visible: boolean;
   }): KeplerHeatmapLayer[] {
-    const {data, mapState} = opts;
-    const {_unfiltered, ...deckData} = data;
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const {visConfig} = this.config;
-    const colorRange = toColorRamp(visConfig.colorRange.colors);
-
-    const intensity = interpolateByZoom(
-      mapState.zoom,
-      0,
-      visConfig.intensity,
-      MAX_ZOOM_LEVEL,
-      3 * visConfig.intensity
-    );
-    const radiusPixels = interpolateByZoom(mapState.zoom, 0, 2, MAX_ZOOM_LEVEL, visConfig.radius);
-
-    const updateTriggers = {
-      getPosition: {columns: this.config.columns, columnMode: this.config.columnMode},
-      getWeight: {
-        weightField: this.config.weightField
-      }
-    };
-
-    return [
-      new KeplerHeatmapLayer({
-        ...defaultLayerProps,
-        ...deckData,
-        aggregation: (visConfig.aggregation || 'SUM') as 'SUM' | 'MEAN',
-        radiusPixels,
-        intensity,
-        threshold: visConfig.threshold,
-        updateTriggers,
-        colorRange,
-        weightsTextureSize: 512,
-        debounceTimeout: 0
-      })
-    ];
+      throw new Error("STUB");
   }
 }
 

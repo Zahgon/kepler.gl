@@ -155,9 +155,7 @@ export default abstract class AbstractTileLayer<
   declare visConfigSettings: AbstractTileLayerVisConfigSettings;
 
   constructor(props: ConstructorParameters<typeof KeplerLayer>[0]) {
-    super(props);
-    this.registerVisConfig(commonTileVisConfigs);
-    this.tileDataset = this.initTileDataset();
+      throw new Error("STUB");
   }
 
   protected tileDataset: TileDataset<T, I>;
@@ -180,60 +178,26 @@ export default abstract class AbstractTileLayer<
   }
 
   get requireData(): boolean {
-    return true;
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns(): string[] {
-    return [];
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return [
-      ...super.noneLayerDataAffectingProps,
-      // For tile layers, domain changes only affect how tile features are colorized/sized
-      // at render time (via deck.gl accessors/uniforms). They do NOT require re-creating
-      // the tile source or re-fetching tiles. Without this, every domain update from
-      // setDynamicColorDomain() would trigger formatLayerData → new tileSource → tile
-      // reload → onViewportLoad → setDynamicColorDomain() in a feedback loop.
-      // Safe for both VectorTileLayer and WMSLayer (which doesn't use these domains).
-      'colorDomain',
-      'sizeDomain',
-      'heightDomain'
-    ];
+      throw new Error("STUB");
   }
 
   get visualChannels(): Record<string, VisualChannel> {
-    return {
-      color: {
-        ...super.visualChannels.color,
-        accessor: 'getFillColor',
-        defaultValue: config => config.color
-      },
-      height: {
-        property: 'height',
-        field: 'heightField',
-        scale: 'heightScale',
-        domain: 'heightDomain',
-        range: 'heightRange',
-        key: 'height',
-        channelScaleType: 'size',
-        accessor: 'getElevation',
-        condition: config => config.visConfig.enable3d,
-        nullValue: 0,
-        defaultValue: DEFAULT_ELEVATION
-      }
-    };
+      throw new Error("STUB");
   }
 
   /**
    * Callback to invoke when the viewport changes
    */
   onViewportLoad = (tiles: T[]): void => {
-    this.tileDataset.updateTiles(tiles);
-    // Update dynamic color domain if required
-    if (this.config.visConfig.dynamicColor) {
-      this.setDynamicColorDomain();
-    }
+      throw new Error("STUB");
   };
 
   abstract accessRowValue(
@@ -267,23 +231,7 @@ export default abstract class AbstractTileLayer<
   }
 
   setDynamicColorDomain = throttle((): void => {
-    const {config, tileDataset, setLayerDomain} = this;
-    const field = config.colorField;
-    const {colorDomain, colorScale} = config;
-    if (!tileDataset || !setLayerDomain || !field) return;
-
-    if (colorScale === SCALE_TYPES.quantize) {
-      const [min, max] = tileDataset.getExtent(field);
-      if (!Array.isArray(colorDomain) || min !== colorDomain[0] || max !== colorDomain[1]) {
-        setLayerDomain({domain: [min, max]});
-      }
-    } else if (colorScale === SCALE_TYPES.quantile) {
-      const domain = tileDataset.getQuantileSample(field);
-      setLayerDomain({domain});
-    } else if (colorScale === SCALE_TYPES.ordinal) {
-      const domain = tileDataset.getUniqueValues(field);
-      setLayerDomain({domain});
-    }
+      throw new Error("STUB");
   }, 500);
 
   resetColorDomain(): void {
@@ -311,9 +259,9 @@ export default abstract class AbstractTileLayer<
       // the color domain. This is downstream from a dispatch call, so we use
       // setTimeout to avoid "reducers may not dispatch actions" errors
       if (next && (!old || scaleTypeChanged || colorFieldChanged)) {
-        setTimeout(() => this.setDynamicColorDomain(), 0);
+        setTimeout(() => { throw new Error("STUB"); }, 0);
       } else if (old && !next) {
-        setTimeout(() => this.resetColorDomain(), 0);
+        setTimeout(() => { throw new Error("STUB"); }, 0);
       }
     }
 
@@ -321,7 +269,7 @@ export default abstract class AbstractTileLayer<
   }
 
   get animationDomain(): [number, number] | null | undefined {
-    return this.config.animation.domain;
+      throw new Error("STUB");
   }
 
   setInitialLayerConfig(dataset: KeplerDataset): AbstractTileLayer<T, I> {
@@ -353,7 +301,7 @@ export default abstract class AbstractTileLayer<
 
   // We can render without columns, so we redefine this method
   shouldRenderLayer(): boolean {
-    return Boolean(this.type && this.config.isVisible);
+      throw new Error("STUB");
   }
 
   updateAnimationDomainByField(channel: string): void {
@@ -388,7 +336,7 @@ export default abstract class AbstractTileLayer<
       this.tileDataset.invalidateCache();
     }
     Object.keys(this.visualChannels).forEach(channel => {
-      this.updateAnimationDomainByField(channel);
+        throw new Error("STUB");
     });
     return this;
   }
@@ -420,7 +368,7 @@ export default abstract class AbstractTileLayer<
 
     const indexKey = this.config.animation.enabled ? animationConfig.currentTime : null;
     const accessors = this.getAttributeAccessors({
-      dataAccessor: () => d => d,
+      dataAccessor: () => { throw new Error("STUB"); },
       dataContainer: dataset.dataContainer,
       indexKey
     });
@@ -441,9 +389,6 @@ export default abstract class AbstractTileLayer<
   }
 
   getGpuFilterValueAccessor({gpuFilter, animationConfig}: LayerOpts): any {
-    const indexKey = this.config.animation.enabled ? animationConfig.currentTime : null;
-    const valueAccessor = (dataContainer: DataContainerInterface, d) => field =>
-      this.accessVSFieldValue(field, indexKey)(field, d);
-    return gpuFilter.filterValueAccessor(null as any)(undefined, valueAccessor);
+      throw new Error("STUB");
   }
 }

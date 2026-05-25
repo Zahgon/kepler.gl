@@ -23,7 +23,7 @@ interface ExportMapModalFactoryProps {
 
 const style = {width: '100%'};
 
-const NO_OP = () => ({} as any);
+const NO_OP = () => { throw new Error("STUB"); };
 
 ExportMapModalFactory.deps = [ExportHtmlMapFactory, ExportJsonMapFactory];
 
@@ -31,62 +31,7 @@ function ExportMapModalFactory(
   ExportHtmlMap: ReturnType<typeof ExportHtmlMapFactory>,
   ExportJsonMap: ReturnType<typeof ExportJsonMapFactory>
 ) {
-  const ExportMapModalUnmemoized = ({
-    config = {},
-    onChangeExportMapFormat = NO_OP,
-    onChangeExportMapHTMLMode = NO_OP,
-    onEditUserMapboxAccessToken = NO_OP,
-    options = {format: ''}
-  }: ExportMapModalFactoryProps) => (
-    <StyledModalContent className="export-map-modal">
-      <div style={style}>
-        <StyledExportMapSection>
-          <div className="description">
-            <div className="title">
-              <FormattedMessage id={'modal.exportMap.formatTitle'} />
-            </div>
-            <div className="subtitle">
-              <FormattedMessage id={'modal.exportMap.formatSubtitle'} />
-            </div>
-          </div>
-          <div className="selection">
-            {EXPORT_MAP_FORMAT_OPTIONS.map(op => (
-              <StyledType
-                key={op.id}
-                selected={options.format === op.id}
-                onClick={() => op.available && onChangeExportMapFormat(op.id)}
-              >
-                <FileType ext={op.label} height="80px" fontSize="11px" />
-
-                {options.format === op.id && <CheckMark />}
-              </StyledType>
-            ))}
-          </div>
-        </StyledExportMapSection>
-        {
-          {
-            [EXPORT_MAP_FORMATS.HTML]: (
-              <ExportHtmlMap
-                onChangeExportMapHTMLMode={onChangeExportMapHTMLMode}
-                onEditUserMapboxAccessToken={onEditUserMapboxAccessToken}
-                options={options[options.format]}
-              />
-            ),
-            [EXPORT_MAP_FORMATS.JSON]: <ExportJsonMap config={config} />
-          }[
-            // @ts-ignore
-            options.format
-          ]
-        }
-      </div>
-    </StyledModalContent>
-  );
-
-  ExportMapModalUnmemoized.displayName = 'ExportMapModal';
-
-  const ExportMapModal = React.memo(ExportMapModalUnmemoized);
-
-  return ExportMapModal;
+    throw new Error("STUB");
 }
 
 export default ExportMapModalFactory;

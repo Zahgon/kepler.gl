@@ -25,30 +25,7 @@ import {editShader, insertBefore} from '@kepler.gl/deckgl-layers';
  */
 export default class KeplerHeatmapLayer extends DeckGLHeatmapLayer {
   getShaders(shaders: any) {
-    const result = super.getShaders(shaders);
-
-    if (result.fs?.includes('gaussianKDE')) {
-      // Weights fragment shader: adjust kernel to match Mapbox heatmap layer
-      let fs = editShader(
-        result.fs,
-        'fs',
-        'return pow(2.71828, -u*u/0.05555)/(1.77245385*0.166666);',
-        `float value = pow(2.71828, -u*u/0.05555)/(1.77245385*0.166666) / 8.5;
-          return max(value - 0.00443, 0.0);`
-      );
-      fs = editShader(fs, 'fs', '2. * dist', 'dist');
-      result.fs = fs;
-    } else if (result.fs?.includes('outTexture.r / max(1.0, outTexture.a)')) {
-      // Max-weights fragment shader: force max value to 1.0
-      result.fs = insertBefore(
-        result.fs,
-        'fs',
-        'fragColor.g = outTexture.r / max(1.0, outTexture.a);',
-        'fragColor.r = 1.0;\n  '
-      );
-    }
-
-    return result;
+      throw new Error("STUB");
   }
 }
 

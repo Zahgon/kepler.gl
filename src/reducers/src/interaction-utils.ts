@@ -42,11 +42,7 @@ export function findFieldsToShow({
 } {
   // first find default tooltip fields for trips
   const fieldsToShow = DEFAULT_TOOLTIP_FIELDS.reduce((prev, curr) => {
-    if (fields.find(({name}) => curr.name === name)) {
-      // @ts-ignore
-      prev.push(curr);
-    }
-    return prev;
+      throw new Error("STUB");
   }, []);
 
   return {
@@ -59,26 +55,16 @@ function autoFindTooltipFields(fields, maxDefaultTooltips) {
   // filter out the default fields that contains lat and lng and any geometry
   const fieldsToShow = fields.filter(
     ({name, type}) =>
-      name
-        .replace(/[_,.]+/g, ' ')
-        .trim()
-        .split(' ')
-        .every(seg => !ptFields.includes(seg)) &&
-      type !== ALL_FIELD_TYPES.geojson &&
-      type !== ALL_FIELD_TYPES.geoarrow &&
-      type !== 'object'
+      { throw new Error("STUB"); }
   );
 
   return fieldsToShow.slice(0, maxDefaultTooltips).map(({name}) => {
-    return {
-      name,
-      format: null
-    };
+      throw new Error("STUB");
   });
 }
 
 function _mergeFieldPairs(pairs) {
-  return pairs.reduce((prev, pair) => [...prev, ...pair], []);
+  return pairs.reduce((prev, pair) => { throw new Error("STUB"); }, []);
 }
 
 export function getTooltipDisplayDeltaValue({

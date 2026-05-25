@@ -53,63 +53,22 @@ export class MVTLayer<ExtraProps> extends _MVTLayer<ExtraProps> {
       clipBounds?: number[];
     }
   ): Layer | null | LayersList {
-    const {boundingBox} = props.tile;
-
-    props.autoHighlight = true;
-
-    if (boundingBox) {
-      props.clipBounds = [...boundingBox[0], ...boundingBox[1]];
-      props.extensions = [...(props.extensions || []), new ClipExtension()];
-    }
-
-    return this.props.renderSubLayers(props);
+      throw new Error("STUB");
   }
 
   getHighlightedObjectIndex(tile: _Tile2DHeader): number {
-    const {hoveredFeatureId, hoveredFeatureLayerName} = this.state;
-    const {uniqueIdProperty, highlightedFeatureId} = this.props;
-    let data = tile.content;
-    data = data?.shape === 'geojson-table' ? data.features : data;
-
-    const isHighlighted = isFeatureIdDefined(highlightedFeatureId);
-    const isFeatureIdPresent = isFeatureIdDefined(hoveredFeatureId) || isHighlighted;
-
-    if (!isFeatureIdPresent) {
-      return -1;
-    }
-
-    const featureIdToHighlight = isHighlighted ? highlightedFeatureId : hoveredFeatureId;
-
-    // Iterable data
-    if (Array.isArray(data)) {
-      return data.findIndex(feature => {
-        const isMatchingId = getFeatureUniqueId(feature, uniqueIdProperty) === featureIdToHighlight;
-        const isMatchingLayer =
-          isHighlighted || getFeatureLayerName(feature) === hoveredFeatureLayerName;
-        return isMatchingId && isMatchingLayer;
-      });
-    }
-
-    return -1;
+      throw new Error("STUB");
   }
 }
 
 function getFeatureUniqueId(feature, uniqueIdProperty: string | undefined) {
-  if (feature.properties && uniqueIdProperty) {
-    return feature.properties[uniqueIdProperty];
-  }
-
-  if ('id' in feature) {
-    return feature.id;
-  }
-
-  return undefined;
+    throw new Error("STUB");
 }
 
 function getFeatureLayerName(feature): string | null {
-  return feature.properties?.layerName || null;
+    throw new Error("STUB");
 }
 
 function isFeatureIdDefined(value: unknown): boolean {
-  return value !== undefined && value !== null && value !== '';
+    throw new Error("STUB");
 }

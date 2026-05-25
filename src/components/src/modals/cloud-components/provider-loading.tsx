@@ -13,9 +13,5 @@ const StyledSpinner = styled.div`
 `;
 
 export const ProviderLoading = () => {
-  return (
-    <StyledSpinner>
-      <LoadingDialog size={64} />
-    </StyledSpinner>
-  );
+    throw new Error("STUB");
 };

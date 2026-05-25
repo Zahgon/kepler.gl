@@ -13,10 +13,7 @@ import {BaseMapStyle, LayerGroup, MapState} from '@kepler.gl/types';
 
 export function getDefaultLayerGroupVisibility({layerGroups = []}: {layerGroups: LayerGroup[]}) {
   return layerGroups.reduce(
-    (accu, layer) => ({
-      ...accu,
-      [layer.slug]: layer.defaultVisibility
-    }),
+    (accu, layer) => { throw new Error("STUB"); },
     {}
   );
 }
@@ -29,10 +26,7 @@ const resolver = ({
   mapStyle: BaseMapStyle;
   visibleLayerGroups: {[id: string]: LayerGroup | boolean} | false;
 }) =>
-  `${id}:${Object.keys(visibleLayerGroups)
-    .filter(d => visibleLayerGroups[d])
-    .sort()
-    .join('-')}`;
+  { throw new Error("STUB"); };
 
 /**
  * Edit preset map style to keep only visible layers
@@ -50,22 +44,8 @@ export const editTopMapStyle = memoize(
     mapStyle: BaseMapStyle;
     visibleLayerGroups: {[id: string]: LayerGroup | boolean} | false;
   }) => {
-    const visibleFilters = (mapStyle.layerGroups || [])
-      .filter(lg => visibleLayerGroups[lg.slug])
-      .map(lg => lg.filter);
-
-    // if top map
-    // keep only visible layers
-    // @ts-expect-error
-    const filteredLayers = mapStyle.style.layers.filter(layer =>
-      visibleFilters.some(match => match(layer))
-    );
-
-    return {
-      ...mapStyle.style,
-      layers: filteredLayers
-    };
-  },
+        throw new Error("STUB");
+    },
   resolver
 );
 
@@ -77,24 +57,7 @@ export const editTopMapStyle = memoize(
  * @returns {Object} bottom map style
  */
 export const editBottomMapStyle = memoize(({id, mapStyle, visibleLayerGroups}) => {
-  if (id === NO_MAP_ID) {
-    return EMPTY_MAPBOX_STYLE;
-  }
-
-  const invisibleFilters = (mapStyle.layerGroups || [])
-    .filter(lg => !visibleLayerGroups[lg.slug])
-    .map(lg => lg.filter);
-
-  // if bottom map
-  // filter out invisible layers
-  const filteredLayers = mapStyle.style.layers.filter(layer =>
-    invisibleFilters.every(match => !match(layer))
-  );
-
-  return {
-    ...mapStyle.style,
-    layers: filteredLayers
-  };
+    throw new Error("STUB");
 }, resolver);
 
 export function getStyleDownloadUrl(styleUrl, accessToken, mapboxApiUrl) {
@@ -156,46 +119,7 @@ export function getStyleImageIcon({
 }
 
 export function scaleMapStyleByResolution(mapboxStyle, scale) {
-  if (scale !== 1 && mapboxStyle) {
-    const labelLayerGroup = DEFAULT_LAYER_GROUPS.find(lg => lg.slug === 'label');
-    // @ts-ignore
-    const {filter: labelLayerFilter} = labelLayerGroup;
-    const zoomOffset = Math.log2(scale);
-
-    const copyStyle = clondDeep(mapboxStyle);
-    (copyStyle.layers || []).forEach(d => {
-      // edit minzoom and maxzoom
-      if (d.maxzoom) {
-        d.maxzoom = Math.max(d.maxzoom + zoomOffset, 1);
-
-        // The maximum zoom is 24
-        // https://github.com/visgl/react-map-gl/blob/master/docs/api-reference/map.md#maxzoom-number-maxzoom
-        if (d.maxzoom > 24) {
-          d.maxzoom = 24;
-        }
-      }
-
-      if (d.minzoom) {
-        d.minzoom = Math.max(d.minzoom + zoomOffset, 1);
-      }
-
-      // edit text size
-      if (labelLayerFilter(d)) {
-        if (d.layout && d.layout['text-size'] && Array.isArray(d.layout['text-size'].stops)) {
-          d.layout['text-size'].stops.forEach(stop => {
-            // zoom
-            stop[0] = Math.max(stop[0] + zoomOffset, 1);
-            // size
-            stop[1] *= scale;
-          });
-        }
-      }
-    });
-
-    return copyStyle;
-  }
-
-  return mapboxStyle;
+    throw new Error("STUB");
 }
 
 /**
@@ -207,12 +131,7 @@ export function scaleMapStyleByResolution(mapboxStyle, scale) {
  */
 export function mergeLayerGroupVisibility(defaultLayerGroup, currentLayerGroup) {
   return Object.keys(defaultLayerGroup).reduce(
-    (accu, key) => ({
-      ...accu,
-      ...(Object.prototype.hasOwnProperty.call(currentLayerGroup, key)
-        ? {[key]: currentLayerGroup[key]}
-        : {})
-    }),
+    (accu, key) => { throw new Error("STUB"); },
     defaultLayerGroup
   );
 }

@@ -111,11 +111,7 @@ export function maybeToDate(
   // An object with row index or a materialized row array (for materialized hover info from trip layer)
   d: {index: number} | any[]
 ) {
-  if (isTime) {
-    return timeToUnixMilli(Array.isArray(d) ? d[fieldIdx] : dc.valueAt(d.index, fieldIdx), format);
-  }
-
-  return Array.isArray(d) ? d[fieldIdx] : dc.valueAt(d.index, fieldIdx);
+    throw new Error("STUB");
 }
 
 class KeplerTable<F extends Field = Field> {
@@ -169,40 +165,7 @@ class KeplerTable<F extends Field = Field> {
     supportedFilterTypes?: ProtoDataset['supportedFilterTypes'];
     disableDataOperation?: ProtoDataset['disableDataOperation'];
   }) {
-    // TODO - what to do if validation fails? Can kepler handle exceptions?
-    // const validatedData = validateInputData(data);
-    // if (!validatedData) {
-    //   return this;
-    // }
-
-    const datasetInfo = {
-      id: generateHashId(4),
-      label: 'new dataset',
-      type: '',
-      ...info
-    };
-
-    const defaultMetadata = {
-      id: datasetInfo.id,
-      // @ts-ignore
-      format: datasetInfo.format || '',
-      label: datasetInfo.label || ''
-    };
-
-    this.id = datasetInfo.id;
-    this.type = datasetInfo.type;
-    this.label = datasetInfo.label;
-    this.color = color;
-    this.metadata = {
-      ...defaultMetadata,
-      ...metadata
-    };
-
-    this.supportedFilterTypes = supportedFilterTypes;
-    this.disableDataOperation = disableDataOperation;
-
-    this.dataContainer = createDataContainer([]);
-    this.gpuFilter = getGpuFilterProps([], this.id, [], undefined);
+      throw new Error("STUB");
   }
 
   async importData({data}: {data: ProtoDataset['data']}) {
@@ -215,15 +178,7 @@ class KeplerTable<F extends Field = Field> {
       inputDataFormat
     });
 
-    const fields: Field[] = data.fields.map((f, i) => ({
-      ...f,
-      fieldIdx: i,
-      id: f.name,
-      displayName: f.displayName || f.name,
-      analyzerType: f.analyzerType || ALL_FIELD_TYPES.string,
-      format: f.format || '',
-      valueAccessor: getFieldValueAccessor(f, i, dataContainer)
-    }));
+    const fields: Field[] = data.fields.map((f, i) => { throw new Error("STUB"); });
 
     const allIndexes = dataContainer.getPlainIndex();
     this.dataContainer = dataContainer;
@@ -251,7 +206,7 @@ class KeplerTable<F extends Field = Field> {
   }
 
   get length() {
-    return this.dataContainer.numRows();
+      throw new Error("STUB");
   }
 
   /**
@@ -259,7 +214,7 @@ class KeplerTable<F extends Field = Field> {
    * @param columnName
    */
   getColumnField(columnName: string): F | undefined {
-    const field = this.fields.find(fd => fd[FID_KEY] === columnName);
+    const field = this.fields.find(fd => { throw new Error("STUB"); });
     this._assetField(columnName, field);
     return field;
   }
@@ -269,7 +224,7 @@ class KeplerTable<F extends Field = Field> {
    * @param columnName
    */
   getColumnFieldIdx(columnName: string): number {
-    const fieldIdx = this.fields.findIndex(fd => fd[FID_KEY] === columnName);
+    const fieldIdx = this.fields.findIndex(fd => { throw new Error("STUB"); });
     this._assetField(columnName, Boolean(fieldIdx > -1));
     return fieldIdx;
   }
@@ -279,9 +234,7 @@ class KeplerTable<F extends Field = Field> {
    * @param columnName
    */
   getColumnDisplayFormat(columnName) {
-    const field = this.fields.find(fd => fd[FID_KEY] === columnName);
-    this._assetField(columnName, field);
-    return field?.displayFormat;
+      throw new Error("STUB");
   }
 
   /**
@@ -306,7 +259,7 @@ class KeplerTable<F extends Field = Field> {
    * @param newColor
    */
   updateTableColor(newColor: RGBColor): void {
-    this.color = newColor;
+      throw new Error("STUB");
   }
 
   /**
@@ -374,13 +327,7 @@ class KeplerTable<F extends Field = Field> {
       const cpuFilters = shouldCalIndex ? filterRecord.cpu : null;
 
       const filterFuncs = filters.reduce((acc, filter) => {
-        const fieldIndex = getDatasetFieldIndexForFilter(this.id, filter);
-        const field = fieldIndex !== -1 ? fields[fieldIndex] : null;
-
-        return {
-          ...acc,
-          [filter.id]: getFilterFunction(field, this.id, filter, layers, dataContainer)
-        };
+          throw new Error("STUB");
       }, {});
 
       filterResult = filterDataByFilterTypes(
@@ -415,7 +362,7 @@ class KeplerTable<F extends Field = Field> {
     }
 
     // no gpu filter
-    if (!filters.find(f => f.gpu)) {
+    if (!filters.find(f => { throw new Error("STUB"); })) {
       this.filteredIdxCPU = this.filteredIndex;
       this.filterRecordCPU = getFilterRecord(this.id, filters, opt);
       return this;
@@ -480,7 +427,7 @@ class KeplerTable<F extends Field = Field> {
     }
 
     const {valueAccessor} = field;
-    const indexValueAccessor = i => valueAccessor({index: i});
+    const indexValueAccessor = i => { throw new Error("STUB"); };
     const sortFunction = getSortingFunction(field.type);
 
     switch (scaleType) {
@@ -541,16 +488,13 @@ const specialCharacterSet = `[#_&@\\.\\-\\ ]`;
 
 function foundMatchingFields(re, suffixPair, allNames, fieldName) {
   const partnerIdx = allNames.findIndex(
-    d => d === fieldName.replace(re, match => match.replace(suffixPair[0], suffixPair[1]))
+    d => { throw new Error("STUB"); }
   );
   let altIdx = -1;
   if (partnerIdx > -1) {
     // if found partner, go on and look for altitude
     ALTITUDE_FIELDS.some(alt => {
-      altIdx = allNames.findIndex(
-        d => d === fieldName.replace(re, match => match.replace(suffixPair[0], alt))
-      );
-      return altIdx > -1;
+        throw new Error("STUB");
     });
   }
   return {partnerIdx, altIdx};
@@ -562,50 +506,12 @@ function foundMatchingFields(re, suffixPair, allNames, fieldName) {
  * @returns found point fields
  */
 export function findPointFieldPairs(fields: Field[]): FieldPair[] {
-  const allNames = fields.map(f => f.name.toLowerCase());
+  const allNames = fields.map(f => { throw new Error("STUB"); });
 
   // get list of all fields with matching suffixes
   const acc: FieldPair[] = [];
   return allNames.reduce((carry, fieldName, idx) => {
-    // This search for pairs will early exit if found.
-    for (const suffixPair of TRIP_POINT_FIELDS) {
-      // match first suffix
-      // (^|[#_&@\.\-\ ])lat([#_&@\.\-\ ]|$)
-      const re = new RegExp(`(^|${specialCharacterSet})${suffixPair[0]}(${specialCharacterSet}|$)`);
-
-      if (re.test(fieldName)) {
-        const {partnerIdx, altIdx} = foundMatchingFields(re, suffixPair, allNames, fieldName);
-
-        if (partnerIdx > -1) {
-          const trimName = fieldName.replace(re, '').trim();
-
-          carry.push({
-            defaultName: trimName || 'point',
-            pair: {
-              lat: {
-                fieldIdx: idx,
-                value: fields[idx].name
-              },
-              lng: {
-                fieldIdx: partnerIdx,
-                value: fields[partnerIdx].name
-              },
-              ...(altIdx > -1
-                ? {
-                    altitude: {
-                      fieldIdx: altIdx,
-                      value: fields[altIdx].name
-                    }
-                  }
-                : {})
-            },
-            suffix: suffixPair
-          });
-          return carry;
-        }
-      }
-    }
-    return carry;
+      throw new Error("STUB");
   }, acc);
 }
 
@@ -621,57 +527,11 @@ export function sortDatasetByColumn(
   column: string,
   mode?: string
 ): KeplerTable<Field> {
-  const {allIndexes, fields, dataContainer} = dataset;
-  const fieldIndex = fields.findIndex(f => f.name === column);
-  if (fieldIndex < 0) {
-    return dataset;
-  }
-
-  const sortBy = SORT_ORDER[mode || ''] || SORT_ORDER.ASCENDING;
-
-  if (sortBy === SORT_ORDER.UNSORT) {
-    dataset.sortColumn = {};
-    dataset.sortOrder = null;
-
-    return dataset;
-  }
-
-  const sortFunction = sortBy === SORT_ORDER.ASCENDING ? ascending : descending;
-  const sortOrder = allIndexes.slice().sort((a, b) => {
-    const value1 = dataContainer.valueAt(a, fieldIndex);
-    const value2 = dataContainer.valueAt(b, fieldIndex);
-    if (!notNullorUndefined(value1) && notNullorUndefined(value2)) {
-      return 1;
-    } else if (notNullorUndefined(value1) && !notNullorUndefined(value2)) {
-      return -1;
-    }
-    return sortFunction(value1, value2);
-  });
-
-  dataset.sortColumn = {
-    [column]: sortBy
-  };
-  dataset.sortOrder = sortOrder;
-
-  return dataset;
+    throw new Error("STUB");
 }
 
 export function pinTableColumns(dataset: KeplerTable<Field>, column: string): KeplerTable<Field> {
-  const field = dataset.getColumnField(column);
-  if (!field) {
-    return dataset;
-  }
-
-  let pinnedColumns;
-  if (Array.isArray(dataset.pinnedColumns) && dataset.pinnedColumns.includes(field.name)) {
-    // unpin it
-    pinnedColumns = dataset.pinnedColumns.filter(co => co !== field.name);
-  } else {
-    pinnedColumns = (dataset.pinnedColumns || []).concat(field.name);
-  }
-
-  // @ts-ignore
-  return copyTableAndUpdate(dataset, {pinnedColumns});
+    throw new Error("STUB");
 }
 
 export function copyTable(original: KeplerTable<Field>): KeplerTable<Field> {
@@ -687,8 +547,7 @@ export function copyTableAndUpdate(
   options: Partial<KeplerTable<Field>> = {}
 ): KeplerTable<Field> {
   return Object.entries(options).reduce((acc, entry) => {
-    acc[entry[0]] = entry[1];
-    return acc;
+      throw new Error("STUB");
   }, copyTable(original));
 }
 

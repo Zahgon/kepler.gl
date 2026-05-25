@@ -172,7 +172,7 @@ export const addDataToMapUpdater = (
   }
   const oldLayers = state.visState.layers;
   const filterNewlyAddedLayers = (layers: Layer[]) =>
-    layers.filter(nl => !oldLayers.find(ol => ol === nl));
+    layers.filter(nl => { throw new Error("STUB"); });
 
   // Returns undefined if not found, to make typescript happy
   const findMapBoundsIfCentered = (layers: Layer[]) => {
@@ -194,16 +194,7 @@ export const addDataToMapUpdater = (
     // Note that fit bounds here won't be called in case datasets are created in Tasks.
     // A separate Task to update bounds is created once the datasets are ready.
     with_(({visState}) =>
-      pick_('mapState')(
-        apply_(
-          stateMapConfigUpdater,
-          payload_({
-            config: parsedConfig,
-            options,
-            bounds: findMapBoundsIfCentered(filterNewlyAddedLayers(visState.layers))
-          })
-        )
-      )
+      { throw new Error("STUB"); }
     ),
     pick_('mapStyle')(apply_(styleMapConfigUpdater, payload_({config: parsedConfig, options}))),
     pick_('uiState')(
@@ -226,21 +217,7 @@ export const loadFilesSuccessUpdater = (
   state: KeplerGlState,
   action: loadFilesSuccessUpdaterAction
 ): KeplerGlState => {
-  // still more to load
-  const payloads = filesToDataPayload(action.result);
-  const nextState = compose_([
-    pick_('visState')(
-      merge_({
-        fileLoading: false,
-        fileLoadingProgress: {}
-      })
-    )
-  ])(state);
-  // make multiple add data to map calls
-  const stateWithData = compose_(payloads.map(p => apply_(addDataToMapUpdater, payload_(p))))(
-    nextState
-  );
-  return stateWithData as KeplerGlState;
+    throw new Error("STUB");
 };
 
 export const addDataToMapComposed = addDataToMapUpdater;
@@ -250,13 +227,7 @@ export const addDataToMapComposed = addDataToMapUpdater;
  * but only if it's not currently in the `normal` mode.
  */
 const updateOverlayBlending = overlayBlending => visState => {
-  if (visState.overlayBlending !== OVERLAY_BLENDINGS.normal.value) {
-    return {
-      ...visState,
-      overlayBlending
-    };
-  }
-  return visState;
+    throw new Error("STUB");
 };
 
 /**
@@ -265,20 +236,7 @@ const updateOverlayBlending = overlayBlending => visState => {
  */
 const updateDarkBaseMapLayers =
   (darkBaseMapEnabled: boolean, layerId: string | null = null) =>
-  visState => ({
-    ...visState,
-    layers: visState.layers.map(layer => {
-      if (!layerId || layer.id === layerId) {
-        if (Object.prototype.hasOwnProperty.call(layer.visConfigSettings, 'darkBaseMapEnabled')) {
-          const {visConfig} = layer.config;
-          return layer.updateLayerConfig({
-            visConfig: {...visConfig, darkBaseMapEnabled}
-          });
-        }
-      }
-      return layer;
-    })
-  });
+  visState => { throw new Error("STUB"); };
 
 /**
  * Updater that changes the map style by calling mapStyleChangeUpdater on visState.
@@ -295,35 +253,7 @@ export const combinedMapStyleChangeUpdater = (
   state: KeplerGlState,
   action: MapStyleChangeUpdaterAction
 ): KeplerGlState => {
-  const {payload} = action;
-  const {mapStyle} = state;
-  const getColorMode = key => mapStyle.mapStyles[key]?.colorMode;
-  const prevColorMode = getColorMode(mapStyle.styleType);
-  const nextColorMode = getColorMode(payload.styleType);
-  let {visState} = state;
-  if (nextColorMode !== prevColorMode) {
-    switch (nextColorMode) {
-      case BASE_MAP_COLOR_MODES.DARK:
-        visState = compose_([
-          updateOverlayBlending(OVERLAY_BLENDINGS.screen.value),
-          updateDarkBaseMapLayers(true)
-        ])(visState);
-        break;
-      case BASE_MAP_COLOR_MODES.LIGHT:
-        visState = compose_([
-          updateOverlayBlending(OVERLAY_BLENDINGS.darken.value),
-          updateDarkBaseMapLayers(false)
-        ])(visState);
-        break;
-      default:
-      // do nothing
-    }
-  }
-  return {
-    ...state,
-    visState,
-    mapStyle: mapStyleChangeUpdater(mapStyle, {payload: {...payload}})
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -335,33 +265,7 @@ export const combinedLayerTypeChangeUpdater = (
   state: KeplerGlState,
   action: LayerTypeChangeUpdaterAction
 ): KeplerGlState => {
-  let {visState} = state;
-  const oldLayerIndex = visState.layers.findIndex(layer => layer === action.oldLayer);
-  visState = layerTypeChangeUpdater(visState, action);
-  const newLayer = visState.layers[oldLayerIndex];
-  if (Object.prototype.hasOwnProperty.call(newLayer?.visConfigSettings, 'darkBaseMapEnabled')) {
-    const {mapStyle} = state;
-    const {colorMode} = mapStyle.mapStyles[mapStyle.styleType];
-    const {darkBaseMapEnabled} = newLayer.config.visConfig;
-    switch (colorMode) {
-      case BASE_MAP_COLOR_MODES.DARK:
-        if (!darkBaseMapEnabled) {
-          visState = updateDarkBaseMapLayers(true, newLayer.id)(visState);
-        }
-        break;
-      case BASE_MAP_COLOR_MODES.LIGHT:
-        if (darkBaseMapEnabled) {
-          visState = updateDarkBaseMapLayers(false, newLayer.id)(visState);
-        }
-        break;
-      default:
-      // do nothing
-    }
-  }
-  return {
-    ...state,
-    visState
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -371,22 +275,7 @@ export const toggleSplitMapUpdater = (
   state: KeplerGlState,
   action: ToggleSplitMapUpdaterAction
 ): KeplerGlState => {
-  const newState = {
-    ...state,
-    visState: visStateToggleSplitMapUpdater(state.visState, action),
-    uiState: uiStateToggleSplitMapUpdater(state.uiState),
-    mapState: mapStateToggleSplitMapUpdater(state.mapState)
-  };
-
-  const isSplit = newState.visState.splitMaps.length !== 0;
-  const isLegendActive = newState.uiState.mapControls?.mapLegend?.active;
-  if (isSplit && !isLegendActive) {
-    newState.uiState = toggleMapControlUpdater(newState.uiState, {
-      payload: {panelId: 'mapLegend', index: action.payload}
-    });
-  }
-
-  return newState;
+    throw new Error("STUB");
 };
 
 const defaultReplaceDataToMapOptions = {
@@ -402,32 +291,5 @@ export const replaceDataInMapUpdater = (
   state: KeplerGlState,
   {payload}: {payload: ReplaceDataInMapPayload}
 ): KeplerGlState => {
-  const {datasetToReplaceId, datasetToUse, options = {}} = payload;
-  const addDataToMapOptions = {...defaultReplaceDataToMapOptions, ...options};
-
-  // check if dataset is there
-  if (!state.visState.datasets[datasetToReplaceId]) {
-    return state;
-  }
-  // datasetToUse is ProtoDataset
-  const dataIdToUse = datasetToUse.info.id;
-  if (!dataIdToUse) {
-    return state;
-  }
-  // remove dataset and put dependencies in toBeMerged
-  const preparedState = {
-    ...state,
-    visState: prepareStateForDatasetReplace(state.visState, datasetToReplaceId, dataIdToUse)
-  };
-
-  const nextState = addDataToMapUpdater(
-    preparedState,
-    payload_({
-      datasets: datasetToUse,
-      // should zoom to new dataset
-      options: addDataToMapOptions
-    })
-  );
-
-  return nextState;
+    throw new Error("STUB");
 };

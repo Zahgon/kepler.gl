@@ -26,13 +26,13 @@ const TilesetInputContainer = styled.div`
 
 const TilesetInputDescription = styled.div`
   text-align: center;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
 const ExampleUrlsContainer = styled.div`
   text-align: left;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
@@ -50,23 +50,23 @@ const ExampleTab = styled.div<{active: boolean}>`
   cursor: pointer;
   font-size: 11px;
   white-space: nowrap;
-  background: ${props => (props.active ? props.theme.AZURE400 : 'transparent')};
-  color: ${props => (props.active ? props.theme.WHITE : props.theme.AZURE200)};
-  border: 1px solid ${props => props.theme.AZURE400};
+  background: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    background: ${props => (props.active ? props.theme.AZURE400 : props.theme.AZURE500)};
+    background: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const ExampleUrl = styled.div`
   word-break: break-all;
   cursor: pointer;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 
   &:hover {
-    color: ${props => props.theme.AZURE100};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -110,7 +110,7 @@ type RasterTileFormProps = {
 
 const InfoIconLink = styled.a`
   margin-left: 4px;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -174,256 +174,11 @@ const parseMetadataAllowCollections = (
   metadata: JsonObjectOrArray | PMTilesMetadata,
   {metadataUrl, rasterTileType}: {metadataUrl: string; rasterTileType: RasterTileType}
 ) => {
-  return rasterTileType === RasterTileType.PMTILES
-    ? parseVectorMetadata(metadata as PMTilesMetadata, {
-        tileUrl: metadataUrl
-      })
-    : parseRasterMetadata(metadata as JsonObjectOrArray, {allowCollections: true});
+    throw new Error("STUB");
 };
 
 const RasterTileForm: React.FC<RasterTileFormProps> = ({setResponse}) => {
-  const [tileName, setTileName] = useState<string>('');
-  const [tileNameWasModified, setTileNameWasModified] = useState<boolean>(false);
-  const [metadataUrl, setMetadataUrl] = useState<string>('');
-  const [rasterTileServerUrls, setRasterTileServerUrls] = useState<string>(
-    (getApplicationConfig().rasterServerUrls || []).join(',')
-  );
-  const [exampleTab, setExampleTab] = useState(0);
-
-  // Remove trailing slash to prevent issues with raster tile servers
-  const clearedMetadataUrl = metadataUrl.endsWith('/') ? metadataUrl.slice(0, -1) : metadataUrl;
-
-  const isCOG = isCOGUrl(clearedMetadataUrl);
-  const effectiveMetadataUrl = isCOG ? getCOGMetadataUrl(clearedMetadataUrl) : clearedMetadataUrl;
-  const effectiveRasterTileServerUrls = isCOG ? TITILER_BASE_URL : rasterTileServerUrls;
-
-  const defaultServerUrls = (getApplicationConfig().rasterServerUrls || []).join(',');
-
-  const onExampleClick = useCallback(
-    (url: string, name: string) => {
-      setMetadataUrl(url);
-      setTileName(name);
-      setTileNameWasModified(false);
-
-      if (isCOGUrl(url)) {
-        setRasterTileServerUrls(TITILER_BASE_URL);
-      } else {
-        setRasterTileServerUrls(defaultServerUrls);
-      }
-    },
-    [defaultServerUrls]
-  );
-
-  const onTileNameChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      setTileNameWasModified(true);
-      setTileName(event.target.value);
-    },
-    [setTileName]
-  );
-
-  const onMetadataUrlChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      const {value} = event.target;
-      setMetadataUrl(value);
-
-      if (isCOGUrl(value) && !rasterTileServerUrls.trim()) {
-        setRasterTileServerUrls(TITILER_BASE_URL);
-      }
-
-      if (!tileNameWasModified) {
-        setTileName(value.split('/').filter(Boolean).pop() || '');
-      }
-    },
-    [tileNameWasModified, rasterTileServerUrls]
-  );
-
-  const onRasterTileServerUrlsChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      setRasterTileServerUrls(event.target.value);
-    },
-    [setRasterTileServerUrls]
-  );
-
-  const {
-    data: metadata,
-    loading,
-    error: metaError
-  } = useFetchJson({
-    url: effectiveMetadataUrl,
-    rasterTileType: isPMTilesUrl(clearedMetadataUrl) ? RasterTileType.PMTILES : RasterTileType.STAC,
-    process: parseMetadataAllowCollections
-  });
-
-  useEffect(() => {
-    if (tileName && clearedMetadataUrl) {
-      const pmtilesType = metadata?.pmtilesType;
-
-      if (pmtilesType === PMTilesType.MVT) {
-        return setResponse({
-          metadata,
-          dataset: null,
-          loading,
-          error: new Error('For .pmtiles in mvt format, please use the Vector Tile form.')
-        });
-      }
-
-      let error = metaError;
-
-      // check for raster tile servers for STAC items and collections
-      let rasterTileServers;
-      if (
-        !error
-        // We still need raster tile servers for PMTiles when we plan to use elevation
-      ) {
-        rasterTileServers = effectiveRasterTileServerUrls
-          .split(',')
-          .map(server => server.trim())
-          .filter(server => server);
-        if (
-          rasterTileServers.length < 1 ||
-          !rasterTileServers.every(server => validateUrl(server))
-        ) {
-          if (pmtilesType) {
-            // For raster tiles elevation support is optional
-            // TODO display a warning, but not a blocking error
-            rasterTileServers = [];
-          } else {
-            error = new Error(
-              'Provide valid raster tile server urls to support STAC and elevations.'
-            );
-          }
-        }
-      }
-
-      const dataset = getDatasetAttributesFromRasterTile({
-        name: tileName,
-        metadataUrl: effectiveMetadataUrl,
-        rasterTileServerUrls: rasterTileServers
-      });
-
-      setResponse({
-        metadata,
-        dataset,
-        loading,
-        error
-      });
-    } else {
-      setResponse({
-        metadata,
-        dataset: null,
-        loading,
-        error: metaError
-      });
-    }
-  }, [
-    metadata,
-    loading,
-    metaError,
-    tileName,
-    clearedMetadataUrl,
-    effectiveMetadataUrl,
-    effectiveRasterTileServerUrls,
-    setResponse
-  ]);
-
-  const showServerInput = getApplicationConfig().rasterServerShowServerInput;
-
-  return (
-    <TilesetInputContainer>
-      <div>
-        <label htmlFor="tileset-name">Name</label>
-        <InputLight
-          id="tileset-name"
-          placeholder="Name your tileset"
-          value={tileName}
-          onChange={onTileNameChange}
-        />
-      </div>
-      <div>
-        <LabelRow>
-          <label htmlFor="tile-metadata">Tileset metadata URL</label>
-          <InfoIconLink
-            href={RASTER_TILE_DOCUMENTATION_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Raster Tile Layer documentation"
-          >
-            <Help height="16px" />
-          </InfoIconLink>
-        </LabelRow>
-        <InputLight
-          id="tile-metadata"
-          placeholder="Tileset metadata URL"
-          value={metadataUrl ?? undefined}
-          onChange={onMetadataUrlChange}
-        />
-        <TilesetInputDescription>
-          Supports raster .pmtiles, COG (.tif) URLs, STAC Items and Collections.
-        </TilesetInputDescription>
-      </div>
-      {showServerInput && (
-        <div>
-          <LabelRow>
-            <label htmlFor="tileset-raster-servers">Raster tile servers</label>
-            <InfoIconLink
-              href={RASTER_TILE_DOCUMENTATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Raster Tile Layer documentation"
-            >
-              <Help height="16px" />
-            </InfoIconLink>
-          </LabelRow>
-          <InputLight
-            id="tileset-raster-servers"
-            placeholder="Raster tile servers (separated by commas)"
-            value={rasterTileServerUrls}
-            onChange={onRasterTileServerUrlsChange}
-          />
-          <TilesetInputDescription>
-            Raster tile server URLs for Cloud Optimized GeoTIFF tilesets and elevation.
-          </TilesetInputDescription>
-        </div>
-      )}
-      {getApplicationConfig().showInlineTilesetExamples && (
-        <div>
-          <TilesetInputDescription>
-            For example, try a public raster tileset:
-          </TilesetInputDescription>
-          <ExampleUrlsContainer>
-            <ExampleTabs>
-              {RASTER_TILE_EXAMPLES.map((ex, i) => (
-                <ExampleTab
-                  key={`${ex.label}-${ex.name}`}
-                  active={exampleTab === i}
-                  onClick={() => {
-                    setExampleTab(i);
-                    onExampleClick(ex.url, ex.name);
-                  }}
-                >
-                  {ex.name}
-                </ExampleTab>
-              ))}
-            </ExampleTabs>
-            <ExampleUrl
-              onClick={() =>
-                onExampleClick(
-                  RASTER_TILE_EXAMPLES[exampleTab].url,
-                  RASTER_TILE_EXAMPLES[exampleTab].name
-                )
-              }
-            >
-              {RASTER_TILE_EXAMPLES[exampleTab].url}
-            </ExampleUrl>
-          </ExampleUrlsContainer>
-        </div>
-      )}
-    </TilesetInputContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default RasterTileForm;

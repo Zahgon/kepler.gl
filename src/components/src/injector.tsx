@@ -22,7 +22,7 @@ export type InjectorType = {
   get: (fac: any, parent?: any) => any;
 };
 
-const MissingComp = () => <div />;
+const MissingComp = () => { throw new Error("STUB"); };
 
 export const ERROR_MSG = {
   wrongRecipeType:
@@ -30,8 +30,7 @@ export const ERROR_MSG = {
     `each pair be a array as [originalFactory, replacement].`,
 
   noDep: (fac, parent) =>
-    `${fac.name} is required as a dependency of ${parent.name}, ` +
-    `but is not provided to injectComponents. It will not be rendered.`,
+    { throw new Error("STUB"); },
 
   notFunc: 'factory and its replacement should be a function'
 };
@@ -49,7 +48,7 @@ export function injector(map = new Map()): InjectorType {
     // check if custom factory deps is declared
     const instances =
       cache.get(factory) ||
-      factory(...(factory.deps ? factory.deps.map(dep => get(dep, factory)) : []));
+      factory(...(factory.deps ? factory.deps.map(dep => { throw new Error("STUB"); }) : []));
 
     cache.set(fac, instances);
     return instances;
@@ -59,11 +58,8 @@ export function injector(map = new Map()): InjectorType {
   // it will be override: 2018-02-05
   return {
     provide: (factory, replacement) => {
-      if (!typeCheckRecipe([factory, replacement])) {
-        return injector(map);
-      }
-      return injector(new Map(map).set(factory, replacement));
-    },
+          throw new Error("STUB");
+      },
     get
   };
 }
@@ -72,7 +68,7 @@ export function injector(map = new Map()): InjectorType {
 export function flattenDeps(allDeps: Factory[], factory: any): Factory[] {
   const addToDeps = allDeps.includes(factory) ? allDeps : allDeps.concat([factory]);
   return Array.isArray(factory.deps) && factory.deps.length
-    ? factory.deps.reduce((accu, dep) => flattenDeps(accu, dep), addToDeps)
+    ? factory.deps.reduce((accu, dep) => { throw new Error("STUB"); }, addToDeps)
     : addToDeps;
 }
 
@@ -80,31 +76,12 @@ export function provideRecipesToInjector(recipes: [Factory, Factory][], appInjec
   const provided = new Map();
 
   const injector = recipes.reduce((inj, recipe) => {
-    if (!typeCheckRecipe(recipe)) {
-      return inj;
-    }
-
-    // collect dependencies of custom factories, if there is any.
-    // Add them to the appInjector
-    const customDependencies = flattenDeps([], recipe[1]);
-    inj = customDependencies.reduce((ij, factory) => {
-      if (provided.get(factory)) {
-        Console.warn(
-          `${factory.name} already injected from ${provided.get(factory).name}, injecting ${
-            recipe[0].name
-          } after ${provided.get(factory).name} will override it`
-        );
-      }
-      return ij.provide(factory, factory);
-    }, inj);
-
-    provided.set(recipe[0], recipe[1]);
-    return inj.provide(...recipe);
+      throw new Error("STUB");
   }, appInjector);
 
   // make sure all component instance are cached
   provided.forEach(v => {
-    injector.get(v);
+      throw new Error("STUB");
   });
 
   return injector;
@@ -139,36 +116,8 @@ export interface WithState<RootState> {
   ): InferableComponentEnhancerWithProps<TStateProps & TDispatchProps, TOwnProps>;
 }
 
-const identity = state => state;
+const identity = state => { throw new Error("STUB"); };
 // Helper to add reducer state to custom component
 export function withState(lenses: any[] = [], mapStateToProps = identity, actions = {}) {
-  return Component => {
-    const WrappedComponent = ({state, ...props}) => (
-      <KeplerGlContext.Consumer>
-        {context => (
-          <Component
-            {...lenses.reduce(
-              (totalState, lens) => ({
-                ...totalState,
-                ...lens(context.selector(state))
-              }),
-              props
-            )}
-          />
-        )}
-      </KeplerGlContext.Consumer>
-    );
-
-    return connect(
-      state => ({...mapStateToProps(state), state}),
-      dispatch =>
-        Object.keys(actions).reduce(
-          (accu, key) => ({
-            ...accu,
-            [key]: bindActionCreators(actions[key], dispatch)
-          }),
-          {}
-        )
-    )(WrappedComponent);
-  };
+    throw new Error("STUB");
 }

@@ -66,9 +66,9 @@ export function arrayMove<T>(array: T[], from: number, to: number): T[] {
  * @returns the type of timestamp: unix/datetime/invalid(not timestamp)
  */
 export function containValidTime(timestamps: string[]): Field | null {
-  const formattedTimeStamps = timestamps.map(ts => ({ts}));
+  const formattedTimeStamps = timestamps.map(ts => { throw new Error("STUB"); });
   const ignoredDataTypes = Object.keys(DATA_TYPES).filter(
-    type => ![DATA_TYPES.TIME, DATA_TYPES.DATETIME, DATA_TYPES.DATE].includes(type)
+    type => { throw new Error("STUB"); }
   );
 
   // ignore all types but TIME to improve performance

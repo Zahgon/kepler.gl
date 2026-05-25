@@ -38,9 +38,7 @@ export const ActionTypes = assignType({
 export const exportFileToCloud: (p: ExportFileToCloudPayload) => {
   type: typeof ActionTypes.EXPORT_FILE_TO_CLOUD;
   payload: ExportFileToCloudPayload;
-} = createAction(ActionTypes.EXPORT_FILE_TO_CLOUD, (payload: ExportFileToCloudPayload) => ({
-  payload
-}));
+} = createAction(ActionTypes.EXPORT_FILE_TO_CLOUD, (payload: ExportFileToCloudPayload) => { throw new Error("STUB"); });
 
 /** EXPORT_FILE_SUCCESS */
 export type ExportFileSuccessPayload = {
@@ -54,9 +52,7 @@ export type ExportFileSuccessPayload = {
 export const exportFileSuccess: (p: ExportFileSuccessPayload) => {
   type: typeof ActionTypes.EXPORT_FILE_SUCCESS;
   payload: ExportFileSuccessPayload;
-} = createAction(ActionTypes.EXPORT_FILE_SUCCESS, (payload: ExportFileSuccessPayload) => ({
-  payload
-}));
+} = createAction(ActionTypes.EXPORT_FILE_SUCCESS, (payload: ExportFileSuccessPayload) => { throw new Error("STUB"); });
 
 /** EXPORT_FILE_ERROR */
 export type ExportFileErrorPayload = {
@@ -69,16 +65,14 @@ export type ExportFileErrorPayload = {
 export const exportFileError: (p: ExportFileErrorPayload) => {
   type: typeof ActionTypes.EXPORT_FILE_ERROR;
   payload: ExportFileErrorPayload;
-} = createAction(ActionTypes.EXPORT_FILE_ERROR, (payload: ExportFileErrorPayload) => ({payload}));
+} = createAction(ActionTypes.EXPORT_FILE_ERROR, (payload: ExportFileErrorPayload) => { throw new Error("STUB"); });
 
 /** POST_SAVE_LOAD_SUCCESS */
 export type PostSaveLoadSuccessPayload = string;
 export const postSaveLoadSuccess: (p: PostSaveLoadSuccessPayload) => {
   type: typeof ActionTypes.POST_SAVE_LOAD_SUCCESS;
   payload: PostSaveLoadSuccessPayload;
-} = createAction(ActionTypes.POST_SAVE_LOAD_SUCCESS, (message: PostSaveLoadSuccessPayload) => ({
-  payload: message
-}));
+} = createAction(ActionTypes.POST_SAVE_LOAD_SUCCESS, (message: PostSaveLoadSuccessPayload) => { throw new Error("STUB"); });
 
 export const resetProviderStatus: () => {
   type: typeof ActionTypes.RESET_PROVIDER_STATUS;
@@ -94,7 +88,7 @@ export type LoadCloudMapPayload = {
 export const loadCloudMap: (p: LoadCloudMapPayload) => {
   type: typeof ActionTypes.LOAD_CLOUD_MAP;
   payload: LoadCloudMapPayload;
-} = createAction(ActionTypes.LOAD_CLOUD_MAP, payload => ({payload}));
+} = createAction(ActionTypes.LOAD_CLOUD_MAP, payload => { throw new Error("STUB"); });
 
 /** LOAD_CLOUD_MAP_SUCCESS */
 type LoadCloudMapSuccessCallback = (p: {response: any; loadParams: any; provider: Provider}) => any;
@@ -108,9 +102,7 @@ export type LoadCloudMapSuccessPayload = {
 export const loadCloudMapSuccess: (p: LoadCloudMapSuccessPayload) => {
   type: typeof ActionTypes.LOAD_CLOUD_MAP_SUCCESS;
   payload: LoadCloudMapSuccessPayload;
-} = createAction(ActionTypes.LOAD_CLOUD_MAP_SUCCESS, (payload: LoadCloudMapSuccessPayload) => ({
-  payload
-}));
+} = createAction(ActionTypes.LOAD_CLOUD_MAP_SUCCESS, (payload: LoadCloudMapSuccessPayload) => { throw new Error("STUB"); });
 
 /** LOAD_CLOUD_MAP_SUCCESS_2 */
 export type LoadCloudMapSuccess2Payload = LoadCloudMapSuccessPayload & {
@@ -119,9 +111,7 @@ export type LoadCloudMapSuccess2Payload = LoadCloudMapSuccessPayload & {
 export const loadCloudMapSuccess2: (p: LoadCloudMapSuccess2Payload) => {
   type: typeof ActionTypes.LOAD_CLOUD_MAP_SUCCESS_2;
   payload: LoadCloudMapSuccess2Payload;
-} = createAction(ActionTypes.LOAD_CLOUD_MAP_SUCCESS_2, (payload: LoadCloudMapSuccess2Payload) => ({
-  payload
-}));
+} = createAction(ActionTypes.LOAD_CLOUD_MAP_SUCCESS_2, (payload: LoadCloudMapSuccess2Payload) => { throw new Error("STUB"); });
 
 /** LOAD_CLOUD_MAP_ERROR */
 export type LoadCloudMapErrorPayload = {
@@ -132,6 +122,4 @@ export type LoadCloudMapErrorPayload = {
 export const loadCloudMapError: (p: LoadCloudMapErrorPayload) => {
   type: typeof ActionTypes.LOAD_CLOUD_MAP_ERROR;
   payload: LoadCloudMapErrorPayload;
-} = createAction(ActionTypes.LOAD_CLOUD_MAP_ERROR, (payload: LoadCloudMapErrorPayload) => ({
-  payload
-}));
+} = createAction(ActionTypes.LOAD_CLOUD_MAP_ERROR, (payload: LoadCloudMapErrorPayload) => { throw new Error("STUB"); });

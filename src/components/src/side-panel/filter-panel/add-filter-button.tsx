@@ -11,18 +11,7 @@ export type AddFilterButtonProps = {
 };
 
 function AddFilterButtonFactory() {
-  const AddFilterButton: React.FC<AddFilterButtonProps> = ({datasets, onAdd}) => {
-    return (
-      <AddByDatasetButton
-        datasets={datasets}
-        className="add-filter-button"
-        onAdd={onAdd}
-        buttonIntlId="filterManager.addFilter"
-      />
-    );
-  };
-
-  return AddFilterButton;
+    throw new Error("STUB");
 }
 
 export default AddFilterButtonFactory;

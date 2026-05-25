@@ -34,7 +34,7 @@ export type LayerConfigGroupProps = {
 export const StyledLayerConfigGroupAction = styled.div`
   display: flex;
   align-items: center;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 export const ConfigGroupCollapsibleContent = styled.div.attrs({
@@ -55,8 +55,8 @@ export const ConfigGroupCollapsibleHeader = styled.div.attrs({
 `;
 
 export const StyledLayerConfigGroup = styled.div`
-  padding-left: ${props => props.theme.layerConfigGroupPaddingLeft}px;
-  margin-bottom: ${props => props.theme.layerConfigGroupMarginBottom}px;
+  padding-left: ${props => { throw new Error("STUB"); }}px;
+  margin-bottom: ${props => { throw new Error("STUB"); }}px;
 
   &.disabled {
     opacity: 0.3;
@@ -90,13 +90,13 @@ export const StyledConfigGroupHeader = styled.div.withConfig({shouldForwardProp}
   cursor: default;
 
   &:hover {
-    ${props => props.collapsible && 'cursor: pointer;'}
+    ${props => { throw new Error("STUB"); }}
     .layer-config-group__label {
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     .layer-config-group__action {
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -114,42 +114,13 @@ const ConfigGroupContent = styled.div`
 LayerConfigGroupLabelFactory.deps = [InfoHelperFactory];
 
 export function LayerConfigGroupLabelFactory(InfoHelper: ReturnType<typeof InfoHelperFactory>) {
-  const StyledLayerConfigGroupLabel = styled.div`
-    border-left: ${props => props.theme.layerConfigGroupLabelBorderLeft} solid
-      ${props => props.theme.labelColor};
-    line-height: 12px;
-    margin-left: ${props => props.theme.layerConfigGroupLabelMargin};
-    padding-left: ${props => props.theme.layerConfigGroupLabelPadding};
-
-    display: flex;
-    align-items: center;
-
-    span {
-      color: ${props => props.theme.textColor};
-      font-weight: 500;
-      letter-spacing: 0.2px;
-      text-transform: capitalize;
-      margin-left: ${props => props.theme.layerConfigGroupLabelLabelMargin};
-      font-size: ${props => props.theme.layerConfigGroupLabelLabelFontSize};
-    }
-  `;
-
-  const LayerConfigGroupLabel: React.FC<LayerConfigGroupLabelProps> = ({label, description}) => (
-    <StyledLayerConfigGroupLabel className="layer-config-group__label">
-      <span>
-        <FormattedMessage id={label || 'misc.empty'} defaultMessage={label} />
-      </span>
-      {description && <InfoHelper description={description} id={label} />}
-    </StyledLayerConfigGroupLabel>
-  );
-
-  return LayerConfigGroupLabel;
+    throw new Error("STUB");
 }
 
 LayerConfigGroupFactory.deps = [LayerConfigGroupLabelFactory];
 
 function nop() {
-  return;
+    throw new Error("STUB");
 }
 function LayerConfigGroupFactory(
   LayerConfigGroupLabel: ReturnType<typeof LayerConfigGroupLabelFactory>
@@ -166,35 +137,7 @@ function LayerConfigGroupFactory(
     expanded = false,
     IconComponent = VertThreeDots
   }) => {
-    const [collapsed, toggleCollapsed] = useState(!expanded);
-    const onToggleCollapsed = useCallback(() => {
-      collapsible && toggleCollapsed(!collapsed);
-    }, [collapsed, toggleCollapsed, collapsible]);
-
-    return (
-      <StyledLayerConfigGroup className={classnames('layer-config-group', {collapsed, disabled})}>
-        <StyledConfigGroupHeader onClick={onToggleCollapsed} collapsible={collapsible}>
-          <LayerConfigGroupLabel label={label} description={description} collapsed={collapsed} />
-          <StyledLayerConfigGroupAction className="layer-config-group__action">
-            {property ? (
-              <Switch
-                checked={layer?.config.visConfig[property]}
-                id={`${layer?.id}-${property}`}
-                onChange={() => onChange?.({[property]: !layer?.config.visConfig[property]})}
-              />
-            ) : null}
-            {collapsible ? <IconComponent height="18px" /> : null}
-          </StyledLayerConfigGroupAction>
-        </StyledConfigGroupHeader>
-        <ConfigGroupContent
-          className={classnames('layer-config-group__content', {
-            disabled: property && !layer?.config.visConfig[property]
-          })}
-        >
-          {children}
-        </ConfigGroupContent>
-      </StyledLayerConfigGroup>
-    );
+      throw new Error("STUB");
   };
 
   return LayerConfigGroup;

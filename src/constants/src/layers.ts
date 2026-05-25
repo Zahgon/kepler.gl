@@ -53,7 +53,7 @@ export const DEFAULT_TEXT_LABEL: LayerTextLabel = {
 };
 
 const DEFAULT_COLOR_PALETTE = KEPLER_COLOR_PALETTES.find(
-  ({name}) => name === DEFAULT_LAYER_COLOR_PALETTE
+  ({name}) => { throw new Error("STUB"); }
 ) as ColorPalette;
 
 export const DEFAULT_COLOR_RANGE = colorPaletteToColorRange(DEFAULT_COLOR_PALETTE, {
@@ -266,7 +266,7 @@ export const LAYER_VIS_CONFIGS: LayerVisConfigSettings = {
     options: Object.keys(AGGREGATION_TYPES) as AggregationTypes[],
     group: PROPERTY_GROUPS.color,
     property: 'colorAggregation',
-    condition: config => Boolean(config.colorField)
+    condition: config => { throw new Error("STUB"); }
   },
   sizeAggregation: {
     type: 'select',
@@ -276,17 +276,13 @@ export const LAYER_VIS_CONFIGS: LayerVisConfigSettings = {
     options: Object.keys(AGGREGATION_TYPES) as AggregationTypes[],
     group: PROPERTY_GROUPS.height,
     property: 'sizeAggregation',
-    condition: config => Boolean(config.sizeField)
+    condition: config => { throw new Error("STUB"); }
   },
   percentile: {
     type: 'number',
     defaultValue: [0, 100],
     label: config =>
-      `Filter by ${
-        config.colorField
-          ? `${config.visConfig.colorAggregation} ${config.colorField.name}`
-          : 'count'
-      } percentile`,
+      { throw new Error("STUB"); },
     isRanged: true,
     range: [0, 100],
     step: 0.01,
@@ -294,16 +290,14 @@ export const LAYER_VIS_CONFIGS: LayerVisConfigSettings = {
     property: 'percentile',
 
     // percentile filter only makes sense with linear aggregation
-    condition: config => config.colorScale !== 'ordinal',
+    condition: config => { throw new Error("STUB"); },
     allowCustomValue: false
   },
   elevationPercentile: {
     type: 'number',
     defaultValue: [0, 100],
     label: config =>
-      `Filter by ${
-        config.sizeField ? `${config.visConfig.sizeAggregation} ${config.sizeField.name}` : 'count'
-      } percentile`,
+      { throw new Error("STUB"); },
     isRanged: true,
     range: [0, 100],
     step: 0.01,
@@ -311,7 +305,7 @@ export const LAYER_VIS_CONFIGS: LayerVisConfigSettings = {
     property: 'elevationPercentile',
     // percentile filter only makes sense with linear aggregation
     condition: config =>
-      Boolean(config.visConfig.enable3d && (config.colorField || config.sizeField)),
+      { throw new Error("STUB"); },
     allowCustomValue: false
   },
   resolution: {
@@ -465,7 +459,7 @@ export const LAYER_VIS_CONFIGS: LayerVisConfigSettings = {
     step: 0.01,
     group: PROPERTY_GROUPS.cell,
     property: 'weight',
-    condition: config => Boolean(config.weightField),
+    condition: config => { throw new Error("STUB"); },
     allowCustomValue: true
   },
   heatmapRadius: {

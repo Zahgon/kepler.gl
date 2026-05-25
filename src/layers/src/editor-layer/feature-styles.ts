@@ -30,25 +30,25 @@ export const EDIT_HANDLE_STYLE = {
   getRadius: POINT_RADIUS,
   getFillColor: SECONDARY_COLOR_TRANSPARENT,
   getOutlineColor: handle =>
-    handle?.properties?.featureIndex < 0 ? TENTATIVE_FEATURE_COLOR : PRIMARY_COLOR,
+    { throw new Error("STUB"); },
   highlightMultiplier: [...COLORS.HIGHLIGHT, ALPHA_05],
   highlightMultiplierNone: SECONDARY_COLOR_TRANSPARENT
 };
 
 export const FEATURE_STYLE = {
   getColor: (feature: Feature, isSelected: boolean) =>
-    isSelected ? PRIMARY_COLOR_TRANSPARENT : SECONDARY_COLOR_TRANSPARENT,
+    { throw new Error("STUB"); },
   highlightMultiplier: [...COLORS.HIGHLIGHT, ALPHA_01],
   highlightMultiplierNone: SECONDARY_COLOR_TRANSPARENT
 };
 
 export const LINE_STYLE = {
   getColor: (_feature: Feature, isSelected: boolean): RGBAColor =>
-    isSelected ? PRIMARY_COLOR : PRIMARY_COLOR,
+    { throw new Error("STUB"); },
   getWidth: (_feature: Feature, isSelected: boolean): number =>
-    isSelected ? STROKE_WIDTH_SELECTED : STROKE_WIDTH_NOT_SELECTED,
-  getTentativeLineColor: (): RGBAColor => TENTATIVE_FEATURE_COLOR,
-  getTentativeLineWidth: (): number => STROKE_WIDTH_NOT_SELECTED,
+    { throw new Error("STUB"); },
+  getTentativeLineColor: (): RGBAColor => { throw new Error("STUB"); },
+  getTentativeLineWidth: (): number => { throw new Error("STUB"); },
   getTentativeFillColor: TENTATIVE_FEATURE_COLOR_TRANSPARENT,
   dashArray: STROKE_DASH_ARRAY,
   solidArray: STROKE_SOLID_ARRAY,

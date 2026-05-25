@@ -74,35 +74,30 @@ export function detectDelimiter(rawData: string): string {
 }
 
 function tryParseJsonString(str) {
-  try {
-    return JSON.parse(str);
-  } catch (e) {
-    return null;
-  }
+    throw new Error("STUB");
 }
 
 export const PARSE_FIELD_VALUE_FROM_STRING = {
   [ALL_FIELD_TYPES.boolean]: {
-    valid: (d: unknown): boolean => typeof d === 'boolean',
+    valid: (d: unknown): boolean => { throw new Error("STUB"); },
     parse: (d: unknown): boolean => {
-      const s = String(d).toLowerCase();
-      return s === 'true' || s === 'yes' || s === '1';
+        throw new Error("STUB");
     }
   },
   [ALL_FIELD_TYPES.integer]: {
     // @ts-ignore
-    valid: (d: unknown): boolean => parseInt(d, 10) === d,
+    valid: (d: unknown): boolean => { throw new Error("STUB"); },
     // @ts-ignore
-    parse: (d: unknown): number => parseInt(d, 10)
+    parse: (d: unknown): number => { throw new Error("STUB"); }
   },
   [ALL_FIELD_TYPES.timestamp]: {
     valid: (d: unknown, field: Field): boolean =>
-      ['x', 'X'].includes(field.format) ? typeof d === 'number' : typeof d === 'string',
-    parse: (d: any, field: Field) => (['x', 'X'].includes(field.format) ? Number(d) : d)
+      { throw new Error("STUB"); },
+    parse: (d: any, field: Field) => { throw new Error("STUB"); }
   },
   [ALL_FIELD_TYPES.real]: {
     // @ts-ignore
-    valid: (d: unknown): boolean => parseFloat(d) === d,
+    valid: (d: unknown): boolean => { throw new Error("STUB"); },
     // Note this will result in NaN for some string
     parse: parseFloat
   },
@@ -117,8 +112,8 @@ export const PARSE_FIELD_VALUE_FROM_STRING = {
   },
 
   [ALL_FIELD_TYPES.h3]: {
-    valid: d => h3IsValid(d),
-    parse: d => d
+    valid: d => { throw new Error("STUB"); },
+    parse: d => { throw new Error("STUB"); }
   }
 };
 
@@ -197,7 +192,7 @@ export function processCsvData(rawData: unknown[][] | string, header?: string[])
  */
 export function parseRowsByFields(rows: any[][], fields: Field[]) {
   // Edit rows in place
-  const geojsonFieldIdx = fields.findIndex(f => f.name === '_geojson');
+  const geojsonFieldIdx = fields.findIndex(f => { throw new Error("STUB"); });
   fields.forEach(parseCsvRowsByFieldType.bind(null, rows, geojsonFieldIdx));
 
   return rows;
@@ -238,29 +233,7 @@ export function parseCsvRowsByFieldType(
   field: Field,
   i: number
 ): void {
-  const parser = PARSE_FIELD_VALUE_FROM_STRING[field.type];
-  if (parser) {
-    // check first not null value of it's already parsed
-    const first = rows.find(r => notNullorUndefined(r[i]));
-    if (!first || parser.valid(first[i], field)) {
-      return;
-    }
-    rows.forEach(row => {
-      // parse string value based on field type
-      if (row[i] !== null) {
-        row[i] = parser.parse(row[i], field);
-        if (
-          geoFieldIdx > -1 &&
-          isPlainObject(row[geoFieldIdx]) &&
-          // @ts-ignore
-          hasOwnProperty(row[geoFieldIdx], 'properties')
-        ) {
-          // @ts-ignore
-          row[geoFieldIdx].properties[field.name] = row[i];
-        }
-      }
-    });
-  }
+    throw new Error("STUB");
 }
 
 /* eslint-enable complexity */
@@ -300,7 +273,7 @@ export function processRowObject(rawData: unknown[]): ProcessorResult {
 
   const firstRow = rawData[0] as Record<string, unknown>;
   const keys = Object.keys(firstRow); // [lat, lng, value]
-  const rows = rawData.map(d => keys.map(key => (d as Record<string, unknown>)[key])); // [[31.27, 127.56, 3]]
+  const rows = rawData.map(d => { throw new Error("STUB"); }); // [[31.27, 127.56, 3]]
 
   // row object can still contain values like `Null` or `N/A`
   cleanUpFalsyCsvValue(rows);
@@ -369,24 +342,12 @@ export function processGeojson(rawData: unknown): ProcessorResult {
   }
   // get all the field
   const fields = allDataRows.reduce<string[]>((accu, curr) => {
-    Object.keys(curr).forEach(key => {
-      if (!accu.includes(key)) {
-        accu.push(key);
-      }
-    });
-    return accu;
+      throw new Error("STUB");
   }, []);
 
   // make sure each feature has exact same fields
   allDataRows.forEach(d => {
-    fields.forEach(f => {
-      if (!(f in d)) {
-        d[f] = null;
-        if (d._geojson.properties) {
-          d._geojson.properties[f] = null;
-        }
-      }
-    });
+      throw new Error("STUB");
   });
 
   return processRowObject(allDataRows);
@@ -406,7 +367,7 @@ export function processGeojson(rawData: unknown): ProcessorResult {
  * dispatch(addDataToMap(processKeplerglJSON(keplerGlJson)));
  */
 export function processKeplerglJSON(rawData: SavedMap, schema = KeplerGlSchema): LoadedMap | null {
-  return rawData ? schema.load(rawData.datasets, rawData.config) : null;
+    throw new Error("STUB");
 }
 
 /**
@@ -418,15 +379,7 @@ export function processKeplerglDataset(
   rawData: object | object[],
   schema = KeplerGlSchema
 ): ParsedDataset | ParsedDataset[] | null {
-  if (!rawData) {
-    return null;
-  }
-
-  const results = schema.parseSavedData(toArray(rawData));
-  if (!results) {
-    return null;
-  }
-  return Array.isArray(rawData) ? results : results[0];
+    throw new Error("STUB");
 }
 
 /**
@@ -436,8 +389,7 @@ export function processKeplerglDataset(
  * @returns dataset containing `fields` and `rows` or null
  */
 export function processArrowTable(arrowTable: ArrowTable): ProcessorResult | null {
-  // @ts-ignore - Unknown data type causing build failures
-  return processArrowBatches(arrowTable.data.batches);
+    throw new Error("STUB");
 }
 
 /**
@@ -455,11 +407,7 @@ export function getGeoArrowMetadataFromSchema(table: arrow.Table): Record<string
       const parsedGeoString = JSON.parse(geoString);
       if (parsedGeoString.columns) {
         Object.keys(parsedGeoString.columns).forEach(columnName => {
-          const columnData = parsedGeoString.columns[columnName];
-          if (columnData?.encoding === 'WKB') {
-            geoArrowMetadata[columnName] = GEOARROW_EXTENSIONS.WKB;
-          }
-          // TODO potentially there are other types but no datasets to test
+            throw new Error("STUB");
         });
       }
     }
@@ -479,85 +427,13 @@ export function arrowSchemaToFields(
   table: arrow.Table,
   fieldTypeSuggestions: Record<string, string> = {}
 ): Field[] {
-  const headerRow = table.schema.fields.map(f => f.name);
+  const headerRow = table.schema.fields.map(f => { throw new Error("STUB"); });
   const sample = getSampleForTypeAnalyzeArrow(table, headerRow);
   const keplerFields = getFieldsFromData(sample, headerRow);
   const geoArrowMetadata = getGeoArrowMetadataFromSchema(table);
 
   return table.schema.fields.map((field: arrow.Field, fieldIndex: number) => {
-    let type = arrowDataTypeToFieldType(field.type);
-    let analyzerType = arrowDataTypeToAnalyzerDataType(field.type);
-    let format = '';
-
-    const fieldTypeSuggestion = fieldTypeSuggestions[field.name];
-    const keplerField = keplerFields[fieldIndex];
-
-    // geometry fields produced by DuckDB's st_asgeojson()
-    if (fieldTypeSuggestion === 'JSON') {
-      type = ALL_FIELD_TYPES.geojson;
-      analyzerType = AnalyzerDATA_TYPES.GEOMETRY_FROM_STRING;
-    } else if (
-      fieldTypeSuggestion === 'GEOMETRY' ||
-      field.metadata.get(GEOARROW_METADATA_KEY)?.startsWith('geoarrow')
-    ) {
-      type = ALL_FIELD_TYPES.geoarrow;
-      analyzerType = AnalyzerDATA_TYPES.GEOMETRY;
-    } else if (geoArrowMetadata[field.name]) {
-      type = ALL_FIELD_TYPES.geoarrow;
-      analyzerType = AnalyzerDATA_TYPES.GEOMETRY;
-      field.metadata?.set(GEOARROW_METADATA_KEY, geoArrowMetadata[field.name]);
-    } else if (fieldTypeSuggestion === 'BLOB') {
-      // When arrow wkb column saved to DuckDB as BLOB without any metadata, then queried back
-      try {
-        const data = table.getChildAt(fieldIndex)?.get(0);
-        if (data) {
-          const binaryGeo = parseSync(data, WKBLoader);
-          if (binaryGeo) {
-            type = ALL_FIELD_TYPES.geoarrow;
-            analyzerType = AnalyzerDATA_TYPES.GEOMETRY;
-            field.metadata?.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.WKB);
-          }
-        }
-      } catch (error) {
-        // ignore, not WKB
-      }
-    } else if (
-      fieldTypeSuggestion === 'VARCHAR' &&
-      (keplerField.analyzerType === AnalyzerDATA_TYPES.GEOMETRY ||
-        keplerField.analyzerType === AnalyzerDATA_TYPES.GEOMETRY_FROM_STRING)
-    ) {
-      // When wkb/wkt was saved as varchar in DuckDB
-      type = keplerField.type;
-      analyzerType = keplerField.analyzerType;
-      format = keplerField.format;
-    } else if (fieldTypeSuggestion === 'VARCHAR' && keplerField.type === ALL_FIELD_TYPES.h3) {
-      // when kepler detected h3 column using getFieldsFromData(), set type to h3 and analyzerType to H3
-      type = ALL_FIELD_TYPES.h3;
-      analyzerType = keplerField.analyzerType;
-    } else {
-      // TODO should we use Kepler getFieldsFromData instead
-      // of arrowDataTypeToFieldType for all fields?
-      if (keplerField.type === ALL_FIELD_TYPES.timestamp) {
-        type = keplerField.type;
-        analyzerType = keplerField.analyzerType;
-        format = keplerField.format;
-      }
-    }
-
-    return {
-      ...field,
-      name: field.name,
-      id: field.name,
-      displayName: field.name,
-      format: format,
-      fieldIdx: fieldIndex,
-      type,
-      analyzerType,
-      valueAccessor: (dc: any) => d => {
-        return dc.valueAt(d.index, fieldIndex);
-      },
-      metadata: field.metadata
-    };
+      throw new Error("STUB");
   });
 }
 
@@ -569,34 +445,7 @@ const CAST_BIGINTS = false;
  * Mirrors the DuckDB approach of casting BIGINT/UBIGINT to DOUBLE.
  */
 function castBigIntColumnsToFloat64(arrowTable: arrow.Table): arrow.Table {
-  if (!CAST_BIGINTS) {
-    return arrowTable;
-  }
-
-  const needsCast = arrowTable.schema.fields.some(
-    f => arrow.DataType.isInt(f.type) && f.type.bitWidth === 64
-  );
-  if (!needsCast) {
-    return arrowTable;
-  }
-
-  const newColumns: Record<string, arrow.Vector> = {};
-  for (let i = 0; i < arrowTable.numCols; i++) {
-    const field = arrowTable.schema.fields[i];
-    const col = arrowTable.getChildAt(i);
-    if (!col) continue;
-    if (arrow.DataType.isInt(field.type) && field.type.bitWidth === 64) {
-      const float64Array = new Float64Array(col.length);
-      for (let j = 0; j < col.length; j++) {
-        const val = col.get(j);
-        float64Array[j] = val === null ? NaN : Number(val);
-      }
-      newColumns[field.name] = arrow.makeVector(float64Array);
-    } else {
-      newColumns[field.name] = col;
-    }
-  }
-  return new arrow.Table(newColumns);
+    throw new Error("STUB");
 }
 
 /**
@@ -606,24 +455,7 @@ function castBigIntColumnsToFloat64(arrowTable: arrow.Table): arrow.Table {
  * @returns dataset containing `fields` and `rows` or null
  */
 export function processArrowBatches(arrowBatches: arrow.RecordBatch[]): ProcessorResult | null {
-  if (arrowBatches.length === 0) {
-    return null;
-  }
-  const arrowTable = castBigIntColumnsToFloat64(new arrow.Table(arrowBatches));
-  const fields = arrowSchemaToFields(arrowTable);
-
-  const cols = [...Array(arrowTable.numCols).keys()].map(i => arrowTable.getChildAt(i));
-
-  // return empty rows and use raw arrow table to construct column-wise data container
-  return {
-    fields,
-    rows: [],
-    cols,
-    metadata: arrowTable.schema.metadata,
-    // Save original arrow schema, for better ingestion into DuckDB.
-    // TODO consider returning arrowTable in cols, not an array of Vectors from arrowTable.
-    arrowSchema: arrowTable.schema
-  };
+    throw new Error("STUB");
 }
 
 export const DATASET_HANDLERS = {

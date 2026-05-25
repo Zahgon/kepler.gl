@@ -9,16 +9,7 @@ const inf = Math.pow(2, 62);
 function getUniforms(
   opts: {imageMask?: Texture; maskKeepMin?: number; maskKeepMax?: number} = {}
 ): GetUniformsOutput {
-  const {imageMask, maskKeepMin, maskKeepMax} = opts;
-  if (!imageMask) {
-    return null;
-  }
-
-  return {
-    bitmapTextureMask: imageMask,
-    keepMin: Number.isFinite(maskKeepMin) ? maskKeepMin : -inf,
-    keepMax: Number.isFinite(maskKeepMax) ? maskKeepMax : inf
-  };
+    throw new Error("STUB");
 }
 
 const maskUniformTypes = {

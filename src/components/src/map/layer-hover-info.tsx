@@ -22,7 +22,7 @@ import {VisState} from '@kepler.gl/schemas';
 import {capitalizeFirstLetter} from '@kepler.gl/utils';
 
 export const StyledLayerName = styled(CenterFlexbox)`
-  color: ${props => props.theme.textColorHl};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
   letter-spacing: 0.43px;
   text-transform: capitalize;
@@ -38,11 +38,11 @@ const StyledTable = styled.table`
     margin-left: 6px;
 
     &.positive {
-      color: ${props => props.theme.notificationColors.success};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     &.negative {
-      color: ${props => props.theme.negativeBtnActBgd};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
   & .row__name {
@@ -62,7 +62,7 @@ const StyledDivider = styled.div`
   // offset divider to reach popover edge
   margin-left: -14px;
   margin-right: -14px;
-  border-bottom: 1px solid ${props => props.theme.panelBorderColor};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
 `;
 
 interface RowProps {
@@ -80,80 +80,16 @@ const TOOLTIP_VALUE_MAX_LENGTH = 256;
  * Revokes blob/object URLs and clears the image src to release memory.
  */
 const TooltipImage: React.FC<{src: string}> = ({src}) => {
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    return () => {
-      // Revoke blob URLs to free memory
-      if (src && (src.startsWith('blob:') || src.startsWith('data:'))) {
-        try {
-          URL.revokeObjectURL(src);
-        } catch (e) {
-          // ignore errors from non-object URLs
-        }
-      }
-      // Clear the image src to release the decoded image from memory
-      if (imgRef.current) {
-        imgRef.current.src = '';
-      }
-    };
-  }, [src]);
-
-  return <img ref={imgRef} src={src} />;
+    throw new Error("STUB");
 };
 
 const Row: React.FC<RowProps> = ({name, value, deltaValue, url, isComparing}) => {
-  // Set 'url' to 'value' if it looks like a url
-  if (!url && value && typeof value === 'string' && value.match(/^http/)) {
-    url = value;
-  }
-
-  const displayValue =
-    typeof value === 'string' && value.length > TOOLTIP_VALUE_MAX_LENGTH
-      ? truncate(value, {length: TOOLTIP_VALUE_MAX_LENGTH})
-      : value;
-
-  const asImg = /<img>/.test(name);
-  return (
-    <tr className="layer-hover-info__row" key={name}>
-      <td className="row__name">{asImg ? name.replace('<img>', '') : name}</td>
-      <td className="row__value">
-        {asImg ? (
-          <TooltipImage src={value} />
-        ) : url ? (
-          <a target="_blank" rel="noopener noreferrer" href={url}>
-            {displayValue}
-          </a>
-        ) : (
-          <span>{displayValue}</span>
-        )}
-      </td>
-      {isComparing ? (
-        <td
-          className={`row__delta-value ${
-            notNullorUndefined(deltaValue)
-              ? deltaValue?.toString().charAt(0) === '+'
-                ? 'positive'
-                : 'negative'
-              : ''
-          }`}
-        >
-          {deltaValue ?? ''}
-        </td>
-      ) : null}
-    </tr>
-  );
+    throw new Error("STUB");
 };
 
 export type EntryInfoProps = Merge<LayerHoverProp, {fieldsToShow: TooltipField[]}>;
 
-const EntryInfo: React.FC<EntryInfoProps> = ({fieldsToShow, ...props}) => (
-  <tbody>
-    {fieldsToShow.map(item => (
-      <EntryInfoRow key={item.name} item={item} {...props} />
-    ))}
-  </tbody>
-);
+const EntryInfo: React.FC<EntryInfoProps> = ({fieldsToShow, ...props}) => { throw new Error("STUB"); };
 
 export type EntryInfoRowProps = {
   data: LayerHoverProp['data'];
@@ -174,53 +110,7 @@ const EntryInfoRow: React.FC<EntryInfoRowProps> = ({
   compareType,
   currentTime
 }) => {
-  const fieldIdx = fields.findIndex(f => f.name === item.name);
-  if (fieldIdx < 0) {
-    return null;
-  }
-  const field = fields[fieldIdx];
-  const fieldValueAccessor = layer.accessVSFieldValue(field, currentTime);
-  const value = fieldValueAccessor(field, data instanceof DataRow ? {index: data._rowIndex} : data);
-
-  // Handle WMS layer data in comparison mode - WMS layers don't have comparable field data
-  let primaryValue = null;
-  let displayDeltaValue: string | null = null;
-
-  if (primaryData) {
-    try {
-      // Only calculate primary value if primaryData has a compatible structure
-      if (
-        primaryData instanceof DataRow ||
-        (primaryData && typeof primaryData === 'object' && 'index' in primaryData)
-      ) {
-        primaryValue = fieldValueAccessor(
-          field,
-          primaryData instanceof DataRow ? {index: primaryData._rowIndex} : primaryData
-        );
-
-        displayDeltaValue = getTooltipDisplayDeltaValue({
-          field,
-          value,
-          primaryValue,
-          compareType
-        });
-      }
-    } catch (error) {
-      // If there's an error accessing primaryData (e.g., WMS layer data), skip comparison
-      primaryValue = null;
-    }
-  }
-
-  const displayValue = getTooltipDisplayValue({item, field, value});
-
-  return (
-    <Row
-      name={field.displayName || field.name}
-      value={displayValue}
-      deltaValue={displayDeltaValue}
-      isComparing={Boolean(primaryData)}
-    />
-  );
+    throw new Error("STUB");
 };
 
 // TODO: supporting comparative value for aggregated cells as well
@@ -233,109 +123,11 @@ const CellInfo = ({
   fieldsToShow: TooltipField[];
   layer: Layer;
 }) => {
-  const {colorField, sizeField} = layer.config as any;
-
-  const colorValue = useMemo(() => {
-    if (colorField && layer.visualChannels.color) {
-      const item = fieldsToShow.find(field => field.name === colorField.name);
-      return getTooltipDisplayValue({item, field: colorField, value: data.colorValue});
-    }
-    return null;
-  }, [fieldsToShow, colorField, layer, data.colorValue]);
-
-  const elevationValue = useMemo(() => {
-    if (sizeField && layer.visualChannels.size) {
-      const item = fieldsToShow.find(field => field.name === sizeField.name);
-      return getTooltipDisplayValue({item, field: sizeField, value: data.elevationValue});
-    }
-    return null;
-  }, [fieldsToShow, sizeField, layer, data.elevationValue]);
-
-  const aggregatedData = useMemo(() => {
-    if (data.aggregatedData && fieldsToShow) {
-      return fieldsToShow.reduce((acc, field) => {
-        const dataForField = data.aggregatedData?.[field.name];
-        if (dataForField?.measure && field.name !== colorField?.name) {
-          acc.push({
-            name: `${capitalizeFirstLetter(dataForField.measure)} of ${field.name}`,
-            value: dataForField.value
-          });
-        }
-        return acc;
-      }, [] as {name: string; value?: string}[]);
-    }
-    return [];
-  }, [data.aggregatedData, fieldsToShow, colorField?.name]);
-
-  const colorMeasure = layer.getVisualChannelDescription('color').measure;
-  const sizeMeasure = layer.getVisualChannelDescription('size').measure;
-  return (
-    <tbody>
-      <Row name={'total points'} key="count" value={String(data.points && data.points.length)} />
-      {colorField && layer.visualChannels.color && colorMeasure ? (
-        <Row name={colorMeasure} key="color" value={colorValue || 'N/A'} />
-      ) : null}
-      {sizeField && layer.visualChannels.size && sizeMeasure ? (
-        <Row name={sizeMeasure} key="size" value={elevationValue || 'N/A'} />
-      ) : null}
-      {aggregatedData.map((dataForField, idx) => (
-        <Row name={dataForField.name} key={`data_${idx}`} value={dataForField.value || 'N/A'} />
-      ))}
-    </tbody>
-  );
+    throw new Error("STUB");
 };
 
 const LayerHoverInfoFactory = () => {
-  const LayerHoverInfo = props => {
-    const {data, layer} = props;
-    const intl = useIntl();
-    if (!data || !layer) {
-      return null;
-    }
-
-    const hasFieldsToShow =
-      (data.fieldValues && Object.keys(data.fieldValues).length > 0) ||
-      (data.wmsFeatureData && data.wmsFeatureData.length > 0) ||
-      (props.fieldsToShow && props.fieldsToShow.length > 0);
-
-    return (
-      <div className="map-popover__layer-info">
-        <StyledLayerName className="map-popover__layer-name">
-          <Layers height="12px" />
-          {props.layer.config.label}
-        </StyledLayerName>
-        {hasFieldsToShow && <StyledDivider />}
-        <StyledTable className={props.primaryData ? 'comparing' : undefined}>
-          {data.wmsFeatureData ? (
-            <tbody>
-              {data.wmsFeatureData.map(({name, value}, i) => (
-                <Row key={i} name={name} value={value} />
-              ))}
-            </tbody>
-          ) : data.fieldValues ? (
-            <tbody>
-              {data.fieldValues.map(({labelMessage, value}, i) => (
-                <Row key={i} name={intl.formatMessage({id: labelMessage})} value={value} />
-              ))}
-            </tbody>
-          ) : props.layer.isAggregated ? (
-            <CellInfo {...props} />
-          ) : (
-            <EntryInfo {...props} />
-          )}
-        </StyledTable>
-        {hasFieldsToShow && <StyledDivider />}
-      </div>
-    );
-  };
-
-  LayerHoverInfo.propTypes = {
-    fields: PropTypes.arrayOf(PropTypes.any),
-    fieldsToShow: PropTypes.arrayOf(PropTypes.any),
-    layer: PropTypes.object,
-    data: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.any), PropTypes.object])
-  };
-  return LayerHoverInfo;
+    throw new Error("STUB");
 };
 
 export default LayerHoverInfoFactory;

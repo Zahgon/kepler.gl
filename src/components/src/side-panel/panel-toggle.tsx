@@ -15,8 +15,8 @@ type PanelToggleProps = {
 const PanelHeaderBottom = styled.div.attrs({
   className: 'side-side-panel__header__bottom'
 })`
-  background-color: ${props => props.theme.sidePanelHeaderBg};
-  border-bottom: 1px solid ${props => props.theme.sidePanelHeaderBorder};
+  background-color: ${props => { throw new Error("STUB"); }};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
   padding: 0 16px;
   display: flex;
   min-height: 30px;
@@ -25,30 +25,7 @@ const PanelHeaderBottom = styled.div.attrs({
 PanelToggleFactory.deps = [PanelTabFactory];
 
 function PanelToggleFactory(PanelTab: ReturnType<typeof PanelTabFactory>) {
-  const PanelToggle: React.FC<PanelToggleProps> = ({activePanel, panels, togglePanel}) => {
-    const onClick = useCallback(
-      panel => {
-        const callback = panel.onClick || togglePanel;
-        callback(panel.id);
-      },
-      [togglePanel]
-    );
-
-    return (
-      <PanelHeaderBottom>
-        {panels.map(panel => (
-          <PanelTab
-            key={panel.id}
-            panel={panel}
-            isActive={activePanel === panel.id}
-            onClick={() => onClick(panel)}
-          />
-        ))}
-      </PanelHeaderBottom>
-    );
-  };
-
-  return PanelToggle;
+    throw new Error("STUB");
 }
 
 export default PanelToggleFactory;

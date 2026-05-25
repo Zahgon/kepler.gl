@@ -40,7 +40,7 @@ const StyledMapDropdown = styled(StyledPanelHeader)<StyledMapDropdownProps>`
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 
   .map-title-block img {
@@ -59,11 +59,11 @@ const StyledMapDropdown = styled(StyledPanelHeader)<StyledMapDropdownProps>`
 
   /* show callout dot if props.hasCallout and theme provides calloutDot base styles */
   &:after {
-    ${({theme}) => theme.calloutDot}
+    ${({theme}) => { throw new Error("STUB"); }}
     background-color: #00ACF5;
     top: 12px;
     left: 15px;
-    display: ${({theme, hasCallout}) => (theme.calloutDot && hasCallout ? 'block' : 'none')};
+    display: ${({theme, hasCallout}) => { throw new Error("STUB"); }};
   }
 
   .custom-style-actions {
@@ -93,80 +93,7 @@ export type MapStyleSelectorProps = {
 MapStyleSelectorFactory.deps = [PanelHeaderActionFactory];
 
 function MapStyleSelectorFactory(PanelHeaderAction: ReturnType<typeof PanelHeaderActionFactory>) {
-  const defaultActionIcons = {
-    arrowDown: ArrowDown
-  };
-
-  const MapStyleSelector = ({
-    mapStyle,
-    onChange,
-    toggleActive,
-    isSelecting,
-    customMapStylesActions,
-    actionIcons = defaultActionIcons
-  }: MapStyleSelectorProps) => {
-    const {mapStyles, styleType}: {mapStyles: MapStyles; styleType: string} = mapStyle;
-
-    return (
-      <div>
-        <PanelLabel>
-          <FormattedMessage id={'mapManager.mapStyle'} />
-        </PanelLabel>
-
-        {Object.values(mapStyles).map(
-          ({
-            id,
-            custom,
-            icon = `${getApplicationConfig().cdnUrl}/${NO_BASEMAP_ICON}`,
-            label = 'Untitled'
-          }) => (
-            <StyledMapDropdown
-              className={classnames('map-dropdown-option', {
-                collapsed: !isSelecting && id !== styleType,
-                selected: isSelecting && id === styleType
-              })}
-              key={id}
-              onClick={isSelecting ? () => onChange(id) : toggleActive}
-              hasCallout={Boolean(custom)}
-            >
-              <PanelHeaderContent className="map-title-block">
-                <img className="map-preview" src={icon} />
-                <PanelHeaderTitle className="map-preview-name">{label}</PanelHeaderTitle>
-              </PanelHeaderContent>
-              {!isSelecting ? (
-                <PanelHeaderAction
-                  className="map-dropdown-option__enable-config"
-                  id="map-enable-config"
-                  IconComponent={actionIcons.arrowDown}
-                  tooltip={'tooltip.selectBaseMapStyle'}
-                  onClick={toggleActive}
-                />
-              ) : null}
-              {isSelecting && custom ? (
-                <div className="custom-style-actions">
-                  {(customMapStylesActions?.[id] || []).map(action => (
-                    <PanelHeaderAction
-                      key={action.id}
-                      className="map-dropdown-option__enable-config"
-                      id={action.id}
-                      IconComponent={action.IconComponent}
-                      tooltip={action.tooltip}
-                      onClick={e => {
-                        e.stopPropagation();
-                        action.onClick();
-                      }}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </StyledMapDropdown>
-          )
-        )}
-      </div>
-    );
-  };
-
-  return MapStyleSelector;
+    throw new Error("STUB");
 }
 
 export default MapStyleSelectorFactory;

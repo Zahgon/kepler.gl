@@ -24,7 +24,7 @@ import TruckModelIcon from '../../common/icons/3d-models/truck';
 import SemitruckModelIcon from '../../common/icons/3d-models/semitruck';
 import ScooterModelIcon from '../../common/icons/3d-models/scooter';
 
-const EmptyIcon = () => <></>;
+const EmptyIcon = () => { throw new Error("STUB"); };
 
 const ICON_MAP: Record<string, React.ComponentType<any>> = {
   airplane: AirplaneModelIcon,
@@ -40,10 +40,7 @@ const ICON_MAP: Record<string, React.ComponentType<any>> = {
   cargoship: CargoshipModelIcon
 };
 
-const SCENEGRAPH_MODEL_OPTIONS = TRIP_LAYER_SCENEGRAPH_MODELS.map(m => ({
-  ...m,
-  icon: ICON_MAP[m.id] || EmptyIcon
-}));
+const SCENEGRAPH_MODEL_OPTIONS = TRIP_LAYER_SCENEGRAPH_MODELS.map(m => { throw new Error("STUB"); });
 
 const StyledScenegraphModelSelector = styled.div`
   .item-selector .item-selector__dropdown {
@@ -51,8 +48,8 @@ const StyledScenegraphModelSelector = styled.div`
   }
 `;
 
-const getDisplayOption = op => op.label;
-const getOptionValue = op => op.id;
+const getDisplayOption = op => { throw new Error("STUB"); };
+const getOptionValue = op => { throw new Error("STUB"); };
 
 export type ScenegraphModelSelectorProps = {
   selected: string;
@@ -68,46 +65,7 @@ function ScenegraphModelSelectorFactory(
   LayerTypeListItem: ReturnType<typeof LayerTypeListItemFactory>,
   LayerTypeDropdownList: ReturnType<typeof LayerTypeDropdownListFactory>
 ) {
-  const ScenegraphModelSelector: React.FC<ScenegraphModelSelectorProps> = ({
-    selected,
-    options = SCENEGRAPH_MODEL_OPTIONS,
-    disabled,
-    onSelect
-  }) => {
-    const selectedItems = useMemo(() => options.find(op => op.id === selected), [
-      options,
-      selected
-    ]);
-
-    return (
-      <SidePanelSection>
-        <StyledScenegraphModelSelector className="layer-config__type">
-          <ItemSelector
-            selectedItems={selectedItems}
-            options={options}
-            disabled={disabled}
-            multiSelect={false}
-            placeholder="placeholder.selectType"
-            onChange={id => {
-              const scenegraph = SCENEGRAPH_MODEL_OPTIONS.find(d => d.id === id);
-              if (scenegraph) {
-                onSelect(scenegraph);
-              }
-            }}
-            getOptionValue={getOptionValue}
-            filterOption="label"
-            displayOption={getDisplayOption}
-            DropDownLineItemRenderComponent={LayerTypeListItem}
-            DropDownRenderComponent={LayerTypeDropdownList}
-          />
-        </StyledScenegraphModelSelector>
-      </SidePanelSection>
-    );
-  };
-
-  return withTheme(ScenegraphModelSelector) as React.FC<
-    Omit<ScenegraphModelSelectorProps, 'theme'>
-  >;
+    throw new Error("STUB");
 }
 
 type ScenegraphCustomModelUrlInputProps = {
@@ -119,16 +77,7 @@ export const ScenegraphCustomModelUrlInput: React.FC<ScenegraphCustomModelUrlInp
   customModelUrl,
   onChange
 }: ScenegraphCustomModelUrlInputProps) => {
-  const [url, setUrl] = useState(customModelUrl || '');
-  return (
-    <Input
-      type="text"
-      value={url}
-      onChange={({target: {value}}) => setUrl(value)}
-      onBlur={() => onChange(url)}
-      placeholder={'http://...'}
-    />
-  );
+    throw new Error("STUB");
 };
 
 export default ScenegraphModelSelectorFactory;

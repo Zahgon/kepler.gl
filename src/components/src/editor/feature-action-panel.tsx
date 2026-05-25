@@ -22,7 +22,7 @@ const LAYOVER_OFFSET = 4;
 const StyledActionsLayer = styled.div`
   position: absolute;
   .layer-panel-item-disabled {
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 const defaultActionIcons = {
@@ -53,116 +53,11 @@ export interface FeatureActionPanelProps {
 }
 
 export function PureFeatureActionPanelFactory(): React.FC<FeatureActionPanelProps> {
-  const FeatureActionPanel = ({
-    className,
-    datasets,
-    selectedFeature,
-    position = null,
-    layers,
-    currentFilter,
-    onToggleLayer,
-    onDeleteFeature,
-    actionIcons = defaultActionIcons,
-    children,
-    onClose
-  }: FeatureActionPanelProps) => {
-    const [copied, setCopied] = useState(false);
-    const {layerId = []} = currentFilter || {};
-    const intl = useIntl();
-
-    const {refs, context} = useFloating({
-      open: true,
-      onOpenChange: v => {
-        if (!v && onClose) {
-          onClose();
-        }
-      }
-    });
-    const dismiss = useDismiss(context);
-
-    const {getFloatingProps} = useInteractions([dismiss]);
-
-    const copyGeometry = useCallback(() => {
-      if (selectedFeature?.geometry) copy(JSON.stringify(selectedFeature.geometry));
-      setCopied(true);
-    }, [selectedFeature?.geometry]);
-
-    if (!position) {
-      return null;
-    }
-
-    const isFilterLayerDisabled = !canApplyFeatureFilter(selectedFeature as any);
-    return (
-      <StyledActionsLayer
-        ref={refs.setFloating}
-        {...getFloatingProps()}
-        className={classnames('feature-action-panel', className)}
-        style={{
-          top: `${position.y + LAYOVER_OFFSET}px`,
-          left: `${position.x + LAYOVER_OFFSET}px`
-        }}
-      >
-        <ActionPanel>
-          <ActionPanelItem
-            className="editor-layers-list"
-            label={intl.formatMessage({id: 'editor.filterLayer', defaultMessage: 'Filter layers'})}
-            Icon={actionIcons.layer}
-            isDisabled={isFilterLayerDisabled}
-            tooltipText={
-              isFilterLayerDisabled ? intl.formatMessage({id: 'editor.filterLayerDisabled'}) : null
-            }
-          >
-            {layers.length ? (
-              layers.map((layer, index) => (
-                <ActionPanelItem
-                  key={index}
-                  label={layer.config.label}
-                  // @ts-ignore
-                  color={datasets[layer.config.dataId].color}
-                  isSelection={true}
-                  isActive={layerId.includes(layer.id)}
-                  onClick={() => onToggleLayer(layer)}
-                  className="layer-panel-item"
-                />
-              ))
-            ) : (
-              <ActionPanelItem
-                key={'no-layers'}
-                label={intl.formatMessage({
-                  id: 'editor.noLayersToFilter',
-                  defaultMessage: 'No layers to filter'
-                })}
-                isSelection={false}
-                isActive={false}
-                className="layer-panel-item-disabled"
-              />
-            )}
-          </ActionPanelItem>
-          <ActionPanelItem
-            label={intl.formatMessage({id: 'editor.copyGeometry', defaultMessage: 'Copy Geometry'})}
-            className="delete-panel-item"
-            Icon={copied ? actionIcons.copied : actionIcons.copy}
-            onClick={copyGeometry}
-          />
-          {children}
-          <ActionPanelItem
-            label={intl.formatMessage({id: 'tooltip.delete', defaultMessage: 'Delete'})}
-            className="delete-panel-item"
-            Icon={actionIcons.remove}
-            onClick={onDeleteFeature}
-          />
-        </ActionPanel>
-      </StyledActionsLayer>
-    );
-  };
-
-  FeatureActionPanel.displayName = 'FeatureActionPanel';
-
-  return FeatureActionPanel;
+    throw new Error("STUB");
 }
 
 FeatureActionPanelFactory.deps = PureFeatureActionPanelFactory.deps;
 
 export default function FeatureActionPanelFactory(): ComponentType<FeatureActionPanelProps> {
-  return PureFeatureActionPanelFactory();
+    throw new Error("STUB");
 }

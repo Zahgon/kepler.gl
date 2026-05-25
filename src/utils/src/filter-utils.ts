@@ -170,32 +170,7 @@ export function validatePolygonFilter<K extends KeplerTableModel<K, L>, L extend
   filter: PolygonFilter,
   layers: L[]
 ): {filter: PolygonFilter | null; dataset: K} {
-  const failed = {dataset, filter: null};
-  const {value, layerId, type, dataId} = filter;
-
-  if (!layerId || !isValidFilterValue(type, value)) {
-    return failed;
-  }
-
-  const isValidDataset = dataId.includes(dataset.id);
-
-  if (!isValidDataset) {
-    return failed;
-  }
-
-  const layer = layers.find(l => layerId.includes(l.id));
-
-  if (!layer) {
-    return failed;
-  }
-
-  return {
-    filter: {
-      ...filter,
-      fieldIdx: []
-    },
-    dataset
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -217,50 +192,7 @@ export function validateFilter<K extends KeplerTableModel<K, L>, L>(
   datasetId: string,
   filter: ParsedFilter
 ): {filter: Filter | null; dataset: K} {
-  const dataset = datasets[datasetId];
-  // match filter.dataId
-  const failed = {dataset, filter: null};
-  const filterDataId = toArray(filter.dataId);
-
-  const filterDatasetIndex = filterDataId.indexOf(dataset.id);
-  if (filterDatasetIndex < 0 || !toArray(filter.name)[filterDatasetIndex]) {
-    // the current filter is not mapped against the current dataset
-    return failed;
-  }
-
-  const initializeFilter: Filter = {
-    ...getDefaultFilter({dataId: filter.dataId}),
-    ...filter,
-    dataId: filterDataId,
-    name: toArray(filter.name)
-  };
-
-  const fieldName = initializeFilter.name[filterDatasetIndex];
-  const {filter: updatedFilter, dataset: updatedDataset} = applyFilterFieldName(
-    initializeFilter,
-    datasets,
-    datasetId,
-    fieldName,
-    filterDatasetIndex,
-    {mergeDomain: true}
-  );
-
-  if (!updatedFilter) {
-    return failed;
-  }
-
-  // don't adjust value yet before all datasets are loaded
-  updatedFilter.view = filter.view ?? updatedFilter.view;
-
-  if (updatedFilter.value === null) {
-    // cannot adjust saved value to filter
-    return failed;
-  }
-
-  return {
-    filter: validateFilterYAxis(updatedFilter, updatedDataset),
-    dataset: updatedDataset
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -278,9 +210,7 @@ export function validateFilterWithData<K extends KeplerTableModel<K, L>, L>(
   filter: ParsedFilter,
   layers: L[]
 ): {filter: Filter; dataset: K} {
-  return filter.type && Object.prototype.hasOwnProperty.call(filterValidators, filter.type)
-    ? filterValidators[filter.type](datasets[datasetId], filter, layers)
-    : validateFilter(datasets, datasetId, filter);
+    throw new Error("STUB");
 }
 
 /**
@@ -290,23 +220,7 @@ export function validateFilterWithData<K extends KeplerTableModel<K, L>, L>(
  * @return {*}
  */
 function validateFilterYAxis(filter, dataset) {
-  // TODO: validate yAxis against other datasets
-
-  const {fields} = dataset;
-  const {yAxis} = filter;
-  // TODO: validate yAxis against other datasets
-  if (yAxis) {
-    const matchedAxis = fields.find(({name, type}) => name === yAxis.name && type === yAxis.type);
-
-    filter = matchedAxis
-      ? {
-          ...filter,
-          yAxis: matchedAxis
-        }
-      : filter;
-  }
-
-  return filter;
+    throw new Error("STUB");
 }
 
 /**
@@ -384,72 +298,41 @@ export const getPolygonFilterFunctor = (layer, filter, dataContainer) => {
     case LAYER_TYPES.icon:
       if (layer.config?.columnMode === 'geojson' && layer.dataToFeature?.length) {
         return data => {
-          const coordinates = layer.dataToFeature[data.index];
-          if (!coordinates) return false;
-          if (Array.isArray(coordinates[0])) {
-            return (coordinates as number[][]).some(
-              coord =>
-                coord.length >= 2 &&
-                coord.every(Number.isFinite) &&
-                isInPolygon(coord, filter.value)
-            );
-          }
-          return (
-            coordinates.length >= 2 &&
-            coordinates.every(Number.isFinite) &&
-            isInPolygon(coordinates, filter.value)
-          );
+            throw new Error("STUB");
         };
       }
       return data => {
-        const pos = getPosition(data);
-        return pos.every(Number.isFinite) && isInPolygon(pos, filter.value);
+          throw new Error("STUB");
       };
     case LAYER_TYPES.arc:
     case LAYER_TYPES.line:
       return data => {
-        const pos = getPosition(data);
-        return (
-          pos.every(Number.isFinite) &&
-          [
-            [pos[0], pos[1]],
-            [pos[3], pos[4]]
-          ].every(point => isInPolygon(point, filter.value))
-        );
+          throw new Error("STUB");
       };
     case LAYER_TYPES.hexagonId:
       if (layer.dataToFeature && layer.dataToFeature.centroids) {
         return data => {
-          // null or getCentroid({id})
-          const centroid = layer.dataToFeature.centroids[data.index];
-          return centroid && isInPolygon(centroid, filter.value);
+            throw new Error("STUB");
         };
       }
       return data => {
-        const id = getPosition(data);
-        if (!h3IsValid(id)) {
-          return false;
-        }
-        const pos = getCentroid({id});
-        return pos.every(Number.isFinite) && isInPolygon(pos, filter.value);
+          throw new Error("STUB");
       };
     case LAYER_TYPES.geojson:
       return data => {
-        return layer.isInPolygon(data, data.index, filter.value);
+          throw new Error("STUB");
       };
     case LAYER_TYPES.heatmap:
       if (layer.centroids?.length) {
         return data => {
-          const centroid = layer.centroids[data.index];
-          return centroid && isInPolygon(centroid, filter.value);
+            throw new Error("STUB");
         };
       }
       return data => {
-        const pos = getPosition(data);
-        return pos.every(Number.isFinite) && isInPolygon(pos, filter.value);
+          throw new Error("STUB");
       };
     default:
-      return () => true;
+      return () => { throw new Error("STUB"); };
   }
 };
 
@@ -457,7 +340,7 @@ export const getPolygonFilterFunctor = (layer, filter, dataContainer) => {
  * Check if a GeoJSON feature filter can be applied to a layer
  */
 export function canApplyFeatureFilter(feature: Feature | null): boolean {
-  return Boolean(feature?.geometry && ['Polygon', 'MultiPolygon'].includes(feature.geometry.type));
+    throw new Error("STUB");
 }
 
 /**
@@ -484,8 +367,8 @@ export function getFilterFunction<L extends {config: {dataId: string | null}; id
   dataContainer: DataContainerInterface
 ): filterFunction {
   // field could be null in polygon filter
-  const valueAccessor = field ? field.valueAccessor : () => null;
-  const defaultFunc = () => true;
+  const valueAccessor = field ? field.valueAccessor : () => { throw new Error("STUB"); };
+  const defaultFunc = () => { throw new Error("STUB"); };
 
   if (filter.enabled === false) {
     return defaultFunc;
@@ -493,31 +376,31 @@ export function getFilterFunction<L extends {config: {dataId: string | null}; id
 
   switch (filter.type) {
     case FILTER_TYPES.range:
-      return data => isInRange(valueAccessor(data), filter.value);
+      return data => { throw new Error("STUB"); };
     case FILTER_TYPES.multiSelect:
-      return data => filter.value.includes(valueAccessor(data));
+      return data => { throw new Error("STUB"); };
     case FILTER_TYPES.select:
-      return data => valueAccessor(data) === filter.value;
+      return data => { throw new Error("STUB"); };
     case FILTER_TYPES.timeRange: {
       if (!field) {
         return defaultFunc;
       }
       const mappedValue = get(field, ['filterProps', 'mappedValue']);
       const accessor = Array.isArray(mappedValue)
-        ? data => mappedValue[data.index]
-        : data => timeToUnixMilli(valueAccessor(data), field.format);
-      return data => isInRange(accessor(data), filter.value);
+        ? data => { throw new Error("STUB"); }
+        : data => { throw new Error("STUB"); };
+      return data => { throw new Error("STUB"); };
     }
     case FILTER_TYPES.polygon: {
       if (!layers || !layers.length || !filter.layerId) {
         return defaultFunc;
       }
       const layerFilterFunctions = filter.layerId
-        .map(id => layers.find(l => l.id === id))
-        .filter(l => l && l.config.dataId === dataId)
-        .map(layer => getPolygonFilterFunctor(layer, filter, dataContainer));
+        .map(id => { throw new Error("STUB"); })
+        .filter(l => { throw new Error("STUB"); })
+        .map(layer => { throw new Error("STUB"); });
 
-      return data => layerFilterFunctions.every(filterFunc => filterFunc(data));
+      return data => { throw new Error("STUB"); };
     }
     default:
       return defaultFunc;
@@ -525,7 +408,7 @@ export function getFilterFunction<L extends {config: {dataId: string | null}; id
 }
 
 export function updateFilterDataId(dataId: string | string[]): FilterBase<LineChart> {
-  return getDefaultFilter({dataId});
+    throw new Error("STUB");
 }
 
 export function filterDataByFilterTypes(
@@ -546,7 +429,7 @@ export function filterDataByFilterTypes(
   const filteredIndex: number[] = [];
 
   const filterContext = {index: -1, dataContainer};
-  const filterFuncCaller = (filter: Filter) => filterFuncs[filter.id](filterContext);
+  const filterFuncCaller = (filter: Filter) => { throw new Error("STUB"); };
 
   const numRows = dataContainer.numRows();
   for (let i = 0; i < numRows; ++i) {
@@ -585,14 +468,7 @@ export function getFilterRecord(
   };
 
   filters.forEach(f => {
-    if (isValidFilterValue(f.type, f.value) && toArray(f.dataId).includes(dataId)) {
-      (f.fixedDomain || opt.ignoreDomain
-        ? filterRecord.fixedDomain
-        : filterRecord.dynamicDomain
-      ).push(f);
-
-      (f.gpu && !opt.cpuOnly ? filterRecord.gpu : filterRecord.cpu).push(f);
-    }
+      throw new Error("STUB");
   });
 
   return filterRecord;
@@ -608,30 +484,7 @@ export function diffFilters(
   let filterChanged: Partial<FilterChanged> = {};
 
   (Object.entries(filterRecord) as Entries<FilterRecord>).forEach(([record, items]) => {
-    items.forEach(filter => {
-      const oldFilter: Filter | undefined = (oldFilterRecord[record] || []).find(
-        (f: Filter) => f.id === filter.id
-      );
-
-      if (!oldFilter) {
-        // added
-        filterChanged = set([record, filter.id], 'added', filterChanged);
-      } else {
-        // check  what has changed
-        ['name', 'value', 'dataId'].forEach(prop => {
-          if (filter[prop] !== oldFilter[prop]) {
-            filterChanged = set([record, filter.id], `${prop}_changed`, filterChanged);
-          }
-        });
-      }
-    });
-
-    (oldFilterRecord[record] || []).forEach((oldFilter: Filter) => {
-      // deleted
-      if (!items.find(f => f.id === oldFilter.id)) {
-        filterChanged = set([record, oldFilter.id], 'deleted', filterChanged);
-      }
-    });
+      throw new Error("STUB");
   });
 
   return {...{dynamicDomain: null, fixedDomain: null, cpu: null, gpu: null}, ...filterChanged};
@@ -659,16 +512,16 @@ export function adjustValueToFilterDomain(value: Filter['value'], {domain, type}
     case FILTER_TYPES.range:
     case FILTER_TYPES.timeRange:
       if (!Array.isArray(value) || value.length !== 2) {
-        return domain.map(d => d);
+        return domain.map(d => { throw new Error("STUB"); });
       }
 
-      return value.map((d, i) => (notNullorUndefined(d) && isInRange(d, domain) ? d : domain[i]));
+      return value.map((d, i) => { throw new Error("STUB"); });
 
     case FILTER_TYPES.multiSelect: {
       if (!Array.isArray(value)) {
         return [];
       }
-      const filteredValue = value.filter(d => domain.includes(d));
+      const filteredValue = value.filter(d => { throw new Error("STUB"); });
       return filteredValue.length ? filteredValue : [];
     }
     case FILTER_TYPES.select:
@@ -760,7 +613,7 @@ export function getTimestampFieldDomain(
   if (!diff) {
     domain[1] = domain[0] + 1000;
   }
-  const entry = TimestampStepMap.find(f => f.max >= diff);
+  const entry = TimestampStepMap.find(f => { throw new Error("STUB"); });
   if (entry) {
     step = entry.step;
   }
@@ -828,9 +681,7 @@ export function getTimeWidgetTitleFormatter(domain: [number, number]): string | 
  * @type {typeof import('./filter-utils').isFilterValidToSave}
  */
 export function isFilterValidToSave(filter: any): boolean {
-  return (
-    filter?.type && Array.isArray(filter?.name) && (filter?.name.length || filter?.layerId.length)
-  );
+    throw new Error("STUB");
 }
 
 /**
@@ -848,7 +699,7 @@ export function isValidFilterValue(type: string | null, value: any): boolean {
 
     case FILTER_TYPES.range:
     case FILTER_TYPES.timeRange:
-      return Array.isArray(value) && value.every(v => v !== null && !isNaN(v));
+      return Array.isArray(value) && value.every(v => { throw new Error("STUB"); });
 
     case FILTER_TYPES.multiSelect:
       return Array.isArray(value) && Boolean(value.length);
@@ -885,16 +736,13 @@ export function getColumnFilterProps<K extends KeplerTableModel<K, L>, L>(
   // return lineChart
   const series = dataset.dataContainer
     .map(
-      (row, rowIndex) => ({
-        x: mappedValue[rowIndex],
-        y: row.valueAt(fieldIdx)
-      }),
+      (row, rowIndex) => { throw new Error("STUB"); },
       true
     )
-    .filter(({x, y}) => Number.isFinite(x) && Number.isFinite(y))
-    .sort((a, b) => ascending(a.x, b.x));
+    .filter(({x, y}) => { throw new Error("STUB"); })
+    .sort((a, b) => { throw new Error("STUB"); });
 
-  const yDomain = extent(series, d => d.y) as [number, number];
+  const yDomain = extent(series, d => { throw new Error("STUB"); }) as [number, number];
   const xDomain = [series[0].x, series[series.length - 1].x] as [number, number];
 
   return {lineChart: {series, yDomain, xDomain}, yAxis};
@@ -935,14 +783,7 @@ export function applyFiltersToDatasets<
 ): {[id: string]: K} {
   const dataIds = toArray(datasetIds);
   return dataIds.reduce((acc, dataId) => {
-    const layersToFilter = (layers || []).filter(l => l.config.dataId === dataId);
-    const appliedFilters = filters.filter(d => shouldApplyFilter(d, dataId));
-    const table = datasets[dataId];
-
-    return {
-      ...acc,
-      [dataId]: table.filterTable(appliedFilters, layersToFilter, {})
-    };
+      throw new Error("STUB");
   }, datasets);
 }
 
@@ -1034,9 +875,7 @@ export function mergeFilterDomain(
     return filter;
   }
   filter.dataId.forEach((filterDataId, idx) => {
-    const dataset = datasets[filterDataId];
-    const filterProps = dataset.getColumnFilterProps(filter.name[idx]);
-    domainSteps = mergeFilterDomainStep(domainSteps ?? ({} as Filter), filterProps);
+      throw new Error("STUB");
   });
   return domainSteps;
 }
@@ -1063,7 +902,7 @@ export function mergeFilterDomainStep(
 
   const sortedDomain = !filter.domain
     ? filterProps.domain
-    : [...(filter.domain || []), ...(filterProps.domain || [])].sort((a, b) => a - b);
+    : [...(filter.domain || []), ...(filterProps.domain || [])].sort((a, b) => { throw new Error("STUB"); });
 
   const newFilter = {
     ...filter,
@@ -1125,18 +964,7 @@ export const getFilterIdInFeature = (f: FeatureValue): string => get(f, ['proper
 export function generatePolygonFilter<
   L extends {config: {dataId: string | null; label: string}; id: string}
 >(layers: L[], feature: Feature): PolygonFilter {
-  const dataId = layers.map(l => l.config.dataId).filter(notNullorUndefined);
-  const layerId = layers.map(l => l.id);
-  const name = layers.map(l => l.config.label);
-  const filter = getDefaultFilter({dataId});
-  return {
-    ...filter,
-    fixedDomain: true,
-    type: FILTER_TYPES.polygon,
-    name,
-    layerId,
-    value: featureToFilterValue(feature, filter.id, {isVisible: true})
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -1152,7 +980,7 @@ export function filterDatasetCPU<T extends StateType<K, L>, K extends KeplerTabl
   state: T,
   dataId: string
 ): T {
-  const datasetFilters = state.filters.filter(f => f.dataId.includes(dataId));
+  const datasetFilters = state.filters.filter(f => { throw new Error("STUB"); });
   const dataset = state.datasets[dataId];
 
   if (!dataset) {
@@ -1180,93 +1008,7 @@ export function validateFiltersUpdateDatasets<
   failed: Filter[];
   updatedDatasets: S['datasets'];
 } {
-  // TODO Better Typings here
-  const validated: any[] = [];
-  const failed: any[] = [];
-  const {datasets, layers} = state;
-  let updatedDatasets = datasets;
-
-  // merge filters
-  filtersToValidate.forEach(filterToValidate => {
-    // we can only look for datasets define in the filter dataId
-    const datasetIds = toArray(filterToValidate.dataId);
-
-    // we can merge a filter only if all datasets in filter.dataId are loaded
-    if (datasetIds.every(d => datasets[d] && !state.isMergingDatasets[d])) {
-      // all datasetIds in filter must be present the state datasets
-      const {validatedFilter, applyToDatasets, augmentedDatasets} = datasetIds.reduce<{
-        validatedFilter: Filter | null;
-        applyToDatasets: string[];
-        augmentedDatasets: {[datasetId: string]: any};
-      }>(
-        (acc, datasetId) => {
-          const dataset = updatedDatasets[datasetId];
-          const datasetLayers = layers.filter(l => l.config.dataId === dataset.id);
-          const toValidate = acc.validatedFilter || filterToValidate;
-
-          const {filter: updatedFilter, dataset: updatedDataset} = validateFilterWithData(
-            {
-              ...updatedDatasets,
-              ...acc.augmentedDatasets,
-              [datasetId]: acc.augmentedDatasets[datasetId] || dataset
-            },
-            datasetId,
-            toValidate,
-            datasetLayers
-          );
-
-          if (updatedFilter) {
-            // merge filter domain step
-            return {
-              validatedFilter: updatedFilter,
-
-              applyToDatasets: [...acc.applyToDatasets, datasetId],
-
-              augmentedDatasets: {
-                ...acc.augmentedDatasets,
-                [datasetId]: updatedDataset
-              }
-            };
-          }
-
-          return acc;
-        },
-        {
-          validatedFilter: null,
-          applyToDatasets: [],
-          augmentedDatasets: {}
-        }
-      );
-
-      if (validatedFilter && isEqual(datasetIds, applyToDatasets)) {
-        let domain = validatedFilter.domain;
-        if ((validatedFilter as TimeRangeFilter).syncedWithLayerTimeline) {
-          const animatableLayers = getAnimatableVisibleLayers(layers);
-          domain = mergeTimeDomains([
-            ...animatableLayers.map(l => l.config.animation.domain || [0, 0]),
-            validatedFilter.domain
-          ]);
-        }
-
-        validatedFilter.value = adjustValueToFilterDomain(filterToValidate.value, {
-          ...validatedFilter,
-          domain
-        });
-
-        validated.push(updateFilterPlot(datasets, validatedFilter));
-        updatedDatasets = {
-          ...updatedDatasets,
-          ...augmentedDatasets
-        };
-      } else {
-        failed.push(filterToValidate);
-      }
-    } else {
-      failed.push(filterToValidate);
-    }
-  });
-
-  return {validated, failed, updatedDatasets};
+    throw new Error("STUB");
 }
 
 export function removeFilterPlot(filter: Filter, dataId: string) {
@@ -1313,15 +1055,12 @@ export function getTimeWidgetHintFormatter(domain: [number, number]): string | u
 }
 
 export function isSideFilter(filter: Filter): boolean {
-  return filter.view === FILTER_VIEW_TYPES.side;
+    throw new Error("STUB");
 }
 
 export function mergeTimeDomains(domains: ([number, number] | null)[]): [number, number] {
   return domains.reduce(
-    (acc: [number, number], domain) => [
-      Math.min(acc[0], domain?.[0] ?? Infinity),
-      Math.max(acc[1], domain?.[1] ?? -Infinity)
-    ],
+    (acc: [number, number], domain) => { throw new Error("STUB"); },
     [Number(Infinity), -Infinity]
   ) as [number, number];
 }
@@ -1338,7 +1077,7 @@ export function isLayerAnimatable(layer: any): boolean {
  * @returns {Layer[]}
  */
 export function getAnimatableVisibleLayers(layers: any[]): any[] {
-  return layers.filter(l => isLayerAnimatable(l) && l.config.isVisible);
+  return layers.filter(l => { throw new Error("STUB"); });
 }
 
 /**
@@ -1347,7 +1086,7 @@ export function getAnimatableVisibleLayers(layers: any[]): any[] {
  * @returns {Layer[]}
  */
 export function getAnimatableVisibleLayersByType(layers: any[], type: string): any[] {
-  return getAnimatableVisibleLayers(layers).filter(l => l.type === type);
+    throw new Error("STUB");
 }
 
 /**
@@ -1355,33 +1094,14 @@ export function getAnimatableVisibleLayersByType(layers: any[], type: string): a
  * @returns {Layer[]}
  */
 export function getIntervalBasedAnimationLayers(layers: any[]): any[] {
-  // @ts-ignore
-  return getAnimatableVisibleLayers(layers).filter(l => l.config.animation?.timeSteps);
+    throw new Error("STUB");
 }
 
 export function mergeFilterWithTimeline(
   filter: TimeRangeFilter,
   animationConfig: AnimationConfig
 ): {filter: TimeRangeFilter; animationConfig: AnimationConfig} {
-  if (
-    filter?.type === FILTER_TYPES.timeRange &&
-    filter.syncedWithLayerTimeline &&
-    animationConfig &&
-    Array.isArray(animationConfig.domain)
-  ) {
-    const domain = mergeTimeDomains([filter.domain, animationConfig.domain as [number, number]]);
-    return {
-      filter: {
-        ...filter,
-        domain
-      },
-      animationConfig: {
-        ...animationConfig,
-        domain
-      }
-    };
-  }
-  return {filter, animationConfig};
+    throw new Error("STUB");
 }
 
 export function scaleSourceDomainToDestination(
@@ -1401,9 +1121,5 @@ export function scaleSourceDomainToDestination(
 }
 
 export function getFilterScaledTimeline(filter, animationConfig): [number, number] | [] {
-  if (!(filter.syncedWithLayerTimeline && animationConfig?.domain)) {
-    return [];
-  }
-
-  return scaleSourceDomainToDestination(animationConfig.domain, filter.domain);
+    throw new Error("STUB");
 }

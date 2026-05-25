@@ -113,26 +113,15 @@ export type PointLayerData = {
 
 export const pointPosAccessor =
   ({lat, lng, altitude}: PointLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  (d: {index: number}) =>
-    [
-      dc.valueAt(d.index, lng.fieldIdx),
-      dc.valueAt(d.index, lat.fieldIdx),
-      altitude && altitude.fieldIdx > -1 ? dc.valueAt(d.index, altitude.fieldIdx) : 0
-    ];
+  { throw new Error("STUB"); };
 
 export const geojsonPosAccessor =
   ({geojson}: {geojson: LayerColumn}) =>
-  d =>
-    d[geojson.fieldIdx];
+  { throw new Error("STUB"); };
 
 export const geoarrowPosAccessor =
   ({geoarrow}: PointLayerColumnsConfig) =>
-  (dataContainer: DataContainerInterface) =>
-  (d: {index: number}) => {
-    const row = dataContainer.valueAt(d.index, geoarrow.fieldIdx);
-    return [row.get(0), row.get(1), 0];
-  };
+  { throw new Error("STUB"); };
 
 export const COLUMN_MODE_POINTS = 'points';
 export const COLUMN_MODE_GEOJSON = 'geojson';
@@ -154,13 +143,13 @@ const SUPPORTED_COLUMN_MODES = [
     key: COLUMN_MODE_GEOJSON,
     label: 'GeoJSON Feature',
     requiredColumns: geojsonRequiredColumns,
-    verifyField: f => !isGeoArrowPointField(f)
+    verifyField: f => { throw new Error("STUB"); }
   },
   {
     key: COLUMN_MODE_GEOARROW,
     label: 'Geoarrow Points',
     requiredColumns: geoarrowRequiredColumns,
-    verifyField: f => isGeoArrowPointField(f)
+    verifyField: f => { throw new Error("STUB"); }
   }
 ];
 const DEFAULT_COLUMN_MODE = COLUMN_MODE_POINTS;
@@ -235,80 +224,39 @@ export default class PointLayer extends Layer {
   filteredIndexTrigger: number[] = [];
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(pointVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) => {
-      switch (this.config.columnMode) {
-        case COLUMN_MODE_GEOARROW:
-          return geoarrowPosAccessor(this.config.columns)(dataContainer);
-        case COLUMN_MODE_GEOJSON:
-          return geojsonPosAccessor(this.config.columns);
-        default:
-          // COLUMN_MODE_POINTS
-          return pointPosAccessor(this.config.columns)(dataContainer);
-      }
-    };
+      throw new Error("STUB");
   }
 
   get type(): 'point' {
-    return 'point';
+      throw new Error("STUB");
   }
 
   get isAggregated(): false {
-    return false;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return PointLayerIcon;
+      throw new Error("STUB");
   }
 
   get optionalColumns() {
-    return pointOptionalColumns;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return [...super.noneLayerDataAffectingProps, 'radius'];
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    return {
-      color: {
-        ...super.visualChannels.color,
-        accessor: 'getFillColor',
-        condition: config => config.visConfig.filled,
-        defaultValue: config => config.color
-      },
-      strokeColor: {
-        property: 'strokeColor',
-        key: 'strokeColor',
-        field: 'strokeColorField',
-        scale: 'strokeColorScale',
-        domain: 'strokeColorDomain',
-        range: 'strokeColorRange',
-        channelScaleType: CHANNEL_SCALES.color,
-        accessor: 'getLineColor',
-        condition: config => config.visConfig.outline,
-        defaultValue: config => config.visConfig.strokeColor || config.color
-      },
-      size: {
-        ...super.visualChannels.size,
-        property: 'radius',
-        range: 'radiusRange',
-        fixed: 'fixedRadius',
-        channelScaleType: 'radius',
-        accessor: 'getRadius',
-        defaultValue: 1
-      }
-    };
+      throw new Error("STUB");
   }
 
   setInitialLayerConfig(dataset) {
@@ -338,34 +286,7 @@ export default class PointLayer extends Layer {
 
     // Make layer for each pair
     fieldPairs.forEach(pair => {
-      const latField = pair.pair.lat;
-
-      const prop: {
-        label: string;
-        color?: RGBColor;
-        isVisible?: boolean;
-        columns?: PointLayerColumnsConfig;
-      } = {
-        label:
-          // Skip the generic 'point' fallback from findPointFieldPairs and use the dataset label instead
-          pair.defaultName && pair.defaultName !== 'point'
-            ? pair.defaultName
-            : (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || 'Point'
-      };
-
-      // default layer color for begintrip and dropoff point
-      if (latField.value in DEFAULT_LAYER_COLOR) {
-        prop.color = hexToRgb(DEFAULT_LAYER_COLOR[latField.value]);
-      }
-
-      // set the first layer to be visible
-      if (props.length === 0) {
-        prop.isVisible = true;
-      }
-      // @ts-expect-error logically separate geojson column type?
-      prop.columns = assignPointPairToLayerColumn(pair, true);
-
-      props.push(prop);
+        throw new Error("STUB");
     });
 
     const altProps = getGeoArrowPointLayerProps(dataset);
@@ -445,7 +366,7 @@ export default class PointLayer extends Layer {
         // if multi points
         if (coordinates && Array.isArray(coordinates[0])) {
           coordinates.forEach(coord => {
-            pushPointPosition(data, coord, index);
+              throw new Error("STUB");
           });
         } else if (coordinates && Number.isFinite(coordinates[0])) {
           pushPointPosition(data, coordinates as number[], index);
@@ -478,7 +399,7 @@ export default class PointLayer extends Layer {
     const accessors = this.getAttributeAccessors({dataContainer});
 
     const isFilteredAccessor = (data: {index: number}) => {
-      return this.filteredIndex ? this.filteredIndex[data.index] : 1;
+        throw new Error("STUB");
     };
 
     return {
@@ -520,149 +441,11 @@ export default class PointLayer extends Layer {
 
   // eslint-disable-next-line complexity
   renderLayer(opts) {
-    const {data, gpuFilter, objectHovered, mapState, interactionConfig, dataset} = opts;
-
-    // if no field size is defined we need to pass fixed radius = false
-    const fixedRadius = this.config.visConfig.fixedRadius && Boolean(this.config.sizeField);
-    const radiusScale = this.getRadiusScaleByZoom(mapState, fixedRadius);
-
-    const layerProps = {
-      stroked: this.config.visConfig.outline,
-      filled: this.config.visConfig.filled,
-      lineWidthScale: this.config.visConfig.thickness,
-      billboard: this.config.visConfig.billboard,
-      radiusScale,
-      ...(this.config.visConfig.fixedRadius ? {} : {radiusMaxPixels: 500})
-    };
-
-    const updateTriggers = {
-      getPosition: this.config.columns,
-      getFilterValue: gpuFilter.filterValueUpdateTriggers,
-      getFiltered: this.filteredIndexTrigger,
-      ...this.getVisualChannelUpdateTriggers()
-    };
-
-    const useArrowLayer = Boolean(this.geoArrowVector);
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const brushingProps = this.getBrushingExtensionProps(interactionConfig);
-    const getPixelOffset = getTextOffsetByRadius(radiusScale, data.getRadius, mapState);
-    const extensions = [
-      ...defaultLayerProps.extensions,
-      brushingExtension,
-      ...(useArrowLayer ? [arrowCPUFilterExtension] : [])
-    ];
-
-    const sharedProps = {
-      getFilterValue: data.getFilterValue,
-      extensions,
-      filterRange: defaultLayerProps.filterRange,
-      visible: defaultLayerProps.visible,
-      ...brushingProps
-    };
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-    const {showNeighborOnHover, allowHover} = this.config.visConfig;
-    let neighborsData: ReturnType<typeof getNeighbors> = [];
-    if (allowHover && showNeighborOnHover && hoveredObject) {
-      // find neighbors
-      neighborsData = getNeighbors(
-        this.config.columns.neighbors,
-        dataset.dataContainer,
-        hoveredObject.index,
-        this.getPositionAccessor(dataset.dataContainer)
-      );
-    }
-
-    let ScatterplotLayerClass: typeof ScatterplotLayer | typeof GeoArrowScatterplotLayer =
-      ScatterplotLayer;
-    let deckLayerData = data.data;
-    let getPosition = data.getPosition;
-    if (useArrowLayer) {
-      ScatterplotLayerClass = GeoArrowScatterplotLayer;
-      deckLayerData = dataset.dataContainer.getTable();
-      getPosition = this.geoArrowVector;
-    }
-
-    return [
-      // @ts-expect-error
-      new ScatterplotLayerClass({
-        ...defaultLayerProps,
-        ...brushingProps,
-        ...layerProps,
-        ...data,
-        data: deckLayerData,
-        getPosition,
-        parameters: {
-          // circles will be flat on the map when the altitude column is not used
-          depthTest: (this.config.columns.altitude?.fieldIdx as number) > -1
-        },
-        lineWidthUnits: 'pixels',
-        updateTriggers,
-        extensions,
-        opacity: hoveredObject && showNeighborOnHover ? 0.2 : this.config.visConfig.opacity,
-        pickable: allowHover,
-        autoHighlight: false
-      }),
-      // hover layer
-      ...(hoveredObject
-        ? [
-            new ScatterplotLayer({
-              ...this.getDefaultHoverLayerProps(),
-              ...layerProps,
-              visible: defaultLayerProps.visible,
-              data: [...neighborsData, hoveredObject],
-              getLineColor: this.config.visConfig.showHighlightColor
-                ? this.config.highlightColor
-                : data.getLineColor,
-              getFillColor: this.config.visConfig.showHighlightColor
-                ? this.config.highlightColor
-                : data.getFillColor,
-              getRadius: data.getRadius,
-              getPosition: data.getPosition
-            })
-          ]
-        : []),
-      // text label layer
-      ...this.renderTextLabelLayer(
-        {
-          getPosition,
-          sharedProps,
-          getPixelOffset,
-          updateTriggers,
-          getFiltered: data.getFiltered
-        },
-        this.geoArrowVector
-          ? {
-              ...opts,
-              data: {...opts.data, getPosition}
-            }
-          : opts
-      )
-    ];
+      throw new Error("STUB");
   }
 
   hasHoveredObject(objectInfo: {index: number}) {
-    if (
-      this.geoArrowVector &&
-      isLayerHoveredFromArrow(objectInfo, this.id) &&
-      objectInfo.index >= 0 &&
-      this.dataContainer
-    ) {
-      if (this.config.columnMode === COLUMN_MODE_GEOJSON) {
-        const coordinates = this.dataToFeature[objectInfo.index];
-        if (!coordinates) return null;
-        const position = Array.isArray(coordinates[0])
-          ? (coordinates as number[][])[0]
-          : coordinates;
-        return {index: objectInfo.index, position};
-      }
-      return {
-        index: objectInfo.index,
-        position: this.getPositionAccessor(this.dataContainer)(objectInfo)
-      };
-    }
-
-    return super.hasHoveredObject(objectInfo);
+      throw new Error("STUB");
   }
 
   getHoverData(

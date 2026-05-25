@@ -4,6 +4,6 @@
 export const keplerGlDuckDBPlugin = {
   name: 'duckdb',
   async init() {
-    console.log('kepler.gl DuckDB Plugin initialized');
+      throw new Error("STUB");
   }
 };

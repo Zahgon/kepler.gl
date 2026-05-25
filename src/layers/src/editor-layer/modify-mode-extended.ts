@@ -24,23 +24,10 @@ export class ModifyModeExtended extends ModifyMode {
     inPoint: Feature<Point>,
     viewport: Viewport | null | undefined
   ) {
-    const p = super.getNearestPoint(line, inPoint, viewport as NebulaViewport | null | undefined);
-    if (p && viewport) {
-      const p1 = viewport.project(p.geometry.coordinates);
-      const p2 = viewport.project(inPoint.geometry.coordinates);
-      const d = Math.sqrt((p1[0] - p2[0]) ** 2 + (p1[1] - p2[1]) ** 2);
-      if (d > EDITOR_LAYER_PICKING_RADIUS) {
-        return;
-      }
-    }
-    return p;
+      throw new Error("STUB");
   }
 
   handleClick(event, props) {
-    // prevent insertion of points for right click
-    if (event?.sourceEvent?.button === RIGHT_BUTTON) {
-      return;
-    }
-    super.handleClick(event, props);
+      throw new Error("STUB");
   }
 }

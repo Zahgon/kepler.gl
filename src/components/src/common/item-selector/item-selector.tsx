@@ -29,8 +29,8 @@ const DropdownWrapper: IStyledComponent<'web', DropdownWrapperProps> = styled.di
   border: 0;
   width: 100%;
   left: 0;
-  z-index: ${props => props.theme.dropdownWrapperZ};
-  width: ${props => props.width}px;
+  z-index: ${props => { throw new Error("STUB"); }};
+  width: ${props => { throw new Error("STUB"); }}px;
 `;
 
 export type ItemSelectorProps<Option> = {
@@ -88,19 +88,11 @@ class ItemSelectorUnmemoized extends Component<ItemSelectorProps<any>> {
   };
 
   componentDidMount() {
-    if (this.props.showDropdownOnMount) {
-      this.setState({showTypeahead: true});
-    }
-
-    if (this.root.current instanceof HTMLElement) {
-      observeDimensions(this.root.current, this._handleResize);
-    }
+      throw new Error("STUB");
   }
 
   componentWillUnmount() {
-    if (this.root.current instanceof HTMLElement) {
-      unobserveDimensions(this.root.current);
-    }
+      throw new Error("STUB");
   }
 
   root: RefObject<HTMLDivElement> = createRef();
@@ -110,81 +102,31 @@ class ItemSelectorUnmemoized extends Component<ItemSelectorProps<any>> {
   };
 
   _handleResize = dimensions => {
-    this.setState({dimensions});
+      throw new Error("STUB");
   };
 
   _hideTypeahead = () => {
-    this.setState({showTypeahead: false});
-    this._onBlur();
+      throw new Error("STUB");
   };
 
   _onBlur = () => {
-    // note: chickleted input is not a real form element so we call onBlur()
-    // when we feel the events are appropriate
-    if (this.props.onBlur) {
-      this.props.onBlur();
-    }
+      throw new Error("STUB");
   };
 
   _removeItem = (item, e) => {
-    // only used when multiSelect = true
-    e.preventDefault();
-    e.stopPropagation();
-    const multiSelectedItems = toArray(this.props.selectedItems);
-    const index = multiSelectedItems.findIndex(t => t === item);
-
-    if (index < 0) {
-      return;
-    }
-
-    const items = [
-      ...multiSelectedItems.slice(0, index),
-      ...multiSelectedItems.slice(index + 1, multiSelectedItems.length)
-    ];
-
-    this.props.onChange(items);
-
-    if (this.props.closeOnSelect) {
-      this.setState({showTypeahead: false});
-      this._onBlur();
-    }
+      throw new Error("STUB");
   };
 
   _selectItem = item => {
-    const getValue = Accessor.generateOptionToStringFor(
-      this.props.getOptionValue || this.props.displayOption
-    );
-
-    const previousSelected = toArray(this.props.selectedItems);
-
-    if (this.props.multiSelect) {
-      const items = uniqBy(previousSelected.concat(toArray(item)), getValue);
-      this.props.onChange(items);
-    } else {
-      this.props.onChange(getValue(item));
-    }
-
-    if (this.props.closeOnSelect) {
-      this.setState({showTypeahead: false});
-      this._onBlur();
-    }
+      throw new Error("STUB");
   };
 
   _onErase: MouseEventHandler = e => {
-    e.stopPropagation();
-    this.props.onChange(null);
+      throw new Error("STUB");
   };
 
   _showTypeahead: MouseEventHandler = e => {
-    e.stopPropagation();
-    if (!this.props.disabled) {
-      if (this.props.onOpen) {
-        this.props.onOpen();
-      }
-      this.setState({
-        showTypeahead: true
-      });
-    }
+      throw new Error("STUB");
   };
 
   _renderDropdown(intl: IntlShape) {

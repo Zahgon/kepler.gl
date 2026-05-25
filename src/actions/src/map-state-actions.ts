@@ -34,7 +34,7 @@ export const fitBounds: (
   payload: Bounds
 ) => Merge<FitBoundsUpdaterAction, {type: typeof ActionTypes.FIT_BOUNDS}> = createAction(
   ActionTypes.FIT_BOUNDS,
-  (bounds: Bounds) => ({payload: bounds})
+  (bounds: Bounds) => { throw new Error("STUB"); }
 );
 
 export type UpdateMapUpdaterAction = {payload: {viewport: Viewport; mapIndex?: number}};
@@ -62,12 +62,7 @@ export const updateMap: (
   mapIndex?: number
 ) => Merge<UpdateMapUpdaterAction, {type: typeof ActionTypes.UPDATE_MAP}> = createAction(
   ActionTypes.UPDATE_MAP,
-  (viewport: Viewport, mapIndex?: number) => ({
-    payload: {
-      viewport,
-      mapIndex
-    }
-  })
+  (viewport: Viewport, mapIndex?: number) => { throw new Error("STUB"); }
 );
 
 export type ToggleSplitMapUpdaterAction = {
@@ -86,7 +81,7 @@ export const toggleSplitMap: (
   payload: number
 ) => Merge<ToggleSplitMapUpdaterAction, {type: typeof ActionTypes.TOGGLE_SPLIT_MAP}> = createAction(
   ActionTypes.TOGGLE_SPLIT_MAP,
-  (index: number) => ({payload: index})
+  (index: number) => { throw new Error("STUB"); }
 );
 
 export type ToggleSplitMapViewportUpdaterAction = {
@@ -111,7 +106,7 @@ export const toggleSplitMapViewport: (payload: {
   {type: typeof ActionTypes.TOGGLE_SPLIT_MAP_VIEWPORT}
 > = createAction(
   ActionTypes.TOGGLE_SPLIT_MAP_VIEWPORT,
-  (syncInfo: ToggleSplitMapViewportUpdaterAction['payload']) => ({payload: syncInfo})
+  (syncInfo: ToggleSplitMapViewportUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /**

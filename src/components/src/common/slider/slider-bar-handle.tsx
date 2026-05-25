@@ -16,16 +16,16 @@ export type StyledSliderProps = BaseComponentProps & {
 const StyledSlider: IStyledComponent<'web', StyledSliderProps> = styled.div<StyledSliderProps>`
   position: relative;
   background-color: ${props =>
-    props.$active ? props.theme.sliderBarHoverColor : props.theme.sliderBarColor};
-  ${props => `${props.$vertical ? 'width' : 'height'}: ${props.theme.sliderBarHeight}px`};
-  border-radius: ${props => props.theme.sliderBarRadius};
+    { throw new Error("STUB"); }};
+  ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   &:hover {
     cursor: pointer;
   }
 `;
 
 function nope() {
-  return;
+    throw new Error("STUB");
 }
 
 type SliderBarHandleProps = {
@@ -61,7 +61,7 @@ export default class SliderBarHandle extends Component {
   state = {mouseOver: false};
 
   toggleMouseOver = () => {
-    this.setState({mouseOver: !this.state.mouseOver});
+      throw new Error("STUB");
   };
 
   render() {

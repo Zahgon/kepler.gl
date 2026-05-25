@@ -30,7 +30,7 @@ export const ACCEPTED_ANALYZER_TYPES = [
 ];
 
 const IGNORE_DATA_TYPES = Object.keys(AnalyzerDATA_TYPES).filter(
-  type => !ACCEPTED_ANALYZER_TYPES.includes(type)
+  type => { throw new Error("STUB"); }
 );
 
 /**
@@ -47,7 +47,7 @@ export function getSampleForTypeAnalyze({
 }): RowData {
   const total = Math.min(sampleCount, rows.length);
   // const fieldOrder = fields.map(f => f.name);
-  const sample = range(0, total, 1).map(() => ({}));
+  const sample = range(0, total, 1).map(() => { throw new Error("STUB"); });
 
   if (rows.length < 1) {
     return [];
@@ -56,25 +56,7 @@ export function getSampleForTypeAnalyze({
 
   // collect sample data for each field
   fields.forEach((field, fieldIdx) => {
-    // row counter
-    let i = 0;
-    // sample counter
-    let j = 0;
-
-    while (j < total) {
-      if (i >= rows.length) {
-        // if depleted data pool
-        sample[j][field] = null;
-        j++;
-      } else if (notNullorUndefined(rows[i][isRowObject ? field : fieldIdx])) {
-        const value = rows[i][isRowObject ? field : fieldIdx];
-        sample[j][field] = typeof value === 'string' ? value.trim() : value;
-        j++;
-        i++;
-      } else {
-        i++;
-      }
-    }
+      throw new Error("STUB");
   });
 
   return sample;
@@ -95,10 +77,10 @@ export function getSampleForTypeAnalyzeArrow(
   const isTable = !Array.isArray(table);
 
   const numRows = isTable ? table.numRows : table[0].length;
-  const getVector = isTable ? index => table.getChildAt(index) : index => table[index];
+  const getVector = isTable ? index => { throw new Error("STUB"); } : index => { throw new Error("STUB"); };
 
   const total = Math.min(sampleCount, numRows);
-  const sample = range(0, total, 1).map(() => ({}));
+  const sample = range(0, total, 1).map(() => { throw new Error("STUB"); });
 
   if (numRows < 1) {
     return [];
@@ -106,23 +88,7 @@ export function getSampleForTypeAnalyzeArrow(
 
   // collect sample data for each field
   fields.forEach((field, fieldIdx) => {
-    let rowIndex = 0;
-    let sampleIndex = 0;
-
-    while (sampleIndex < total) {
-      if (rowIndex >= numRows) {
-        // if depleted data pool
-        sample[sampleIndex][field] = null;
-        sampleIndex++;
-      } else if (notNullorUndefined(getVector(fieldIdx)?.get(rowIndex))) {
-        const value = getVector(fieldIdx)?.get(rowIndex);
-        sample[sampleIndex][field] = typeof value === 'string' ? value.trim() : value;
-        sampleIndex++;
-        rowIndex++;
-      } else {
-        rowIndex++;
-      }
-    }
+      throw new Error("STUB");
   });
 
   return sample;
@@ -242,43 +208,7 @@ export function getFieldsFromData(data: RowData, fieldOrder: string[]): Field[] 
   const {fieldByIndex} = renameDuplicateFields(fieldOrder);
 
   const result = fieldOrder.map((field, index) => {
-    const name = fieldByIndex[index];
-
-    const fieldMeta = metadata.find(m => m.key === field);
-
-    // fieldMeta could be undefined if the field has no data and Analyzer.computeColMeta
-    // will ignore the field. In this case, we will simply assign the field type to STRING
-    // since dropping the column in the RowData could be expensive
-    let type = fieldMeta?.type || 'STRING';
-    const format = fieldMeta?.format || '';
-
-    // quick check if first valid string in column is H3
-    if (type === AnalyzerDATA_TYPES.STRING) {
-      for (let i = 0, n = data.length; i < n; ++i) {
-        if (notNullorUndefined(data[i][name])) {
-          type = h3IsValid(data[i][name] || '') ? H3_ANALYZER_TYPE : type;
-          break;
-        }
-      }
-    }
-
-    // quick check if string is hex wkb
-    if (type === AnalyzerDATA_TYPES.STRING) {
-      type = data.some(d => isHexWkb(d[name])) ? AnalyzerDATA_TYPES.GEOMETRY : type;
-    }
-
-    return {
-      name,
-      id: name,
-      displayName: name,
-      format,
-      fieldIdx: index,
-      type: analyzerTypeToFieldType(type),
-      analyzerType: type,
-      valueAccessor: dc => d => {
-        return dc.valueAt(d.index, index);
-      }
-    };
+      throw new Error("STUB");
   });
 
   return result;
@@ -297,23 +227,8 @@ export function renameDuplicateFields(fieldOrder: string[]): {
 } {
   return fieldOrder.reduce<{allNames: string[]; fieldByIndex: string[]}>(
     (accu, field, i) => {
-      const {allNames} = accu;
-      let fieldName = field;
-
-      // add a counter to duplicated names
-      if (allNames.includes(field)) {
-        let counter = 0;
-        while (allNames.includes(`${field}-${counter}`)) {
-          counter++;
-        }
-        fieldName = `${field}-${counter}`;
-      }
-
-      accu.fieldByIndex[i] = fieldName;
-      accu.allNames.push(fieldName);
-
-      return accu;
-    },
+          throw new Error("STUB");
+      },
     {allNames: [], fieldByIndex: []}
   );
 }

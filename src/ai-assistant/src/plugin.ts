@@ -4,6 +4,6 @@
 export const keplerGlAiAssistantPlugin = {
   name: 'ai-assistant',
   async init() {
-    console.log('kepler.gl AI Assistant Plugin initialized');
+      throw new Error("STUB");
   }
 };

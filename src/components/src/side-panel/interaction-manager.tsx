@@ -26,34 +26,7 @@ function InteractionManagerFactory(
   InteractionPanel: ReturnType<typeof InteractionPanelFactory>,
   PanelTitle: ReturnType<typeof PanelTitleFactory>
 ) {
-  const InteractionManager: React.FC<InteractionManagerProps> = ({
-    interactionConfig,
-    datasets,
-    visStateActions,
-    panelMetadata
-  }) => {
-    const {interactionConfigChange: onConfigChange, setColumnDisplayFormat} = visStateActions;
-    const intl = useIntl();
-    return (
-      <div className="interaction-manager">
-        <PanelTitle
-          className="interaction-manager-title"
-          title={intl.formatMessage({id: panelMetadata.label})}
-        />
-        {Object.keys(interactionConfig).map(key => (
-          <InteractionPanel
-            datasets={datasets}
-            config={interactionConfig[key]}
-            key={key}
-            onConfigChange={onConfigChange}
-            setColumnDisplayFormat={setColumnDisplayFormat}
-          />
-        ))}
-      </div>
-    );
-  };
-
-  return InteractionManager;
+    throw new Error("STUB");
 }
 
 export default InteractionManagerFactory;

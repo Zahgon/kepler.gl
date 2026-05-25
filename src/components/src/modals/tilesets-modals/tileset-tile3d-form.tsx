@@ -21,13 +21,13 @@ const TilesetInputContainer = styled.div`
 
 const TilesetInputDescription = styled.div`
   text-align: center;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
 const ExampleUrlsContainer = styled.div`
   text-align: left;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
@@ -44,23 +44,23 @@ const ExampleTab = styled.div<{active: boolean}>`
   cursor: pointer;
   font-size: 11px;
   white-space: nowrap;
-  background: ${props => (props.active ? props.theme.AZURE400 : 'transparent')};
-  color: ${props => (props.active ? props.theme.WHITE : props.theme.AZURE200)};
-  border: 1px solid ${props => (props.active ? props.theme.AZURE400 : props.theme.AZURE400)};
+  background: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    background: ${props => (props.active ? props.theme.AZURE400 : props.theme.AZURE500)};
+    background: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const ExampleUrl = styled.div`
   word-break: break-all;
   cursor: pointer;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 
   &:hover {
-    color: ${props => props.theme.AZURE100};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -71,7 +71,7 @@ const LabelRow = styled.div`
 
 const InfoIconLink = styled.a`
   margin-left: 4px;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -211,191 +211,7 @@ async function fetchTilesetMetadata(
 }
 
 const TilesetTile3DForm: React.FC<Tile3DFormProps> = ({setResponse}) => {
-  const [layerName, setLayerName] = useState<string>('');
-  const [tileUrl, setTileUrl] = useState<string>('');
-  const [accessToken, setAccessToken] = useState<string>('');
-  const [tilesetMeta, setTilesetMeta] = useState<Record<string, unknown> | null>(null);
-  const [metaLoading, setMetaLoading] = useState(false);
-  const [fetchError, setFetchError] = useState<string | null>(null);
-  const [exampleTab, setExampleTab] = useState(0);
-  const fetchIdRef = useRef(0);
-
-  const onLayerNameChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      setLayerName(event.target.value);
-    },
-    [setLayerName]
-  );
-
-  const onTileUrlChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      const newUrl = event.target.value;
-      setTileUrl(newUrl);
-
-      if (!layerName && validateUrl(newUrl)) {
-        const detected = detectProvider(newUrl);
-        if (detected) {
-          setLayerName(TILE3D_PROVIDERS[detected].name);
-        } else {
-          setLayerName('3D Tileset');
-        }
-      }
-    },
-    [layerName]
-  );
-
-  const onAccessTokenChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      setAccessToken(event.target.value);
-    },
-    [setAccessToken]
-  );
-
-  const onExampleClick = useCallback(
-    (url: string, name: string) => {
-      setTileUrl(url);
-      setLayerName(name);
-    },
-    [setTileUrl, setLayerName]
-  );
-
-  // Fetch tileset metadata when URL and (if needed) token are available
-  useEffect(() => {
-    if (!tileUrl || !validateUrl(tileUrl)) {
-      setTilesetMeta(null);
-      setFetchError(null);
-      return;
-    }
-
-    const currentFetchId = ++fetchIdRef.current;
-    setMetaLoading(true);
-    setFetchError(null);
-
-    fetchTilesetMetadata(tileUrl, detectProvider(tileUrl), accessToken || undefined).then(
-      result => {
-        if (currentFetchId === fetchIdRef.current) {
-          if (result.ok) {
-            setTilesetMeta(result.data);
-            setFetchError(null);
-          } else {
-            setTilesetMeta(null);
-            setFetchError(result.error);
-          }
-          setMetaLoading(false);
-        }
-      }
-    );
-  }, [tileUrl, accessToken]);
-
-  // Update response whenever form state or metadata changes
-  useEffect(() => {
-    if (fetchError) {
-      setResponse({
-        metadata: null,
-        dataset: null,
-        loading: false,
-        error: new Error(fetchError)
-      });
-      return;
-    }
-
-    if (layerName && tileUrl && validateUrl(tileUrl)) {
-      const dataset = getDatasetAttributesFromTile3D({
-        name: layerName,
-        tileUrl,
-        accessToken: accessToken || undefined
-      });
-      setResponse({
-        metadata: tilesetMeta as MetaResponse['metadata'],
-        dataset,
-        loading: metaLoading,
-        error: null
-      });
-    } else {
-      setResponse({
-        metadata: tilesetMeta as MetaResponse['metadata'],
-        dataset: null,
-        loading: metaLoading,
-        error: null
-      });
-    }
-  }, [setResponse, layerName, tileUrl, accessToken, tilesetMeta, metaLoading, fetchError]);
-
-  return (
-    <TilesetInputContainer>
-      <div>
-        <label htmlFor="tile3d-layer-name">Name</label>
-        <InputLight
-          id="tile3d-layer-name"
-          placeholder="Name your 3D tileset"
-          value={layerName}
-          onChange={onLayerNameChange}
-        />
-      </div>
-      <div>
-        <LabelRow>
-          <label htmlFor="tile3d-url">Tileset URL</label>
-          <InfoIconLink
-            href={TILE3D_DOCUMENTATION_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open 3D Tile Layer documentation"
-          >
-            <Help height="16px" />
-          </InfoIconLink>
-        </LabelRow>
-        <InputLight
-          id="tile3d-url"
-          placeholder="Enter 3D Tiles URL (tileset.json)"
-          value={tileUrl}
-          onChange={onTileUrlChange}
-        />
-        <TilesetInputDescription>
-          URL to a 3D Tiles tileset.json, Google 3D Tiles, or Cesium Ion asset.
-        </TilesetInputDescription>
-      </div>
-      <div>
-        <label htmlFor="tile3d-token">Access Token (if needed)</label>
-        <InputLight
-          id="tile3d-token"
-          placeholder="Enter access token"
-          value={accessToken}
-          onChange={onAccessTokenChange}
-        />
-      </div>
-      {getApplicationConfig().showInlineTilesetExamples && (
-        <div>
-          <TilesetInputDescription>For example, try a public 3D tileset:</TilesetInputDescription>
-          <ExampleUrlsContainer>
-            <ExampleTabs>
-              {TILE3D_EXAMPLES.map((ex, i) => (
-                <ExampleTab
-                  key={ex.label}
-                  active={exampleTab === i}
-                  onClick={() => {
-                    setExampleTab(i);
-                    onExampleClick(ex.url, ex.name);
-                  }}
-                >
-                  {ex.label}
-                </ExampleTab>
-              ))}
-            </ExampleTabs>
-            <ExampleUrl
-              onClick={() =>
-                onExampleClick(TILE3D_EXAMPLES[exampleTab].url, TILE3D_EXAMPLES[exampleTab].name)
-              }
-            >
-              {TILE3D_EXAMPLES[exampleTab].url}
-            </ExampleUrl>
-          </ExampleUrlsContainer>
-        </div>
-      )}
-    </TilesetInputContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default TilesetTile3DForm;

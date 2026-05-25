@@ -32,40 +32,7 @@ function getUniforms(
     filterMax4?: number;
   } = {}
 ): GetUniformsOutput {
-  const {
-    filterMin1,
-    filterMin2,
-    filterMin3,
-    filterMin4,
-    filterMax1,
-    filterMax2,
-    filterMax3,
-    filterMax4
-  } = opts;
-
-  if (
-    Number.isFinite(filterMin1) ||
-    Number.isFinite(filterMin2) ||
-    Number.isFinite(filterMin3) ||
-    Number.isFinite(filterMin4) ||
-    Number.isFinite(filterMax1) ||
-    Number.isFinite(filterMax2) ||
-    Number.isFinite(filterMax3) ||
-    Number.isFinite(filterMax4)
-  ) {
-    return {
-      min1: Number.isFinite(filterMin1) ? filterMin1 : -inf,
-      min2: Number.isFinite(filterMin2) ? filterMin2 : -inf,
-      min3: Number.isFinite(filterMin3) ? filterMin3 : -inf,
-      min4: Number.isFinite(filterMin4) ? filterMin4 : -inf,
-      max1: Number.isFinite(filterMax1) ? filterMax1 : inf,
-      max2: Number.isFinite(filterMax2) ? filterMax2 : inf,
-      max3: Number.isFinite(filterMax3) ? filterMax3 : inf,
-      max4: Number.isFinite(filterMax4) ? filterMax4 : inf
-    };
-  }
-
-  return null;
+    throw new Error("STUB");
 }
 
 export const filter: ShaderModule = {

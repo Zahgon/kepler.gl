@@ -55,24 +55,12 @@ export const scenegraphRequiredColumns: ['lat', 'lng'] = ['lat', 'lng'];
 export const scenegraphOptionalColumns: ['altitude'] = ['altitude'];
 
 export function fetchGltf(url, {propName, layer}: {propName?: string; layer?: any} = {}) {
-  if (propName === 'scenegraph') {
-    return load(url, GLTFLoader, layer.getLoadOptions()).then(gltfWithBuffers =>
-      postProcessGLTF(gltfWithBuffers)
-    );
-  }
-
-  return fetchGltf(url).then(response => response.json());
+    throw new Error("STUB");
 }
 
 export const scenegraphPosAccessor =
   ({lat, lng, altitude}: ScenegraphLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    [
-      dc.valueAt(d.index, lng.fieldIdx),
-      dc.valueAt(d.index, lat.fieldIdx),
-      altitude && altitude.fieldIdx > -1 ? dc.valueAt(d.index, altitude.fieldIdx) : 0
-    ];
+  { throw new Error("STUB"); };
 
 export const scenegraphVisConfigs: {
   opacity: 'opacity';
@@ -118,44 +106,31 @@ export default class ScenegraphLayer extends Layer {
   _layerInfoModal: () => JSX.Element;
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(scenegraphVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      scenegraphPosAccessor(this.config.columns)(dataContainer);
-
-    // prepare layer info modal
-    this._layerInfoModal = ScenegraphInfoModalFactory();
+      throw new Error("STUB");
   }
 
   get type(): '3D' {
-    return '3D';
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns() {
-    return scenegraphRequiredColumns;
+      throw new Error("STUB");
   }
 
   get optionalColumns() {
-    return scenegraphOptionalColumns;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return ScenegraphLayerIcon;
+      throw new Error("STUB");
   }
 
   get layerInfoModal() {
-    return {
-      id: 'scenegraphInfo',
-      template: this._layerInfoModal,
-      modalProps: {
-        title: 'How to use Scenegraph'
-      }
-    };
+      throw new Error("STUB");
   }
 
   calculateDataAttribute({filteredIndex}: KeplerTable, getPosition) {
@@ -198,34 +173,6 @@ export default class ScenegraphLayer extends Layer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter} = opts;
-
-    const {
-      visConfig: {sizeScale = 1, angleX = 0, angleY = 0, angleZ = 90}
-    } = this.config;
-
-    return [
-      new DeckScenegraphLayer({
-        ...this.getDefaultDeckLayerProps(opts),
-        // gpu data filtering is not supported at the moment in scenegraphLayer https://github.com/visgl/deck.gl/issues/8099
-        extensions: [],
-        ...data,
-        fetch: fetchGltf,
-        scenegraph: this.config.visConfig.scenegraph || DEFAULT_MODEL,
-        sizeScale,
-        getTranslation: DEFAULT_TRANSITION,
-        getScale: DEFAULT_SCALE,
-        getOrientation: [angleX, angleY, angleZ],
-        getColor: DEFAULT_COLOR,
-        // parameters
-        parameters: {depthTest: true, blend: false},
-        // update triggers
-        updateTriggers: {
-          getOrientation: {angleX, angleY, angleZ},
-          getPosition: this.config.columns,
-          getFilterValue: gpuFilter.filterValueUpdateTriggers
-        }
-      })
-    ];
+      throw new Error("STUB");
   }
 }

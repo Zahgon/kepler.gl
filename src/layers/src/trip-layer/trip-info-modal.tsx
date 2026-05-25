@@ -12,7 +12,7 @@ import Table from '../example-table';
 
 const InfoModal = styled.div`
   font-size: 13px;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 
   pre {
     padding: 12px;
@@ -24,10 +24,10 @@ const StyledTitle = styled.div`
   font-size: 20px;
   letter-spacing: 1.25px;
   margin: 18px 0 14px 0;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 const StyledCode = styled.code`
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const codeExampleGeojson = `
@@ -65,58 +65,10 @@ const exampleTabbleRows = [
   ['B', '40.64222', '-74.33001', '1565578243']
 ];
 
-const ExampleTable = () => (
-  <Table className="trip-example-table">
-    <thead>
-      <tr>
-        {exampleTableHeader.map(v => (
-          <th key={v}>{v}</th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {exampleTabbleRows.map((row, i) => (
-        <tr key={i}>
-          {row.map((v, j) => (
-            <td key={j}>
-              <StyledCode>{v}</StyledCode>
-            </td>
-          ))}
-        </tr>
-      ))}
-    </tbody>
-  </Table>
-);
+const ExampleTable = () => { throw new Error("STUB"); };
 
 const TripInfoModalFactory = columnMode => {
-  const TripInfoModal = () => {
-    const intl = useIntl();
-    return (
-      <InfoModal className="trip-info-modal">
-        <div className="trip-info-modal__description">
-          <Markdown>
-            {intl.formatMessage({
-              id:
-                columnMode === 'geojson'
-                  ? 'modal.tripInfo.description1'
-                  : 'modal.tripInfo.descriptionTable1'
-            })}
-          </Markdown>
-        </div>
-        <div className="trip-info-modal__example">
-          <StyledTitle>
-            <FormattedMessage
-              id={
-                columnMode === 'geojson' ? 'modal.tripInfo.example' : 'modal.tripInfo.exampleTable'
-              }
-            />
-          </StyledTitle>
-          {columnMode === 'geojson' ? <Markdown>{codeExampleGeojson}</Markdown> : <ExampleTable />}
-        </div>
-      </InfoModal>
-    );
-  };
-  return TripInfoModal;
+    throw new Error("STUB");
 };
 
 export default TripInfoModalFactory;

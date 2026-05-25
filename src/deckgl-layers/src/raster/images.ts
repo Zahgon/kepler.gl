@@ -68,7 +68,7 @@ function loadImageItem(
 ): null | Texture | Texture[] {
   let result: null | Texture | Texture[];
   if (Array.isArray(imageItem)) {
-    const dirtyResult = imageItem.map(x => loadTexture(gl, device, x));
+    const dirtyResult = imageItem.map(x => { throw new Error("STUB"); });
     result = [];
     for (const texture of dirtyResult) {
       if (texture) {

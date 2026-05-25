@@ -10,7 +10,7 @@ import SliderBarHandle from './slider-bar-handle';
 import {normalizeSliderValue, clamp} from '@kepler.gl/utils';
 
 function noop() {
-  return;
+    throw new Error("STUB");
 }
 
 interface StyledRangeSliderProps {
@@ -19,9 +19,9 @@ interface StyledRangeSliderProps {
 
 const StyledRangeSlider = styled.div<StyledRangeSliderProps>`
   position: relative;
-  background-color: ${props => props.theme.sliderBarBgd};
-  ${props => `${props.$vertical ? 'width' : 'height'}: ${props.theme.sliderBarHeight}px`};
-  ${props => `${props.$vertical ? 'height' : 'width'}: 100%`};
+  background-color: ${props => { throw new Error("STUB"); }};
+  ${props => { throw new Error("STUB"); }};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 export type StyleRangeSliderType = typeof StyledRangeSlider & HTMLDivElement;
@@ -88,8 +88,7 @@ export default class Slider extends Component<SliderProps> {
   }
 
   private setAnchor = (x: number) => {
-    // used to calculate delta
-    this.anchor = x;
+      throw new Error("STUB");
   };
 
   private getBaseDistance() {
@@ -105,9 +104,7 @@ export default class Slider extends Component<SliderProps> {
     return percent * maxDelta;
   }
   private getDeltaX(v: number) {
-    const percent = v / (this.props.maxValue - this.props.minValue);
-    const maxDelta = this.getBaseDistance();
-    return percent * maxDelta;
+      throw new Error("STUB");
   }
 
   private getValue(baseV: number, offset: number) {
@@ -123,41 +120,23 @@ export default class Slider extends Component<SliderProps> {
   }
 
   slide0Listener = (x: number) => {
-    const {value1, minValue} = this.props;
-    const val = this.getValue(minValue, x);
-    this.props.onSlider0Change(clamp([minValue, value1], val));
+      throw new Error("STUB");
   };
 
   slide1Listener = (x: number) => {
-    const {minValue, maxValue, value0} = this.props;
-    const val = this.getValue(minValue, x);
-    this.props.onSlider1Change(clamp([value0, maxValue], val));
+      throw new Error("STUB");
   };
 
   sliderBarListener = (x: number) => {
-    const {value0, value1, minValue, maxValue} = this.props;
-    // for slider bar, we use distance delta
-    const anchor = this.anchor;
-    const length = value1 - value0; // the length of the selected range shouldn't change when clamping
-    const val0 = clamp([minValue, maxValue - length], this.getValue(value0, x - anchor));
-    const val1 = clamp([val0 + length, maxValue], this.getValue(value1, x - anchor));
-
-    const deltaX = this.getDeltaX(val0 - this.props.value0);
-    this.props.onSliderBarChange(val0, val1);
-    // update anchor
-    this.anchor = this.anchor + deltaX;
+      throw new Error("STUB");
   };
 
   calcHandleLeft0 = (w: number, l: number) => {
-    return w === 0
-      ? `calc(${l}% - ${this.props.sliderHandleWidth / 2}px)`
-      : `calc(${l}% - ${this.props.sliderHandleWidth / 2}px)`;
+      throw new Error("STUB");
   };
 
   calcHandleLeft1 = (w: number, l: number) => {
-    return this.props.isRanged && w === 0
-      ? `${l}%`
-      : `calc(${l + w}% - ${this.props.sliderHandleWidth / 2}px)`;
+      throw new Error("STUB");
   };
 
   render() {

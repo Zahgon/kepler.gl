@@ -13,34 +13,7 @@ function SingleSelectFilterPanelFactory(
   FieldPanelWithFieldSelect: ReturnType<typeof FieldPanelWithFieldSelectFactory>,
   SingleSelectFilter: ReturnType<typeof SingleSelectFilterFactory>
 ) {
-  const SingleSelectFilterPanel: FilterPanelComponent<SelectFilter> = React.memo(
-    ({idx, datasets, allAvailableFields, filter, setFilter, removeFilter}) => {
-      const onSetFilter = useCallback(value => setFilter(idx, 'value', value), [idx, setFilter]);
-
-      return (
-        <div className="single-select-filter-panel">
-          <FieldPanelWithFieldSelect
-            allAvailableFields={allAvailableFields}
-            datasets={datasets}
-            filter={filter}
-            idx={idx}
-            removeFilter={removeFilter}
-            setFilter={setFilter}
-          >
-            {filter.type && (
-              <div className="filter-panel__filter">
-                <SingleSelectFilter filter={filter} setFilter={onSetFilter} />
-              </div>
-            )}
-          </FieldPanelWithFieldSelect>
-        </div>
-      );
-    }
-  );
-
-  SingleSelectFilterPanel.displayName = 'SingleSelectFilterPanel';
-
-  return SingleSelectFilterPanel;
+    throw new Error("STUB");
 }
 
 export default SingleSelectFilterPanelFactory;

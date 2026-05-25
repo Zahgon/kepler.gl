@@ -7,14 +7,11 @@ import {enrichedAggregationUpdate, enrichedRenderLayers} from '../layer-utils/ag
 
 const THIRD_PI = Math.PI / 3;
 const HexbinVertices = Array.from({length: 6}, (_, i) => {
-  const angle = i * THIRD_PI;
-  return [Math.sin(angle), -Math.cos(angle)];
+    throw new Error("STUB");
 });
 
 function getHexbinCentroid(id: [number, number], radius: number): [number, number] {
-  const DIST_X = 2 * Math.sin(THIRD_PI);
-  const DIST_Y = 1.5;
-  return [(id[0] + (id[1] & 1) / 2) * radius * DIST_X, id[1] * radius * DIST_Y];
+    throw new Error("STUB");
 }
 
 interface HexInternalState {
@@ -52,44 +49,15 @@ export default class ScaleEnhancedHexagonLayer extends HexagonLayer<any> {
   // scales but d3.scaleQuantile needs the *full sorted array* of bin values to
   // compute correct break points — without it the legend labels are wrong
   _onAggregationUpdate({channel}: {channel: number}) {
-    enrichedAggregationUpdate(this, HexagonLayer, channel);
+      throw new Error("STUB");
   }
 
   renderLayers() {
-    return enrichedRenderLayers(this, HexagonLayer);
+      throw new Error("STUB");
   }
 
   getPickingInfo(params: GetPickingInfoParams): PickingInfo {
-    const info = super.getPickingInfo(params) as HexagonLayerPickingInfo<Record<string, unknown>>;
-    if (info.object) {
-      const {radiusCommon, hexOriginCommon, aggregatorViewport} = this
-        .state as unknown as HexInternalState;
-      const coverage = this.props.coverage ?? 1;
-      if (!radiusCommon || !aggregatorViewport) {
-        console.error(
-          'ScaleEnhancedHexagonLayer: expected internal state properties ' +
-            '(radiusCommon, aggregatorViewport) are missing. ' +
-            'Hover outline will not be shown. This may indicate a deck.gl version change.'
-        );
-        return info;
-      }
-      const {col, row} = info.object as HexPickingObject;
-      if (typeof col !== 'number' || typeof row !== 'number') return info;
-      const centroid = getHexbinCentroid([col, row], radiusCommon);
-      const ox = hexOriginCommon?.[0] ?? 0;
-      const oy = hexOriginCommon?.[1] ?? 0;
-      const r = radiusCommon * coverage;
-
-      const outline: number[][] = [];
-      for (let i = 0; i < 6; i++) {
-        const vx = centroid[0] + r * HexbinVertices[i][0] + ox;
-        const vy = centroid[1] + r * HexbinVertices[i][1] + oy;
-        outline.push(aggregatorViewport.unprojectFlat([vx, vy]));
-      }
-      outline.push(outline[0]);
-      (info.object as HexPickingObject).cellOutline = outline;
-    }
-    return info;
+      throw new Error("STUB");
   }
 }
 

@@ -6,10 +6,10 @@ import {createSelector} from 'reselect';
 import KeplerGlContext from '../context';
 import {KeplerGlState} from '@kepler.gl/reducers';
 
-const identity = state => state;
+const identity = state => { throw new Error("STUB"); };
 
 const mergeSelectors = (parentSelector, childSelector) => state =>
-  childSelector(parentSelector(state));
+  { throw new Error("STUB"); };
 
 // store the parent selector in the parent context
 // and return the parent component
@@ -23,19 +23,16 @@ const withLocalSelector = <P extends object>(
   class WithConnectSelector extends Component<P & {selector: (...args: any[]) => KeplerGlState}> {
     static contextType = KeplerGlContext;
 
-    selectorFromContext = (_, ctx) => (ctx.selector ? ctx.selector : identity);
-    selectorFromProps = props => (props.selector ? props.selector : identity);
-    idFromProps = props => props.id;
+    selectorFromContext = (_, ctx) => { throw new Error("STUB"); };
+    selectorFromProps = props => { throw new Error("STUB"); };
+    idFromProps = props => { throw new Error("STUB"); };
     computedSelector = createSelector(
       this.selectorFromContext,
       this.selectorFromProps,
-      (ctx, props) => mergeSelectors(ctx, props)
+      (ctx, props) => { throw new Error("STUB"); }
     );
 
-    contextSelector = createSelector(this.computedSelector, this.idFromProps, (selector, id) => ({
-      selector,
-      id
-    }));
+    contextSelector = createSelector(this.computedSelector, this.idFromProps, (selector, id) => { throw new Error("STUB"); });
 
     render() {
       // @ts-ignore Argument of type 'Readonly<P & { selector: (...args: any[]) => KeplerGlState; }>' is not assignable to parameter of type 'never'

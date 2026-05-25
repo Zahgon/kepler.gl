@@ -45,18 +45,24 @@ const defaultProps: DefaultProps<WMSLayerProps> = {
   srs: 'auto',
   layers: {type: 'array', compare: true, value: []},
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  onMetadataLoad: {type: 'function', value: () => {}},
+  onMetadataLoad: {type: 'function', value: () => {
+      throw new Error("STUB");
+  }},
   // eslint-disable-next-line
   onMetadataLoadError: {type: 'function', value: console.error},
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  onImageLoadStart: {type: 'function', value: () => {}},
+  onImageLoadStart: {type: 'function', value: () => {
+      throw new Error("STUB");
+  }},
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  onImageLoad: {type: 'function', value: () => {}},
+  onImageLoad: {type: 'function', value: () => {
+      throw new Error("STUB");
+  }},
   onImageLoadError: {
     type: 'function',
     compare: false,
     // eslint-disable-next-line
-    value: (requestId: unknown, error: Error) => console.error(error, requestId)
+    value: (requestId: unknown, error: Error) => { throw new Error("STUB"); }
   }
 };
 
@@ -87,62 +93,24 @@ export default class WMSLayer extends CompositeLayer<Required<_WMSLayerProps>> {
 
   /** Returns true if all async resources are loaded */
   get isLoaded(): boolean {
-    // Track the explicit loading done by this layer
-    return Boolean(this.state) && this.state.loadCounter === 0 && super.isLoaded;
+      throw new Error("STUB");
   }
 
   /** Lets deck.gl know that we want viewport change events */
   override shouldUpdateState(): boolean {
-    return true;
+      throw new Error("STUB");
   }
 
   override initializeState(): void {
-    // intentionally empty, initialization is done in updateState
-    this.state._nextRequestId = 0;
-    this.state.lastRequestId = -1;
-    this.state.loadCounter = 0;
-    this.state._lastRequestZoom = -1;
+      throw new Error("STUB");
   }
 
   override updateState({changeFlags, props, oldProps}: UpdateParameters<this>): void {
-    const {viewport} = this.context;
-
-    // Check if data source has changed
-    if (changeFlags.dataChanged || props.serviceType !== oldProps.serviceType) {
-      this.state.imageSource = this._createImageSource(props);
-
-      this._loadMetadata();
-      this.debounce(() => this.loadImage(viewport, 'image source changed'), 0);
-    } else if (!deepEqual(props.layers, oldProps.layers, 1)) {
-      this.debounce(() => this.loadImage(viewport, 'layers changed'), 0);
-    } else if (changeFlags.viewportChanged) {
-      // Check if preserveDrawingBuffer is enabled (indicates video recording or image export)
-      // Use minimal debounce (10ms) during export for responsive frame capture
-      // Request deduplication in loadImage prevents spam from redundant viewport updates
-      const gl = this.context.gl;
-      const isPreservingBuffer = gl?.getContextAttributes?.()?.preserveDrawingBuffer;
-
-      const debounceDelay = isPreservingBuffer ? 10 : undefined;
-      this.debounce(() => this.loadImage(viewport, 'viewport changed'), debounceDelay);
-    }
+      throw new Error("STUB");
   }
 
   override renderLayers(): Layer<any> {
-    const {bounds, image, lastRequestParameters} = this.state;
-
-    return (
-      image &&
-      new BitmapLayer({
-        ...this.getSubLayerProps({id: 'bitmap'}),
-        _imageCoordinateSystem:
-          lastRequestParameters.srs === 'EPSG:4326'
-            ? COORDINATE_SYSTEM.LNGLAT
-            : COORDINATE_SYSTEM.CARTESIAN,
-        bounds,
-        image,
-        pickable: this.props.pickable
-      })
-    );
+      throw new Error("STUB");
   }
 
   async getFeatureInfoText(x: number, y: number): Promise<string | null> {
@@ -162,35 +130,12 @@ export default class WMSLayer extends CompositeLayer<Required<_WMSLayerProps>> {
   }
 
   _createImageSource(props: WMSLayerProps): ImageSource {
-    if (props.data instanceof ImageSource) {
-      return props.data;
-    }
-
-    if (typeof props.data === 'string') {
-      return new WMSImageSource(props.data, {
-        loadOptions: props.loadOptions
-      });
-    }
-
-    throw new Error('invalid image source in props.data');
+      throw new Error("STUB");
   }
 
   /** Run a getMetadata on the image service */
   async _loadMetadata(): Promise<void> {
-    const {imageSource} = this.state;
-    try {
-      this.state.loadCounter++;
-      const metadata = await imageSource.getMetadata();
-
-      // If a request takes a long time, it may no longer be expected
-      if (this.state.imageSource === imageSource) {
-        this.getCurrentLayer()?.props.onMetadataLoad(metadata);
-      }
-    } catch (error) {
-      this.getCurrentLayer()?.props.onMetadataLoadError(error as Error);
-    } finally {
-      this.state.loadCounter--;
-    }
+      throw new Error("STUB");
   }
 
   /** Load an image */
@@ -294,7 +239,7 @@ export default class WMSLayer extends CompositeLayer<Required<_WMSLayerProps>> {
   /** Runs an action in the future, cancels it if the new action is issued before it executes */
   private debounce(fn: () => void, ms = 500): void {
     clearTimeout(this.state._timeoutId);
-    this.state._timeoutId = setTimeout(() => fn(), ms);
+    this.state._timeoutId = setTimeout(() => { throw new Error("STUB"); }, ms);
   }
 
   /** Compare request parameters to determine if a new request is needed */

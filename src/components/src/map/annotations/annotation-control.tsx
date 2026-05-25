@@ -23,49 +23,5 @@ AnnotationControlFactory.deps = [MapControlTooltipFactory];
 export default function AnnotationControlFactory(
   MapControlTooltip: ReturnType<typeof MapControlTooltipFactory>
 ): React.FC<AnnotationControlProps> {
-  const defaultActionIcons = {
-    annotationIcon: AnnotationText
-  };
-
-  const AnnotationControl = ({
-    mapControls,
-    onToggleMapControl,
-    actionIcons = defaultActionIcons
-  }: AnnotationControlProps) => {
-    const onClick = useCallback(
-      event => {
-        event.preventDefault();
-        onToggleMapControl('annotation');
-      },
-      [onToggleMapControl]
-    );
-
-    if (!getApplicationConfig().enableAnnotations) {
-      return null;
-    }
-
-    const showControl = mapControls?.annotation?.show;
-    if (!showControl) {
-      return null;
-    }
-
-    const active = mapControls?.annotation?.active;
-    return (
-      <MapControlTooltip
-        id="show-annotation"
-        message={active ? 'tooltip.hideAnnotationPanel' : 'tooltip.showAnnotationPanel'}
-      >
-        <MapControlButton
-          className="map-control-button toggle-annotation"
-          onClick={onClick}
-          active={active}
-        >
-          <actionIcons.annotationIcon height="22px" />
-        </MapControlButton>
-      </MapControlTooltip>
-    );
-  };
-
-  AnnotationControl.displayName = 'AnnotationControl';
-  return React.memo(AnnotationControl);
+    throw new Error("STUB");
 }

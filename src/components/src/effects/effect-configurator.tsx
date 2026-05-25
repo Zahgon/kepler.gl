@@ -29,8 +29,8 @@ const StyledEffectConfigurator = styled.div.attrs({
   className: 'effect-panel__config'
 })`
   position: relative;
-  margin: ${props => props.theme.effectConfiguratorMargin};
-  padding: ${props => props.theme.effectConfiguratorPadding};
+  margin: ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
 `;
 
 export const PanelLabelWrapper = styled.div.attrs({
@@ -55,7 +55,7 @@ export const StyledColorSelectorWrapper = styled.div`
 
 const StyledVerticalSeparator = styled.div`
   height: 1px;
-  background-color: ${props => props.theme.inputBgd};
+  background-color: ${props => { throw new Error("STUB"); }};
   margin-top: 20px;
   margin-bottom: 20px;
   margin-left: -20px;
@@ -68,7 +68,7 @@ const StyledWrapper = styled.div<StyledWrapperProps>`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: ${props => props.$marginBottom ?? 9}px;
+  margin-bottom: ${props => { throw new Error("STUB"); }}px;
 `;
 
 const StyledConfigSection = styled.div`
@@ -77,15 +77,15 @@ const StyledConfigSection = styled.div`
 `;
 
 const SectionTitle = styled.div`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary1};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   margin-bottom: 5px;
   text-transform: capitalize;
 `;
 
 const SectionSubTitle = styled.div`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary2};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   margin-bottom: 8px;
   margin-left: 6px;
 `;
@@ -118,8 +118,8 @@ const RegularOuterWrapper = styled.div.attrs({
 const RegularSectionTitleWrapper = styled.div.attrs({
   className: 'effect-configurator__pp-section-title'
 })`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary1};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   text-transform: capitalize;
   margin-bottom: -3px;
 `;
@@ -152,12 +152,12 @@ const StyledCheckboxWrapper = styled.div.attrs({
 const StyledCheckbox = styled.input`
   margin-right: 6px;
   cursor: pointer;
-  accent-color: ${props => props.theme.activeColor};
+  accent-color: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledCheckboxLabel = styled.label`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary1};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
   white-space: nowrap;
 `;
@@ -182,12 +182,12 @@ const StyledHintIcon = styled.span`
   font-size: 9px;
   font-weight: 600;
   line-height: 1;
-  color: ${props => props.theme.labelColor};
-  border: 1px solid ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
   cursor: help;
   &:hover {
-    color: ${props => props.theme.textColorHl};
-    border-color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -227,426 +227,5 @@ export default function EffectConfiguratorFactory(
   EffectTimeConfigurator: ReturnType<typeof EffectTimeConfiguratorFactory>,
   SurfaceFogElevationSection: ReturnType<typeof SurfaceFogElevationSectionFactory>
 ): React.FC<EffectConfiguratorProps> {
-  const ShadowEffectConfigurator: React.FC<EffectConfiguratorProps> = ({
-    effect,
-    updateEffectConfig
-  }) => {
-    const {parameters, id} = effect;
-
-    const sliderProps = useMemo(() => {
-      const propNames = ['shadowIntensity', 'ambientLightIntensity', 'sunLightIntensity'];
-      const descriptions = effect.getParameterDescriptions();
-      return propNames.map(propName => {
-        const desc = descriptions.find(d => d.name === propName);
-        const min = desc?.min ?? 0;
-        const max = desc?.max ?? 1;
-        return {
-          value1: parameters[propName],
-          range: [min, max],
-          value0: min,
-          onChange: (value: number[], event?: Event | null) => {
-            updateEffectConfig(event, id, {parameters: {[propName]: value[1]}});
-          }
-        };
-      });
-    }, [id, effect, parameters, updateEffectConfig]);
-
-    const onTimeParametersChanged = useCallback(
-      parameters => {
-        updateEffectConfig(null, id, {
-          parameters: {
-            ...(parameters.timestamp ? {timestamp: parameters.timestamp} : null),
-            ...(parameters.timezone ? {timezone: parameters.timezone} : null),
-            ...(parameters.timeMode ? {timeMode: parameters.timeMode} : null)
-          }
-        });
-      },
-      [id, updateEffectConfig]
-    );
-
-    const colorPickerProps = useMemo(() => {
-      const propNames = ['ambientLightColor', 'sunLightColor', 'shadowColor'];
-      return propNames.map(propName => {
-        return {
-          colorSets: [
-            {
-              selectedColor: parameters[propName],
-              setColor: v => updateEffectConfig(null, id, {parameters: {[propName]: v}})
-            }
-          ]
-        };
-      });
-    }, [id, parameters, updateEffectConfig]);
-
-    return (
-      <StyledEffectConfigurator key={effect.id}>
-        <PanelLabelWrapper>
-          <SectionTitle>{'Date & Time'}</SectionTitle>
-        </PanelLabelWrapper>
-        <EffectTimeConfigurator
-          timestamp={parameters.timestamp}
-          timezone={parameters.timezone}
-          timeMode={parameters.timeMode}
-          onChange={onTimeParametersChanged}
-        />
-
-        <StyledVerticalSeparator />
-
-        <StyledWrapper $marginBottom={0}>
-          <SectionTitle>{'Shadow'}</SectionTitle>
-        </StyledWrapper>
-        <StyledWrapper $marginBottom={16}>
-          <CompactColorPicker
-            label={'Color'}
-            color={colorPickerProps[2].colorSets[0].selectedColor}
-            onSetColor={colorPickerProps[2].colorSets[0].setColor}
-            Icon={ArrowDownSmall}
-          />
-          <StyledConfigSection>
-            <SectionSubTitle>Intensity</SectionSubTitle>
-            <StyleSliderWrapper>
-              <RangeSlider {...COMMON_SLIDER_PROPS} {...sliderProps[0]} />
-            </StyleSliderWrapper>
-          </StyledConfigSection>
-        </StyledWrapper>
-
-        <StyledWrapper $marginBottom={0}>
-          <SectionTitle>{'Ambient light'}</SectionTitle>
-        </StyledWrapper>
-        <StyledWrapper $marginBottom={16}>
-          <CompactColorPicker
-            label={'Color'}
-            color={colorPickerProps[0].colorSets[0].selectedColor}
-            onSetColor={colorPickerProps[0].colorSets[0].setColor}
-            Icon={ArrowDownSmall}
-          />
-          <StyledConfigSection>
-            <SectionSubTitle>Intensity</SectionSubTitle>
-            <StyleSliderWrapper>
-              <RangeSlider {...COMMON_SLIDER_PROPS} {...sliderProps[1]} />
-            </StyleSliderWrapper>
-          </StyledConfigSection>
-        </StyledWrapper>
-
-        <StyledWrapper $marginBottom={0}>
-          <SectionTitle>{'Sun light'}</SectionTitle>
-        </StyledWrapper>
-        <StyledWrapper $marginBottom={0}>
-          <CompactColorPicker
-            label={'Color'}
-            color={colorPickerProps[1].colorSets[0].selectedColor}
-            onSetColor={colorPickerProps[1].colorSets[0].setColor}
-            Icon={ArrowDownSmall}
-          />
-          <StyledConfigSection>
-            <SectionSubTitle>Intensity</SectionSubTitle>
-            <StyleSliderWrapper>
-              <RangeSlider {...COMMON_SLIDER_PROPS} {...sliderProps[2]} />
-            </StyleSliderWrapper>
-          </StyledConfigSection>
-        </StyledWrapper>
-      </StyledEffectConfigurator>
-    );
-  };
-  const defaultUniforms = {};
-
-  const ELEVATION_EXTRA_PARAMS = new Set(['heightEnd', 'animateHeight', 'linearEasing']);
-
-  const PostProcessingEffectConfigurator: React.FC<EffectConfiguratorProps> = ({
-    effect,
-    updateEffectConfig
-  }) => {
-    const uniforms = effect.deckEffect?.module.propTypes || defaultUniforms;
-    const parameterDescriptions = effect.getParameterDescriptions();
-    const {parameters, id} = effect;
-
-    const hasElevationSection = parameterDescriptions.some(d => d.name === 'animateHeight');
-
-    const flatParameterDescriptions = useMemo(() => {
-      return parameterDescriptions.reduce((acc, description) => {
-        if (hasElevationSection && ELEVATION_EXTRA_PARAMS.has(description.name)) return acc;
-
-        if (hasElevationSection && description.name === 'height') {
-          acc.push({...description, type: ELEVATION_SECTION_TYPE as any});
-          return acc;
-        }
-
-        if (description.type === 'color') {
-          acc.push(description);
-        } else if (description.type === 'array') {
-          if (Array.isArray(description.defaultValue)) {
-            description.defaultValue.forEach((_, index) => {
-              acc.push({
-                ...description,
-                index,
-                label: description.label?.[index]
-              });
-            });
-          }
-        } else {
-          acc.push(description);
-        }
-
-        return acc;
-      }, [] as EffectParameterDescriptionFlattened[]);
-    }, [parameterDescriptions, hasElevationSection]);
-
-    const controls = useMemo(() => {
-      return flatParameterDescriptions.map(desc => {
-        if ((desc.type as string) === ELEVATION_SECTION_TYPE) {
-          return {isElevationSection: true as const};
-        }
-
-        if (desc.type === 'color') {
-          return {
-            isColor: true as const,
-            label: desc.label || desc.name,
-            paramName: desc.name,
-            color: parameters[desc.name] || desc.defaultValue || [255, 255, 255],
-            onSetColor: (v: [number, number, number]) =>
-              updateEffectConfig(null, id, {parameters: {[desc.name]: v}})
-          };
-        }
-
-        if (desc.type === 'checkbox') {
-          const label = typeof desc.label === 'string' ? desc.label : desc.name;
-          return {
-            isCheckbox: true as const,
-            label,
-            paramName: desc.name,
-            checked: Boolean(parameters[desc.name]),
-            tooltip: desc.tooltip,
-            onChange: () =>
-              updateEffectConfig(null, id, {parameters: {[desc.name]: !parameters[desc.name]}})
-          };
-        }
-
-        const paramName = desc.name;
-
-        const rawUniform = uniforms[desc.name];
-        if (rawUniform && rawUniform.private) {
-          return null;
-        }
-
-        // luma.gl 9 wraps array propTypes as {value: [...]}
-        const uniform =
-          rawUniform && typeof rawUniform === 'object' && Array.isArray(rawUniform.value)
-            ? rawUniform.value
-            : rawUniform;
-
-        const prevValue = parameters[paramName];
-
-        const label = desc.label === false ? false : desc.label || desc.name;
-
-        // the uniform is [number, number] array
-        if (Array.isArray(uniform) && uniform.length === 2) {
-          return {
-            label,
-            value1: prevValue[desc.index || 0] || 0,
-            range: [0, 1],
-            value0: 0,
-            onChange: (newValue: number[], event) => {
-              updateEffectConfig(event, id, {
-                parameters: {
-                  [paramName]:
-                    desc.index === 0 ? [newValue[1], prevValue[1]] : [prevValue[0], newValue[1]]
-                }
-              });
-            }
-          };
-        }
-        // the uniform is a plain number without any description
-        else if (isNumber(uniform)) {
-          return {
-            label,
-            value1: prevValue ?? 0,
-            range: [desc.min ?? 0, desc.max ?? 500],
-            value0: desc.min ?? 0,
-            onChange: (newValue: number[], event) => {
-              updateEffectConfig(event, id, {parameters: {[paramName]: newValue[1]}});
-            }
-          };
-        }
-        // the uniform description is {value: 0, min: 0, max: 1, ...}
-        else if (uniform && isNumber(uniform.value)) {
-          const rangeMin = desc.min ?? uniform.min ?? uniform.softMin ?? 0;
-          const rangeMax = desc.max ?? uniform.max ?? uniform.softMax ?? 1;
-          const rangeSpan = rangeMax - rangeMin;
-          const step = rangeSpan > 10 ? 1 : 0.001;
-          return {
-            label,
-            value1: prevValue || 0,
-            range: [rangeMin, rangeMax],
-            value0: rangeMin,
-            step,
-            onChange: (newValue: number[], event) => {
-              updateEffectConfig(event, id, {parameters: {[paramName]: newValue[1]}});
-            }
-          };
-        }
-        // Parameter defined in effect description but not in shader propTypes
-        else if (desc.min !== undefined && desc.max !== undefined) {
-          const rangeSpan = desc.max - desc.min;
-          const step = rangeSpan > 10 ? 1 : 0.001;
-          return {
-            label,
-            value1: prevValue ?? desc.defaultValue ?? 0,
-            range: [desc.min, desc.max],
-            value0: desc.min,
-            step,
-            onChange: (newValue: number[], event) => {
-              updateEffectConfig(event, id, {parameters: {[paramName]: newValue[1]}});
-            }
-          };
-        }
-
-        // ignore everything else for now
-        return null;
-      });
-    }, [flatParameterDescriptions, id, parameters, updateEffectConfig, uniforms]);
-
-    return (
-      <StyledEffectConfigurator key={effect.id}>
-        {(() => {
-          const elements: React.ReactNode[] = [];
-          let i = 0;
-          while (i < flatParameterDescriptions.length) {
-            const control = controls[i];
-            if (!control) {
-              i++;
-              continue;
-            }
-
-            if ('isColor' in control) {
-              const nextControl = i + 1 < controls.length ? controls[i + 1] : null;
-              if (nextControl && 'isCheckbox' in nextControl) {
-                const cbTooltipId = nextControl.tooltip
-                  ? `effect-cb-hint-${effect.id}-${i}`
-                  : undefined;
-                elements.push(
-                  <StyledColorCheckboxRow key={`${effect.id}-${i}`}>
-                    <CompactColorPicker
-                      label={typeof control.label === 'string' ? control.label : 'Color'}
-                      color={control.color}
-                      onSetColor={
-                        control.onSetColor ??
-                        (() => {
-                          /* noop */
-                        })
-                      }
-                      Icon={ArrowDownSmall}
-                    />
-                    <StyledCheckboxWrapper
-                      onClick={() => (nextControl as {onChange: () => void}).onChange()}
-                    >
-                      <StyledCheckbox
-                        type="checkbox"
-                        checked={nextControl.checked}
-                        onChange={() => (nextControl as {onChange: () => void}).onChange()}
-                        onClick={e => e.stopPropagation()}
-                      />
-                      <StyledCheckboxLabel>{nextControl.label}</StyledCheckboxLabel>
-                      {nextControl.tooltip ? (
-                        <>
-                          <StyledHintIcon
-                            data-tip
-                            data-for={cbTooltipId}
-                            onClick={e => e.stopPropagation()}
-                          >
-                            ?
-                          </StyledHintIcon>
-                          <StyledHintTooltip id={cbTooltipId} effect="solid" delayShow={200}>
-                            {nextControl.tooltip}
-                          </StyledHintTooltip>
-                        </>
-                      ) : null}
-                    </StyledCheckboxWrapper>
-                  </StyledColorCheckboxRow>
-                );
-                i += 2;
-                continue;
-              }
-
-              elements.push(
-                <RegularOuterWrapper key={`${effect.id}-${i}`}>
-                  <CompactColorPicker
-                    label={typeof control.label === 'string' ? control.label : 'Color'}
-                    color={control.color}
-                    onSetColor={
-                      control.onSetColor ??
-                      (() => {
-                        /* noop */
-                      })
-                    }
-                    Icon={ArrowDownSmall}
-                  />
-                </RegularOuterWrapper>
-              );
-              i++;
-              continue;
-            }
-
-            if ('isCheckbox' in control) {
-              elements.push(
-                <RegularOuterWrapper key={`${effect.id}-${i}`}>
-                  <StyledCheckboxWrapper
-                    onClick={() => (control as {onChange: () => void}).onChange()}
-                  >
-                    <StyledCheckbox
-                      type="checkbox"
-                      checked={control.checked}
-                      onChange={() => (control as {onChange: () => void}).onChange()}
-                      onClick={e => e.stopPropagation()}
-                    />
-                    <StyledCheckboxLabel>{control.label}</StyledCheckboxLabel>
-                  </StyledCheckboxWrapper>
-                </RegularOuterWrapper>
-              );
-              i++;
-              continue;
-            }
-
-            if ('isElevationSection' in control) {
-              elements.push(
-                <SurfaceFogElevationSection
-                  key={`${effect.id}-elevation`}
-                  effect={effect}
-                  updateEffectConfig={updateEffectConfig}
-                />
-              );
-              i++;
-              continue;
-            }
-
-            elements.push(
-              <RegularOuterWrapper key={`${effect.id}-${i}`}>
-                {control.label ? (
-                  <RegularSectionTitleWrapper>{control.label}</RegularSectionTitleWrapper>
-                ) : null}
-                <RegularSliderWrapper>
-                  <RangeSlider key={i} {...COMMON_SLIDER_PROPS} {...control} />
-                </RegularSliderWrapper>
-              </RegularOuterWrapper>
-            );
-            i++;
-          }
-
-          return elements;
-        })()}
-      </StyledEffectConfigurator>
-    );
-  };
-
-  const EffectConfigurator = ({
-    effect,
-    updateEffectConfig
-  }: EffectConfiguratorProps & {intl: IntlShape}) => {
-    return effect.type === LIGHT_AND_SHADOW_EFFECT.type ? (
-      <ShadowEffectConfigurator effect={effect} updateEffectConfig={updateEffectConfig} />
-    ) : (
-      <PostProcessingEffectConfigurator effect={effect} updateEffectConfig={updateEffectConfig} />
-    );
-  };
-
-  return injectIntl(EffectConfigurator);
+    throw new Error("STUB");
 }

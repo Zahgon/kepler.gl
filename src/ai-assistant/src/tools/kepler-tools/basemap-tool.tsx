@@ -42,42 +42,9 @@ type ExecuteBasemapResult = {
 };
 
 async function executeBasemap({styleType}): Promise<ExecuteBasemapResult> {
-  try {
-    // check if styleType is valid
-    if (!DEFAULT_MAP_STYLES.find(style => style.id === styleType)) {
-      throw new Error(`Invalid basemap style: ${styleType}.`);
-    }
-
-    return {
-      llmResult: {
-        success: true,
-        styleType,
-        details: `basemap style changed to ${styleType}.`
-      },
-      additionalData: {
-        styleType
-      }
-    };
-  } catch (error) {
-    return {
-      llmResult: {
-        success: false,
-        styleType,
-        details: `Error changing basemap style: ${error}`,
-        instruction:
-          'Try to fix the error. If the error persists, pause the execution and ask the user to try with different prompt and context.'
-      }
-    };
-  }
+    throw new Error("STUB");
 }
 
 export function BasemapToolComponent({styleType}) {
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(mapStyleChange(styleType));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return null;
+    throw new Error("STUB");
 }

@@ -88,38 +88,6 @@ export function patchDeckRendererForPostProcessing(): void {
     typeof proto._resizeRenderBuffers === 'function' ? proto._resizeRenderBuffers : null;
 
   proto._resizeRenderBuffers = function _resizeRenderBufferPatched(this: DeckRendererInternals) {
-    if (!this.device?.canvasContext) {
-      return original?.call(this);
-    }
-
-    const {renderBuffers} = this;
-    const size = this.device.canvasContext.getDrawingBufferSize();
-    const [width, height] = size;
-    if (renderBuffers.length === 0) {
-      [0, 1].map((i: number) => {
-        const colorTexture = this.device.createTexture({
-          sampler: {minFilter: FILTER_MODE.LINEAR, magFilter: FILTER_MODE.LINEAR},
-          width,
-          height
-        });
-        const depthTexture = this.device.createTexture({
-          id: `deck-renderbuffer-${i}-depth`,
-          format: DEPTH_STENCIL_FORMAT.DEPTH24_PLUS,
-          usage: TEXTURE_USAGE.RENDER_ATTACHMENT | TEXTURE_USAGE.SAMPLE,
-          width,
-          height
-        });
-        renderBuffers.push(
-          this.device.createFramebuffer({
-            id: `deck-renderbuffer-${i}`,
-            colorAttachments: [colorTexture],
-            depthStencilAttachment: depthTexture
-          })
-        );
-      });
-    }
-    for (const buffer of renderBuffers) {
-      buffer.resize(size);
-    }
+      throw new Error("STUB");
   };
 }

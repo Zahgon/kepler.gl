@@ -59,9 +59,7 @@ export const ColorBlock = styled.div.withConfig({
   height: 18px;
   border-radius: 1px;
   background-color: ${props =>
-    Array.isArray(props.backgroundcolor)
-      ? `rgb(${props.backgroundcolor.slice(0, 3).join(',')})`
-      : 'transparent'};
+    { throw new Error("STUB"); }};
 `;
 
 const StyledColorSelectorWrapper = styled.div`
@@ -73,14 +71,14 @@ const StyledColorSelectorWrapper = styled.div`
 export const ColorSelectorInput = styled.div.withConfig({
   shouldForwardProp
 })<ColorSelectorInputProps>`
-  ${props => (props.inputTheme === 'secondary' ? props.theme.secondaryInput : props.theme.input)};
-  height: ${props => props.theme.inputBoxHeight};
+  ${props => { throw new Error("STUB"); }};
+  height: ${props => { throw new Error("STUB"); }};
 
   .color-selector__selector__label {
     text-transform: capitalize;
     font-size: 12px;
     text-align: center;
-    color: ${props => props.theme.inputPlaceholderColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -110,161 +108,7 @@ function ColorSelectorFactory(
     useOpacity,
     setColorUI
   }: ColorSelectorProps) => {
-    const [showDropdown, setShowDropdown] = useState(colorUI ? colorUI.showDropdown : false);
-    const showSketcher = colorUI ? colorUI.showSketcher : false;
-    const editingLookup = colorUI ? colorUI.showDropdown : showDropdown;
-    const editingColorSet: ColorSet | false =
-      typeof editingLookup === 'number' && colorSets[editingLookup]
-        ? colorSets[editingLookup]
-        : false;
-
-    const closePanelDropdown = useCallback(() => {
-      if (editingLookup === false) {
-        return;
-      }
-      if (setColorUI) {
-        setColorUI({showDropdown: false, showSketcher: false});
-      } else {
-        setShowDropdown(false);
-      }
-    }, [editingLookup, setColorUI, setShowDropdown]);
-
-    const handleClickOutside = useCallback(() => {
-      if (Number.isInteger(showSketcher)) {
-        // if sketcher is open, let sketch to close itself first
-        return;
-      }
-      closePanelDropdown();
-    }, [showSketcher, closePanelDropdown]);
-
-    // floating-ui boilerplate to establish close on outside click
-    const {refs, context} = useFloating({
-      open: true,
-      onOpenChange: v => {
-        if (!v) {
-          handleClickOutside();
-        }
-      }
-    });
-    const dismiss = useDismiss(context);
-    const {getFloatingProps} = useInteractions([dismiss]);
-
-    const setColor = useCallback(
-      (colorSet: ColorSet, color: RGBColor | RGBAColor | ColorRange, opacity: number) => {
-        const {setColor} = colorSet || {};
-        if (!setColor) {
-          return;
-        }
-        if (useOpacity && Array.isArray(color)) {
-          setColor([...color.slice(0, 3), opacity] as RGBAColor);
-        } else {
-          setColor(color);
-        }
-      },
-      [useOpacity]
-    );
-
-    const onSelectColor = useCallback(
-      (color: RGBColor | ColorRange, e: MouseEvent) => {
-        if (e) e.stopPropagation();
-        const colorSet = editingColorSet;
-        if (colorSet) {
-          setColor(colorSet, color, colorSet.selectedColor[3]);
-        }
-      },
-      [editingColorSet, setColor]
-    );
-
-    const onSelectOpacity = useCallback(
-      (opacity: number[], e: Event | null | undefined) => {
-        if (e) e.stopPropagation();
-        const colorSet = editingColorSet;
-        if (colorSet) {
-          setColor(colorSet, colorSet.selectedColor, Math.round(opacity[1] * 255));
-        }
-      },
-      [editingColorSet, setColor]
-    );
-
-    const onToggleDropdown = useCallback(
-      (e, i) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const showDropdownValue =
-          editingLookup === false
-            ? i // open it for the specific color set index
-            : false; // close it
-        if (setColorUI) {
-          setColorUI({showDropdown: showDropdownValue});
-        } else {
-          setShowDropdown(showDropdownValue);
-        }
-      },
-      [editingLookup, setColorUI, setShowDropdown]
-    );
-
-    return (
-      <StyledColorSelectorWrapper
-        className="color-selector"
-        ref={refs.setFloating}
-        {...getFloatingProps()}
-      >
-        <InputBoxContainer>
-          {colorSets.map((cSet, i) => (
-            <div className="color-select__input-group" key={i}>
-              <ColorSelectorInput
-                className="color-selector__selector"
-                active={editingLookup === i}
-                disabled={disabled}
-                inputTheme={inputTheme}
-                onClick={e => onToggleDropdown(e, i)}
-              >
-                {cSet.isRange ? (
-                  <ColorPalette colors={(cSet.selectedColor as ColorRange).colors} />
-                ) : (
-                  <ColorBlock
-                    className="color-selector__selector__block"
-                    backgroundcolor={cSet.selectedColor as RGBColor}
-                  />
-                )}
-                {cSet.label ? (
-                  <div className="color-selector__selector__label">{cSet.label}</div>
-                ) : null}
-              </ColorSelectorInput>
-            </div>
-          ))}
-        </InputBoxContainer>
-        {editingColorSet ? (
-          <StyledPanelDropdown className="color-selector__dropdown">
-            {editingColorSet.isRange && colorUI && setColorUI ? (
-              <ColorRangeSelector
-                selectedColorRange={editingColorSet.selectedColor as ColorRange}
-                onSelectColorRange={onSelectColor}
-                setColorPaletteUI={setColorUI}
-                colorPaletteUI={colorUI as ColorUI}
-              />
-            ) : (
-              <SingleColorPalette
-                selectedColor={rgbToHex(editingColorSet.selectedColor as RGBColor)}
-                onSelectColor={onSelectColor}
-              />
-            )}
-            {useOpacity ? (
-              <OpacitySliderWrapper>
-                <PanelLabel>
-                  <FormattedMessage id="color.opacity" />
-                </PanelLabel>
-                <RangeSlider
-                  {...OPACITY_SLIDER_PROPS}
-                  value1={editingColorSet.selectedColor[3] / 255}
-                  onChange={onSelectOpacity}
-                />
-              </OpacitySliderWrapper>
-            ) : null}
-          </StyledPanelDropdown>
-        ) : null}
-      </StyledColorSelectorWrapper>
-    );
+      throw new Error("STUB");
   };
 
   return ColorSelector;

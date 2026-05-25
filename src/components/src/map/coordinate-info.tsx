@@ -17,25 +17,7 @@ export interface CoordinateInfoProps {
 }
 
 const CoordinateInfoFactory = () => {
-  const CoordinateInfo: React.FC<CoordinateInfoProps> = ({coordinate, zoom}) => (
-    <div className="coordingate-hover-info">
-      <StyledLayerName className="map-popover__layer-name">
-        <CursorClick height="12px" />
-        Coordinate
-      </StyledLayerName>
-      <table>
-        <tbody>
-          <tr className="row">
-            <td className="row__value">{preciseRound(coordinate[1], DECIMAL)},</td>
-            <td className="row__value">{preciseRound(coordinate[0], DECIMAL)},</td>
-            <td className="row__value">{preciseRound(zoom, DECIMAL_Z)}z</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
-
-  return CoordinateInfo;
+    throw new Error("STUB");
 };
 
 export default CoordinateInfoFactory;

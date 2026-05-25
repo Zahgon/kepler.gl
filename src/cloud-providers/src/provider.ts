@@ -92,7 +92,7 @@ export default class Provider {
    * @public
    */
   hasPrivateStorage(): boolean {
-    return true;
+      throw new Error("STUB");
   }
 
   /**
@@ -112,7 +112,7 @@ export default class Provider {
    */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   getShareUrl(fullUrl = false): string {
-    return '';
+      throw new Error("STUB");
   }
 
   /**
@@ -122,7 +122,7 @@ export default class Provider {
    */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   getMapUrl(loadParams: MapItemLoadParams): string {
-    return '';
+      throw new Error("STUB");
   }
 
   /**
@@ -131,7 +131,7 @@ export default class Provider {
    * @returns {Promise<string>} return the access token if a user already logged in
    */
   async getAccessToken(): Promise<string | null> {
-    return Promise.reject('You must implement getAccessToken');
+      throw new Error("STUB");
   }
 
   /**
@@ -141,7 +141,7 @@ export default class Provider {
    * @returns true if a user already logged in
    */
   getUserName(): string {
-    return '';
+      throw new Error("STUB");
   }
 
   /**
@@ -155,7 +155,7 @@ export default class Provider {
    * This return a standard error that will trigger the overwrite map modal
    */
   getFileConflictError() {
-    return new Error(FILE_CONFLICT_MSG);
+      throw new Error("STUB");
   }
 
   /**
@@ -221,7 +221,7 @@ export default class Provider {
    *  }
    */
   async listMaps(): Promise<MapListItem[]> {
-    return [];
+      throw new Error("STUB");
   }
 
   /**
@@ -259,7 +259,7 @@ export default class Provider {
    * @public
    */
   getManagementUrl(): string {
-    throw new Error('You must implement getManagementUrl');
+      throw new Error("STUB");
   }
 
   /**

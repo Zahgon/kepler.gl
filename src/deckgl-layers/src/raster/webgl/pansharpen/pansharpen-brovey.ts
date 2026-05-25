@@ -51,16 +51,7 @@ vec4 pansharpen_brovey_calc(vec4 rgb, float pan, float weight) {
 `;
 
 function getUniforms(opts: {imagePan?: Texture; panWeight?: number} = {}): GetUniformsOutput {
-  const {imagePan, panWeight = 0.2} = opts;
-
-  if (!imagePan) {
-    return null;
-  }
-
-  return {
-    bitmapTexturePan: imagePan,
-    panWeight
-  };
+    throw new Error("STUB");
 }
 
 export const pansharpenBrovey: ShaderModule = {

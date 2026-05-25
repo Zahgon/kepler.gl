@@ -11,35 +11,33 @@ interface StyledDivProps {
   $active?: boolean;
 }
 
-const StyledDiv = styled.div.attrs(props => ({
-  className: classnames('toolbar-item', props.className)
-}))<StyledDivProps>`
+const StyledDiv = styled.div.attrs(props => { throw new Error("STUB"); })<StyledDivProps>`
   color: ${props =>
-    props.$active ? props.theme.toolbarItemIconHover : props.theme.panelHeaderIcon};
+    { throw new Error("STUB"); }};
   padding: 12px 20px;
   align-items: center;
   display: flex;
   flex-direction: column;
   width: 110px;
   justify-content: space-between;
-  border: 1px solid ${props => (props.$active ? props.theme.toolbarItemBorderHover : 'transparent')};
-  border-radius: ${props => props.theme.toolbarItemBorderRaddius};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   background-color: ${props =>
-    props.$active ? props.theme.toolbarItemBgdHover : props.theme.dropdownListBgd};
+    { throw new Error("STUB"); }};
 
   .toolbar-item__svg-container {
     margin-bottom: 4px;
   }
   .toolbar-item__title {
     white-space: nowrap;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   &:hover {
-    background-color: ${props => props.theme.toolbarItemBgdHover};
-    border-color: ${props => props.theme.toolbarItemBorderHover};
+    background-color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
     svg {
-      color: ${props => props.theme.toolbarItemIconHover};
+      color: ${props => { throw new Error("STUB"); }};
     }
     cursor: pointer;
   }
@@ -56,30 +54,7 @@ export type ToolbarItemProps = {
   icon?: ComponentType<any>;
 };
 
-const ToolbarItem = React.memo((props: ToolbarItemProps) => (
-  <StyledDiv
-    id={props.id}
-    className={props.className}
-    $active={props.active}
-    onClick={e => {
-      e.stopPropagation();
-      e.preventDefault();
-      if (typeof props.onClose === 'function') {
-        props.onClose();
-      }
-      props.onClick?.(e);
-    }}
-  >
-    {props.icon && (
-      <div className="toolbar-item__svg-container">
-        <props.icon />
-      </div>
-    )}
-    <div className="toolbar-item__title">
-      <FormattedMessage id={props.label} />
-    </div>
-  </StyledDiv>
-));
+const ToolbarItem = React.memo((props: ToolbarItemProps) => { throw new Error("STUB"); });
 
 ToolbarItem.displayName = 'ToolbarItem';
 

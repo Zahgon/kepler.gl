@@ -26,9 +26,9 @@ interface StyledMapControlProps {
 
 const StyledMapControl = styled.div<StyledMapControlProps>`
   right: 0;
-  padding: ${props => props.theme.mapControl.padding}px;
+  padding: ${props => { throw new Error("STUB"); }}px;
   z-index: 10;
-  margin-top: ${props => props.$top || 0}px;
+  margin-top: ${props => { throw new Error("STUB"); }}px;
   position: absolute;
   display: grid;
   row-gap: 8px;
@@ -108,56 +108,7 @@ function MapControlFactory(
   AnnotationControl: ReturnType<typeof AnnotationControlFactory>,
   MapNavigationControl: ReturnType<typeof MapNavigationControlFactory>
 ) {
-  const DEFAULT_ACTIONS = [
-    SplitMapButton,
-    LayerSelectorPanel,
-    Toggle3dButton,
-    MapDrawPanel,
-    AnnotationControl,
-    LocalePanel,
-    MapLegendPanel
-  ];
-
-  const MapControl: React.FC<MapControlProps> & {
-    defaultActionComponents: MapControlProps['actionComponents'];
-  } = ({
-    actionComponents = DEFAULT_ACTIONS,
-    isSplit = false,
-    top = 0,
-    mapIndex = 0,
-    logoComponent = LegendLogo,
-    mapState,
-    mapStateActions,
-    ...restProps
-  }) => {
-    const actionComponentProps = {
-      isSplit,
-      mapIndex,
-      logoComponent,
-      mapState,
-      ...restProps
-    };
-    return (
-      <StyledMapControl className="map-control" $top={top}>
-        {actionComponents.map((ActionComponent, index) => (
-          <ActionComponent key={index} className="map-control-action" {...actionComponentProps} />
-        ))}
-        {mapState && mapStateActions ? (
-          <MapNavigationControl
-            mapState={mapState}
-            mapIndex={mapIndex}
-            mapStateActions={mapStateActions}
-          />
-        ) : null}
-      </StyledMapControl>
-    );
-  };
-
-  MapControl.defaultActionComponents = DEFAULT_ACTIONS;
-
-  MapControl.displayName = 'MapControl';
-
-  return MapControl;
+    throw new Error("STUB");
 }
 
 export default MapControlFactory;

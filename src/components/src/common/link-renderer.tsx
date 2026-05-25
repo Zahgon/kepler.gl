@@ -9,11 +9,7 @@ interface LinkRendererProps {
 }
 
 const LinkRenderer: FC<LinkRendererProps> = props => {
-  return (
-    <a href={props.href} target="_blank" rel="noopener noreferrer">
-      {props.children}
-    </a>
-  );
+    throw new Error("STUB");
 };
 
 export default LinkRenderer;

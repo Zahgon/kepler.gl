@@ -94,25 +94,12 @@ const DEFAULT_LINE_SCALE_VALUE = 8;
 export const hexIdRequiredColumns: ['hex_id'] = ['hex_id'];
 export const hexIdAccessor =
   ({hex_id}: HexagonIdLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    dc.valueAt(d.index, hex_id.fieldIdx);
+  { throw new Error("STUB"); };
 
 /** Accessor that tries to convert h3 indicies in decimal form to hex form */
 export const hexIdExAccessor =
   ({hex_id}: HexagonIdLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d => {
-    const value = dc.valueAt(d.index, hex_id.fieldIdx);
-    if (h3IsValid(value)) {
-      return value;
-    }
-    try {
-      return BigInt(value).toString(16);
-    } catch {
-      return null;
-    }
-  };
+  { throw new Error("STUB"); };
 
 export const defaultElevation = 500;
 export const defaultCoverage = 1;
@@ -171,75 +158,27 @@ export default class HexagonIdLayer extends Layer {
   declare config: HexagonIdLayerConfig;
   declare visConfigSettings: HexagonIdLayerVisConfigSettings;
   constructor(props) {
-    super(props);
-    this.dataToFeature = {centroids: []};
-    this.registerVisConfig(HexagonIdVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface, dataset?: KeplerTable) => {
-      const fieldType = dataset?.fields[this.config.columns.hex_id.fieldIdx].type;
-      return fieldType === ALL_FIELD_TYPES.h3
-        ? hexIdAccessor(this.config.columns)(dataContainer)
-        : hexIdExAccessor(this.config.columns)(dataContainer);
-    };
+      throw new Error("STUB");
   }
 
   get type(): 'hexagonId' {
-    return 'hexagonId';
+      throw new Error("STUB");
   }
 
   get name(): 'H3' {
-    return 'H3';
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns() {
-    return hexIdRequiredColumns;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    // use hexagon layer icon for now
-    return H3HexagonLayerIcon;
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    const visualChannels = super.visualChannels;
-    return {
-      color: {
-        ...visualChannels.color,
-        accessor: 'getFillColor',
-        condition: config => config.visConfig.filled
-      },
-      strokeColor: {
-        property: 'strokeColor',
-        key: 'strokeColor',
-        field: 'strokeColorField',
-        scale: 'strokeColorScale',
-        domain: 'strokeColorDomain',
-        range: 'strokeColorRange',
-        channelScaleType: CHANNEL_SCALES.color,
-        accessor: 'getLineColor',
-        condition: config => config.visConfig.outline,
-        defaultValue: config => config.visConfig.strokeColor || config.color
-      },
-      size: {
-        ...visualChannels.size,
-        property: 'height',
-        accessor: 'getElevation',
-        nullValue: 0,
-        condition: config => config.visConfig.enable3d,
-        defaultValue: defaultElevation
-      },
-      coverage: {
-        property: 'coverage',
-        field: 'coverageField',
-        scale: 'coverageScale',
-        domain: 'coverageDomain',
-        range: 'coverageRange',
-        key: 'coverage',
-        channelScaleType: CHANNEL_SCALES.radius,
-        accessor: 'getCoverage',
-        nullValue: 0,
-        defaultValue: defaultCoverage
-      }
-    };
+      throw new Error("STUB");
   }
 
   setInitialLayerConfig(dataset) {
@@ -265,17 +204,7 @@ export default class HexagonIdLayer extends Layer {
     }
 
     return {
-      props: hexFields.map(f => ({
-        isVisible: true,
-        // default layer name should be dataset name
-        label,
-        columns: {
-          hex_id: {
-            value: f.name,
-            fieldIdx: fields.findIndex(fid => fid.name === f.name)
-          }
-        }
-      }))
+      props: hexFields.map(f => { throw new Error("STUB"); })
     };
   }
 
@@ -356,7 +285,7 @@ export default class HexagonIdLayer extends Layer {
       getHexId,
       getFilterValue: gpuFilter.filterValueAccessor(dataContainer)(),
       textLabels,
-      getPosition: d => d.centroid,
+      getPosition: d => { throw new Error("STUB"); },
       ...accessors
     };
   }
@@ -366,13 +295,7 @@ export default class HexagonIdLayer extends Layer {
     const {dataContainer} = dataset;
 
     const centroids = dataContainer.map((d, index) => {
-      const id = getHexId({index});
-      if (!h3IsValid(id)) {
-        return null;
-      }
-      // save a reference of centroids to dataToFeature
-      // so we don't have to re calculate it again
-      return getCentroid({id});
+        throw new Error("STUB");
     }, true);
 
     const centroidsDataContainer = createDataContainer(centroids);
@@ -380,7 +303,7 @@ export default class HexagonIdLayer extends Layer {
     const bounds = this.getPointsBounds(
       centroidsDataContainer,
       (d: any, dc: DataContainerInterface) => {
-        return [dc.valueAt(d.index, 0), dc.valueAt(d.index, 1)];
+          throw new Error("STUB");
       }
     );
     this.dataToFeature = {centroids};
@@ -388,103 +311,6 @@ export default class HexagonIdLayer extends Layer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter, objectHovered, mapState, interactionConfig} = opts;
-
-    const zoomFactor = this.getZoomFactor(mapState);
-    const eleZoomFactor = this.getElevationZoomFactor(mapState);
-    const {config} = this;
-    const {visConfig} = config;
-    const updateTriggers = this.getVisualChannelUpdateTriggers();
-
-    const h3HexagonLayerTriggers = {
-      getHexagon: this.config.columns,
-      getFillColor: updateTriggers.getFillColor,
-      getLineColor: updateTriggers.getLineColor,
-      getElevation: updateTriggers.getElevation,
-      getFilterValue: gpuFilter.filterValueUpdateTriggers
-    };
-
-    const columnLayerTriggers = {
-      getCoverage: updateTriggers.getCoverage
-    };
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    // getPixelOffset with no radius
-    const radiusScale = 1.0;
-    const getRaidus = null;
-    const getPixelOffset = getTextOffsetByRadius(radiusScale, getRaidus, mapState);
-
-    const brushingProps = this.getBrushingExtensionProps(interactionConfig);
-    const extensions = [...defaultLayerProps.extensions, brushingExtension];
-    const sharedProps = {
-      getFilterValue: data.getFilterValue,
-      extensions,
-      filterRange: defaultLayerProps.filterRange,
-      visible: defaultLayerProps.visible,
-      ...brushingProps
-    };
-
-    return [
-      new H3HexagonLayer({
-        ...defaultLayerProps,
-        ...data,
-        ...brushingProps,
-        extensions,
-        wrapLongitude: false,
-
-        filled: visConfig.filled,
-        stroked: visConfig.outline,
-        lineWidthScale: visConfig.thickness,
-
-        getHexagon: (x: any) => x.id,
-
-        // coverage
-        coverage: config.coverageField ? 1 : visConfig.coverage,
-
-        // highlight
-        autoHighlight: visConfig.enable3d,
-        highlightColor: HIGHLIGH_COLOR_3D,
-
-        // elevation
-        extruded: visConfig.enable3d,
-        elevationScale: visConfig.elevationScale * eleZoomFactor,
-
-        // render
-        updateTriggers: h3HexagonLayerTriggers,
-        _subLayerProps: {
-          'hexagon-cell': {
-            type: EnhancedColumnLayer,
-            getCoverage: data.getCoverage,
-            updateTriggers: columnLayerTriggers,
-            strokeOpacity: visConfig.strokeOpacity
-          }
-        }
-      }),
-      // hover layer
-      ...(hoveredObject && !config.sizeField
-        ? [
-            new GeoJsonLayer({
-              ...this.getDefaultHoverLayerProps(),
-              visible: defaultLayerProps.visible,
-              data: [idToPolygonGeo(hoveredObject)].filter(Boolean) as Feature[],
-              getLineColor: config.highlightColor,
-              lineWidthScale: DEFAULT_LINE_SCALE_VALUE * zoomFactor,
-              wrapLongitude: false
-            })
-          ]
-        : []),
-      // text label layer
-      ...this.renderTextLabelLayer(
-        {
-          getPosition: data.getPosition,
-          sharedProps,
-          getPixelOffset,
-          updateTriggers
-        },
-        opts
-      )
-    ];
+      throw new Error("STUB");
   }
 }

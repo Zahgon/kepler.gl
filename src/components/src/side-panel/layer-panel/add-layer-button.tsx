@@ -11,17 +11,6 @@ export type AddLayerButtonProps = {
 };
 
 function AddLayerButtonFactory() {
-  const AddLayerButton: React.FC<AddLayerButtonProps> = ({datasets, onAdd}) => {
-    return (
-      <AddByDatasetButton
-        datasets={datasets}
-        className="add-layer-button"
-        onAdd={onAdd}
-        buttonIntlId="layerManager.addLayer"
-      />
-    );
-  };
-
-  return AddLayerButton;
+    throw new Error("STUB");
 }
 export default AddLayerButtonFactory;

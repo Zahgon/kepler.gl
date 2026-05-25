@@ -26,69 +26,7 @@ FilterAnimationControllerFactory.deps = [AnimationControllerFactory];
 function FilterAnimationControllerFactory(
   AnimationController: ReturnType<typeof AnimationControllerFactory>
 ) {
-  const FilterAnimationController: React.FC<FilterAnimationControllerProps> = ({
-    filter,
-    filterIdx,
-    setFilterAnimationTime,
-    children
-  }) => {
-    const binThresholds = useMemo(() => {
-      return getBinThresholds(filter.plotType?.interval, filter.domain);
-    }, [filter.plotType?.interval, filter.domain]);
-
-    const steps = useMemo(() => {
-      if (binThresholds) {
-        const thresholds = [...binThresholds];
-        // pop last threshold
-        thresholds.pop();
-        return thresholds;
-      }
-
-      return null;
-    }, [binThresholds]);
-
-    const updateAnimation = useCallback(
-      value => {
-        switch (filter.animationWindow) {
-          case ANIMATION_WINDOW.interval: {
-            const idx = value[1];
-            if (idx < binThresholds.length - 1) {
-              setFilterAnimationTime(filterIdx, 'value', [
-                binThresholds[idx],
-                binThresholds[idx + 1] - 1
-              ]);
-            }
-            break;
-          }
-          default:
-            setFilterAnimationTime(filterIdx, 'value', value);
-            break;
-        }
-      },
-      [filterIdx, binThresholds, filter.animationWindow, setFilterAnimationTime]
-    );
-
-    // if filter is synced merge the filter and animation config
-    const timeline = getTimelineFromFilter(filter);
-
-    return (
-      <AnimationController
-        key="filter-control"
-        value={filter.value}
-        domain={filter.domain}
-        speed={filter.speed}
-        isAnimating={filter.isAnimating}
-        animationWindow={filter.animationWindow}
-        steps={steps}
-        updateAnimation={updateAnimation}
-        // @ts-expect-error different function type, goes to TimeWidget setFilterAnimationTime()
-        setTimelineValue={setFilterAnimationTime}
-        timeline={timeline}
-        children={children}
-      />
-    );
-  };
-  return FilterAnimationController;
+    throw new Error("STUB");
 }
 
 export default FilterAnimationControllerFactory;

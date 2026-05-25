@@ -18,10 +18,10 @@ export type SingleColorPickerProps = {
 };
 
 export const StyledPanelDropdown = styled.div`
-  ${props => props.theme.panelDropdownScrollBar}
-  background-color: ${props => props.theme.panelBackground};
-  box-shadow: ${props => props.theme.panelBoxShadow};
-  border-radius: ${props => props.theme.panelBorderRadius};
+  ${props => { throw new Error("STUB"); }}
+  background-color: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   overflow-y: auto;
   max-height: 500px;
   position: relative;
@@ -35,28 +35,28 @@ const StyledConfigSection = styled.div`
 `;
 
 const SectionTitle = styled.div`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary2};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   margin-bottom: 8px;
 `;
 
 const StyledDropdownButtonWrapper = styled.div`
   align-self: flex-start;
   .button {
-    color: ${props => props.theme.effectPanelTextSecondary2};
+    color: ${props => { throw new Error("STUB"); }};
     display: flex;
     gap: 5px;
     border: none;
     transition: background 0.2s;
-    background-color: ${props => props.theme.inputBgd};
+    background-color: ${props => { throw new Error("STUB"); }};
     padding: 8px 5px 8px 10px;
     &:active {
-      color: ${props => props.theme.effectPanelTextMain};
-      background-color: ${props => props.theme.inputBgdHover};
+      color: ${props => { throw new Error("STUB"); }};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     &:hover {
-      color: ${props => props.theme.effectPanelTextMain};
-      background-color: ${props => props.theme.inputBgdHover};
+      color: ${props => { throw new Error("STUB"); }};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     & > svg {
       margin-right: 0;
@@ -76,19 +76,7 @@ const SingleColorPickerDropdown = ({
   onSelectColor,
   offset = DEFAULT_OFFSET
 }) => {
-  const onSelectColorCb = useCallback(
-    v => {
-      onSelectColor(v);
-    },
-    [onSelectColor]
-  );
-  return (
-    <Portaled top={offset.top} left={offset.left} isOpened={isOpened} onClose={onClose}>
-      <StyledPanelDropdown>
-        <SingleColorPalette selectedColor={selectedColor} onSelectColor={onSelectColorCb} />
-      </StyledPanelDropdown>
-    </Portaled>
-  );
+    throw new Error("STUB");
 };
 
 const CompactColorPicker: React.FC<SingleColorPickerProps> = ({
@@ -97,47 +85,7 @@ const CompactColorPicker: React.FC<SingleColorPickerProps> = ({
   Icon,
   label
 }: SingleColorPickerProps) => {
-  const [isColorPickerOpened, setIsColorPickerOpened] = React.useState(false);
-
-  const hexColor = useMemo(() => {
-    return rgbToHex(color);
-  }, [color]);
-
-  const colorBlockStyle = useMemo(
-    () => ({
-      width: 16,
-      height: 16,
-      backgroundColor: hexColor,
-      borderRadius: 2
-    }),
-    [hexColor]
-  );
-
-  const toggleDropdown = useCallback(() => {
-    setIsColorPickerOpened(!isColorPickerOpened);
-  }, [isColorPickerOpened, setIsColorPickerOpened]);
-
-  const closeDropdown = useCallback(() => {
-    setIsColorPickerOpened(false);
-  }, [setIsColorPickerOpened]);
-
-  return (
-    <StyledConfigSection>
-      <SectionTitle>{label}</SectionTitle>
-      <StyledDropdownButtonWrapper>
-        <Button onClick={toggleDropdown}>
-          <div style={colorBlockStyle} />
-          <Icon />
-        </Button>
-      </StyledDropdownButtonWrapper>
-      <SingleColorPickerDropdown
-        isOpened={isColorPickerOpened}
-        onClose={closeDropdown}
-        selectedColor={hexColor}
-        onSelectColor={onSetColor}
-      />
-    </StyledConfigSection>
-  );
+    throw new Error("STUB");
 };
 
 export default CompactColorPicker;

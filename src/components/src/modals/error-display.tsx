@@ -11,20 +11,7 @@ interface ErrorDisplayProps {
 }
 
 const ErrorDisplay: React.FC<ErrorDisplayProps> = ({error}) => {
-  const notification = useMemo(
-    () => ({
-      type: 'error',
-      message: error,
-      id: 'cloud-export-error'
-    }),
-    [error]
-  );
-
-  return (
-    <ErrorBoundary>
-      <NotificationItem notification={notification} isExpanded />
-    </ErrorBoundary>
-  );
+    throw new Error("STUB");
 };
 
 export default ErrorDisplay;

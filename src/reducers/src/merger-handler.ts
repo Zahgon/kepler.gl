@@ -22,7 +22,7 @@ function callFunctionGetTask(fn: () => any): [any, any] {
   const before = getGlobalTaskQueue();
   const ret = fn();
   const after = getGlobalTaskQueue();
-  const diff = after.filter(t => !before.includes(t));
+  const diff = after.filter(t => { throw new Error("STUB"); });
   return [ret, diff];
 }
 
@@ -61,7 +61,7 @@ export function mergeStateFromMergers<State extends VisState>(
       mergedState = resetStateToMergeProps(mergedState, initialState, merger.toMergeProp);
       // call merger
       // eslint-disable-next-line no-loop-func
-      const mergeFunc = () => merger.merge(mergedState, toMerge, false, mergerActionPayload);
+      const mergeFunc = () => { throw new Error("STUB"); };
       const [updatedState, newTasks] = callFunctionGetTask(mergeFunc);
 
       mergedState = updatedState;
@@ -83,7 +83,7 @@ export function hasPropsToMerge<State extends object>(
   mergerProps?: string | string[]
 ): boolean {
   return Array.isArray(mergerProps)
-    ? Boolean(mergerProps.some(p => Object.prototype.hasOwnProperty.call(state, p)))
+    ? Boolean(mergerProps.some(p => { throw new Error("STUB"); }))
     : typeof mergerProps === 'string' && Object.prototype.hasOwnProperty.call(state, mergerProps);
 }
 
@@ -94,9 +94,8 @@ export function getPropValueToMerger<State extends object>(
 ): Partial<State> | ValueOf<State> {
   return Array.isArray(mergerProps) && Array.isArray(toMergeProps)
     ? mergerProps.reduce((accu, p, i) => {
-        if (!toMergeProps) return accu;
-        return {...accu, [toMergeProps[i]]: state[p]};
-      }, {})
+        throw new Error("STUB");
+    }, {})
     : state[mergerProps as string];
 }
 
@@ -106,10 +105,7 @@ export function resetStateToMergeProps<State extends VisState>(
   mergerProps: string | string[]
 ) {
   return toArray(mergerProps).reduce(
-    (accu, prop) => ({
-      ...accu,
-      [prop]: initialState[prop]
-    }),
+    (accu, prop) => { throw new Error("STUB"); },
     state
   );
 }

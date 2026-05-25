@@ -54,100 +54,22 @@ export default class ClusterLayer extends AggregationLayer {
   declare config: ClusterLayerConfig;
 
   constructor(props) {
-    super(props);
-    this.registerVisConfig(clusterVisConfigs);
-
-    // Access data of a point from aggregated clusters, depends on how getClusterer works
-    this.getPointData = pt => pt;
+      throw new Error("STUB");
   }
 
   get type(): 'cluster' {
-    return 'cluster';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return ClusterLayerIcon;
+      throw new Error("STUB");
   }
 
   get visualChannels(): VisualChannels {
-    return {
-      color: {
-        aggregation: 'colorAggregation',
-        channelScaleType: CHANNEL_SCALES.colorAggr,
-        defaultMeasure: 'property.pointCount',
-        domain: 'colorDomain',
-        field: 'colorField',
-        key: 'color',
-        property: 'color',
-        range: 'colorRange',
-        scale: 'colorScale'
-      }
-    };
+      throw new Error("STUB");
   }
 
   renderLayer(opts) {
-    const {visConfig} = this.config;
-    const {data, gpuFilter, objectHovered, mapState, layerCallbacks} = opts;
-
-    const updateTriggers = {
-      getColorValue: {
-        colorField: this.config.colorField,
-        colorAggregation: this.config.visConfig.colorAggregation,
-        colorRange: visConfig.colorRange,
-        colorMap: visConfig.colorRange.colorMap
-      },
-      filterData: {
-        filterRange: gpuFilter.filterRange,
-        ...gpuFilter.filterValueUpdateTriggers
-      }
-    };
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-
-    const {_filterData: filterData, ...clusterData} = data;
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    return [
-      new DeckGLClusterLayer({
-        ...defaultLayerProps,
-        ...clusterData,
-        filterData,
-
-        // radius
-        radiusScale: 1,
-        radiusRange: visConfig.radiusRange,
-        clusterRadius: visConfig.clusterRadius,
-
-        // color
-        colorRange: this.getColorRange(visConfig.colorRange),
-        colorMap: visConfig.colorRange.colorMap,
-        colorScaleType: this.config.colorScale,
-        colorAggregation: visConfig.colorAggregation,
-
-        zoom: Math.round(mapState.zoom),
-        width: mapState.width,
-        height: mapState.height,
-
-        // updateTriggers
-        updateTriggers,
-
-        // call back from layer after calculate clusters
-        onSetColorDomain: layerCallbacks.onSetLayerDomain
-      }),
-      // hover layer
-      ...(hoveredObject
-        ? [
-            new ScatterplotLayer<{scaledRadiusValue: number}>({
-              id: `${this.id}-hovered`,
-              visible: defaultLayerProps.visible,
-              data: [hoveredObject],
-              getFillColor: this.config.highlightColor,
-              getRadius: (d: {scaledRadiusValue: number}) => d.scaledRadiusValue,
-              radiusScale: 1,
-              pickable: false
-            })
-          ]
-        : [])
-    ];
+      throw new Error("STUB");
   }
 }

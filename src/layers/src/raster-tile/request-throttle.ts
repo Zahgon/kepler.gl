@@ -18,25 +18,11 @@ class RequestThrottle {
   }
 
   private getServerQueue(serverKey: string): RequestQueue {
-    if (!this.serverQueues[serverKey]) {
-      this.serverQueues[serverKey] = {
-        activeRequests: 0,
-        queue: []
-      };
-    }
-    return this.serverQueues[serverKey];
+      throw new Error("STUB");
   }
 
   getDebugInfo(): string {
-    const stats = Object.entries(this.serverQueues).map(([serverKey, queue]) => {
-      return `Server: ${serverKey}
-  Active Requests: ${queue.activeRequests}
-  Queued Requests: ${queue.queue.length}`;
-    });
-
-    return stats.length > 0
-      ? `Request Throttle Stats:\n${stats.join('\n')}`
-      : 'No active server queues';
+      throw new Error("STUB");
   }
 
   async throttleRequest<T>(
@@ -44,39 +30,7 @@ class RequestThrottle {
     requestFunction: () => Promise<T>,
     maxConcurrentRequestsOverride?: number
   ): Promise<T> {
-    const serverQueue = this.getServerQueue(serverKey);
-    const maxConcurrentRequests =
-      typeof maxConcurrentRequestsOverride === 'number'
-        ? maxConcurrentRequestsOverride
-        : this.maxConcurrentRequests;
-
-    if (serverQueue.activeRequests >= maxConcurrentRequests && Boolean(maxConcurrentRequests)) {
-      // Wait for a slot to become available
-      await new Promise<void>(resolve => {
-        serverQueue.queue.push(async () => {
-          try {
-            const result = await requestFunction();
-            resolve();
-            return result;
-          } catch (error) {
-            resolve();
-            return null;
-          }
-        });
-      });
-    }
-
-    serverQueue.activeRequests++;
-    try {
-      return await requestFunction();
-    } finally {
-      serverQueue.activeRequests--;
-      // Process next request in queue if any
-      const nextRequest = serverQueue.queue.shift();
-      if (nextRequest) {
-        nextRequest();
-      }
-    }
+      throw new Error("STUB");
   }
 }
 

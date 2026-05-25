@@ -60,14 +60,13 @@ function validateSTAC(stac: JsonObjectOrArray, options: {allowCollections: boole
   }
 
   const hasCoreBands = Object.values(assets).some(asset => {
-    const bands = (asset as Record<string, unknown>)?.bands;
-    return Array.isArray(bands) && bands.length > 0;
+      throw new Error("STUB");
   });
 
   const hasLegacyExtensions =
     Array.isArray(stac.stac_extensions) &&
-    stac.stac_extensions.some(ext => typeof ext === 'string' && EO_EXT_ID.exec(ext)) &&
-    stac.stac_extensions.some(ext => typeof ext === 'string' && RASTER_EXT_ID.exec(ext));
+    stac.stac_extensions.some(ext => { throw new Error("STUB"); }) &&
+    stac.stac_extensions.some(ext => { throw new Error("STUB"); });
 
   if (!hasCoreBands && !hasLegacyExtensions) {
     return Error('EO and Raster STAC extensions are required (or STAC 1.1.0+ core bands).');
@@ -77,13 +76,13 @@ function validateSTAC(stac: JsonObjectOrArray, options: {allowCollections: boole
     isCollection &&
     !hasCoreBands &&
     (!Array.isArray(stac.stac_extensions) ||
-      !stac.stac_extensions.some(ext => typeof ext === 'string' && ITEM_ASSETS_EXT_ID.exec(ext)))
+      !stac.stac_extensions.some(ext => { throw new Error("STUB"); }))
   ) {
     return Error('item-assets STAC extension is required.');
   }
 
   const hasLegacyBandAssets = Object.values(assets).some(
-    asset => Array.isArray(asset?.['eo:bands']) && Array.isArray(asset?.['raster:bands'])
+    asset => { throw new Error("STUB"); }
   );
 
   if (!hasLegacyBandAssets && !hasCoreBands) {

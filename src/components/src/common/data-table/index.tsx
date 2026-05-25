@@ -51,7 +51,7 @@ export const Container = styled.div<ContainerProps>`
   display: flex;
   font-size: 11px;
   flex-grow: 1;
-  color: ${props => props.theme.dataTableTextColor};
+  color: ${props => { throw new Error("STUB"); }};
   width: 100%;
   position: relative;
   .ReactVirtualized__Grid:focus,
@@ -59,7 +59,7 @@ export const Container = styled.div<ContainerProps>`
     outline: 0;
   }
   .body-grid {
-    ${props => props.$hasCustomScrollBarStyle && props.theme.modalScrollBar}
+    ${props => { throw new Error("STUB"); }}
   }
 
   .cell {
@@ -83,13 +83,13 @@ export const Container = styled.div<ContainerProps>`
 
     .scroll-in-ui-thread.pinned-columns--header {
       overflow: hidden;
-      border-bottom: 1px solid ${props => props.theme.cellBorderColor};
+      border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
       padding-bottom: ${browserScrollBarWidth}px;
     }
     .scroll-in-ui-thread.unpinned-columns--header {
       width: 100vw;
       overflow: hidden;
-      border-bottom: 1px solid ${props => props.theme.cellBorderColor};
+      border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
       // leave room for scrollbar
       padding-bottom: ${browserScrollBarWidth}px;
     }
@@ -120,13 +120,13 @@ export const Container = styled.div<ContainerProps>`
       position: absolute;
       left: 0;
       top: 0;
-      border-right: 2px solid ${props => props.theme.pinnedGridBorderColor};
+      border-right: 2px solid ${props => { throw new Error("STUB"); }};
     }
     .even-row {
-      background-color: ${props => props.theme.evenRowBackground};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     .odd-row {
-      background-color: ${props => props.theme.oddRowBackground};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     .cell,
     .header-cell {
@@ -145,12 +145,12 @@ export const Container = styled.div<ContainerProps>`
       }
     }
     .cell {
-      border-bottom: 1px solid ${props => props.theme.cellBorderColor};
-      border-right: 1px solid ${props => props.theme.cellBorderColor};
+      border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
+      border-right: 1px solid ${props => { throw new Error("STUB"); }};
       white-space: nowrap;
       overflow: auto;
-      padding: 0 ${props => props.theme.cellPaddingSide}px;
-      font-size: ${props => props.theme.cellFontSize}px;
+      padding: 0 ${props => { throw new Error("STUB"); }}px;
+      font-size: ${props => { throw new Error("STUB"); }}px;
 
       .result-link {
         text-decoration: none;
@@ -159,11 +159,11 @@ export const Container = styled.div<ContainerProps>`
     .cell.end-cell,
     .header-cell.end-cell {
       border-right: none;
-      padding-right: ${props => props.theme.cellPaddingSide + props.theme.edgeCellPaddingSide}px;
+      padding-right: ${props => { throw new Error("STUB"); }}px;
     }
     .cell.first-cell,
     .header-cell.first-cell {
-      padding-left: ${props => props.theme.cellPaddingSide + props.theme.edgeCellPaddingSide}px;
+      padding-left: ${props => { throw new Error("STUB"); }}px;
     }
     .cell.bottom-cell {
       border-bottom: none;
@@ -188,9 +188,7 @@ export type SortColumn = {
 const columnWidthFunction =
   (columns, cellSizeCache, ghost?) =>
   ({index}) => {
-    return (columns[index] || {}).ghost
-      ? ghost
-      : cellSizeCache[columns[index]] || defaultColumnWidth;
+      throw new Error("STUB");
   };
 
 interface GetRowCellProps {
@@ -209,15 +207,7 @@ const defaultGetRowCell = (
   {dataContainer, columns, column, colMeta, rowIndex, sortOrder}: GetRowCellProps,
   formatter
 ) => {
-  const rowIdx = sortOrder && sortOrder.length ? get(sortOrder, rowIndex) : rowIndex;
-  const {type} = colMeta[column];
-
-  const value = dataContainer?.valueAt(rowIdx, columns.indexOf(column));
-  return value === null || value === undefined || value === ''
-    ? ''
-    : formatter
-    ? formatter(value)
-    : parseFieldValue(value, type);
+    throw new Error("STUB");
 };
 
 type StatsControlProps = {
@@ -226,17 +216,17 @@ type StatsControlProps = {
 };
 
 const StyledStatsControl = styled.div<StatsControlProps>`
-  height: ${props => props.theme.headerStatsControlHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: stretch;
   position: absolute;
-  top: ${props => props.top}px;
-  font-family: ${props => props.theme.fontFamilyMedium}px;
+  top: ${props => { throw new Error("STUB"); }}px;
+  font-family: ${props => { throw new Error("STUB"); }}px;
   font-size: 12px;
-  color: ${props => props.theme.activeColor};
-  background-color: ${props => props.theme.headerCellStatsControlBackground};
+  color: ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
   &:hover {
     cursor: pointer;
   }
@@ -249,7 +239,7 @@ const StyledStatsControl = styled.div<StatsControlProps>`
     svg {
       margin-left: 12px;
       transition: transform 0.5s ease;
-      transform: rotate(${props => (props.showStats ? 180 : 0)}deg);
+      transform: rotate(${props => { throw new Error("STUB"); }}deg);
     }
   }
 `;
@@ -262,14 +252,7 @@ const StatsControl = ({
   top: number;
   showStats?: boolean;
   toggleShowStats: () => void;
-}) => (
-  <StyledStatsControl top={top} showStats={showStats}>
-    <div onClick={toggleShowStats}>
-      {showStats ? 'Hide Column Stats' : 'Show Column Stats'}
-      <ArrowDown height="18px" />
-    </div>
-  </StyledStatsControl>
-);
+}) => { throw new Error("STUB"); };
 
 interface TableSectionProps {
   classList?: {
@@ -310,69 +293,7 @@ export const TableSection = ({
   dataCellRender,
   scrollLeft = 0
 }: TableSectionProps) => {
-  const headerHeight = headerGridProps.height;
-
-  const headerStyle = useMemo(
-    () => ({
-      height: `${headerHeight}px`
-    }),
-    [headerHeight]
-  );
-  const contentStyle = useMemo(
-    () => ({
-      top: `${headerHeight}px`
-    }),
-    [headerHeight]
-  );
-
-  return (
-    <AutoSizer>
-      {({width, height}) => {
-        const gridDimension = {
-          columnCount: columns.length,
-          columnWidth,
-          width: fixedWidth || width
-        };
-        const headerGridWidth = fixedWidth || width;
-        const dataGridHeight = fixedHeight || height;
-
-        return (
-          <>
-            <div
-              className={classnames('scroll-in-ui-thread', classList?.header)}
-              style={headerStyle}
-            >
-              <Grid
-                cellRenderer={headerCellRender}
-                {...headerGridProps}
-                {...gridDimension}
-                height={headerGridProps.height + browserScrollBarWidth}
-                width={headerGridWidth}
-                scrollLeft={scrollLeft}
-                onScroll={args => onScroll?.({...args, scrollTop: scrollTop ?? 0})}
-              />
-            </div>
-            <div
-              className={classnames('scroll-in-ui-thread', classList?.rows)}
-              style={contentStyle}
-            >
-              <Grid
-                cellRenderer={dataCellRender}
-                {...dataGridProps}
-                {...gridDimension}
-                className={isPinned ? 'pinned-grid' : 'body-grid'}
-                height={dataGridHeight - headerGridProps.height}
-                onScroll={onScroll}
-                scrollLeft={scrollLeft}
-                scrollTop={scrollTop}
-                setGridRef={setGridRef}
-              />
-            </div>
-          </>
-        );
-      }}
-    </AutoSizer>
-  );
+    throw new Error("STUB");
 };
 
 export interface DataTableProps {
@@ -435,30 +356,22 @@ function DataTableFactory(
     };
 
     componentDidMount() {
-      this.hasMounted = true;
-      window.addEventListener('resize', this.scaleCellsToWidth);
-      this.scaleCellsToWidth();
+        throw new Error("STUB");
     }
 
     componentDidUpdate(prevProps) {
-      if (
-        this.props.cellSizeCache !== prevProps.cellSizeCache ||
-        this.props.pinnedColumns !== prevProps.pinnedColumns
-      ) {
-        this.scaleCellsToWidth();
-      }
+        throw new Error("STUB");
     }
 
     componentWillUnmount() {
-      this.hasMounted = false;
-      window.removeEventListener('resize', this.scaleCellsToWidth);
+        throw new Error("STUB");
     }
 
     root = createRef<HTMLDivElement>();
-    columns = (props: DataTableProps) => props.columns;
-    pinnedColumns = (props: DataTableProps) => props.pinnedColumns;
+    columns = (props: DataTableProps) => { throw new Error("STUB"); };
+    pinnedColumns = (props: DataTableProps) => { throw new Error("STUB"); };
     unpinnedColumns = createSelector(this.columns, this.pinnedColumns, (columns, pinnedColumns) =>
-      !Array.isArray(pinnedColumns) ? columns : columns.filter(c => !pinnedColumns.includes(c))
+      { throw new Error("STUB"); }
     );
 
     toggleMoreOptions = moreOptionsColumn => {
@@ -469,93 +382,24 @@ function DataTableFactory(
         });
     };
     toggleShowStats = () => {
-      if (this.hasMounted) this.setState({showStats: !this.state.showStats});
+        throw new Error("STUB");
     };
     getCellSizeCache = () => {
-      const {cellSizeCache: propsCache = {}, fixedWidth, pinnedColumns = []} = this.props;
-      const unpinnedColumns = this.unpinnedColumns(this.props);
-
-      const width = fixedWidth ? fixedWidth : this.root.current ? this.root.current.clientWidth : 0;
-
-      // pin column border is 2 pixel vs 1 pixel
-      const adjustWidth = pinnedColumns.length ? width - 1 : width;
-      const {cellSizeCache, ghost} = adjustCellsToContainer(
-        adjustWidth,
-        propsCache,
-        pinnedColumns,
-        unpinnedColumns
-      ) as {cellSizeCache: CellSizeCache; ghost: number | null | undefined};
-
-      return {
-        cellSizeCache,
-        ghost
-      };
+        throw new Error("STUB");
     };
 
     doScaleCellsToWidth = () => {
-      if (this.hasMounted) this.setState(this.getCellSizeCache());
+        throw new Error("STUB");
     };
 
     scaleCellsToWidth = debounce(this.doScaleCellsToWidth, 300);
 
     renderDataCell = (columns, isPinned, props: DataTableProps) => {
-      const getRowCell = this.props.getRowCell ?? defaultGetRowCell;
-      const DataCellRenderer = cellInfo => {
-        const {columnIndex, key, style, rowIndex} = cellInfo;
-        const {dataContainer, colMeta} = props;
-        const column = columns[columnIndex];
-        const isGhost = column.ghost;
-
-        const formatter = isGhost ? null : getColumnFormatter(colMeta[column]);
-        const rowCell = isGhost ? '' : getRowCell({...props, column, rowIndex}, formatter);
-        const type = isGhost ? null : colMeta[column].type;
-
-        const lastRowIndex = dataContainer ? dataContainer.numRows() - 1 : 0;
-
-        const endCell = columnIndex === columns.length - 1;
-        const firstCell = columnIndex === 0;
-        const bottomCell = rowIndex === lastRowIndex;
-        const alignRight = fieldToAlignRight[Number(type)];
-
-        const cell = (
-          <div
-            className={classnames('cell', {
-              [rowIndex % 2 === 0 ? 'even-row' : 'odd-row']: true,
-              [`row-${rowIndex}`]: true,
-              'pinned-cell': isPinned,
-              'first-cell': firstCell,
-              'end-cell': endCell,
-              'bottom-cell': bottomCell,
-              'align-right': alignRight
-            })}
-            key={key}
-            style={style}
-            title={isGhost ? undefined : rowCell}
-          >
-            {`${rowCell}${endCell ? '\n' : '\t'}`}
-          </div>
-        );
-
-        return cell;
-      };
-      return DataCellRenderer;
+        throw new Error("STUB");
     };
 
     renderHeaderCell(columns, isPinned, props, toggleMoreOptions, moreOptionsColumn) {
-      const HeaderCellRenderer = cellInfo => (
-        <HeaderCell
-          cellInfo={cellInfo}
-          key={cellInfo.columnIndex}
-          columns={columns}
-          isPinned={isPinned}
-          showStats={this.state.showStats}
-          props={props}
-          toggleMoreOptions={toggleMoreOptions}
-          moreOptionsColumn={moreOptionsColumn}
-          // pass dummy style to prevent warnings from react-virtualized Grid
-          style={DUMMY_STYLE}
-        />
-      );
+      const HeaderCellRenderer = cellInfo => { throw new Error("STUB"); };
       return HeaderCellRenderer;
     }
     render() {
@@ -575,7 +419,7 @@ function DataTableFactory(
         ? [...unpinnedColumns, {ghost: true} as string & {ghost: boolean}]
         : unpinnedColumns;
       const pinnedColumnsWidth = pinnedColumns.reduce(
-        (acc, val) => acc + (get(cellSizeCache, val, 0) as number),
+        (acc, val) => { throw new Error("STUB"); },
         0
       );
 
@@ -621,74 +465,8 @@ function DataTableFactory(
             <>
               <ScrollSync>
                 {({onScroll, scrollLeft, scrollTop}) => {
-                  return (
-                    <div className="results-table-wrapper">
-                      {hasPinnedColumns && (
-                        <div key="pinned-columns" className="pinned-columns grid-row">
-                          <TableSection
-                            classList={pinnedClassList}
-                            isPinned
-                            columns={pinnedColumns}
-                            headerGridProps={headerGridProps}
-                            fixedWidth={pinnedColumnsWidth}
-                            onScroll={args => onScroll({...args, scrollLeft})}
-                            scrollTop={scrollTop}
-                            scrollLeft={scrollLeft}
-                            dataGridProps={dataGridProps}
-                            setGridRef={pinnedGrid => (this.pinnedGrid = pinnedGrid)}
-                            columnWidth={columnWidthFunction(pinnedColumns, cellSizeCache)}
-                            headerCellRender={this.renderHeaderCell(
-                              pinnedColumns,
-                              true,
-                              this.props,
-                              this.toggleMoreOptions,
-                              moreOptionsColumn
-                            )}
-                            dataCellRender={this.renderDataCell(pinnedColumns, true, this.props)}
-                          />
-                        </div>
-                      )}
-                      <div
-                        key="unpinned-columns"
-                        style={{
-                          marginLeft: `${hasPinnedColumns ? `${pinnedColumnsWidth}px` : '0'}`
-                        }}
-                        className="unpinned-columns grid-column"
-                      >
-                        <TableSection
-                          classList={unpinnedClassList}
-                          isPinned={false}
-                          columns={unpinnedColumnsGhost}
-                          headerGridProps={headerGridProps}
-                          fixedWidth={fixedWidth}
-                          fixedHeight={fixedHeight}
-                          onScroll={onScroll}
-                          scrollTop={scrollTop}
-                          scrollLeft={scrollLeft}
-                          dataGridProps={dataGridProps}
-                          setGridRef={unpinnedGrid => (this.unpinnedGrid = unpinnedGrid)}
-                          columnWidth={columnWidthFunction(
-                            unpinnedColumnsGhost,
-                            cellSizeCache,
-                            ghost
-                          )}
-                          headerCellRender={this.renderHeaderCell(
-                            unpinnedColumnsGhost,
-                            false,
-                            this.props,
-                            this.toggleMoreOptions,
-                            moreOptionsColumn
-                          )}
-                          dataCellRender={this.renderDataCell(
-                            unpinnedColumnsGhost,
-                            false,
-                            this.props
-                          )}
-                        />
-                      </div>
-                    </div>
-                  );
-                }}
+                              throw new Error("STUB");
+                          }}
               </ScrollSync>
               {hasStats ? (
                 <StatsControl

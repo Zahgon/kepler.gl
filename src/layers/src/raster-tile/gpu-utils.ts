@@ -182,25 +182,7 @@ const DEFAULT_HIGH_BIT_TEXTURE_PARAMETERS = {
  * `usampler2D` and for int data the texture needs to be `isampler2D`.
  */
 export function getCombineBandsModule(imageBands: Texture2DProps[]): ShaderModule {
-  // Each image array is expected/required to be of the same data type
-  switch (imageBands[0].format) {
-    case GL.R8UI:
-      return combineBandsUint;
-    case GL.R16UI:
-      return combineBandsUint;
-    case GL.R32UI:
-      return combineBandsUint;
-    case GL.R8I:
-      return combineBandsInt;
-    case GL.R16I:
-      return combineBandsInt;
-    case GL.R32I:
-      return combineBandsInt;
-    case GL.R32F:
-      return combineBandsFloat;
-    default:
-      throw new Error('bad format');
-  }
+    throw new Error("STUB");
 }
 
 /** Select correct image masking shader module for mask data type
@@ -208,24 +190,7 @@ export function getCombineBandsModule(imageBands: Texture2DProps[]): ShaderModul
  * the imageBands data itself.
  */
 export function getImageMaskModule(imageMask: Texture2DProps): ShaderModule {
-  switch (imageMask.format) {
-    case GL.R8UI:
-      return maskUint;
-    case GL.R16UI:
-      return maskUint;
-    case GL.R32UI:
-      return maskUint;
-    case GL.R8I:
-      return maskInt;
-    case GL.R16I:
-      return maskInt;
-    case GL.R32I:
-      return maskInt;
-    case GL.R32F:
-      return maskFloat;
-    default:
-      throw new Error('bad format');
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -299,84 +264,7 @@ export async function loadNpyArray(
   const asset = await getRequestThrottle().throttleRequest(
     request.rasterServerUrl,
     async () => {
-      for (let attempt = 0; attempt < numAttempts; attempt++) {
-        try {
-          const {npy: npyOptions} = getLoaderOptions();
-
-          const response = (await load(request.url, NPYLoader as Loader<NPYLoaderResponse>, {
-            npy: npyOptions,
-            fetch: options?.fetch
-          })) as NPYLoaderResponse;
-
-          if (!response || !response.data || request.options.signal?.aborted) {
-            return null;
-          }
-
-          // Float64 data needs to be coerced to Float32 for the GPU
-          if (response.data instanceof Float64Array) {
-            response.data = Float32Array.from(response.data);
-          }
-
-          const {data, header} = response;
-          const {shape} = header;
-          const {format, dataFormat, type} = getWebGL2TextureParameters(data);
-
-          // TODO: check height-width or width-height
-          // Regardless, images usually square
-          // TODO: handle cases of 256x256x1 instead of 1x256x256
-          const [z, height, width] = shape;
-
-          // Since we now use WebGL2 data types for 8-bit textures, we set the following for all textures
-          const mipmaps = false;
-          const parameters = DEFAULT_HIGH_BIT_TEXTURE_PARAMETERS;
-
-          if (!split) {
-            return {
-              data,
-              width,
-              height,
-              format,
-              dataFormat,
-              type,
-              parameters,
-              mipmaps
-            };
-          }
-
-          // Split into individual arrays
-          const channels: Texture2DProps[] = [];
-          const channelSize = height * width;
-          for (let i = 0; i < z; i++) {
-            channels.push({
-              data: data.subarray(i * channelSize, (i + 1) * channelSize),
-              width,
-              height,
-              format,
-              dataFormat,
-              type,
-              parameters,
-              mipmaps
-            });
-          }
-          return channels;
-        } catch (error) {
-          // Retry if Service Temporarily Unavailable 503 error etc.
-          if (
-            attempt < numAttempts &&
-            error instanceof FetchError &&
-            (
-              request.rasterServerServerErrorsToRetry ??
-              getApplicationConfig().rasterServerServerErrorsToRetry
-            )?.includes(error.response?.status as number)
-          ) {
-            await sleep(
-              request.rasterServerRetryDelay ?? getApplicationConfig().rasterServerRetryDelay
-            );
-            continue;
-          }
-        }
-      }
-      return null;
+        throw new Error("STUB");
     },
     request.rasterServerMaxPerServerRequests
   );
@@ -418,128 +306,5 @@ export function getModules({
   modules: ShaderModule[];
   moduleProps: Record<string, any>;
 } {
-  const moduleProps: Record<string, any> = {};
-  // Array of luma.gl WebGL modules to pass to the RasterLayer
-  const modules: ShaderModule[] = [];
-
-  // use rgba image directly. Used for raster .pmtiles rendering
-  if (images.imageRgba) {
-    modules.push(rgbaImage);
-
-    // no support for other modules atm for direct rgba mode
-    return {modules, moduleProps};
-  }
-
-  if (!props) {
-    return {modules, moduleProps};
-  }
-
-  const {
-    renderBandIndexes,
-    nonLinearRescaling,
-    linearRescalingFactor,
-    minPixelValue,
-    maxPixelValue,
-    gammaContrastFactor,
-    sigmoidalContrastFactor,
-    sigmoidalBiasFactor,
-    saturationValue,
-    bandCombination,
-    filterEnabled,
-    filterRange,
-    dataType,
-    minCategoricalBandValue,
-    maxCategoricalBandValue,
-    hasCategoricalColorMap
-  } = props;
-
-  if (Array.isArray(images.imageBands) && images.imageBands.length > 0) {
-    modules.push(getCombineBandsModule(images.imageBands));
-  }
-
-  if (images.imageMask) {
-    modules.push(getImageMaskModule(images.imageMask));
-    // In general, data masks are 0 for nodata and the maximum value for valid data, e.g. 255 or
-    // 65535 for uint8 or uint16 data, respectively
-    moduleProps.maskKeepMin = 1;
-  }
-
-  if (Array.isArray(renderBandIndexes)) {
-    modules.push(reorderBands);
-    moduleProps.ordering = renderBandIndexes;
-  }
-
-  const globalRange = maxPixelValue - minPixelValue;
-  // Fix rescaling if we are sure that dataset is categorical
-  if (hasCategoricalColorMap) {
-    modules.push(linearRescale);
-    moduleProps.linearRescaleScaler = 1 / maxPixelValue;
-    moduleProps.linearRescaleOffset = 0;
-  } else if (isRescalingAllowed(bandCombination)) {
-    if (!nonLinearRescaling) {
-      const [min, max] = linearRescalingFactor;
-      const localRange = max - min;
-
-      // Add linear rescaling module
-      modules.push(linearRescale);
-
-      // Divide by local range * global range
-      moduleProps.linearRescaleScaler = 1 / (localRange * globalRange);
-
-      // Subtract off the local min
-      moduleProps.linearRescaleOffset = -min;
-
-      // Clamp to [0, 1] done automatically?
-    } else {
-      modules.push(linearRescale);
-      moduleProps.linearRescaleScaler = 1 / maxPixelValue;
-      moduleProps.linearRescaleOffset = 0;
-
-      modules.push(gammaContrast);
-      moduleProps.gammaContrastValue = gammaContrastFactor;
-
-      modules.push(sigmoidalContrast);
-      moduleProps.sigmoidalContrast = sigmoidalContrastFactor;
-      moduleProps.sigmoidalBias = sigmoidalBiasFactor;
-    }
-
-    if (Number.isFinite(saturationValue) && saturationValue !== 1) {
-      modules.push(saturation);
-      moduleProps.saturationValue = saturationValue;
-    }
-  }
-
-  switch (bandCombination) {
-    case 'normalizedDifference':
-      modules.push(normalizedDifference);
-      break;
-    case 'enhancedVegetationIndex':
-      modules.push(enhancedVegetationIndex);
-      break;
-    case 'soilAdjustedVegetationIndex':
-      modules.push(soilAdjustedVegetationIndex);
-      break;
-    case 'modifiedSoilAdjustedVegetationIndex':
-      modules.push(modifiedSoilAdjustedVegetationIndex);
-      break;
-    default:
-      break;
-  }
-
-  if (isFilterAllowed(bandCombination) && filterEnabled) {
-    modules.push(filter);
-    moduleProps.filterMin1 = filterRange[0];
-    moduleProps.filterMax1 = filterRange[1];
-  }
-
-  // Apply colormap
-  if (isColormapAllowed(bandCombination) && images.imageColormap) {
-    modules.push(colormapModule);
-    moduleProps.minCategoricalBandValue = minCategoricalBandValue;
-    moduleProps.maxCategoricalBandValue = maxCategoricalBandValue;
-    moduleProps.dataTypeMaxValue = dtypeMaxValue[dataType];
-    moduleProps.maxPixelValue = maxPixelValue;
-  }
-
-  return {modules, moduleProps};
+    throw new Error("STUB");
 }

@@ -12,13 +12,13 @@ const AddDataButton = styled(Button)<{isLoading?: boolean}>`
   position: relative;
   display: inline-flex;
   align-items: center;
-  opacity: ${props => (props.disabled ? 0.6 : 1)};
+  opacity: ${props => { throw new Error("STUB"); }};
   height: 40px;
   padding: 9px 32px;
-  width: ${props => props.width};
+  width: ${props => { throw new Error("STUB"); }};
 
   svg {
-    margin-right: ${props => (props.isLoading ? '0' : '6px')};
+    margin-right: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -65,30 +65,7 @@ const LoadDataFooter = ({
   errorText = '',
   theme
 }: LoadDataFooterProps & WrappedComponentProps & ThemeProps) => {
-  return (
-    <LoadDataFooterContainer>
-      <div>
-        {prependText}
-        <AddDataButton
-          disabled={disabled}
-          isLoading={isLoading}
-          onClick={onConfirm}
-          width="130px"
-          cta
-        >
-          {isLoading && (
-            <LoadingSpinner color={theme.borderColorLT} borderColor="transparent" size={24} />
-          )}
-          {isLoading
-            ? null
-            : intl.formatMessage({
-                id: confirmText
-              })}
-        </AddDataButton>
-        {errorText && <ErrorContainer>{errorText}</ErrorContainer>}
-      </div>
-    </LoadDataFooterContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default withTheme(injectIntl(LoadDataFooter)) as React.FC<

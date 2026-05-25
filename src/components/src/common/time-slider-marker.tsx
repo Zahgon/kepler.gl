@@ -21,19 +21,19 @@ const TimeSliderContainer = styled.svg`
   margin-top: 6px;
 
   .axis text {
-    font-size: ${props => props.theme.axisFontSize};
-    fill: ${props => props.theme.axisFontColor};
+    font-size: ${props => { throw new Error("STUB"); }};
+    fill: ${props => { throw new Error("STUB"); }};
   }
 
   .axis line {
-    stroke: ${props => props.theme.axisFontColor};
+    stroke: ${props => { throw new Error("STUB"); }};
     shape-rendering: crispEdges;
     stroke-width: 1;
   }
 
   .axis path {
     fill: none;
-    stroke: ${props => props.theme.sliderBarBgd};
+    stroke: ${props => { throw new Error("STUB"); }};
     shape-rendering: crispEdges;
     stroke-width: 2;
   }
@@ -43,8 +43,8 @@ const TimeSliderContainer = styled.svg`
   }
 
   .value {
-    fill: ${props => props.theme.axisFontColor};
-    font-size: ${props => props.theme.axisFontSize};
+    fill: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
 
     &.start {
       text-anchor: start;
@@ -70,26 +70,7 @@ const TICK_FORMATS = {
 // timezone sensitive tick formatter based on moment
 // adapted based on d3 time scale tick format https://github.com/d3/d3-scale/blob/master/src/time.js#L59
 export function getTickFormat(timezone: string) {
-  // date is js date object
-  const toMoment = timezone ? date => moment(date).tz(timezone) : moment;
-  const formatter = datetimeFormatter(timezone);
-
-  return date =>
-    (toMoment(date).startOf('second') < date
-      ? formatter(TICK_FORMATS.millisecond)
-      : toMoment(date).startOf('minute') < date
-      ? formatter(TICK_FORMATS.second)
-      : toMoment(date).startOf('hour') < date
-      ? formatter(TICK_FORMATS.minute)
-      : toMoment(date).startOf('day') < date
-      ? formatter(TICK_FORMATS.hour)
-      : toMoment(date).startOf('month') < date
-      ? toMoment(date).startOf('isoWeek') < date
-        ? formatter(TICK_FORMATS.day)
-        : formatter(TICK_FORMATS.week)
-      : toMoment(date).startOf('year') < date
-      ? formatter(TICK_FORMATS.month)
-      : formatter(TICK_FORMATS.year))(date);
+    throw new Error("STUB");
 }
 
 // create a helper function so we can test it
@@ -99,30 +80,11 @@ export function getXAxis(
   isEnlarged: boolean,
   timezone: string
 ) {
-  if (!Array.isArray(domain) || !domain.every(Number.isFinite)) {
-    return null;
-  }
-  const scale = scaleUtc().domain(domain).range([0, width]);
-  if (!scale) {
-    return null;
-  }
-
-  const ticks = Math.floor(width / (isEnlarged ? MIN_TICK_WIDTH_LARGE : MIN_TICK_WIDTH_SMALL));
-  const tickFormat = timezone ? getTickFormat(timezone) : null;
-  const xAxis = axisBottom(scale).ticks(ticks).tickSize(4).tickPadding(4);
-  if (tickFormat) {
-    xAxis.tickFormat(tickFormat);
-  }
-
-  return xAxis;
+    throw new Error("STUB");
 }
 
 export function updateAxis(xAxisRef, xAxis) {
-  if (!xAxis) {
-    return;
-  }
-
-  select(xAxisRef.current).call(xAxis);
+    throw new Error("STUB");
 }
 
 interface TimeSliderMarkerProps {
@@ -134,29 +96,7 @@ interface TimeSliderMarkerProps {
 }
 
 function TimeSliderMarkerFactory() {
-  const TimeSliderMarker = ({
-    width,
-    domain,
-    isEnlarged = true,
-    height = HEIGHT,
-    timezone
-  }: TimeSliderMarkerProps) => {
-    const xAxisRef = useRef(null);
-    const xAxis = useMemo(
-      () => getXAxis(domain, width, isEnlarged, timezone),
-      [domain, width, isEnlarged, timezone]
-    );
-    useEffect(() => {
-      updateAxis(xAxisRef, xAxis);
-    }, [xAxisRef, xAxis]);
-    return (
-      <TimeSliderContainer className="time-slider-marker" width={width} height={height}>
-        <g className="x axis" ref={xAxisRef} transform="translate(0, 0)" />
-      </TimeSliderContainer>
-    );
-  };
-
-  return React.memo(TimeSliderMarker);
+    throw new Error("STUB");
 }
 
 export default TimeSliderMarkerFactory;

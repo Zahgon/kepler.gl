@@ -119,13 +119,13 @@ const defaultEffectIcons = {
 };
 
 const StyledEffectPanelHeader = styled(StyledPanelHeader)`
-  height: ${props => props.theme.effectPanelHeaderHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   position: relative;
   align-items: stretch;
 
   .effect__drag-handle {
     margin-left: -5px;
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   .effect__drag-handle__placeholder {
@@ -136,13 +136,13 @@ const StyledEffectPanelHeader = styled(StyledPanelHeader)`
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
     .effect__drag-handle {
       opacity: 1;
     }
   }
 
-  border-left: 3px solid ${props => props.theme.panelBackgroundHover};
+  border-left: 3px solid ${props => { throw new Error("STUB"); }};
 `;
 
 const HeaderActionSection = styled.div`
@@ -154,7 +154,7 @@ const HeaderActionSection = styled.div`
   &:hover {
     .effect-panel__header__actions__hidden {
       opacity: 1;
-      background-color: ${props => props.theme.panelBackgroundHover};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -169,7 +169,7 @@ const StyledPanelHeaderHiddenActions = styled.div.attrs({
   align-items: center;
   transition: opacity 0.4s ease, background-color 0.4s ease;
   background-color: ${props =>
-    props.$isConfigActive ? props.theme.panelBackgroundHover : props.theme.panelBackground};
+    { throw new Error("STUB"); }};
 
   &:hover {
     opacity: 1;
@@ -184,106 +184,18 @@ const StyledDragHandle = styled.div`
   &:hover {
     cursor: move;
     opacity: 1;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
-const DragHandle = ({className, listeners, children}) => (
-  <StyledDragHandle className={className} {...listeners}>
-    {children}
-  </StyledDragHandle>
-);
+const DragHandle = ({className, listeners, children}) => { throw new Error("STUB"); };
 
 EffectPanelHeaderActionSectionFactory.deps = [PanelHeaderActionFactory];
 
 export function EffectPanelHeaderActionSectionFactory(
   PanelHeaderAction: ReturnType<typeof PanelHeaderActionFactory>
 ): React.FC<EffectPanelHeaderProps> {
-  const EffectPanelHeaderActionSection = (props: EffectPanelHeaderProps) => {
-    const {
-      effectId,
-      isEnabled,
-      isConfigActive,
-      onToggleEnabled,
-      onRemoveEffect,
-      onToggleEnableConfig,
-      actionItems,
-      actionIcons = defaultActionIcons
-    } = props;
-
-    const effectActionItems: ActionItem[] = useMemo(
-      () =>
-        actionItems ?? [
-          {
-            key: 'remove-effect',
-            isHidden: true,
-            tooltip: 'tooltip.removeEffect',
-            tooltipType: 'error',
-            onClick: onRemoveEffect,
-            icon: actionIcons.remove
-          },
-          {
-            key: 'visibility-toggle',
-            tooltip: isEnabled ? 'tooltip.disableEffect' : 'tooltip.enabledEffect',
-            onClick: onToggleEnabled,
-            icon: isEnabled ? actionIcons.visible : actionIcons.hidden
-          },
-          {
-            key: 'enable-config',
-            classNames: {'is-open': isConfigActive},
-            tooltip: 'tooltip.effectSettings',
-            onClick: onToggleEnableConfig,
-            icon: actionIcons.enableConfig
-          }
-        ],
-      [
-        actionItems,
-        actionIcons,
-        isEnabled,
-        isConfigActive,
-        onRemoveEffect,
-        onToggleEnabled,
-        onToggleEnableConfig
-      ]
-    );
-
-    return (
-      <HeaderActionSection className="effect-panel__header__actions">
-        <StyledPanelHeaderHiddenActions $isConfigActive={isConfigActive}>
-          {effectActionItems
-            .filter((item: ActionItem) => Boolean(item.isHidden))
-            .map((item: ActionItem) => (
-              <PanelHeaderAction
-                key={item.key}
-                className={`effect__${item.key}`}
-                testId={`${item.key}-action`}
-                id={effectId}
-                tooltip={item.tooltip}
-                onClick={item.onClick}
-                tooltipType={item.tooltipType}
-                IconComponent={item.icon}
-              />
-            ))}
-        </StyledPanelHeaderHiddenActions>
-        {effectActionItems
-          .filter((item: ActionItem) => !item.isHidden)
-          .map((item: ActionItem) => (
-            <PanelHeaderAction
-              key={item.key}
-              className={classnames(`effect__${item.key}`, item.classNames)}
-              testId={`${item.key}-action`}
-              id={effectId}
-              tooltip={item.tooltip}
-              onClick={item.onClick}
-              tooltipType={item.tooltipType}
-              IconComponent={item.icon}
-            />
-          ))}
-      </HeaderActionSection>
-    );
-  };
-
-  return EffectPanelHeaderActionSection;
+    throw new Error("STUB");
 }
 
 const StyledEffectTitleSection = styled.div`
@@ -291,7 +203,7 @@ const StyledEffectTitleSection = styled.div`
   flex-grow: 1;
   align-items: center;
   display: flex;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const IconPlaceholder = styled.div`
@@ -302,7 +214,7 @@ const IconPlaceholder = styled.div`
 const EffectIconWrapper = styled.div`
   height: 18px;
   margin: auto;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 EffectPanelHeaderFactory.deps = [EffectPanelHeaderActionSectionFactory];
@@ -310,67 +222,7 @@ EffectPanelHeaderFactory.deps = [EffectPanelHeaderActionSectionFactory];
 function EffectPanelHeaderFactory(
   EffectPanelHeaderActionSection: ReturnType<typeof EffectPanelHeaderActionSectionFactory>
 ): React.FC<EffectPanelHeaderProps> {
-  const EffectPanelHeader = (props: EffectPanelHeaderProps) => {
-    const {
-      isConfigActive,
-      isDragNDropEnabled = true,
-      type,
-      effectId,
-      onToggleEnableConfig,
-      listeners,
-      showSortHandle = true
-    } = props;
-
-    const intl = useIntl();
-
-    const effectDesc = useMemo(() => {
-      return EFFECT_DESCRIPTIONS.find(_description => _description.type === type);
-    }, [type]);
-
-    const label = effectDesc?.name || 'Effect';
-    const descriptionText = effectDesc?.description
-      ? intl.formatMessage({id: effectDesc.description, defaultMessage: ''})
-      : '';
-    const tooltipId = `effect-header-${effectId}`;
-
-    const EffectIcon = defaultEffectIcons[type];
-
-    return (
-      <StyledEffectPanelHeader
-        className={classnames('effect-panel__header', {
-          'sort--handle': !isConfigActive
-        })}
-        $active={isConfigActive}
-        onClick={onToggleEnableConfig}
-      >
-        {isDragNDropEnabled ? (
-          <DragHandle className="effect__drag-handle" listeners={listeners}>
-            {showSortHandle ? <VertDots height="20px" /> : <IconPlaceholder />}
-          </DragHandle>
-        ) : (
-          <div className="effect__drag-handle__placeholder" />
-        )}
-
-        <EffectIconWrapper>{EffectIcon ? <EffectIcon height="18px" /> : null}</EffectIconWrapper>
-
-        <StyledEffectTitleSection
-          data-tip={descriptionText || undefined}
-          data-for={descriptionText ? tooltipId : undefined}
-        >
-          {label}
-          {descriptionText ? (
-            <MultilineTooltip id={tooltipId} effect="solid" place="bottom" delayShow={500}>
-              {descriptionText}
-            </MultilineTooltip>
-          ) : null}
-        </StyledEffectTitleSection>
-
-        <EffectPanelHeaderActionSection {...props} />
-      </StyledEffectPanelHeader>
-    );
-  };
-
-  return EffectPanelHeader;
+    throw new Error("STUB");
 }
 
 export default EffectPanelHeaderFactory;

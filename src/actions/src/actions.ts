@@ -108,7 +108,7 @@ export type ActionHandlers<T extends {[k: string]: Handler}> = {
 export const addDataToMap: (data: AddDataToMapPayload) => {
   type: typeof ActionTypes.ADD_DATA_TO_MAP;
   payload: AddDataToMapPayload;
-} = createAction(ActionTypes.ADD_DATA_TO_MAP, (data: AddDataToMapPayload) => ({payload: data}));
+} = createAction(ActionTypes.ADD_DATA_TO_MAP, (data: AddDataToMapPayload) => { throw new Error("STUB"); });
 
 /**
  * Reset all sub-reducers to its initial state. This can be used to clear out all configuration in the reducer.
@@ -160,12 +160,7 @@ export const receiveMapConfig: (
   payload: ReceiveMapConfigPayload;
 } = createAction(
   ActionTypes.RECEIVE_MAP_CONFIG,
-  (config: ReceiveMapConfigPayload['config'], options: ReceiveMapConfigPayload['options']) => ({
-    payload: {
-      config,
-      options
-    }
-  })
+  (config: ReceiveMapConfigPayload['config'], options: ReceiveMapConfigPayload['options']) => { throw new Error("STUB"); }
 );
 
 export type KeplerGlInitPayload = {
@@ -188,7 +183,7 @@ export type KeplerGlInitPayload = {
 export const keplerGlInit: (options?: KeplerGlInitPayload) => {
   type: typeof ActionTypes.INIT;
   payload: KeplerGlInitPayload;
-} = createAction(ActionTypes.INIT, (payload: KeplerGlInitPayload) => ({payload}));
+} = createAction(ActionTypes.INIT, (payload: KeplerGlInitPayload) => { throw new Error("STUB"); });
 
 export type ReplaceDataToMapOptions = {
   centerMap?: boolean;
@@ -212,9 +207,7 @@ export type ReplaceDataInMapPayload = {
 export const replaceDataInMap: (payload: ReplaceDataInMapPayload) => {
   type: typeof ActionTypes.REPLACE_DATA_IN_MAP;
   payload: ReplaceDataInMapPayload;
-} = createAction(ActionTypes.REPLACE_DATA_IN_MAP, (payload: ReplaceDataInMapPayload) => ({
-  payload
-}));
+} = createAction(ActionTypes.REPLACE_DATA_IN_MAP, (payload: ReplaceDataInMapPayload) => { throw new Error("STUB"); });
 
 /**
  * This declaration is needed to group actions in docs

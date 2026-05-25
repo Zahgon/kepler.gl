@@ -9,27 +9,20 @@ const CloudStorageItems = [
     label: 'Save',
     icon: Icons.Save2,
     key: 'data',
-    onClick: props => props.onSaveMap
+    onClick: props => { throw new Error("STUB"); }
   },
   {
     label: 'Settings',
     icon: Icons.Gear,
     key: 'settings',
-    onClick: props => props.onExportData
+    onClick: props => { throw new Error("STUB"); }
   }
 ];
 
 const PanelHeaderDropdown = PanelHeaderDropdownFactory();
 
 const CloudStorageDropdown = ({show, onClose}) => {
-  return (
-    <PanelHeaderDropdown
-      items={CloudStorageItems}
-      show={show}
-      onClose={onClose}
-      id="cloud-storage"
-    />
-  );
+    throw new Error("STUB");
 };
 
 export default CloudStorageDropdown;

@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import {shouldForwardProp} from './styled-components';
 
 function noop() {
-  return;
+    throw new Error("STUB");
 }
 
 interface StyledSwitchInputProps {
@@ -15,15 +15,15 @@ interface StyledSwitchInputProps {
 }
 
 const StyledSwitchInput = styled.label.withConfig({shouldForwardProp})<StyledSwitchInputProps>`
-  ${props => (props.secondary ? props.theme.secondarySwitch : props.theme.inputSwitch)};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledCheckboxInput = styled.label.withConfig({shouldForwardProp})`
-  ${props => props.theme.inputCheckbox};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledRadioInput = styled.label.withConfig({shouldForwardProp})<StyledSwitchInputProps>`
-  ${props => (props.secondary ? props.theme.secondaryRadio : props.theme.inputRadio)};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const HiddenInput = styled.input.withConfig({shouldForwardProp})`
@@ -38,16 +38,10 @@ interface StyledCheckboxProps {
 
 const StyledCheckbox = styled.div.withConfig({shouldForwardProp})<StyledCheckboxProps>`
   display: flex;
-  min-height: ${props => props.theme.switchHeight}px;
-  margin-left: ${props => (props.type === 'radio' ? 0 : props.theme.switchLabelMargin)}px;
+  min-height: ${props => { throw new Error("STUB"); }}px;
+  margin-left: ${props => { throw new Error("STUB"); }}px;
   ${props =>
-    props.disabled
-      ? `
-    cursor: not-allowed;
-    pointer-events: none;
-    opacity: 0.5;
-  `
-      : ''}
+    { throw new Error("STUB"); }}
 `;
 
 interface CheckboxProps {
@@ -83,61 +77,7 @@ const Checkbox: FC<CheckboxProps> = ({
   onChange = noop,
   onFocus = noop
 }) => {
-  const handleFocus: FocusEventHandler<HTMLInputElement> = useCallback(
-    args => {
-      onFocus(args);
-    },
-    [onFocus]
-  );
-
-  const handleBlur: FocusEventHandler<HTMLInputElement> = useCallback(
-    args => {
-      onBlur(args);
-    },
-    [onBlur]
-  );
-
-  const inputType = type === 'radio' ? 'radio' : 'checkbox';
-
-  const inputProps = {
-    checked,
-    disabled,
-    id,
-    name,
-    onChange,
-    value,
-    secondary,
-    type: inputType,
-    onFocus: handleFocus,
-    onBlur: handleBlur
-  };
-
-  const labelProps = {
-    checked,
-    disabled,
-    secondary,
-    htmlFor: id
-  };
-
-  const LabelElement =
-    type === 'checkbox'
-      ? StyledCheckboxInput
-      : type === 'radio'
-      ? StyledRadioInput
-      : StyledSwitchInput;
-
-  return (
-    <StyledCheckbox
-      type={type}
-      className={classnames('kg-checkbox', className)}
-      disabled={disabled}
-    >
-      <HiddenInput {...inputProps} />
-      <LabelElement className="kg-checkbox__label" {...labelProps}>
-        {label}
-      </LabelElement>
-    </StyledCheckbox>
-  );
+    throw new Error("STUB");
 };
 
 export default Checkbox;

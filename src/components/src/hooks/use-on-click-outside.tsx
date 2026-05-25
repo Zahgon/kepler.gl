@@ -10,23 +10,13 @@ export default function useOnClickOutside<T extends HTMLElement>(
   const containerRef = useRef<T>(null);
   const handleClickOutside = useCallback(
     e => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        onClose(e);
-      }
-    },
+          throw new Error("STUB");
+      },
     [onClose]
   );
 
   useEffect(() => {
-    if (disabled) {
-      return;
-    }
-
-    document.addEventListener('click', handleClickOutside, {capture: true});
-
-    return () => {
-      document.removeEventListener('click', handleClickOutside, {capture: true});
-    };
+      throw new Error("STUB");
   }, [handleClickOutside, disabled]);
 
   return containerRef;

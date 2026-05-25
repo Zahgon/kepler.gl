@@ -12,11 +12,11 @@ import {datetimeFormatter} from '@kepler.gl/utils';
 const StyledTimeDisplayWrapper = styled.div.attrs({
   className: 'floating-time-display'
 })`
-  bottom: ${props => `calc(100% + ${props.theme.bottomPanelGap}px)`};
+  bottom: ${props => { throw new Error("STUB"); }};
   display: flex;
   position: absolute;
   width: 100%;
-  margin-left: -${props => props.theme.bottomInnerPdSide}px;
+  margin-left: -${props => { throw new Error("STUB"); }}px;
   justify-content: center;
   pointer-events: none; /* prevent padding from blocking input */
   & > * {
@@ -25,18 +25,16 @@ const StyledTimeDisplayWrapper = styled.div.attrs({
   }
 `;
 
-const StyledTimeDisplay = styled.div.attrs(props => ({
-  className: classnames('floating-time-display__inner', props.className)
-}))`
-  background-color: ${props => props.theme.panelBackground};
-  border-radius: ${props => props.theme.timeDisplayBorderRadius}px;
-  color: ${props => props.theme.titleTextColor};
+const StyledTimeDisplay = styled.div.attrs(props => { throw new Error("STUB"); })`
+  background-color: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }}px;
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
-  height: ${props => props.theme.timeDisplayHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   justify-content: center;
-  min-width: ${props => props.theme.timeDisplayMinWidth}px;
-  opacity: ${props => props.theme.timeDisplayOpacity};
-  padding: ${props => props.theme.timeDisplayPadding};
+  min-width: ${props => { throw new Error("STUB"); }}px;
+  opacity: ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledTimeDisplayGroups = styled.div`
@@ -54,7 +52,7 @@ const StyledTimeDisplayRows = styled.div`
 const StyledTimeDisplayTop = styled.div.attrs({
   className: 'animation-control__time-display__top'
 })`
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   font-size: 12px;
   font-weight: 500;
@@ -64,7 +62,7 @@ const StyledTimeDisplayTop = styled.div.attrs({
 const StyledTimeDisplayBottom = styled.div.attrs({
   className: 'animation-control__time-display__bottom'
 })`
-  color: ${props => props.theme.titleTextColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   font-size: 14px;
   font-weight: 500;
@@ -84,23 +82,13 @@ const StyledHorizontalBar = styled.div.attrs({
   margin: 0 12px;
 `;
 
-const TimeDivider = () => (
-  <StyledHorizontalBar>
-    <Minus height="12px" />
-  </StyledHorizontalBar>
-);
+const TimeDivider = () => { throw new Error("STUB"); };
 
 interface TimeDisplayRowProps {
   timeValues?: string[];
 }
 
-const TimeDisplayRow = ({timeValues = []}: TimeDisplayRowProps) => (
-  <CenterFlexbox>
-    <div className="time-value">{timeValues[0]}</div>
-    {timeValues[1] ? <TimeDivider /> : null}
-    {timeValues[1] ? <div className="time-value">{timeValues[1]}</div> : null}
-  </CenterFlexbox>
-);
+const TimeDisplayRow = ({timeValues = []}: TimeDisplayRowProps) => { throw new Error("STUB"); };
 
 interface FloatingTimeDisplayProps {
   currentTime: number | number[];
@@ -110,83 +98,5 @@ interface FloatingTimeDisplayProps {
 }
 
 export default function FloatingTimeDisplayFactory() {
-  const FloatingTimeDisplay = ({
-    currentTime,
-    defaultTimeFormat,
-    timeFormat,
-    timezone
-  }: FloatingTimeDisplayProps) => {
-    const {displayDate, displayTime} = useMemo(() => {
-      const groupTime = Array.isArray(currentTime) ? currentTime : [currentTime];
-      const hasUserFormat = typeof timeFormat === 'string';
-      const currentFormat = (hasUserFormat ? timeFormat : defaultTimeFormat) || DEFAULT_TIME_FORMAT;
-      const dateFunc = datetimeFormatter(timezone);
-
-      if (hasUserFormat) {
-        // dont split time if user defined it
-        return {
-          displayDate: groupTime.map(dateFunc(currentFormat)),
-          displayTime: []
-        };
-      }
-      return groupTime.reduce<{displayDate: string[]; displayTime: string[]}>(
-        (accu, curr) => {
-          const [dateFormat, datetimeFormat] = currentFormat.split(' ');
-          const dateString = dateFunc(dateFormat)(curr);
-          const timeString = datetimeFormat ? dateFunc(datetimeFormat)(curr) : null;
-
-          if (!accu.displayDate.includes(dateString)) {
-            accu.displayDate.push(dateString);
-          }
-          if (timeString) {
-            accu.displayTime.push(timeString);
-          }
-
-          return accu;
-        },
-        {displayDate: [], displayTime: []} as {displayDate: string[]; displayTime: string[]}
-      );
-    }, [currentTime, timeFormat, defaultTimeFormat, timezone]);
-
-    const twoGroups = displayDate.length === 2 && displayTime.length === 2;
-    const bottomRow = displayTime.length ? displayTime : displayDate.length ? displayDate : null;
-    const topRow = displayDate.length && displayTime.length ? displayDate : null;
-
-    return (
-      <StyledTimeDisplayWrapper>
-        <StyledTimeDisplay className="animation-control__time-display">
-          {twoGroups ? (
-            <StyledTimeDisplayGroups>
-              <StyledTimeValueGroup>
-                {/* Time Start */}
-                <StyledTimeDisplayTop>{displayDate[0]}</StyledTimeDisplayTop>
-                <StyledTimeDisplayBottom>{displayTime[0]}</StyledTimeDisplayBottom>
-              </StyledTimeValueGroup>
-              <TimeDivider />
-              <StyledTimeValueGroup>
-                {/* Time End */}
-                <StyledTimeDisplayTop>{displayDate[1]}</StyledTimeDisplayTop>
-                <StyledTimeDisplayBottom>{displayTime[1]}</StyledTimeDisplayBottom>
-              </StyledTimeValueGroup>
-            </StyledTimeDisplayGroups>
-          ) : (
-            <StyledTimeDisplayRows>
-              {topRow ? (
-                <StyledTimeDisplayTop>
-                  <TimeDisplayRow timeValues={topRow} />
-                </StyledTimeDisplayTop>
-              ) : null}
-              {bottomRow ? (
-                <StyledTimeDisplayBottom>
-                  <TimeDisplayRow timeValues={bottomRow} />
-                </StyledTimeDisplayBottom>
-              ) : null}
-            </StyledTimeDisplayRows>
-          )}
-        </StyledTimeDisplay>
-      </StyledTimeDisplayWrapper>
-    );
-  };
-
-  return FloatingTimeDisplay;
+    throw new Error("STUB");
 }

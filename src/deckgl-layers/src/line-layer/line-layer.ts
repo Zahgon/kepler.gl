@@ -20,41 +20,15 @@ const elevationScaleUniforms = {
 
 const defaultProps = {
   ...LineLayer.defaultProps,
-  getTargetColor: x => x.color || [0, 0, 0, 255]
+  getTargetColor: x => { throw new Error("STUB"); }
 };
 
 function addInstanceColorShader(vs) {
-  const targetColorVs = editShader(
-    vs,
-    'line target color vs',
-    'in vec4 instanceColors;',
-    'in vec4 instanceColors; in vec4 instanceTargetColors;'
-  );
-
-  return editShader(
-    targetColorVs,
-    'line color vs',
-    'vColor = vec4(instanceColors.rgb, instanceColors.a * layer.opacity);',
-    `vec4 color = mix(instanceColors, instanceTargetColors, positions.x);` +
-      `vColor = vec4(color.rgb, color.a * layer.opacity);`
-  );
+    throw new Error("STUB");
 }
 
 function addElevationScale(vs) {
-  return editShader(
-    vs,
-    'line elevation scale vs - multiply by elevation scale',
-    `geometry.worldPosition = instanceSourcePositions;
-geometry.worldPositionAlt = instanceTargetPositions;
-vec3 source_world = instanceSourcePositions;
-vec3 target_world = instanceTargetPositions;`,
-    `vec3 source_world = instanceSourcePositions;
-vec3 target_world = instanceTargetPositions;
-source_world.z *= elevationScaleProps.elevationScale;
-target_world.z *= elevationScaleProps.elevationScale;
-geometry.worldPosition = source_world;
-geometry.worldPositionAlt = target_world;`
-  );
+    throw new Error("STUB");
 }
 
 export default class EnhancedLineLayer extends LineLayer<
@@ -62,42 +36,15 @@ export default class EnhancedLineLayer extends LineLayer<
   LineLayerProps<any> & {elevationScale: number; getTargetColor: RGBAColor}
 > {
   getShaders() {
-    const shaders = super.getShaders();
-
-    let vs = addInstanceColorShader(shaders.vs);
-    vs = addElevationScale(vs);
-
-    return {
-      ...shaders,
-      vs,
-      modules: [...(shaders.modules || []), elevationScaleUniforms]
-    };
+      throw new Error("STUB");
   }
 
   draw(opts) {
-    const model = this.state.model;
-    if (model) {
-      model.shaderInputs.setProps({
-        elevationScale: {
-          elevationScale: this.props.elevationScale ?? 1
-        }
-      });
-    }
-    super.draw(opts);
+      throw new Error("STUB");
   }
 
   initializeState() {
-    super.initializeState();
-    const {attributeManager} = this.state as {attributeManager: AttributeManager};
-    attributeManager.addInstanced({
-      instanceTargetColors: {
-        size: this.props.colorFormat?.length,
-        type: 'unorm8',
-        transition: true,
-        accessor: 'getTargetColor',
-        defaultValue: [0, 0, 0, 255]
-      }
-    });
+      throw new Error("STUB");
   }
 }
 

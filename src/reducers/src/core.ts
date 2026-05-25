@@ -41,10 +41,7 @@ const combined = (
 export const coreReducerFactory =
   (initialState: Partial<KeplerGlState> = {}, extraReducers = {}) =>
   (state, action) => {
-    if (composers[action.type]) {
-      return composers[action.type](state, action);
-    }
-    return combined(initialState, extraReducers)(state, action);
+      throw new Error("STUB");
   };
 
 export default coreReducerFactory();
@@ -56,7 +53,7 @@ export default coreReducerFactory();
  * @param {*} reduxState
  * @public
  */
-export const mapStateLens = (reduxState: KeplerGlState) => ({mapState: reduxState.mapState});
+export const mapStateLens = (reduxState: KeplerGlState) => { throw new Error("STUB"); };
 
 /**
  * Connect subreducer `mapStyle`, used with `injectComponents`. Learn more at
@@ -65,7 +62,7 @@ export const mapStateLens = (reduxState: KeplerGlState) => ({mapState: reduxStat
  * @param {*} reduxState
  * @public
  */
-export const mapStyleLens = (reduxState: KeplerGlState) => ({mapStyle: reduxState.mapStyle});
+export const mapStyleLens = (reduxState: KeplerGlState) => { throw new Error("STUB"); };
 
 /**
  * Connect subreducer `visState`, used with `injectComponents`. Learn more at
@@ -74,7 +71,7 @@ export const mapStyleLens = (reduxState: KeplerGlState) => ({mapStyle: reduxStat
  * @param {*} reduxState
  * @public
  */
-export const visStateLens = (reduxState: KeplerGlState) => ({visState: reduxState.visState});
+export const visStateLens = (reduxState: KeplerGlState) => { throw new Error("STUB"); };
 
 /**
  * Connect subreducer `uiState`, used with `injectComponents`. Learn more at
@@ -83,7 +80,7 @@ export const visStateLens = (reduxState: KeplerGlState) => ({visState: reduxStat
  * @param {*} reduxState
  * @public
  */
-export const uiStateLens = (reduxState: KeplerGlState) => ({uiState: reduxState.uiState});
+export const uiStateLens = (reduxState: KeplerGlState) => { throw new Error("STUB"); };
 
 /**
  * Connect subreducer `providerState`, used with `injectComponents`. Learn more at
@@ -92,6 +89,4 @@ export const uiStateLens = (reduxState: KeplerGlState) => ({uiState: reduxState.
  * @param {*} reduxState
  * @public
  */
-export const providerStateLens = (reduxState: KeplerGlState) => ({
-  providerState: reduxState.providerState
-});
+export const providerStateLens = (reduxState: KeplerGlState) => { throw new Error("STUB"); };

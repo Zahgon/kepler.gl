@@ -65,26 +65,7 @@ export const getActionForwardAddress = (id: string) => `${ADDRESS_PREFIX}${id.to
  * const wrapToMap1 = wrapTo('map_1');
  * this.props.dispatch(wrapToMap1(togglePerspective()));
  */
-export const wrapTo = curry((id: string, action: IKeplerGlAction) => ({
-  // keep original action.type
-  type: action.type,
-
-  // actual action
-  payload: {
-    ...action,
-    meta: {
-      ...action.meta,
-      _id_: id
-    }
-  },
-
-  // add forward signature to meta
-  meta: {
-    ...(action.meta || {}),
-    _forward_: FORWARD,
-    _addr_: getActionForwardAddress(id)
-  }
-}));
+export const wrapTo = curry((id: string, action: IKeplerGlAction) => { throw new Error("STUB"); });
 
 /**
  * Whether an action is a forward action
@@ -151,8 +132,7 @@ export const _actionFor = (id: string, action: IKeplerGlAction) =>
  * )(MapContainer);
  */
 export const forwardTo =
-  (id: string, dispatch: Dispatch<IKeplerGlAction>) => (action: IKeplerGlAction) =>
-    dispatch(wrapTo(id, action));
+  (id: string, dispatch: Dispatch<IKeplerGlAction>) => { throw new Error("STUB"); };
 
 /**
  * Update the state of a kepler.gl instance

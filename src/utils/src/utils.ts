@@ -42,8 +42,7 @@ export function isChrome(): boolean {
  * @returns {string}
  */
 export function camelToTitle(str: string): string {
-  const breakWord = str.replace(/([A-Z])/g, ' $1');
-  return capitalizeFirstLetter(breakWord);
+    throw new Error("STUB");
 }
 
 /**
@@ -54,8 +53,7 @@ export function camelToTitle(str: string): string {
  */
 export const camelize = (str: string): string => {
   return str.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) => {
-    if (Number(match) === 0) return ''; // or if (/\s+/.test(match)) for white spaces
-    return index === 0 ? match.toLowerCase() : match.toUpperCase();
+      throw new Error("STUB");
   });
 };
 
@@ -199,28 +197,20 @@ export function isTest(): boolean {
  * @returns {Object}
  */
 export function filterObjectByPredicate(obj, predicate) {
-  return Object.entries(obj).reduce(
-    (acc, entry) => (predicate(entry[0], entry[1]) ? {...acc, [entry[0]]: entry[1]} : acc),
-    {}
-  );
+    throw new Error("STUB");
 }
 
 export function isFunction(func: unknown): boolean {
-  return typeof func === 'function';
+    throw new Error("STUB");
 }
 
 export function findById(id: string): <X extends {id: string}>(arr: X[]) => X | undefined {
-  return arr => arr.find(a => a.id === id);
+  return arr => { throw new Error("STUB"); };
 }
 
 /**
  * Returns array difference from
  */
 export function arrayDifference<X extends {id: string}>(source: X[]): (compare: X[]) => X[] {
-  const initial: X[] = [];
-  return compare =>
-    source.reduce((acc, element) => {
-      const foundElement = findById(element.id)(compare);
-      return foundElement ? [...acc, foundElement] : acc;
-    }, initial);
+    throw new Error("STUB");
 }

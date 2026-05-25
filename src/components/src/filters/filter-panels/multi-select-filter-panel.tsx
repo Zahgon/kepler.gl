@@ -13,34 +13,7 @@ function MultiSelectFilterPanelFactory(
   FieldPanelWithFieldSelect: ReturnType<typeof FieldPanelWithFieldSelectFactory>,
   MultiSelectFilterComponent: ReturnType<typeof MultiSelectFilterFactory>
 ) {
-  const MultiSelectFilterPanel: FilterPanelComponent<MultiSelectFilter> = React.memo(
-    ({idx, datasets, allAvailableFields, filter, setFilter, removeFilter}) => {
-      const onSetFilter = useCallback(value => setFilter(idx, 'value', value), [idx, setFilter]);
-
-      return (
-        <div className="multi-select-filter-panel">
-          <FieldPanelWithFieldSelect
-            allAvailableFields={allAvailableFields}
-            datasets={datasets}
-            filter={filter}
-            idx={idx}
-            removeFilter={removeFilter}
-            setFilter={setFilter}
-          >
-            {filter.type && (
-              <div className="filter-panel__filter">
-                <MultiSelectFilterComponent filter={filter} setFilter={onSetFilter} />
-              </div>
-            )}
-          </FieldPanelWithFieldSelect>
-        </div>
-      );
-    }
-  );
-
-  MultiSelectFilterPanel.displayName = 'MultiSelectFilterPanel';
-
-  return MultiSelectFilterPanel;
+    throw new Error("STUB");
 }
 
 export default MultiSelectFilterPanelFactory;

@@ -27,79 +27,9 @@ const MIXED_SAMPLER_RE = /different type[s]? use the same sampler location/i;
 let _patched = false;
 
 function createPatchedLinkStatus(_original: (...args: unknown[]) => unknown) {
-  return function _patchedGetLinkStatus(this: any) {
-    const {gl} = this.device;
-    const linked = gl.getProgramParameter(this.handle, 0x8b82 /* LINK_STATUS */);
-    if (!linked) {
-      this.linkStatus = 'error';
-      return 'link-error';
-    }
-
-    // luma.gl ≥9.3 assigns unique texture units to samplers before
-    // validation via _initializeSamplerUniforms. Call it here so that
-    // the sampler-to-unit mapping is populated through our patched path.
-    if (typeof this._initializeSamplerUniforms === 'function') {
-      this._initializeSamplerUniforms();
-    }
-
-    gl.validateProgram(this.handle);
-    const validated = gl.getProgramParameter(this.handle, 0x8b83 /* VALIDATE_STATUS */);
-    if (!validated) {
-      const infoLog = gl.getProgramInfoLog(this.handle) || '';
-      if (!MIXED_SAMPLER_RE.test(infoLog)) {
-        this.linkStatus = 'error';
-        return 'validation-error';
-      }
-    }
-
-    this.linkStatus = 'success';
-    return 'success';
-  };
+    throw new Error("STUB");
 }
 
 export function patchPipelineValidation(): void {
-  if (_patched) return;
-  _patched = true;
-
-  // Strategy 1: luma.gl <9.3 — _getLinkStatus on WEBGLRenderPipeline
-  if (
-    WEBGLRenderPipeline?.prototype &&
-    typeof (WEBGLRenderPipeline.prototype as any)._getLinkStatus === 'function'
-  ) {
-    const original = (WEBGLRenderPipeline.prototype as any)._getLinkStatus;
-    (WEBGLRenderPipeline.prototype as any)._getLinkStatus = createPatchedLinkStatus(original);
-    return;
-  }
-
-  // Strategy 2: luma.gl ≥9.3 — _getLinkStatus moved to WEBGLSharedRenderPipeline.
-  // That class is not publicly exported, so we hook the factory on WebGLDevice
-  // that creates shared pipelines. The first invocation discovers the class,
-  // patches its prototype, then re-validates the instance.
-  const deviceProto = WebGLDevice?.prototype as any;
-  const origFactory = deviceProto?._createSharedRenderPipelineWebGL;
-  if (typeof origFactory !== 'function') return;
-
-  deviceProto._createSharedRenderPipelineWebGL = function (this: any, ...args: any[]) {
-    const instance = origFactory.apply(this, args);
-    const SharedCtor = Object.getPrototypeOf(instance).constructor;
-
-    if (
-      SharedCtor &&
-      SharedCtor !== WEBGLRenderPipeline &&
-      typeof SharedCtor.prototype._getLinkStatus === 'function'
-    ) {
-      const original = SharedCtor.prototype._getLinkStatus;
-      SharedCtor.prototype._getLinkStatus = createPatchedLinkStatus(original);
-
-      // Re-validate this first instance since its _getLinkStatus already ran
-      // with the unpatched version during construction.
-      if (instance.linkStatus !== 'success') {
-        instance._getLinkStatus();
-      }
-    }
-
-    // Restore original factory — future instances will use the patched prototype
-    deviceProto._createSharedRenderPipelineWebGL = origFactory;
-    return instance;
-  };
+    throw new Error("STUB");
 }

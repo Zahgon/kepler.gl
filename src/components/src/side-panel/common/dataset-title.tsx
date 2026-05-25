@@ -17,7 +17,7 @@ import {RGBColor} from '@kepler.gl/types';
 import {StyledDatasetTitleProps, RemoveDatasetProps, ShowDataTableProps} from './types';
 
 const StyledDatasetTitle = styled.div<StyledDatasetTitleProps>`
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   align-items: center;
 
@@ -25,19 +25,19 @@ const StyledDatasetTitle = styled.div<StyledDatasetTitleProps>`
     height: 16px;
   }
   &:hover {
-    cursor: ${props => (props.$clickable ? 'pointer' : 'auto')};
+    cursor: ${props => { throw new Error("STUB"); }};
 
     .dataset-name {
-      color: ${props => (props.$clickable ? props.theme.textColorHl : props.theme.textColor)};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     .dataset-action {
-      color: ${props => props.theme.textColor};
+      color: ${props => { throw new Error("STUB"); }};
       opacity: 1;
     }
 
     .dataset-action:hover {
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -64,122 +64,14 @@ export type DatasetTitleProps = {
   removeDataset?: ActionHandler<typeof openDeleteModal>;
 };
 
-const ShowDataTable = ({id, showDatasetTable}: ShowDataTableProps) => (
-  <DataTagAction className="dataset-action show-data-table" data-tip data-for={`data-table-${id}`}>
-    <Table
-      height="16px"
-      onClick={e => {
-        e.stopPropagation();
-        showDatasetTable?.(id);
-      }}
-    />
-    <Tooltip id={`data-table-${id}`} effect="solid">
-      <span>
-        <FormattedMessage id={'datasetTitle.showDataTable'} />
-      </span>
-    </Tooltip>
-  </DataTagAction>
-);
+const ShowDataTable = ({id, showDatasetTable}: ShowDataTableProps) => { throw new Error("STUB"); };
 
-const RemoveDataset = ({datasetKey, removeDataset}: RemoveDatasetProps) => (
-  <DataTagAction
-    className="dataset-action remove-dataset"
-    data-tip
-    data-for={`delete-${datasetKey}`}
-  >
-    <Trash
-      height="16px"
-      onClick={e => {
-        e.stopPropagation();
-        removeDataset?.(datasetKey);
-      }}
-    />
-    <Tooltip id={`delete-${datasetKey}`} effect="solid" type="error">
-      <span>
-        <FormattedMessage id={'datasetTitle.removeDataset'} />
-      </span>
-    </Tooltip>
-  </DataTagAction>
-);
+const RemoveDataset = ({datasetKey, removeDataset}: RemoveDatasetProps) => { throw new Error("STUB"); };
 
 DatasetTitleFactory.deps = [DatasetTagFactory];
 
 export default function DatasetTitleFactory(
   DatasetTag: ReturnType<typeof DatasetTagFactory>
 ): React.FC<DatasetTitleProps> {
-  const DatasetTitle: React.FC<DatasetTitleProps> = ({
-    showDatasetTable,
-    showDeleteDataset,
-    onTitleClick,
-    removeDataset,
-    dataset,
-    updateTableColor
-  }) => {
-    const [displayColorPicker, setDisplayColorPicker] = useState(false);
-    const root = useRef(null);
-    const datasetId = dataset.id;
-    const _handleClick = useCallback(() => {
-      setDisplayColorPicker(!displayColorPicker);
-    }, [setDisplayColorPicker, displayColorPicker]);
-
-    const _handleClosePicker = useCallback(() => {
-      setDisplayColorPicker(false);
-    }, [setDisplayColorPicker]);
-    const _handleCustomPicker = useCallback(
-      (color: {rgb: Record<string, number>}) => {
-        updateTableColor(datasetId, [color.rgb.r, color.rgb.g, color.rgb.b]);
-      },
-      [updateTableColor, datasetId]
-    );
-
-    const _onClickTitle = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        e.stopPropagation();
-        if (typeof onTitleClick === 'function') {
-          onTitleClick();
-        } else if (typeof showDatasetTable === 'function') {
-          if (dataset.disableDataOperation) return;
-          showDatasetTable(datasetId);
-        }
-      },
-      [onTitleClick, showDatasetTable, datasetId, dataset.disableDataOperation]
-    );
-
-    return (
-      <div className="custom-palette-panel" ref={root}>
-        <StyledDatasetTitle
-          className="source-data-title"
-          $clickable={Boolean(showDatasetTable || onTitleClick)}
-        >
-          <DatasetTag
-            dataset={dataset}
-            onClick={_onClickTitle}
-            updateTableColor={updateTableColor}
-            onClickSquare={_handleClick}
-          />
-          <Portaled
-            isOpened={displayColorPicker !== false}
-            left={110}
-            top={-50}
-            onClose={_handleClosePicker}
-          >
-            <CustomPicker color={rgbToHex(dataset.color)} onChange={_handleCustomPicker} />
-          </Portaled>
-          {showDatasetTable ? (
-            <CenterFlexbox className="source-data-arrow">
-              <ArrowRight height="12px" />
-            </CenterFlexbox>
-          ) : null}
-          {showDatasetTable && !dataset.disableDataOperation ? (
-            <ShowDataTable id={datasetId} showDatasetTable={showDatasetTable} />
-          ) : null}
-          {showDeleteDataset ? (
-            <RemoveDataset datasetKey={datasetId} removeDataset={removeDataset} />
-          ) : null}
-        </StyledDatasetTitle>
-      </div>
-    );
-  };
-
-  return DatasetTitle;
+    throw new Error("STUB");
 }

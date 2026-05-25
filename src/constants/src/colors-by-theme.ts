@@ -503,18 +503,7 @@ export const ColorsByTheme: {
     [idx: string]: HexColor;
   };
 } = Object.keys(COLORS).reduce((accu, key) => {
-  if (!key.includes('_')) {
-    return accu;
-  }
-  const [theme, idx] = key.split('_');
-
-  return {
-    ...accu,
-    [theme]: {
-      ...accu[theme],
-      [idx]: COLORS[key]
-    }
-  };
+    throw new Error("STUB");
 }, {});
 
 // theme name in order wheel order

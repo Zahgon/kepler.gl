@@ -20,41 +20,7 @@ export function generateMapboxLayers(
   layerOrder: string[] = [],
   layersToRender: {[key: string]: boolean} = {}
 ): {[key: string]: Layer} {
-  if (layerData.length > 0) {
-    return layerOrder
-      .slice()
-      .reverse()
-      .filter(layerId => {
-        const layer = findById(layerId)(layers);
-        return layer?.overlayType === OVERLAY_TYPE_CONST.mapboxgl && layersToRender[layerId];
-      })
-      .reduce((acc, layerId) => {
-        const layerIndex = layers.findIndex(l => l.id === layerId);
-        if (layerIndex === -1) {
-          return acc;
-        }
-
-        const layer = layers[layerIndex];
-
-        if (!(layer.overlayType === OVERLAY_TYPE_CONST.mapboxgl && layersToRender[layerId])) {
-          return acc;
-        }
-
-        return {
-          ...acc,
-          [layer.id]: {
-            id: layer.id,
-            data: layerData[layerIndex].data,
-            isVisible: layer.config.isVisible,
-            config: layerData[layerIndex].config,
-            hidden: layer.config.hidden,
-            sourceId: layerData[layerIndex].config.source
-          }
-        };
-      }, {});
-  }
-
-  return {};
+    throw new Error("STUB");
 }
 
 type newLayersType = {
@@ -80,29 +46,13 @@ export function updateMapboxLayers(
 
   // insert or update new layer
   Object.values(newLayers).forEach(overlay => {
-    const {id: layerId, config, data, sourceId, isVisible} = overlay;
-    if (!data && !config) {
-      return;
-    }
-
-    const {data: oldData, config: oldConfig} = (oldLayers && oldLayers[layerId]) || {};
-
-    if (data && data !== oldData) {
-      updateSourceData(map, sourceId, data);
-    }
-
-    // compare with previous configs
-    if (oldConfig !== config) {
-      updateLayerConfig(map, layerId, config, isVisible);
-    }
+      throw new Error("STUB");
   });
 }
 
 function checkAndRemoveOldLayers(map, oldLayers: oldLayersType, newLayers: newLayersType) {
   Object.keys(oldLayers).forEach(layerId => {
-    if (!newLayers[layerId]) {
-      map.removeLayer(layerId);
-    }
+      throw new Error("STUB");
   });
 }
 
@@ -172,29 +122,5 @@ export function geoJsonFromData(
 export const prefixGpuField = name => `gpu:${name}`;
 
 export function gpuFilterToMapboxFilter(gpuFilter) {
-  const {filterRange, filterValueUpdateTriggers} = gpuFilter;
-
-  const hasFilter = Object.values(filterValueUpdateTriggers).filter(d => d);
-
-  if (!hasFilter.length) {
-    return null;
-  }
-
-  const condition = ['all'];
-
-  // [">=", key, value]
-  // ["<=", key, value]
-  const expressions = Object.values(filterValueUpdateTriggers as ({name: string} | null)[]).reduce(
-    (accu: any[], gpu, i) =>
-      gpu?.name
-        ? [
-            ...accu,
-            ['>=', prefixGpuField(gpu.name), filterRange[i][0]],
-            ['<=', prefixGpuField(gpu.name), filterRange[i][1]]
-          ]
-        : accu,
-    condition
-  );
-
-  return expressions;
+    throw new Error("STUB");
 }

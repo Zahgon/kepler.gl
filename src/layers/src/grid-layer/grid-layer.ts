@@ -83,63 +83,18 @@ export default class GridLayer extends AggregationLayer {
   declare config: GridLayerConfig;
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(gridVisConfigs);
-    this.visConfigSettings.worldUnitSize.label = 'columns.grid.worldUnitSize';
+      throw new Error("STUB");
   }
 
   get type(): 'grid' {
-    return 'grid';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return GridLayerIcon;
+      throw new Error("STUB");
   }
 
   renderLayer(opts) {
-    const {data, objectHovered, mapState} = opts;
-
-    const defaultAggregationLayerProps = this.getDefaultAggregationLayerProp(opts);
-    const zoomFactor = this.getZoomFactor(mapState);
-    const {visConfig} = this.config;
-    const cellSize = visConfig.worldUnitSize * 1000;
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    // Use cellOutline computed in common space by ScaleEnhancedGridLayer.getPickingInfo
-    // so the outline aligns with rendered cells at all latitudes.
-    const outlineCoords = hoveredObject?.cellOutline;
-
-    return [
-      new EnhancedGridLayer({
-        ...defaultAggregationLayerProps,
-        ...data,
-        wrapLongitude: false,
-        cellSize
-      }),
-
-      // render an outline of each cell if not extruded
-      ...(outlineCoords && !visConfig.enable3d
-        ? [
-            new GeoJsonLayer({
-              ...this.getDefaultHoverLayerProps(),
-              visible: defaultAggregationLayerProps.visible,
-              wrapLongitude: false,
-              data: [
-                {
-                  type: 'Feature' as const,
-                  properties: {},
-                  geometry: {
-                    coordinates: outlineCoords,
-                    type: 'LineString' as const
-                  }
-                }
-              ],
-              getLineColor: this.config.highlightColor,
-              lineWidthScale: 8 * zoomFactor
-            })
-          ]
-        : [])
-    ];
+      throw new Error("STUB");
   }
 }

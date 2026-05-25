@@ -24,35 +24,7 @@ class LightingEffect extends Effect {
   }
 
   _initializeEffect() {
-    this.parameters = {
-      ...DEFAULT_LIGHT_AND_SHADOW_PROPS,
-      timezone: moment.tz.guess(true),
-      ...this.parameters
-    };
-    const {parameters} = this;
-
-    const ambientLight = new AmbientLight({
-      color: parameters.ambientLightColor,
-      intensity: parameters.ambientLightIntensity
-    });
-
-    const sunLight = new SunLight({
-      timestamp: parameters.timestamp,
-      color: parameters.sunLightColor,
-      intensity: parameters.sunLightIntensity,
-      _shadow: true
-    });
-
-    this.deckEffect = new CustomDeckLightingEffect({
-      ambientLight,
-      sunLight
-    });
-    if (this.deckEffect) {
-      this.deckEffect.shadowColor = [
-        ...normalizeColor(parameters.shadowColor),
-        parameters.shadowIntensity
-      ];
-    }
+      throw new Error("STUB");
   }
 
   getDefaultProps(props: EffectPropsPartial = {}): EffectProps {

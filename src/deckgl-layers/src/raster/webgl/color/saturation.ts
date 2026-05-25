@@ -27,15 +27,7 @@ vec3 saturate(vec3 rgb, float adjustment) {
 `;
 
 function getUniforms(opts: {saturationValue?: number} = {}): GetUniformsOutput {
-  const {saturationValue} = opts;
-
-  if (!saturationValue) {
-    return null;
-  }
-
-  return {
-    value: Number.isFinite(saturationValue) ? saturationValue : 1
-  };
+    throw new Error("STUB");
 }
 
 export const saturation: ShaderModule = {

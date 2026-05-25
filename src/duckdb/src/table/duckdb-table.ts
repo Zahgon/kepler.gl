@@ -108,19 +108,14 @@ export class KeplerGlDuckDbTable extends KeplerTable {
       // TODO potential memory usage explosion: original data, new object and then DuckDb table
       const rowsForDb = Array.isArray(rows[0])
         ? rows.map(row => {
-            const newRow = {};
-            row.forEach((value, index) => {
-              newRow[fields[index].name] = value;
-            });
-            return newRow;
-          })
+            throw new Error("STUB");
+        })
         : rows;
 
       await db.registerFileText(this.id, JSON.stringify(rowsForDb));
 
       const columns = fields.reduce((acc, field, index) => {
-        // @ts-expect-error TODO extend fields to contain duckDBColumnType
-        return `${acc}${index > 0 ? ',' : ''} '${field.name}': '${field.duckDBColumnType}'`;
+          throw new Error("STUB");
       }, '');
 
       const createTableSql = `
@@ -255,8 +250,8 @@ export class KeplerGlDuckDbTable extends KeplerTable {
         ? arrowSchemaToFields(arrowResult, tableDuckDBTypes)
         : data.fields ?? arrowSchemaToFields(arrowResult, tableDuckDBTypes);
       cols = [...Array(arrowResult.numCols).keys()]
-        .map(i => arrowResult.getChildAt(i))
-        .filter(col => col) as arrow.Vector[];
+        .map(i => { throw new Error("STUB"); })
+        .filter(col => { throw new Error("STUB"); }) as arrow.Vector[];
     } catch (error) {
       console.error('DuckDB table: createTableAndGetArrow', error);
       throw error;
@@ -292,28 +287,11 @@ export class KeplerGlDuckDbTable extends KeplerTable {
   }
 
   static getFileProcessor = function (data: any, inputFormat?: string) {
-    let processor;
-    let format;
-    if (inputFormat === DATASET_FORMATS.arrow || isArrowData(data)) {
-      format = DATASET_FORMATS.arrow;
-      processor = processArrowBatches;
-    } else if (inputFormat === DATASET_FORMATS.keplergl || isKeplerGlMap(data)) {
-      format = DATASET_FORMATS.keplergl;
-      processor = processKeplerglJSONforDuckDb;
-    } else if (inputFormat === DATASET_FORMATS.row || isRowObject(data)) {
-      // csv file goes here
-      format = DATASET_FORMATS.row;
-      processor = processCsvRowObject; // directly import json object into duckdb-wasm
-    } else if (inputFormat === DATASET_FORMATS.geojson || isGeoJson(data)) {
-      format = DATASET_FORMATS.geojson;
-      processor = processGeojson;
-    }
-    return {processor, format};
+      throw new Error("STUB");
   };
 
   static getInputDataValidator = function () {
-    // In DuckDB mode data is validated later during import.
-    return d => d;
+      throw new Error("STUB");
   };
 }
 
@@ -328,20 +306,6 @@ export const restoreGeoarrowMetadata = (
   geoarrowMetadata: Record<string, string>
 ) => {
   arrowTable.schema.fields.forEach(f => {
-    if (arrow.DataType.isBinary(f.type) && geoarrowMetadata[f.name]) {
-      f.metadata.set(GEOARROW_METADATA_KEY, geoarrowMetadata[f.name]);
-    } else if (isGeoArrowPoint(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.POINT);
-    } else if (isGeoArrowLineString(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.LINESTRING);
-    } else if (isGeoArrowPolygon(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.POLYGON);
-    } else if (isGeoArrowMultiPoint(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.MULTIPOINT);
-    } else if (isGeoArrowMultiLineString(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.MULTILINESTRING);
-    } else if (isGeoArrowMultiPolygon(f.type)) {
-      f.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.MULTIPOLYGON);
-    }
+      throw new Error("STUB");
   });
 };

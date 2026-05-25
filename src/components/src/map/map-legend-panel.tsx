@@ -67,12 +67,12 @@ const StyledDraggableLegendContent = styled.div<{
       opacity: 1;
       pointer-events: auto;
     }
-    border-color: ${props => props.theme.activeColor};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
   .map-control__panel-content {
     max-height: ${props =>
-      props.$maxContentHeight ? `${props.$maxContentHeight}px` : 'calc(100vh - 100px)'};
-    ${props => (props.$contentHeight ? `height: ${props.$contentHeight}px;` : '')};
+      { throw new Error("STUB"); }};
+    ${props => { throw new Error("STUB"); }};
   }
   border-radius: 4px;
   z-index: 2;
@@ -98,7 +98,7 @@ const StyledMoveHandle = styled.div`
   height: 16px;
   border-radius: 4px;
   cursor: move;
-  background-color: ${props => props.theme.activeColor};
+  background-color: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledResizeHandle = styled.div`
@@ -123,7 +123,7 @@ const StyledResizeHandle = styled.div`
 const StyledFixedLegendContent = styled.div<{$contentHeight?: number}>`
   .map-control__panel-content {
     max-height: calc(100vh - 100px);
-    ${props => (props.$contentHeight ? `height: ${props.$contentHeight}px;` : '')};
+    ${props => { throw new Error("STUB"); }};
   }
 
   /* Hide scrollbars in export to avoid OS default styling differences */
@@ -151,34 +151,7 @@ type DraggableLegendContentProps = {
 };
 
 const DraggableLegendContent = forwardRef((props: DraggableLegendContentProps, ref) => {
-  const {positionStyles, children, contentHeight, maxContentHeight} = props;
-  const draggableMove = useDraggable({id: DRAG_MOVE_ID});
-  const draggableResize = useDraggable({id: DRAG_RESIZE_ID});
-  const refs = useMergeRefs([draggableMove.setNodeRef, ref]);
-  const isDragging = draggableMove.isDragging || draggableResize.isDragging;
-  return (
-    <StyledDraggableLegendContent
-      ref={refs}
-      className={classnames('draggable-legend', {'is-dragging': isDragging})}
-      style={{...positionStyles, transform: CSS.Translate.toString(draggableMove.transform)}}
-      $contentHeight={contentHeight}
-      $maxContentHeight={maxContentHeight}
-      {...draggableMove.attributes}
-    >
-      {children}
-      {isDragging ? <div className="legend-input-block" /> : null}
-      <StyledMoveHandle className="legend-move-handle" {...draggableMove.listeners}>
-        <DraggableDots height="16px" />
-      </StyledMoveHandle>
-      <StyledResizeHandle
-        className="legend-resize-handle"
-        ref={draggableResize.setNodeRef}
-        {...draggableResize.listeners}
-      >
-        <HorizontalResizeHandle height="16px" />
-      </StyledResizeHandle>
-    </StyledDraggableLegendContent>
-  );
+    throw new Error("STUB");
 });
 
 type DraggableLegendProps = PropsWithChildren<{
@@ -197,66 +170,8 @@ const DraggableLegend = withTheme(
     mapState,
     theme
   }: DraggableLegendProps & {theme: any}) => {
-    const settings = mapControls?.mapLegend?.settings;
-
-    const legendContentRef = useRef<HTMLElement>(null);
-    const onChangeSettings = useCallback(
-      newSettings => setMapControlSettings('mapLegend', newSettings),
-      [setMapControlSettings]
-    );
-    const {positionStyles, updatePosition, startResize, resize, contentHeight, maxContentHeight} =
-      useLegendPosition({
-        legendContentRef,
-        isSidePanelShown,
-        theme,
-        settings,
-        onChangeSettings,
-        mapHeight: mapState?.height,
-        mapWidth: mapState?.width
-      });
-
-    const handleDragStart = useCallback(
-      event => {
-        switch (event.active.id) {
-          case DRAG_RESIZE_ID:
-            startResize();
-            break;
-          default:
-            updatePosition();
-        }
-      },
-      [updatePosition, startResize]
-    );
-    const handleDragEnd = useCallback(updatePosition, [updatePosition]);
-    const handleDragMove = useCallback(
-      event => {
-        switch (event.active.id) {
-          case DRAG_RESIZE_ID:
-            resize(event.delta.y);
-            break;
-        }
-      },
-      [resize]
-    );
-
-    return (
-      <DndContext
-        onDragStart={handleDragStart}
-        onDragMove={handleDragMove}
-        onDragEnd={handleDragEnd}
-        modifiers={[restrictToWindowEdges]}
-      >
-        <DraggableLegendContent
-          ref={legendContentRef}
-          positionStyles={positionStyles}
-          contentHeight={contentHeight}
-          maxContentHeight={maxContentHeight}
-        >
-          {children}
-        </DraggableLegendContent>
-      </DndContext>
-    );
-  }
+        throw new Error("STUB");
+    }
 ) as FC<DraggableLegendProps>;
 
 type ImageExportLegendProps = {
@@ -266,41 +181,7 @@ type ImageExportLegendProps = {
 };
 
 const ImageExportLegend = withTheme(({settings, isSidePanelShown, theme, children}) => {
-  const containerRef: React.MutableRefObject<HTMLDivElement | null> = useRef(null);
-  const legendContentRef: React.MutableRefObject<HTMLDivElement | null> = useRef(null);
-
-  const {positionStyles, contentHeight} = useLegendPosition({
-    legendContentRef,
-    isSidePanelShown,
-    theme,
-    settings,
-    onChangeSettings: () => {
-      // do nothing by default
-    }
-  });
-
-  const portalRoot = containerRef.current
-    ?.closest('.export-map-instance')
-    ?.querySelector('#default-deckgl-overlay-wrapper');
-
-  return (
-    <div ref={containerRef}>
-      {portalRoot
-        ? createPortal(
-            <div
-              className="fixed-legend"
-              ref={legendContentRef}
-              style={{...positionStyles, position: 'absolute'}}
-            >
-              <StyledFixedLegendContent $contentHeight={contentHeight}>
-                {children}
-              </StyledFixedLegendContent>
-            </div>,
-            portalRoot
-          )
-        : null}
-    </div>
-  );
+    throw new Error("STUB");
 }) as React.FC<ImageExportLegendProps>;
 
 MapLegendPanelFactory.deps = [MapControlTooltipFactory, MapControlPanelFactory, MapLegendFactory];
@@ -340,7 +221,7 @@ type MapLegendPanelComponents = {
 type MapLegendPanelComponentType = React.FC<MapLegendPanelProps>;
 
 const defaultActionIcons = {
-  legend: props => <Legend {...props} height="18px" />
+  legend: props => { throw new Error("STUB"); }
 };
 
 const MapLegendPanelComponent = ({
@@ -364,87 +245,7 @@ const MapLegendPanelComponent = ({
   MapControlPanel,
   MapLegend
 }: MapLegendPanelProps & MapLegendPanelComponents) => {
-  const isSidePanelShown = Boolean(activeSidePanel);
-  const settings = mapControls?.mapLegend?.settings;
-
-  const mapLegend = mapControls?.mapLegend || ({} as MapControlMapLegend);
-  const {active, disableEdit} = mapLegend || {};
-  const rootContext = useContext(RootContext);
-
-  const onClick = useCallback(() => {
-    onClickControlBtn?.();
-    if (mapControls?.mapDraw?.active) {
-      onToggleMapControl('mapDraw');
-    }
-    onToggleMapControl('mapLegend');
-  }, [onClickControlBtn, onToggleMapControl, mapControls]);
-  const onCloseClick = useCallback(
-    e => {
-      e.preventDefault();
-      onToggleMapControl('mapLegend');
-    },
-    [onToggleMapControl]
-  );
-
-  if (!mapLegend.show) {
-    return null;
-  }
-
-  const legendPanel = active ? (
-    <MapControlPanel
-      scale={scale}
-      header="header.layerLegend"
-      {...{onClick: onCloseClick, pinnable: false, disableClose: false}}
-      isExport={isExport}
-      logoComponent={logoComponent}
-      mapState={mapState}
-      onToggleSplitMapViewport={onToggleSplitMapViewport}
-      isViewportUnsyncAllowed={isViewportUnsyncAllowed}
-      className={className}
-    >
-      <MapLegend
-        layers={layers}
-        mapState={mapState}
-        disableEdit={disableEdit}
-        isExport={isExport}
-        onLayerVisConfigChange={onLayerVisConfigChange}
-        onToggleLayerVisibility={onToggleLayerVisibility}
-      />
-    </MapControlPanel>
-  ) : null;
-
-  return (
-    <>
-      {active ? (
-        hasPortableWidth(breakPointValues) ? (
-          legendPanel
-        ) : isExport ? (
-          <ImageExportLegend isSidePanelShown={isSidePanelShown} settings={settings}>
-            {legendPanel}
-          </ImageExportLegend>
-        ) : (
-          createPortal(
-            <DraggableLegend
-              isSidePanelShown={isSidePanelShown}
-              mapControls={mapControls}
-              setMapControlSettings={setMapControlSettings}
-              mapState={mapState}
-            >
-              {legendPanel}
-            </DraggableLegend>,
-            rootContext?.current ?? document.body
-          )
-        )
-      ) : null}
-      {!isExport ? (
-        <MapControlTooltip id="show-legend" message="tooltip.showLegend">
-          <MapControlButton className="map-control-button show-legend" onClick={onClick}>
-            <actionIcons.legend height="22px" />
-          </MapControlButton>
-        </MapControlTooltip>
-      ) : null}
-    </>
-  );
+    throw new Error("STUB");
 };
 
 function MapLegendPanelFactory(
@@ -452,14 +253,7 @@ function MapLegendPanelFactory(
   MapControlPanel: ReturnType<typeof MapControlPanelFactory>,
   MapLegend: ReturnType<typeof MapLegendFactory>
 ): MapLegendPanelComponentType {
-  return (props: MapLegendPanelProps) => (
-    <MapLegendPanelComponent
-      {...props}
-      MapControlTooltip={MapControlTooltip}
-      MapControlPanel={MapControlPanel}
-      MapLegend={MapLegend}
-    />
-  );
+    throw new Error("STUB");
 }
 
 export default MapLegendPanelFactory;

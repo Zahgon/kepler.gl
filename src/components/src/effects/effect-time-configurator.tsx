@@ -44,45 +44,45 @@ const StyledWrapper = styled.div<StyledWrapperProps>`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: ${props => props.$marginBottom ?? 9}px;
-  ${props => (props.hidden ? 'display: none;' : '')}
+  margin-bottom: ${props => { throw new Error("STUB"); }}px;
+  ${props => { throw new Error("STUB"); }}
 `;
 
 type SliderWrapperProps = {disabled?: boolean};
 const SliderWrapper = styled.div<SliderWrapperProps>`
   margin-top: 13px;
   margin-bottom: 12px;
-  ${props => (props.hidden ? 'display: none;' : '')}
+  ${props => { throw new Error("STUB"); }}
 `;
 
 const StyledButton = styled(Button)`
-  color: ${props => props.theme.effectPanelTextSecondary2};
-  background-color: ${props => props.theme.inputBgd};
+  color: ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
   height: 32px;
   width: 32px;
   padding: 5px;
   border-radius: 4px;
   justify-content: center;
   &:hover {
-    color: ${props => props.theme.effectPanelTextMain};
-    background-color: ${props => props.theme.inputBgdHover};
+    color: ${props => { throw new Error("STUB"); }};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const StyledRadio = styled(Checkbox)`
   .kg-checkbox__label {
-    font-family: ${props => props.theme.fontFamily};
-    font-size: ${props => props.theme.inputFontSize};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
   }
   .kg-checkbox__label:before {
     background: transparent;
-    border-color: ${props => props.theme.effectPanelTextSecondary2};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
   input:checked + .kg-checkbox__label:before {
-    border-color: ${props => props.theme.activeColor};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
   .kg-checkbox__label:after {
-    background-color: ${props => props.theme.activeColor};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -93,7 +93,7 @@ const StyledEffectTimeConfigurator = styled.div`
 
 const StyledDatePicker = styled.div`
   .react-date-picker--open .react-date-picker__wrapper .react-date-picker__inputGroup {
-    border: 1px solid ${props => props.theme.activeColor};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
     border-radius: 4px 4px 0px 0px !important;
   }
   .react-calendar__navigation__prev2-button,
@@ -120,7 +120,7 @@ const StyledDatePicker = styled.div`
 type WithIconWrapperProps = {width?: string};
 const WithIconWrapper = styled.div<WithIconWrapperProps>`
   position: relative;
-  ${props => (props.width ? `width: ${props.width}` : '')}
+  ${props => { throw new Error("STUB"); }}
 `;
 
 const StyledExtraIcon = styled.div`
@@ -129,7 +129,7 @@ const StyledExtraIcon = styled.div`
   left: 8px;
   width: 0px;
   height: 32px;
-  color: ${props => props.theme.effectPanelTextSecondary2};
+  color: ${props => { throw new Error("STUB"); }};
   pointer-events: none;
 `;
 
@@ -137,9 +137,9 @@ type TextBlockProps = {
   width?: string;
 };
 const TextBlock = styled.div<TextBlockProps>`
-  color: ${props => props.theme.effectPanelTextSecondary2};
-  width: ${props => props.width};
-  font-size: ${props => props.theme.inputFontSize};
+  color: ${props => { throw new Error("STUB"); }};
+  width: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
 `;
 
 /**
@@ -150,12 +150,7 @@ const TextBlock = styled.div<TextBlockProps>`
  * @returns Timestamp or null if case of bad inputs.
  */
 const getTimestamp = (dateStr: string, timeStr: string, timezone: string): number | null => {
-  let timestamp: number | null = null;
-  const curr = moment.tz(`${dateStr}T${timeStr}:00`, timezone);
-  if (curr.isValid()) {
-    timestamp = curr.utc().valueOf();
-  }
-  return timestamp;
+    throw new Error("STUB");
 };
 
 /**
@@ -164,7 +159,7 @@ const getTimestamp = (dateStr: string, timeStr: string, timezone: string): numbe
  * @returns
  */
 const getDayRatio = (date: moment.Moment) => {
-  return ((date.hours() * 60 + date.minutes()) * 60 * 1000) / DAY_MILISECONDS;
+    throw new Error("STUB");
 };
 
 EffectTimeConfiguratorFactory.deps = [
@@ -178,215 +173,5 @@ export default function EffectTimeConfiguratorFactory(
   EffectTimeSlider: ReturnType<typeof EffectTimeSliderFactory>,
   EffectTimeSelector: ReturnType<typeof EffectTimeSelectorFactory>
 ): React.FC<EffectTimeConfiguratorProps> {
-  const EffectTimeConfigurator = ({
-    timestamp,
-    timezone: _timezone,
-    timeMode,
-    onChange: onTimeParametersChanged,
-    mapState,
-    intl
-  }: EffectTimeConfiguratorProps & {intl: IntlShape; mapState: MapState}) => {
-    const timezone = useMemo(() => {
-      return moment.tz.names().includes(_timezone) ? _timezone : DEFAULT_TIMEZONE;
-    }, [_timezone]);
-
-    const [datePickerDate, fullDate, formattedTime, formattedDate, dayTimeProgress] =
-      useMemo(() => {
-        const currentMoment = moment.tz(timestamp, timezone);
-
-        // Slider value from 0 to 1
-        const dayProgress = getDayRatio(currentMoment);
-
-        // Date picker always renders Date in local timezone
-        const date = new Date();
-        date.setFullYear(currentMoment.year(), currentMoment.month(), currentMoment.date());
-        date.setHours(0, 0, 0, 0);
-
-        return [
-          date,
-          currentMoment.toDate(),
-          currentMoment.format('HH:mm'),
-          currentMoment.format('YYYY-MM-DD'),
-          dayProgress
-        ];
-      }, [timestamp, timezone]);
-
-    const timeSliderConfig = useMemo(() => {
-      const times = SunCalc.getTimes(fullDate, mapState.latitude, mapState.longitude);
-      const {dawn, sunrise, sunset, dusk} = times;
-
-      return {
-        dawn: getDayRatio(moment.tz(dawn.valueOf(), timezone)),
-        sunrise: getDayRatio(moment.tz(sunrise.valueOf(), timezone)),
-        sunset: getDayRatio(moment.tz(sunset.valueOf(), timezone)),
-        dusk: getDayRatio(moment.tz(dusk.valueOf(), timezone)),
-        sunriseTime: moment.tz(sunrise.valueOf(), timezone).format('hh:mm A'),
-        sunsetTime: moment.tz(sunset.valueOf(), timezone).format('hh:mm A')
-      };
-    }, [fullDate, timezone, mapState.latitude, mapState.longitude]);
-
-    const onTimeSliderChange = useCallback(
-      value => {
-        const hours = clamp([0, 23], Math.floor(value[1] * 24));
-        const minutes = clamp([0, 59], Math.floor((value[1] * 24 - hours) * 60));
-
-        const newFormattedTime = `${hours < 10 ? `0${hours}` : hours}:${
-          minutes < 10 ? `0${minutes}` : minutes
-        }`;
-        const newTimestamp = getTimestamp(formattedDate, newFormattedTime, timezone);
-        onTimeParametersChanged({timestamp: newTimestamp});
-      },
-      [formattedDate, timezone, onTimeParametersChanged]
-    );
-
-    const setDate = useCallback(
-      newDate => {
-        if (!newDate) return;
-
-        const newFormattedDate = moment(newDate).format('YYYY-MM-DD');
-        const newTimestamp = getTimestamp(newFormattedDate, formattedTime, timezone);
-        onTimeParametersChanged({timestamp: newTimestamp});
-      },
-      [formattedTime, timezone, onTimeParametersChanged]
-    );
-
-    const setTime = useCallback(
-      newTime => {
-        if (!newTime) return;
-
-        const newTimestamp = getTimestamp(formattedDate, newTime, timezone);
-        onTimeParametersChanged({timestamp: newTimestamp});
-      },
-      [formattedDate, timezone, onTimeParametersChanged]
-    );
-
-    const setTimezone = useCallback(
-      newTimezone => {
-        if (!newTimezone) return;
-
-        const newTimestamp = getTimestamp(formattedDate, formattedTime, newTimezone);
-        // date and time are adjusted to have the same value but in the new timezone
-        onTimeParametersChanged({timestamp: newTimestamp, timezone: newTimezone});
-      },
-      [formattedDate, formattedTime, onTimeParametersChanged]
-    );
-
-    const setCurrentDateTime = useCallback(() => {
-      onTimeParametersChanged({timestamp: new Date().valueOf()});
-    }, [onTimeParametersChanged]);
-
-    const formatShortWeekday = useCallback((locale, date) => {
-      return ['S', 'M', 'T', 'W', 'T', 'F', 'S'][date.getDay()];
-    }, []);
-
-    const disableDateTimePick = timeMode !== LIGHT_AND_SHADOW_EFFECT_TIME_MODES.pick;
-
-    return (
-      <StyledEffectTimeConfigurator>
-        <StyledWrapper $marginBottom={16}>
-          <StyledRadio
-            type="radio"
-            checked={timeMode === LIGHT_AND_SHADOW_EFFECT_TIME_MODES.pick}
-            id={`effect-time-toggle-use-pick-time`}
-            label={intl.formatMessage({
-              id: 'effectManager.pickDateTime'
-            })}
-            onChange={() => {
-              onTimeParametersChanged({timeMode: LIGHT_AND_SHADOW_EFFECT_TIME_MODES.pick});
-            }}
-          />
-        </StyledWrapper>
-
-        <SliderWrapper hidden={disableDateTimePick}>
-          <EffectTimeSlider
-            value={dayTimeProgress}
-            onChange={onTimeSliderChange}
-            config={timeSliderConfig}
-          />
-        </SliderWrapper>
-
-        <StyledWrapper hidden={disableDateTimePick} $marginBottom={2}>
-          <TextBlock width="32px" />
-          <TextBlock width="110px">
-            <FormattedMessage id={'effectManager.date'} />
-          </TextBlock>
-          <TextBlock width="110px">
-            <FormattedMessage id={'effectManager.time'} />
-          </TextBlock>
-        </StyledWrapper>
-
-        <StyledWrapper hidden={disableDateTimePick} $marginBottom={16}>
-          <StyledButton onClick={setCurrentDateTime} data-for="pick-time-button" data-tip>
-            <LocationMarker height="16px" />
-            <Tooltip id="pick-time-button" effect="solid" place="top" delayShow={500}>
-              <FormattedMessage id={'effectManager.pickCurrrentTime'} />
-            </Tooltip>
-          </StyledButton>
-          <WithIconWrapper>
-            <StyledDatePicker>
-              <DatePicker
-                value={datePickerDate}
-                onChange={setDate}
-                minDetail={'month'}
-                formatShortWeekday={formatShortWeekday}
-              />
-            </StyledDatePicker>
-            <StyledExtraIcon>
-              <Calendar width="16px" height="32px" />
-            </StyledExtraIcon>
-          </WithIconWrapper>
-          <WithIconWrapper>
-            <EffectTimeSelector value={formattedTime} onChange={setTime} />
-            <StyledExtraIcon>
-              <Clock width="16px" height="32px" />
-            </StyledExtraIcon>
-          </WithIconWrapper>
-        </StyledWrapper>
-
-        <StyledWrapper hidden={disableDateTimePick} $marginBottom={2}>
-          <TextBlock>
-            <FormattedMessage id={'effectManager.timezone'} />
-          </TextBlock>
-        </StyledWrapper>
-
-        <StyledWrapper hidden={disableDateTimePick} $marginBottom={24}>
-          <WithIconWrapper width={'100%'}>
-            <TimezoneSelector selected={timezone} onSelect={setTimezone} />
-            <StyledExtraIcon>
-              <Globe width="16px" height="32px" />
-            </StyledExtraIcon>
-          </WithIconWrapper>
-        </StyledWrapper>
-
-        <StyledWrapper $marginBottom={16}>
-          <StyledRadio
-            type="radio"
-            checked={timeMode === LIGHT_AND_SHADOW_EFFECT_TIME_MODES.current}
-            id={`effect-time-toggle-use-current-time`}
-            label={intl.formatMessage({
-              id: 'effectManager.currentTime'
-            })}
-            onChange={() => {
-              onTimeParametersChanged({timeMode: LIGHT_AND_SHADOW_EFFECT_TIME_MODES.current});
-            }}
-          />
-        </StyledWrapper>
-
-        <StyledWrapper $marginBottom={16}>
-          <StyledRadio
-            type="radio"
-            checked={timeMode === LIGHT_AND_SHADOW_EFFECT_TIME_MODES.animation}
-            id={`effect-time-toggle-use-animation-time`}
-            label={'Animation time'}
-            onChange={() => {
-              onTimeParametersChanged({timeMode: LIGHT_AND_SHADOW_EFFECT_TIME_MODES.animation});
-            }}
-          />
-        </StyledWrapper>
-      </StyledEffectTimeConfigurator>
-    );
-  };
-
-  // @ts-expect-error how to properly type?
-  return withState([mapStateLens])(injectIntl(EffectTimeConfigurator));
+    throw new Error("STUB");
 }

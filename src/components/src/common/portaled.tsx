@@ -14,18 +14,9 @@ import {theme} from '@kepler.gl/styles';
 
 const listeners = {};
 
-const startListening = () => Object.keys(listeners).forEach(key => listeners[key]());
+const startListening = () => { throw new Error("STUB"); };
 
-const getPageOffset = () => ({
-  x:
-    Window.pageXOffset !== undefined
-      ? Window.pageXOffset
-      : (document.documentElement || document.body.parentNode || document.body).scrollLeft,
-  y:
-    Window.pageYOffset !== undefined
-      ? Window.pageYOffset
-      : (document.documentElement || document.body.parentNode || document.body).scrollTop
-});
+const getPageOffset = () => { throw new Error("STUB"); };
 
 const addEventListeners = () => {
   if (document && document.body)
@@ -49,31 +40,7 @@ interface GetChildPosProps {
 }
 
 export const getChildPos = ({offsets, rect, childRect, pageOffset, padding}: GetChildPosProps) => {
-  const {topOffset, leftOffset, rightOffset} = offsets;
-
-  const anchorLeft = leftOffset !== undefined;
-  const pos = {
-    top: pageOffset.y + rect.top + (topOffset || 0),
-    ...(anchorLeft
-      ? {left: pageOffset.x + rect.left + (leftOffset || 0)}
-      : {right: Window.innerWidth - rect.right - pageOffset.x + (rightOffset || 0)})
-  };
-
-  const leftOrRight = anchorLeft ? 'left' : 'right';
-
-  if (pos[leftOrRight] && pos[leftOrRight] < 0) {
-    pos[leftOrRight] = padding;
-  } else if (pos[leftOrRight] && pos[leftOrRight] + childRect.width > Window.innerWidth) {
-    pos[leftOrRight] = Window.innerWidth - childRect.width - padding;
-  }
-
-  if (pos.top < 0) {
-    pos.top = padding;
-  } else if (pos.top + childRect.height > Window.innerHeight) {
-    pos.top = Window.innerHeight - childRect.height - padding;
-  }
-
-  return pos;
+    throw new Error("STUB");
 };
 
 if (canUseDOM) {
@@ -89,7 +56,7 @@ function subscribe(fn) {
   listenerIdCounter += 1;
   const id = listenerIdCounter;
   listeners[id] = fn;
-  return () => delete listeners[id];
+  return () => { throw new Error("STUB"); };
 }
 
 const defaultModalStyle = {
@@ -113,7 +80,7 @@ const defaultModalStyle = {
 const WINDOW_PAD = 40;
 
 const noop = () => {
-  return;
+    throw new Error("STUB");
 };
 
 type PortaledProps = PropsWithChildren<{
@@ -155,7 +122,7 @@ class Portaled extends Component<PortaledProps, PortaledState> {
   // this component if the child 'ColorPicker' throws cross-origin error.
   // see function componentDidCatch()
   static getDerivedStateFromError(): {hasError: boolean} {
-    return {hasError: true};
+      throw new Error("STUB");
   }
 
   static defaultProps: PortaledProps = {
@@ -173,23 +140,11 @@ class Portaled extends Component<PortaledProps, PortaledState> {
   _unmounted = false;
 
   componentDidMount() {
-    this._unmounted = false;
-    // relative
-    this.unsubscribe = subscribe(this.handleScroll);
-    this.handleScroll();
+      throw new Error("STUB");
   }
 
   componentDidUpdate(prevProps: PortaledProps) {
-    const didOpen = this.props.isOpened && !prevProps.isOpened;
-    const didClose = !this.props.isOpened && prevProps.isOpened;
-    if (didOpen || didClose) {
-      Window.requestAnimationFrame(() => {
-        if (this._unmounted) return;
-        this.setState({isVisible: Boolean(didOpen)});
-      });
-    }
-
-    this.handleScroll();
+      throw new Error("STUB");
   }
 
   // ColorPicker will throw a cross-origin error when it is closed
@@ -197,15 +152,11 @@ class Portaled extends Component<PortaledProps, PortaledState> {
   // This is a known issue of react-color component:
   // see: https://github.com/casesandberg/react-color/issues/806
   componentDidCatch() {
-    // Do nothing here, since React will try to recreate this component
-    // tree from scratch using the error boundary, which is this component
-    // itself. This is a temporal fix for a crash.
+      throw new Error("STUB");
   }
 
   componentWillUnmount() {
-    this._unmounted = true;
-    // @ts-ignore
-    this.unsubscribe();
+      throw new Error("STUB");
   }
 
   element = createRef<HTMLDivElement>();
@@ -213,24 +164,7 @@ class Portaled extends Component<PortaledProps, PortaledState> {
 
   // eslint-disable-next-line complexity
   handleScroll = () => {
-    if (this.child.current && this.element.current) {
-      const rect = this.element.current.getBoundingClientRect();
-      const childRect = this.child.current.getBoundingClientRect();
-      const pageOffset = getPageOffset();
-      const {top: topOffset, left: leftOffset = 0, right: rightOffset} = this.props;
-
-      const pos = getChildPos({
-        offsets: {topOffset, leftOffset, rightOffset},
-        rect,
-        childRect,
-        pageOffset,
-        padding: WINDOW_PAD
-      });
-
-      if (!isEqual(pos, this.state.pos)) {
-        this.setState({pos});
-      }
-    }
+      throw new Error("STUB");
   };
 
   render(): JSX.Element {
@@ -266,48 +200,7 @@ class Portaled extends Component<PortaledProps, PortaledState> {
 
     return (
       <RootContext.Consumer>
-        {context => (
-          <Comp ref={this.element}>
-            {isOpened ? (
-              <Modal
-                className="modal-portal"
-                {...modalProps}
-                ariaHideApp={false}
-                isOpen
-                style={newModalStyle}
-                parentSelector={() => {
-                  // React modal issue: https://github.com/reactjs/react-modal/issues/769
-                  // failed to execute removeChild on parent node when it is already unmounted
-                  return (context && context.current) || document.body;
-                }}
-                onRequestClose={onClose}
-              >
-                <div
-                  className="portaled-content"
-                  key="item"
-                  style={{
-                    position: 'fixed',
-                    opacity: isVisible ? 1 : 0,
-                    transition: this.props.theme.transitionFast,
-                    marginTop: isVisible ? '0px' : '14px',
-                    // @ts-ignore
-                    ...pos
-                  }}
-                >
-                  <div
-                    ref={this.child}
-                    style={{
-                      position: 'absolute',
-                      zIndex: overlayZIndex ? overlayZIndex + 1 : 10000
-                    }}
-                  >
-                    {children}
-                  </div>
-                </div>
-              </Modal>
-            ) : null}
-          </Comp>
-        )}
+        {context => { throw new Error("STUB"); }}
       </RootContext.Consumer>
     );
   }

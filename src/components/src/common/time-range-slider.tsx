@@ -59,7 +59,7 @@ const StyledSliderContainer: IStyledComponent<
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  padding-left: ${props => (props.$isEnlarged ? 24 : 0)}px;
+  padding-left: ${props => { throw new Error("STUB"); }}px;
 
   .timeline-container .kg-slider {
     display: none;
@@ -83,8 +83,7 @@ TimeRangeSliderFactory.deps = [
 export function getTimeBinsForInterval(timeBins: TimeBins | undefined, interval: number) {
   if (!timeBins) return {};
   return Object.keys(timeBins).reduce((acc, dataId) => {
-    acc[dataId] = timeBins[dataId][interval];
-    return acc;
+      throw new Error("STUB");
   }, {});
 }
 
@@ -96,113 +95,7 @@ export default function TimeRangeSliderFactory(
   AnimationControl: ReturnType<typeof AnimationControlFactory>
 ) {
   const TimeRangeSlider: React.FC<TimeRangeSliderProps> = props => {
-    const {
-      domain,
-      value,
-      isEnlarged,
-      isMinified,
-      hideTimeTitle,
-      isAnimating,
-      resetAnimation,
-      timeFormat,
-      timezone,
-      timeBins,
-      plotType,
-      lineChart,
-      invertTrendColor,
-      step,
-      isAnimatable,
-      speed,
-      animationWindow,
-      updateAnimationSpeed,
-      setFilterAnimationWindow,
-      toggleAnimation,
-      exportAnimation,
-      onChange,
-      setFilterPlot,
-      timeline
-    } = props;
-
-    const throttledOnchange = useMemo(() => throttle(onChange, 20), [onChange]);
-    const binsForInterval = useMemo(
-      () => getTimeBinsForInterval(timeBins, plotType?.interval),
-      [timeBins, plotType?.interval]
-    );
-    const width = animationControlWidth + (exportAnimation ? animationControlExportWidth : 0);
-
-    const style = useMemo(
-      () => ({
-        width: isEnlarged ? `calc(100% - ${width}px)` : '100%'
-      }),
-      [isEnlarged, width]
-    );
-
-    return (
-      <div className="time-range-slider">
-        {!hideTimeTitle && isEnlarged ? (
-          <div className="time-range-slider__title" style={style}>
-            <TimeRangeSliderTimeTitle
-              timeFormat={timeFormat}
-              timezone={timezone}
-              value={value}
-              isEnlarged={isEnlarged}
-            />
-          </div>
-        ) : null}
-        <StyledSliderContainer className="time-range-slider__container" $isEnlarged={isEnlarged}>
-          {!isMinified ? (
-            <div className="timeline-container" style={style}>
-              <RangeSlider
-                range={domain}
-                value0={value[0]}
-                value1={value[1]}
-                bins={binsForInterval}
-                lineChart={lineChart}
-                invertTrendColor={invertTrendColor}
-                plotType={plotType}
-                isEnlarged={isEnlarged}
-                showInput={false}
-                step={step}
-                onChange={throttledOnchange}
-                xAxis={TimeSliderMarker}
-                timezone={timezone}
-                timeFormat={timeFormat}
-                setFilterPlot={setFilterPlot}
-              />
-            </div>
-          ) : (
-            <AnimationControl
-              style={ANIMATION_CONTROL_STYLE}
-              isAnimatable={isAnimatable}
-              isAnimating={isAnimating}
-              resetAnimation={resetAnimation}
-              toggleAnimation={toggleAnimation}
-              updateAnimationSpeed={updateAnimationSpeed}
-              setTimelineValue={throttledOnchange}
-              setAnimationWindow={setFilterAnimationWindow}
-              exportAnimation={exportAnimation}
-              showTimeDisplay={false}
-              timeline={timeline}
-            />
-          )}
-          {isEnlarged && !isMinified ? (
-            <PlaybackControls
-              isAnimatable={isAnimatable}
-              width={width}
-              speed={speed}
-              animationWindow={animationWindow}
-              updateAnimationSpeed={updateAnimationSpeed}
-              setFilterAnimationWindow={setFilterAnimationWindow}
-              pauseAnimation={toggleAnimation}
-              resetAnimation={resetAnimation}
-              exportAnimation={exportAnimation}
-              isAnimating={isAnimating}
-              startAnimation={toggleAnimation}
-            />
-          ) : null}
-        </StyledSliderContainer>
-      </div>
-    );
+      throw new Error("STUB");
   };
 
   return React.memo(TimeRangeSlider);

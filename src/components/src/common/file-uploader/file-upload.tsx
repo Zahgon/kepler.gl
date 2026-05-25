@@ -22,7 +22,7 @@ import LinkRenderer from '../link-renderer';
 const fileIconColor = '#D3D8E0';
 
 const StyledUploadMessage = styled.div`
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 14px;
   margin-bottom: 12px;
 
@@ -33,7 +33,7 @@ const StyledUploadMessage = styled.div`
 
 export const WarningMsg = styled.span`
   margin-top: 10px;
-  color: ${props => props.theme.errorColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-weight: 500;
 `;
 
@@ -44,16 +44,16 @@ interface StyledFileDropProps {
 const StyledFileDrop = styled.div<StyledFileDropProps>`
   background-color: white;
   border-radius: 4px;
-  border-style: ${props => (props.$dragOver ? 'solid' : 'dashed')};
+  border-style: ${props => { throw new Error("STUB"); }};
   border-width: 1px;
-  border-color: ${props => (props.$dragOver ? props.theme.textColorLT : props.theme.subtextColorLT)};
+  border-color: ${props => { throw new Error("STUB"); }};
   text-align: center;
   width: 100%;
   padding: 48px 8px 0;
   height: 360px;
 
   .file-upload-or {
-    color: ${props => props.theme.linkBtnColor};
+    color: ${props => { throw new Error("STUB"); }};
     padding-right: 4px;
   }
 
@@ -66,7 +66,7 @@ const StyledFileDrop = styled.div<StyledFileDropProps>`
 `;
 
 const MsgWrapper = styled.div`
-  color: ${props => props.theme.modalTitleColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 20px;
   height: 36px;
 `;
@@ -154,56 +154,22 @@ function FileUploadFactory() {
     };
 
     static getDerivedStateFromProps(props, state) {
-      if (state.fileLoading && props.fileLoading === false && state.files.length) {
-        return {
-          files: [],
-          fileLoading: props.fileLoading
-        };
-      }
-      return {
-        fileLoading: props.fileLoading
-      };
+        throw new Error("STUB");
     }
 
     frame = createRef<HTMLDivElement>();
 
     _isValidFileType = filename => {
-      const {fileExtensions = []} = this.props;
-      const fileExt = fileExtensions.find(ext => filename.endsWith(ext));
-
-      return Boolean(fileExt);
+        throw new Error("STUB");
     };
 
     /** @param {FileList} fileList */
     _handleFileInput = (fileList: FileList, event: any) => {
-      if (event) {
-        event.stopPropagation();
-      }
-
-      const files = [...fileList].filter(Boolean);
-
-      const {disableExtensionFilter = false} = this.props;
-
-      // TODO - move this code out of the component
-      const filesToLoad: File[] = [];
-      const errorFiles: string[] = [];
-      for (const file of files) {
-        if (disableExtensionFilter || this._isValidFileType(file.name)) {
-          filesToLoad.push(file);
-        } else {
-          errorFiles.push(file.name);
-        }
-      }
-
-      const nextState = {files: filesToLoad, errorFiles, dragOver: false};
-
-      this.setState(nextState, () =>
-        nextState.files.length ? this.props.onFileUpload(nextState.files) : null
-      );
+        throw new Error("STUB");
     };
 
     _toggleDragState = newState => {
-      this.setState({dragOver: newState});
+        throw new Error("STUB");
     };
 
     render() {
@@ -215,7 +181,7 @@ function FileUploadFactory() {
           id: 'fileUploader.configUploadMessage'
         },
         {
-          fileFormatNames: fileFormatNames.map(format => `**${format}**`).join(', ')
+          fileFormatNames: fileFormatNames.map(format => { throw new Error("STUB"); }).join(', ')
         }
       )}(${GUIDES_FILE_FORMAT_DOC}).`;
       return (
@@ -223,8 +189,8 @@ function FileUploadFactory() {
           {FileDrop ? (
             <FileDrop
               frame={this.frame.current || document}
-              onDragOver={() => this._toggleDragState(true)}
-              onDragLeave={() => this._toggleDragState(false)}
+              onDragOver={() => { throw new Error("STUB"); }}
+              onDragLeave={() => { throw new Error("STUB"); }}
               onDrop={this._handleFileInput}
               className="file-uploader__file-drop"
             >
@@ -243,9 +209,7 @@ function FileUploadFactory() {
               </StyledUploadMessage>
               <StyledFileDrop $dragOver={dragOver}>
                 <StyledFileTypeFow className="file-type-row">
-                  {fileExtensions.map(ext => (
-                    <FileType key={ext} ext={ext} height="50px" fontSize="9px" />
-                  ))}
+                  {fileExtensions.map(ext => { throw new Error("STUB"); })}
                 </StyledFileTypeFow>
                 {fileLoading ? (
                   <FileUploadProgress fileLoadingProgress={fileLoadingProgress} theme={theme} />

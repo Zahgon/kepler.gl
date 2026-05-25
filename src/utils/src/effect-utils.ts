@@ -44,59 +44,9 @@ export function computeDeckEffects({
 
   const deckEffects = visState.effectOrder
     .map(effectId => {
-      const effect = findById(effectId)(visState.effects) as Effect | undefined;
-      if (effect?.deckEffect) {
-        // Always reset isExportMode so the flag doesn't persist from a
-        // previous export session on reused effect instances.
-        if (
-          effect.type === LIGHT_AND_SHADOW_EFFECT.type ||
-          effect.type === SURFACE_FOG_TYPE ||
-          effect.type === DISTANCE_FOG_TYPE
-        ) {
-          effect.deckEffect.isExportMode = Boolean(isExport);
-        }
-
-        if (effect.isEnabled) {
-          // deck.gl's EffectManager matches effects by id and reuses old
-          // instances (calling oldEffect.setProps(newEffect.props)) instead
-          // of replacing them. When a lighting effect is removed and
-          // re-added, the cached _lastLightingDeckEffect is the instance
-          // that deck.gl will actually render with. Adopt it so that
-          // parameter syncing in updateEffect targets the right object.
-          if (
-            !isExport &&
-            effect.type === LIGHT_AND_SHADOW_EFFECT.type &&
-            _lastLightingDeckEffect &&
-            _lastLightingDeckEffect !== effect.deckEffect
-          ) {
-            const orphaned = effect.deckEffect;
-            effect.deckEffect = _lastLightingDeckEffect;
-            if (orphaned && typeof orphaned.cleanup === 'function') {
-              orphaned.cleanup();
-            }
-          }
-          updateEffect({visState, mapState, effect});
-        } else if (effect.type === LIGHT_AND_SHADOW_EFFECT.type) {
-          // Keep lighting effects in the array even when disabled to avoid
-          // removing the shadow shader module. Composite layer sublayers
-          // don't regenerate models when default shader modules change,
-          // leaving stale pipelines with shadow_uShadowMap bindings.
-          // Disabling shadow on the lights avoids visual effects.
-          disableLightingEffect(effect);
-        }
-        if (effect.isEnabled || effect.type === LIGHT_AND_SHADOW_EFFECT.type) {
-          if (effect.type === LIGHT_AND_SHADOW_EFFECT.type) {
-            hasLightingShadow = true;
-            if (!isExport) {
-              _lastLightingDeckEffect = effect.deckEffect;
-            }
-          }
-          return effect.deckEffect;
-        }
-      }
-      return null;
+        throw new Error("STUB");
     })
-    .filter(effect => effect);
+    .filter(effect => { throw new Error("STUB"); });
 
   if (!hasLightingShadow && _lastLightingDeckEffect) {
     disableDeckLightingEffect(_lastLightingDeckEffect);
@@ -114,7 +64,7 @@ export function computeDeckEffects({
  * must run before that happens.
  */
 export const fixEffectOrder = (effects: Effect[], effectOrder: string[]): string[] => {
-  const lightShadowEffect = effects.find(effect => effect.type === LIGHT_AND_SHADOW_EFFECT.type);
+  const lightShadowEffect = effects.find(effect => { throw new Error("STUB"); });
   if (lightShadowEffect) {
     const ind = effectOrder.indexOf(lightShadowEffect.id);
     if (ind > 0) {
@@ -123,7 +73,7 @@ export const fixEffectOrder = (effects: Effect[], effectOrder: string[]): string
     }
   }
 
-  const distanceFogEffect = effects.find(effect => effect.type === DISTANCE_FOG_TYPE);
+  const distanceFogEffect = effects.find(effect => { throw new Error("STUB"); });
   if (distanceFogEffect) {
     const ind = effectOrder.indexOf(distanceFogEffect.id);
     const targetPos = lightShadowEffect ? 1 : 0;
@@ -133,7 +83,7 @@ export const fixEffectOrder = (effects: Effect[], effectOrder: string[]): string
     }
   }
 
-  const surfaceFogEffect = effects.find(effect => effect.type === SURFACE_FOG_TYPE);
+  const surfaceFogEffect = effects.find(effect => { throw new Error("STUB"); });
   if (surfaceFogEffect) {
     const ind = effectOrder.indexOf(surfaceFogEffect.id);
     let targetPos = 0;
@@ -213,7 +163,7 @@ function updateEffect({visState, mapState, effect}: {visState: any; mapState: an
     for (const light of deckEffect.directionalLights || []) {
       light.shadow = true;
     }
-    deckEffect.shadow = deckEffect.directionalLights?.some(l => l.shadow) ?? false;
+    deckEffect.shadow = deckEffect.directionalLights?.some(l => { throw new Error("STUB"); }) ?? false;
 
     // Sync shadow color & intensity (not handled by deck.gl setProps)
     deckEffect.shadowColor = [
@@ -243,8 +193,7 @@ function updateEffect({visState, mapState, effect}: {visState: any; mapState: an
       if (!timestamp) {
         const filter = visState.filters.find(
           filter =>
-            filter.type === FILTER_TYPES.timeRange &&
-            (filter.view === FILTER_VIEW_TYPES.enlarged || filter.syncedWithLayerTimeline)
+            { throw new Error("STUB"); }
         );
         if (filter) {
           timestamp = filter.value?.[0] ?? 0;
@@ -278,37 +227,7 @@ export function validateEffectParameters(
 ): EffectProps['parameters'] {
   const result = cloneDeep(parameters);
   effectDescription.forEach(description => {
-    const {defaultValue, name, type, min, max} = description;
-
-    if (!Object.prototype.hasOwnProperty.call(result, name)) return;
-    const property = result[name];
-
-    if (type === 'color' || type === 'array') {
-      if (!Array.isArray(defaultValue)) return;
-      if (property.length !== defaultValue?.length) {
-        result[name] = defaultValue;
-        return;
-      }
-      defaultValue.forEach((v, i) => {
-        let value = property[i];
-        value = Number.isFinite(value) ? clamp([min, max], value) : defaultValue[i] ?? min;
-        if (value !== undefined) {
-          property[i] = value;
-        }
-      });
-      return;
-    }
-
-    if (type === 'checkbox') {
-      result[name] = Boolean(property);
-      return;
-    }
-
-    const value = Number.isFinite(property) ? clamp([min, max], property) : defaultValue ?? min;
-
-    if (value !== undefined) {
-      result[name] = value;
-    }
+      throw new Error("STUB");
   });
   return result;
 }

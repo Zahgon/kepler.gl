@@ -24,45 +24,17 @@ const StyledItemSelector = styled(ItemSelector)`
     border-radius: 4px;
   }
   .active {
-    border-color: ${props => props.theme.activeColor};
+    border-color: ${props => { throw new Error("STUB"); }};
     border-radius: 4px 4px 0px 0px !important;
   }
 `;
 
 const defaultTimezones = moment.tz.names().map(name => {
-  return {
-    name
-  };
+    throw new Error("STUB");
 });
 
 function TimezoneSelectorFactory() {
-  const TimezoneTypeSelector: React.FC<TimezoneSelectorProps> = ({
-    selected,
-    options = defaultTimezones,
-    onSelect
-  }: TimezoneSelectorProps) => {
-    const selectedItems = useMemo(() => {
-      return selected ? [{name: selected}] : [];
-    }, [selected]);
-
-    return (
-      <StyledItemSelector
-        selectedItems={selectedItems}
-        options={options}
-        multiSelect={false}
-        disabled={false}
-        placeholder="effectManager.timezone"
-        onChange={onSelect}
-        filterOption="name"
-        getOptionValue={getValue}
-        displayOption={getValue}
-        searchable={true}
-        showArrow={true}
-      />
-    );
-  };
-
-  return withTheme(TimezoneTypeSelector) as React.FC<Omit<TimezoneSelectorProps, 'theme'>>;
+    throw new Error("STUB");
 }
 
 export default TimezoneSelectorFactory;

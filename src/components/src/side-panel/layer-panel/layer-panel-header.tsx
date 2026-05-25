@@ -86,13 +86,13 @@ type HeaderActionSectionProps = {
 export type LayerPanelHeaderActionSectionProps = LayerPanelHeaderProps & HeaderActionSectionProps;
 
 const getBorderCss = status => css`
-  border-top: 2px solid ${({theme}) => theme.notificationColors[status]};
-  border-bottom: 2px solid ${({theme}) => theme.notificationColors[status]};
-  border-right: 2px solid ${({theme}) => theme.notificationColors[status]};
+  border-top: 2px solid ${({theme}) => { throw new Error("STUB"); }};
+  border-bottom: 2px solid ${({theme}) => { throw new Error("STUB"); }};
+  border-right: 2px solid ${({theme}) => { throw new Error("STUB"); }};
 `;
 
 const StyledLayerPanelHeader = styled(StyledPanelHeader)`
-  height: ${props => props.theme.layerPanelHeaderHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   position: relative;
   align-items: stretch;
 
@@ -105,11 +105,11 @@ const StyledLayerPanelHeader = styled(StyledPanelHeader)`
     padding: 10px;
   }
 
-  ${props => (props.warning ? getBorderCss('warning') : props.isValid ? '' : getBorderCss('error'))}
+  ${props => { throw new Error("STUB"); }}
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
 
     .layer__drag-handle {
       opacity: 1;
@@ -123,7 +123,7 @@ const StyledLayerPanelHeader = styled(StyledPanelHeader)`
 
 const HeaderLabelSection = styled.div`
   display: flex;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   flex-grow: 1;
   align-items: stretch;
   // leave space for eye and collapse icon
@@ -136,11 +136,11 @@ const HeaderActionSection = styled.div.withConfig({shouldForwardProp})<HeaderAct
   height: 100%;
   align-items: stretch;
   right: 10px;
-  pointer-events: ${props => (props.isEditingLabel ? 'none' : 'all')};
+  pointer-events: ${props => { throw new Error("STUB"); }};
   &:hover {
     .layer-panel__header__actions__hidden {
       opacity: 1;
-      background-color: ${props => props.theme.panelBackgroundHover};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -157,7 +157,7 @@ const StyledPanelHeaderHiddenActions = styled.div.withConfig({shouldForwardProp}
   display: flex;
   align-items: center;
   background-color: ${props =>
-    props.isConfigActive ? props.theme.panelBackgroundHover : props.theme.panelBackground};
+    { throw new Error("STUB"); }};
   transition:
     opacity 0.4s ease,
     background-color 0.4s ease;
@@ -176,7 +176,7 @@ const StyledDragHandle = styled.div`
   &:hover {
     cursor: move;
     opacity: 1;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -184,15 +184,10 @@ export const DragHandle: React.FC<{
   className?: string;
   listeners?: any;
   children?: React.ReactNode;
-}> = ({className, listeners, children}) => (
-  <StyledDragHandle className={className} {...(listeners ? listeners : {})}>
-    {children}
-  </StyledDragHandle>
-);
+}> = ({className, listeners, children}) => { throw new Error("STUB"); };
 
 const noOp = (event: MouseEvent) => {
-  event.stopPropagation();
-  event.preventDefault();
+    throw new Error("STUB");
 };
 
 export const LayerLabelEditor: React.FC<LayerLabelEditorProps> = ({
@@ -201,62 +196,10 @@ export const LayerLabelEditor: React.FC<LayerLabelEditorProps> = ({
   onEdit,
   onFocus,
   onBlur
-}) => (
-  <InlineInput
-    type="text"
-    className="layer__title__editor"
-    data-testid={dataTestIds.layerTitleEditor}
-    value={label}
-    onClick={noOp}
-    onChange={onEdit}
-    onFocus={onFocus}
-    onBlur={onBlur}
-    id={`${layerId}:input-layer-label`}
-  />
-);
+}) => { throw new Error("STUB"); };
 
 export function LayerTitleSectionFactory() {
-  const StyledLayerTitleSection = styled.div`
-    margin-left: 4px;
-    flex-grow: 1;
-    align-items: center;
-    display: flex;
-    .layer__title__inner {
-      flex-grow: 1;
-    }
-
-    .layer__title__type {
-      color: ${props => props.theme.subtextColor};
-      font-size: 10px;
-      line-height: 12px;
-      letter-spacing: 0.37px;
-      text-transform: capitalize;
-    }
-  `;
-  const LayerTitleSection: React.FC<LayerTitleSectionProps> = ({
-    layerType,
-    layerId,
-    label,
-    onUpdateLayerLabel,
-    onFocus,
-    onBlur
-  }) => (
-    <StyledLayerTitleSection className="layer__title">
-      <div>
-        <LayerLabelEditor
-          layerId={layerId}
-          label={label}
-          onEdit={onUpdateLayerLabel}
-          onFocus={onFocus}
-          onBlur={onBlur}
-        />
-        <div className="layer__title__type">
-          {layerType && <FormattedMessage id={`layer.type.${layerType.toLowerCase()}`} />}
-        </div>
-      </div>
-    </StyledLayerTitleSection>
-  );
-  return LayerTitleSection;
+    throw new Error("STUB");
 }
 
 LayerPanelHeaderActionSectionFactory.deps = [PanelHeaderActionFactory];
@@ -264,110 +207,17 @@ LayerPanelHeaderActionSectionFactory.deps = [PanelHeaderActionFactory];
 export function LayerPanelHeaderActionSectionFactory(
   PanelHeaderAction: ReturnType<typeof PanelHeaderActionFactory>
 ) {
-  const LayerPanelHeaderActionSection: React.FC<LayerPanelHeaderActionSectionProps> = (
-    props: LayerPanelHeaderActionSectionProps
-  ) => {
-    const {
-      isConfigActive,
-      allowDuplicate,
-      isVisible,
-      isValid,
-      layerId,
-      onToggleVisibility,
-      onResetIsValid,
-      onToggleEnableConfig,
-      onDuplicateLayer,
-      onRemoveLayer,
-      onZoomToLayer,
-      showRemoveLayer = true,
-      isEditingLabel,
-      actionIcons: customActionIcons
-    } = props;
-    // Merge custom actionIcons with defaults to avoid breaking changes
-    const actionIcons = {...defaultActionIcons, ...customActionIcons};
-    return (
-      <HeaderActionSection className="layer-panel__header__actions" isEditingLabel={isEditingLabel}>
-        <StyledPanelHeaderHiddenActions isConfigActive={isConfigActive}>
-          {showRemoveLayer ? (
-            <PanelHeaderAction
-              className="layer__remove-layer"
-              testId="remove-layer-action"
-              id={layerId}
-              tooltip={'tooltip.removeLayer'}
-              onClick={onRemoveLayer}
-              tooltipType="error"
-              IconComponent={actionIcons.remove}
-            />
-          ) : null}
-          <PanelHeaderAction
-            className="layer__duplicate"
-            id={layerId}
-            tooltip={'tooltip.duplicateLayer'}
-            onClick={onDuplicateLayer}
-            IconComponent={actionIcons.duplicate}
-            disabled={!allowDuplicate}
-          />
-          <PanelHeaderAction
-            className="layer__zoom-to-layer"
-            id={layerId}
-            tooltip={'tooltip.zoomToLayer'}
-            onClick={onZoomToLayer}
-            IconComponent={actionIcons.crosshairs}
-          />
-        </StyledPanelHeaderHiddenActions>
-        {isValid ? (
-          <PanelHeaderAction
-            className="layer__visibility-toggle"
-            id={layerId}
-            tooltip={isVisible ? 'tooltip.hideLayer' : 'tooltip.showLayer'}
-            onClick={onToggleVisibility}
-            IconComponent={isVisible ? actionIcons.visible : actionIcons.hidden}
-          />
-        ) : (
-          <PanelHeaderAction
-            className="layer__is-valid-refresh"
-            id={layerId}
-            tooltip={'tooltip.resetAfterError'}
-            onClick={onResetIsValid}
-            IconComponent={actionIcons.resetIsValid}
-          />
-        )}
-
-        <PanelHeaderAction
-          className={classnames('layer__enable-config ', {
-            'is-open': isConfigActive
-          })}
-          id={layerId}
-          tooltip={'tooltip.layerSettings'}
-          onClick={onToggleEnableConfig}
-          IconComponent={
-            isConfigActive
-              ? actionIcons.disableConfig || actionIcons.enableConfig
-              : actionIcons.enableConfig
-          }
-        />
-      </HeaderActionSection>
-    );
-  };
-
-  return LayerPanelHeaderActionSection;
+    throw new Error("STUB");
 }
 
 const StyledHeaderWaring = styled.div`
   position: absolute;
   right: -9px;
   top: calc(50% - 9px);
-  color: ${({theme}) => theme.notificationColors.warning};
+  color: ${({theme}) => { throw new Error("STUB"); }};
 `;
 
-export const HeaderWarning = ({warning, id}) => (
-  <StyledHeaderWaring>
-    <WarningSign data-tip data-for={`layer-${id}-warning`} height="16px" />
-    <Tooltip id={`layer-${id}-warning`} type="warning" effect="solid" textColor="black">
-      {warning}
-    </Tooltip>
-  </StyledHeaderWaring>
-);
+export const HeaderWarning = ({warning, id}) => { throw new Error("STUB"); };
 
 const RotatedIcon = styled.div`
   display: inline-flex;
@@ -375,18 +225,14 @@ const RotatedIcon = styled.div`
 `;
 
 const defaultActionIcons = {
-  remove: props => <Trash {...props} height="16px" />,
-  visible: props => <EyeSeen {...props} height="16px" />,
-  hidden: props => <EyeUnseen {...props} height="16px" />,
-  enableConfig: props => <ArrowDown {...props} height="18px" />,
-  disableConfig: props => (
-    <RotatedIcon>
-      <ArrowDown {...props} height="18px" />
-    </RotatedIcon>
-  ),
-  duplicate: props => <Copy {...props} height="14px" />,
+  remove: props => { throw new Error("STUB"); },
+  visible: props => { throw new Error("STUB"); },
+  hidden: props => { throw new Error("STUB"); },
+  enableConfig: props => { throw new Error("STUB"); },
+  disableConfig: props => { throw new Error("STUB"); },
+  duplicate: props => { throw new Error("STUB"); },
   resetIsValid: Reset,
-  crosshairs: props => <ZoomIn {...props} height="14px" />
+  crosshairs: props => { throw new Error("STUB"); }
 };
 
 LayerPanelHeaderFactory.deps = [LayerTitleSectionFactory, LayerPanelHeaderActionSectionFactory];
@@ -395,60 +241,7 @@ function LayerPanelHeaderFactory(
   LayerTitleSection: ReturnType<typeof LayerTitleSectionFactory>,
   LayerPanelHeaderActionSection: ReturnType<typeof LayerPanelHeaderActionSectionFactory>
 ) {
-  const LayerPanelHeader: React.FC<LayerPanelHeaderProps> = props => {
-    const {
-      isConfigActive,
-      isDragNDropEnabled = true,
-      isValid,
-      warning,
-      label,
-      layerId,
-      layerType,
-      labelRCGColorValues,
-      onUpdateLayerLabel,
-      onToggleEnableConfig,
-      listeners
-    } = props;
-    const [isEditingLabel, setIsEditingLabel] = useState(false);
-    return (
-      <StyledLayerPanelHeader
-        className={classnames('layer-panel__header', {
-          'sort--handle': !isConfigActive
-        })}
-        isValid={isValid}
-        warning={warning}
-        $active={isConfigActive}
-        labelRCGColorValues={labelRCGColorValues}
-        onClick={onToggleEnableConfig}
-      >
-        {warning ? <HeaderWarning warning={warning} id={layerId} /> : null}
-        <HeaderLabelSection className="layer-panel__header__content">
-          {isDragNDropEnabled ? (
-            <DragHandle className="layer__drag-handle" listeners={listeners}>
-              <VertDots height="20px" />
-            </DragHandle>
-          ) : (
-            <div className="layer__drag-handle__placeholder" />
-          )}
-          <LayerTitleSection
-            layerId={layerId}
-            label={label}
-            onUpdateLayerLabel={onUpdateLayerLabel}
-            layerType={layerType}
-            onFocus={() => {
-              setIsEditingLabel(true);
-            }}
-            onBlur={() => {
-              setIsEditingLabel(false);
-            }}
-          />
-        </HeaderLabelSection>
-        <LayerPanelHeaderActionSection {...props} isEditingLabel={isEditingLabel} />
-      </StyledLayerPanelHeader>
-    );
-  };
-
-  return LayerPanelHeader;
+    throw new Error("STUB");
 }
 
 export default LayerPanelHeaderFactory;

@@ -12,7 +12,7 @@ import Table from '../example-table';
 
 const InfoModal = styled.div`
   font-size: 13px;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 
   pre {
     padding: 12px;
@@ -24,11 +24,11 @@ const StyledTitle = styled.div`
   font-size: 20px;
   letter-spacing: 1.25px;
   margin: 18px 0 14px 0;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledCode = styled.code`
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const exampleTableHeader = ['id', 'latitude', 'longitude', 'sort by'];
@@ -41,56 +41,10 @@ const exampleTabbleRows = [
   ['B', '40.64222', '-74.33001', '2']
 ];
 
-const ExampleTable = () => (
-  <Table className="geojson-example-table">
-    <thead>
-      <tr>
-        {exampleTableHeader.map(v => (
-          <th key={v}>{v}</th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {exampleTabbleRows.map((row, i) => (
-        <tr key={i}>
-          {row.map((v, j) => (
-            <td key={j}>
-              <StyledCode>{v}</StyledCode>
-            </td>
-          ))}
-        </tr>
-      ))}
-    </tbody>
-  </Table>
-);
+const ExampleTable = () => { throw new Error("STUB"); };
 
 const GeojsonInfoModalFactory = columnMode => {
-  const GeojsonInfoModal = () => {
-    const intl = useIntl();
-    return (
-      <InfoModal className="geojson-info-modal">
-        <div className="geojson-info-modal__description">
-          <Markdown>
-            {intl.formatMessage({
-              id:
-                columnMode === 'geojson'
-                  ? 'modal.polygonInfo.description'
-                  : 'modal.polygonInfo.descriptionTable'
-            })}
-          </Markdown>
-        </div>
-        {columnMode === 'table' ? (
-          <div className="geojson-info-modal__example">
-            <StyledTitle>
-              <FormattedMessage id="modal.polygonInfo.exampleTable" />
-            </StyledTitle>
-            <ExampleTable />
-          </div>
-        ) : null}
-      </InfoModal>
-    );
-  };
-  return GeojsonInfoModal;
+    throw new Error("STUB");
 };
 
 export default GeojsonInfoModalFactory;

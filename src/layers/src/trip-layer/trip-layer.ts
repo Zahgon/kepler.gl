@@ -251,18 +251,10 @@ export const tripVisConfigs: {
 
 export const featureAccessor =
   ({geojson}: TripLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    dc.valueAt(d.index, geojson.fieldIdx);
-export const featureResolver = ({geojson}: TripLayerColumnsConfig) => geojson.fieldIdx;
+  { throw new Error("STUB"); };
+export const featureResolver = ({geojson}: TripLayerColumnsConfig) => { throw new Error("STUB"); };
 const getTableModeFieldValue = (field, data) => {
-  let rv;
-  if (typeof data === 'function') {
-    rv = data(field);
-  } else {
-    rv = defaultGetFieldValue(field, data);
-  }
-  return rv;
+    throw new Error("STUB");
 };
 
 type DatumForFeatureByTime = {
@@ -302,40 +294,30 @@ export default class TripLayer extends Layer {
   _layerInfoModal: Record<string, () => JSX.Element>;
 
   constructor(props) {
-    super(props);
-
-    this.dataToFeature = [];
-    this.dataToTimeStamp = [];
-    this.dataContainer = null;
-    this.registerVisConfig(tripVisConfigs);
-    this.getFeature = memoize(featureAccessor, featureResolver);
-    this._layerInfoModal = {
-      [COLUMN_MODE_TABLE]: TripInfoModalFactory(COLUMN_MODE_TABLE),
-      [COLUMN_MODE_GEOJSON]: TripInfoModalFactory(COLUMN_MODE_GEOJSON)
-    };
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   static get type(): 'trip' {
-    return 'trip';
+      throw new Error("STUB");
   }
   get type() {
-    return TripLayer.type;
+      throw new Error("STUB");
   }
 
   get name(): 'Trip' {
-    return 'Trip';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return TripLayerIcon;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   accessVSFieldValue(field, indexKey) {
@@ -346,88 +328,15 @@ export default class TripLayer extends Layer {
   }
 
   get visualChannels() {
-    const visualChannels = super.visualChannels;
-
-    return {
-      ...visualChannels,
-      color: {
-        ...visualChannels.color,
-        accessor: 'getColor',
-        nullValue: visualChannels.color.nullValue,
-        getAttributeValue: config => d => d.properties.lineColor || config.color,
-        defaultValue: config => config.color
-      },
-      size: {
-        ...visualChannels.size,
-        property: 'stroke',
-        accessor: 'getWidth',
-        condition: config => config.visConfig.stroked,
-        nullValue: 0,
-        getAttributeValue: () => d => d.properties.lineWidth || defaultLineWidth
-      },
-      adjustRoll: {
-        fixed: 'fixedRoll',
-        property: 'adjustRoll',
-        accessor: 'getAdjustRoll',
-        defaultValue: config => config.visConfig.adjustRoll,
-        nullValue: 0,
-        field: 'rollField',
-        scale: 'rollScale',
-        domain: 'rollDomain',
-        range: 'rollRange',
-        key: 'adjustRoll',
-        channelScaleType: CHANNEL_SCALES.angle
-      },
-      adjustPitch: {
-        fixed: 'fixedPitch',
-        property: 'adjustPitch',
-        accessor: 'getAdjustPitch',
-        defaultValue: config => config.visConfig.adjustPitch,
-        nullValue: 0,
-        field: 'pitchField',
-        scale: 'pitchScale',
-        domain: 'pitchDomain',
-        range: 'pitchRange',
-        key: 'adjustPitch',
-        channelScaleType: CHANNEL_SCALES.angle
-      },
-      adjustYaw: {
-        fixed: 'fixedYaw',
-        property: 'adjustYaw',
-        accessor: 'getAdjustYaw',
-        defaultValue: config => config.visConfig.adjustYaw,
-        nullValue: 0,
-        field: 'yawField',
-        scale: 'yawScale',
-        domain: 'yawDomain',
-        range: 'yawRange',
-        key: 'adjustYaw',
-        channelScaleType: CHANNEL_SCALES.angle
-      }
-    };
+      throw new Error("STUB");
   }
 
   get animationDomain() {
-    return this.config.animation.domain;
+      throw new Error("STUB");
   }
 
   get layerInfoModal() {
-    return {
-      [COLUMN_MODE_GEOJSON]: {
-        id: 'iconInfo',
-        template: this._layerInfoModal[COLUMN_MODE_GEOJSON],
-        modalProps: {
-          title: 'modal.tripInfo.title'
-        }
-      },
-      [COLUMN_MODE_TABLE]: {
-        id: 'iconInfo',
-        template: this._layerInfoModal[COLUMN_MODE_TABLE],
-        modalProps: {
-          title: 'modal.tripInfo.titleTable'
-        }
-      }
-    };
+      throw new Error("STUB");
   }
 
   getPositionAccessor(dataContainer: DataContainerInterface) {
@@ -442,8 +351,8 @@ export default class TripLayer extends Layer {
     foundLayers?: any[]
   ) {
     const geojsonColumns = fields
-      .filter(f => f.type === 'geojson' || f.type === 'geoarrow')
-      .map(f => f.name);
+      .filter(f => { throw new Error("STUB"); })
+      .map(f => { throw new Error("STUB"); });
 
     const defaultColumns = {
       geojson: uniq([...GEOJSON_FIELDS.geojson, ...geojsonColumns])
@@ -452,24 +361,17 @@ export default class TripLayer extends Layer {
     const geoJsonColumns = this.findDefaultColumnField(defaultColumns, fields);
 
     const tripGeojsonColumns = (geoJsonColumns || []).filter(col =>
-      isTripGeoJsonField(dataContainer, fields[col.geojson.fieldIdx])
+      { throw new Error("STUB"); }
     );
 
     if (tripGeojsonColumns.length) {
       return {
-        props: tripGeojsonColumns.map(columns => ({
-          label: (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || this.type,
-          columns,
-          isVisible: true,
-          columnMode: COLUMN_MODE_GEOJSON
-        })),
+        props: tripGeojsonColumns.map(columns => { throw new Error("STUB"); }),
 
         // if a geojson layer is created from this column, delete it
         foundLayers: foundLayers?.filter(
           prop =>
-            prop.type !== 'geojson' ||
-            prop.dataId !== id ||
-            !tripGeojsonColumns.find(c => prop.columns.geojson.name === c.geojson.name)
+            { throw new Error("STUB"); }
         )
       };
     }
@@ -554,9 +456,9 @@ export default class TripLayer extends Layer {
       case COLUMN_MODE_GEOJSON: {
         return (
           dataset.filteredIndex
-            .map(i => this.dataToFeature[i])
+            .map(i => { throw new Error("STUB"); })
             // TODO d can be BinaryFeatureCollection, fix logic
-            .filter(d => d && (d as any).geometry?.type === 'LineString')
+            .filter(d => { throw new Error("STUB"); })
         );
       }
 
@@ -570,46 +472,12 @@ export default class TripLayer extends Layer {
 
   private _formatTableColumnModeTextLabelData(textLabel: LayerTextLabel[], fields) {
     return textLabel.map((tl, i) => {
-      if (!tl.field) {
-        return {
-          getText: null,
-          characterSet: []
-        };
-      }
-
-      const field = fields.find(fld => fld.name === (tl.field as Field).name);
-      if (!field) {
-        return {
-          getText: null,
-          characterSet: []
-        };
-      }
-
-      const getText = (f, animationConfig) => {
-        const {datum} = this._findDatumForFeatureByTime(f.properties.index, animationConfig);
-        return getSingleTextLabelValue({field, format: ''}, datum);
-      };
-
-      return {
-        characterSet: 'auto',
-        getText,
-        updateTriggers: {
-          getText: {
-            field: field.name,
-            fieldDisplayName: field.displayName
-          }
-        }
-      };
+        throw new Error("STUB");
     });
   }
 
   _getColumnModeValueAccessor = feature => {
-    return field => {
-      if (field.fieldIdx === this.config.columns.timestamp?.fieldIdx) {
-        return this.dataToTimeStamp[feature.properties.index];
-      }
-      return feature.properties.values.map(v => field.valueAccessor(v));
-    };
+      throw new Error("STUB");
   };
 
   formatLayerData(datasets: Datasets, oldLayerData) {
@@ -626,15 +494,9 @@ export default class TripLayer extends Layer {
     switch (this.config.columnMode) {
       case COLUMN_MODE_GEOJSON: {
         valueAccessor = (dc: DataContainerInterface, f, fieldIndex: number) => {
-          return dc.valueAt(f.properties.index, fieldIndex);
+            throw new Error("STUB");
         };
-        const textLabelAccessor = tl => dc => {
-          const {field} = tl;
-          if (!field) {
-            return f => '';
-          }
-          return f => getSingleTextLabelValue({field, format: ''}, {index: f.properties.index});
-        };
+        const textLabelAccessor = tl => { throw new Error("STUB"); };
         textLabels = formatTextLabelData({
           textLabel,
           triggerChanged,
@@ -652,8 +514,8 @@ export default class TripLayer extends Layer {
       default:
         throw new Error(`Unsupported column mode: ${this.config.columnMode}`);
     }
-    const indexAccessor = f => f.properties.index;
-    const dataAccessor = dc => d => ({index: d.properties.index});
+    const indexAccessor = f => { throw new Error("STUB"); };
+    const dataAccessor = dc => d => { throw new Error("STUB"); };
     const accessors = this.getAttributeAccessors({dataAccessor, dataContainer});
     const getFilterValue = gpuFilter.filterValueAccessor(dataContainer)(
       indexAccessor,
@@ -663,8 +525,8 @@ export default class TripLayer extends Layer {
     return {
       data,
       getFilterValue,
-      getPath: d => d.geometry.coordinates,
-      getTimestamps: d => this.dataToTimeStamp[d.properties.index],
+      getPath: d => { throw new Error("STUB"); },
+      getTimestamps: d => { throw new Error("STUB"); },
       textLabels,
       ...accessors
     };
@@ -735,299 +597,32 @@ export default class TripLayer extends Layer {
 
   // eslint-disable-next-line complexity
   renderLayer(opts) {
-    const {data, gpuFilter, mapState, animationConfig} = opts;
-    const {visConfig} = this.config;
-    const zoomFactor = this.getZoomFactor(mapState);
-    const isValidTime =
-      animationConfig &&
-      Array.isArray(animationConfig.domain) &&
-      animationConfig.domain.every(Number.isFinite) &&
-      Number.isFinite(animationConfig.currentTime);
-
-    const {
-      rollField,
-      pitchField,
-      yawField,
-      visConfig: {
-        sizeScale = SCENEGRAPH_DEFAULT_SIZE_SCALE,
-        adjustRoll = 0,
-        adjustPitch = 0,
-        adjustYaw = 0,
-        invertRoll,
-        invertPitch,
-        invertYaw
-      }
-    } = this.config;
-
-    if (!isValidTime) {
-      return [];
-    }
-
-    const domain0 = animationConfig.domain?.[0];
-
-    const gpuFilterUpdateTriggers = {getFilterValue: gpuFilter.filterValueUpdateTriggers};
-    const updateTriggers = {
-      ...this.getVisualChannelUpdateTriggers(),
-      getTimestamps: {
-        columns: this.config.columns,
-        domain0
-      },
-      ...gpuFilterUpdateTriggers
-    };
-    const baseLayerProps = this.getDefaultDeckLayerProps(opts);
-
-    const billboardWidthFactor = visConfig.billboard ? PROJECTED_PIXEL_SIZE_MULTIPLIER : 1;
-
-    const layerProps = {
-      ...baseLayerProps,
-      ...data,
-      getTimestamps: d => (data.getTimestamps(d) || []).map(ts => ts - domain0),
-      widthScale: visConfig.thickness * zoomFactor * zoomFactorValue * billboardWidthFactor,
-      capRounded: true,
-      jointRounded: true,
-      wrapLongitude: false,
-      parameters: {
-        depthTest: mapState.dragRotate,
-        depthMask: false
-      },
-      trailLength: visConfig.trailLength * 1000,
-      fadeTrail: visConfig.fadeTrail,
-      billboard: visConfig.billboard,
-      currentTime: animationConfig.currentTime - domain0,
-      updateTriggers,
-      id: `${baseLayerProps.id}${mapState.globe?.enabled ? '-globe' : ''}`
-    };
-
-    const getPixelOffset = getTextOffsetByRadius(10, () => 1, mapState);
-    const getPosition = f => {
-      const {coords} = this._findDatumForFeatureByTime(f.properties.index, animationConfig);
-      if (!coords) {
-        return [0, 0, -Number.MAX_VALUE];
-      }
-      return coords;
-    };
-
-    const layers: any[] = [new DeckGLTripsLayer(layerProps)];
-    const scenegraph = this._getScenegraph();
-    if (scenegraph?.url) {
-      layers.push(
-        new DeckScenegraphLayer({
-          ...baseLayerProps,
-          id: `${layerProps.id}-scenegraph`,
-          ...data,
-          opacity: 1.0,
-          fetch: fetchGltf,
-          scenegraph: scenegraph.url,
-          getColor: this._getColorGetter(data, animationConfig),
-          getPosition,
-          getTranslation: SCENEGRAPH_DEFAULT_TRANSITION,
-          getTransformMatrix: this._getTransformMatrixGetter(animationConfig),
-          _lighting: 'pbr',
-          _animations: {
-            '*': {speed: 5}
-          },
-          parameters: {depthTest: true, blend: false},
-          updateTriggers: {
-            getTransformMatrix: {
-              ...this.config.columns,
-              currentTime: animationConfig.currentTime,
-              rollField,
-              pitchField,
-              yawField,
-              adjustRoll,
-              adjustPitch,
-              adjustYaw,
-              sizeScale,
-              url: scenegraph.url,
-              scale: scenegraph.scale,
-              invertRoll,
-              invertPitch,
-              invertYaw
-            },
-            getColor: {
-              url: scenegraph.url,
-              scenegraphColor: visConfig.scenegraphColor,
-              scenegraphColorEnabled: visConfig.scenegraphColorEnabled,
-              scenegraphUseTrailColor: visConfig.scenegraphUseTrailColor,
-              ...(visConfig.scenegraphUseTrailColor
-                ? {
-                    ...layerProps.updateTriggers.getColor,
-                    currentTime: animationConfig.currentTime
-                  }
-                : {})
-            },
-            getPosition: {...this.config.columns, currentTime: animationConfig.currentTime},
-            getFilterValue: gpuFilter.filterValueUpdateTriggers
-          }
-        })
-      );
-    }
-
-    const hasTextLabels = this.config.textLabel.some(tl => tl.field);
-    if (hasTextLabels) {
-      layers.push(
-        ...this.renderTextLabelLayer(
-          {
-            getPosition,
-            getPixelOffset,
-            animationConfig,
-            updateTriggers: {
-              getPosition: {
-                columns: this.config.columns,
-                currentTime: animationConfig.currentTime
-              },
-              getText: {
-                currentTime: animationConfig.currentTime
-              }
-            },
-            sharedProps: null
-          },
-          opts
-        )
-      );
-    }
-    return layers;
+      throw new Error("STUB");
   }
 
   _getScenegraph() {
-    const {visConfig} = this.config;
-    const scenegraph = visConfig.scenegraphEnabled
-      ? TRIP_LAYER_SCENEGRAPH_MODELS.find(d => d.id === visConfig.scenegraph)
-      : null;
-    if (!scenegraph) return null;
-    if (scenegraph.id === CUSTOM_SCENEGRAPH_MODEL_ID) {
-      return {...scenegraph, url: visConfig.scenegraphCustomModelUrl};
-    }
-    return scenegraph;
+      throw new Error("STUB");
   }
 
   _getTransformMatrixGetter(animationConfig: AnimationConfig) {
-    const scenegraph = this._getScenegraph();
-    const {
-      visConfig: {adjustRoll = 0, adjustPitch = 0, adjustYaw = 0, sizeScale = 1}
-    } = this.config;
-
-    const q = toQuaternion(adjustRoll, -adjustPitch, -adjustYaw);
-    if (scenegraph) {
-      // @ts-ignore
-      q.multiply(toQuaternion(...scenegraph.angles));
-    }
-
-    return feature => {
-      const dataForTime = this._findDatumForFeatureByTime(
-        feature.properties.index,
-        animationConfig
-      );
-      const {idx} = dataForTime;
-      const {coordinates} = feature.geometry;
-      let roll = 0;
-      let pitch = 0;
-      let yaw = 0;
-      if (idx >= 0) {
-        roll = this._getRoll(dataForTime);
-        pitch = this._getPitch(dataForTime);
-        yaw = this._getYaw(dataForTime, coordinates);
-      }
-
-      const q2 = toQuaternion(roll, -pitch, yaw);
-      // @ts-ignore
-      q2.multiply(q);
-
-      return new Matrix4()
-        .fromQuaternion(q2)
-        .scale((scenegraph ? scenegraph.scale : 1) * Math.pow(2, sizeScale));
-    };
+      throw new Error("STUB");
   }
 
   _getRoll(dataForTime: DatumForFeatureByTime) {
-    const {
-      rollField,
-      visConfig: {invertRoll}
-    } = this.config;
-    let roll = 0;
-    const {prevDatum, datum, advancement} = dataForTime;
-    if (rollField) {
-      const {fieldIdx} = rollField;
-      if (prevDatum) {
-        roll = interpolateAngle(prevDatum[fieldIdx], datum?.[fieldIdx] ?? 0, advancement);
-      } else if (datum) {
-        roll = datum[fieldIdx];
-      }
-    }
-    return roll * (rollField && invertRoll ? -1 : 1);
+      throw new Error("STUB");
   }
 
   _getPitch(dataForTime: DatumForFeatureByTime) {
-    const {
-      pitchField,
-      visConfig: {invertPitch}
-    } = this.config;
-    const {datum, prevDatum, advancement} = dataForTime;
-    let pitch = 0;
-    if (pitchField) {
-      const {fieldIdx} = pitchField;
-      if (prevDatum) {
-        pitch = interpolateAngle(prevDatum[fieldIdx], datum?.[fieldIdx] ?? 0, advancement);
-      } else if (datum) {
-        pitch = datum[fieldIdx];
-      }
-    }
-    return pitch * (pitchField && invertPitch ? -1 : 1);
+      throw new Error("STUB");
   }
 
   // eslint-disable-next-line complexity
   _getYaw(dataForTime: DatumForFeatureByTime, coordinates) {
-    const {
-      yawField,
-      visConfig: {invertYaw}
-    } = this.config;
-    const {idx, datum, prevDatum, advancement} = dataForTime;
-    let yaw = 0;
-    let nextYaw;
-    let prevYaw;
-    if (yawField) {
-      const {fieldIdx} = yawField;
-      prevYaw = 90 - (invertYaw ? -1 : 1) * prevDatum?.[fieldIdx];
-      nextYaw = 90 - (invertYaw ? -1 : 1) * (datum?.[fieldIdx] ?? 0);
-    } else if (coordinates && coordinates.length >= 2) {
-      prevYaw = idx > 1 ? getYawFromSpeedVector(coordinates[idx - 2], coordinates[idx - 1]) : 0;
-      nextYaw = getYawFromSpeedVector(coordinates[idx - 1], coordinates[idx]);
-    }
-    if (idx > 1) {
-      yaw = interpolateAngle(prevYaw ?? 0, nextYaw ?? 0, advancement);
-    } else if (idx > 0) {
-      yaw = nextYaw ?? 0;
-    }
-    return yaw;
+      throw new Error("STUB");
   }
 
   _getColorGetter(data, animationConfig) {
-    const {visConfig} = this.config;
-    if (visConfig.scenegraphColorEnabled) {
-      if (visConfig.scenegraphUseTrailColor) {
-        switch (this.config.columnMode) {
-          case COLUMN_MODE_GEOJSON:
-            return feature => data.getColor(feature);
-          case COLUMN_MODE_TABLE:
-            return feature => {
-              const colors = data.getColor(feature);
-              if (this.config.colorField) {
-                const {idx} = this._findDatumForFeatureByTime(
-                  feature.properties.index,
-                  animationConfig
-                );
-                return idx >= 0 ? colors[idx] : SCENEGRAPH_DEFAULT_COLOR;
-              }
-              return colors;
-            };
-          default:
-          // fall through
-        }
-      } else if (visConfig.scenegraphColor) {
-        return visConfig.scenegraphColor;
-      }
-    }
-    return SCENEGRAPH_DEFAULT_COLOR;
+      throw new Error("STUB");
   }
 
   private _findDatumForFeatureByTime(
@@ -1080,53 +675,16 @@ export default class TripLayer extends Layer {
   }
 
   getDeckRenderCallbackData(animationConfig: AnimationConfig) {
-    if (!animationConfig) {
-      return null;
-    }
-    const data: {
-      position: any;
-      orientation: {roll: number; pitch: number; yaw: number};
-      keyframes: {startDatum: any; endDatum: any; factor: number};
-    }[] = [];
-    for (let i = 0; i < this.dataToFeature.length; i++) {
-      const df = this._findDatumForFeatureByTime(i, animationConfig, true);
-      const feature = this.dataToFeature[i];
-      data.push({
-        position: df.coords,
-        orientation: {
-          roll: this._getRoll(df),
-          pitch: this._getPitch(df),
-          // @ts-expect-error BinaryFeatureCollection
-          yaw: this._getYaw(df, feature?.geometry?.coordinates)
-        },
-        keyframes: {
-          startDatum: df.prevDatum,
-          endDatum: df.datum,
-          factor: df.advancement
-        }
-      });
-    }
-    return {
-      currentTime: animationConfig.currentTime,
-      data
-    };
+      throw new Error("STUB");
   }
 }
 
 function toQuaternion(roll: number, pitch: number, yaw: number): Quaternion {
-  return new Quaternion()
-    .rotateZ(degreesToRadians(yaw))
-    .rotateY(degreesToRadians(pitch))
-    .rotateX(degreesToRadians(roll));
+    throw new Error("STUB");
 }
 
 function getYawFromSpeedVector(prevPoint: number[], nextPoint: number[]) {
-  if (!prevPoint || !nextPoint) return 0;
-  const p1 = lngLatToWorld(prevPoint);
-  const p2 = lngLatToWorld(nextPoint);
-  const dx = p2[0] - p1[0];
-  const dy = p2[1] - p1[1];
-  return radiansToDegrees(Math.atan2(dy, dx));
+    throw new Error("STUB");
 }
 
 function radiansToDegrees(x: number) {
@@ -1138,7 +696,5 @@ function degreesToRadians(x: number) {
 }
 
 function interpolateAngle(a: number, b: number, advancement: number) {
-  if (a - b > 180) b += 360;
-  else if (b - a > 180) a += 360;
-  return a + (b - a) * advancement;
+    throw new Error("STUB");
 }

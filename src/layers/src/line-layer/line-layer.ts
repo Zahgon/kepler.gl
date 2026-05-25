@@ -150,85 +150,38 @@ export const linePosAccessor =
     }: LineLayerColumnsConfig,
     columnMode
   ) =>
-  (dc: DataContainerInterface) => {
-    switch (columnMode) {
-      case COLUMN_MODE_GEOARROW:
-        return d => {
-          const start = dc.valueAt(d.index, geoarrow0.fieldIdx);
-          const end = dc.valueAt(d.index, geoarrow1.fieldIdx);
-          return [start.get(0), start.get(1), 0, end.get(2), end.get(3), 0];
-        };
-      case COLUMN_MODE_NEIGHBORS:
-        return d => {
-          const startPos = maybeHexToGeo(dc, d, lat, lng);
-          // only return source point if columnMode is COLUMN_MODE_NEIGHBORS
-
-          return [
-            startPos ? startPos[0] : dc.valueAt(d.index, lng.fieldIdx),
-            startPos ? startPos[1] : dc.valueAt(d.index, lat.fieldIdx),
-            alt?.fieldIdx > -1 ? dc.valueAt(d.index, alt.fieldIdx) : 0
-          ];
-        };
-      default:
-        // COLUMN_MODE_POINTS
-        return d => {
-          // lat or lng column could be hex column
-          // we assume string value is hex and try to convert it to geo lat lng
-          const startPos = maybeHexToGeo(dc, d, lat0, lng0);
-          const endPos = maybeHexToGeo(dc, d, lat1, lng1);
-          return [
-            startPos ? startPos[0] : dc.valueAt(d.index, lng0.fieldIdx),
-            startPos ? startPos[1] : dc.valueAt(d.index, lat0.fieldIdx),
-            alt0 && alt0.fieldIdx > -1 ? dc.valueAt(d.index, alt0.fieldIdx) : 0,
-            endPos ? endPos[0] : dc.valueAt(d.index, lng1.fieldIdx),
-            endPos ? endPos[1] : dc.valueAt(d.index, lat1.fieldIdx),
-            alt1 && alt1?.fieldIdx > -1 ? dc.valueAt(d.index, alt1.fieldIdx) : 0
-          ];
-        };
-    }
-  };
+  { throw new Error("STUB"); };
 
 export default class LineLayer extends ArcLayer {
   declare visConfigSettings: LineLayerVisConfigSettings;
   declare config: LineLayerConfig;
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(lineVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      linePosAccessor(this.config.columns, this.config.columnMode)(dataContainer);
+      throw new Error("STUB");
   }
 
   get type() {
-    return 'line';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return LineLayerIcon;
+      throw new Error("STUB");
   }
 
   get columnLabels() {
-    return lineColumnLabels;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultLinkColumnPairs;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    const visualChannels = super.visualChannels;
-    return {
-      ...visualChannels,
-      sourceColor: {
-        ...visualChannels.sourceColor,
-        accessor: 'getColor'
-      }
-    };
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps({fieldPairs = []}: KeplerTable): {
@@ -267,83 +220,10 @@ export default class LineLayer extends ArcLayer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter, objectHovered, interactionConfig, dataset} = opts;
-
-    const layerProps = {
-      widthScale: this.config.visConfig.thickness * PROJECTED_PIXEL_SIZE_MULTIPLIER,
-      elevationScale: this.config.visConfig.elevationScale
-    };
-
-    const updateTriggers = {
-      getPosition: this.config.columns,
-      getFilterValue: gpuFilter.filterValueUpdateTriggers,
-      getFiltered: this.filteredIndexTrigger,
-      ...this.getVisualChannelUpdateTriggers()
-    };
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    const useArrowLayer = Boolean(this.geoArrowVector0);
-
-    let LineLayerClass: typeof EnhancedLineLayer | typeof GeoArrowArcLayer = EnhancedLineLayer;
-    let experimentalPropOverrides: {
-      data?: arrow.Table;
-      getSourcePosition?: arrow.Vector;
-      getTargetPosition?: arrow.Vector;
-    } = {};
-
-    if (useArrowLayer) {
-      LineLayerClass = GeoArrowArcLayer;
-      experimentalPropOverrides = {
-        data: dataset.dataContainer.getTable(),
-        getSourcePosition: this.geoArrowVector0,
-        getTargetPosition: this.geoArrowVector1
-      };
-    }
-
-    return [
-      // base layer
-      new LineLayerClass({
-        ...defaultLayerProps,
-        ...this.getBrushingExtensionProps(interactionConfig, 'source_target'),
-        ...data,
-        ...experimentalPropOverrides,
-        ...layerProps,
-        updateTriggers,
-        extensions: [
-          ...defaultLayerProps.extensions,
-          brushingExtension,
-          ...(useArrowLayer ? [arrowCPUFilterExtension] : [])
-        ],
-        _subLayerProps: {
-          'geo-arrow-arc-layer': {
-            type: EnhancedLineLayer
-          }
-        }
-      }),
-      // hover layer
-      ...(hoveredObject
-        ? [
-            new EnhancedLineLayer({
-              ...this.getDefaultHoverLayerProps(),
-              ...layerProps,
-              data: [hoveredObject],
-              getColor: this.config.highlightColor,
-              getTargetColor: this.config.highlightColor,
-              getWidth: data.getWidth
-            })
-          ]
-        : [])
-    ];
+      throw new Error("STUB");
   }
 
   getLegendVisualChannels() {
-    let channels: {[key: string]: VisualChannel} = this.visualChannels;
-    if (channels.sourceColor?.field && this.config[channels.sourceColor.field]) {
-      // Remove targetColor to avoid duplicate legend
-      channels = {...channels};
-      delete channels.targetColor;
-    }
-    return channels;
+      throw new Error("STUB");
   }
 }

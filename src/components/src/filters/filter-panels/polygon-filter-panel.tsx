@@ -25,43 +25,7 @@ function PolygonFilterPanelFactory(
   PolygonFilter: ReturnType<typeof PolygonFilterFactory>,
   PanelHeaderAction: ReturnType<typeof PanelHeaderActionFactory>
 ) {
-  const PolygonFilterPanel: PolygonFilterPanelComponent = React.memo(
-    ({idx, datasets, layers, filter, removeFilter, setFilter, toggleFilterFeature}) => {
-      const filterDatasets: KeplerTable[] = useMemo(
-        () => filter.dataId.map(d => datasets[d]),
-        [filter, datasets]
-      );
-
-      const onSetLayers = useCallback(value => setFilter(idx, 'layerId', value), [setFilter, idx]);
-
-      const isVisible = get(filter, ['value', 'properties', 'isVisible'], true);
-      const featureType = get(filter, ['value', 'geometry', 'type'], 'Polygon');
-
-      return (
-        <div className="polygon-filter-panel">
-          <FilterPanelHeader datasets={filterDatasets} filter={filter} removeFilter={removeFilter}>
-            <StyledFilterPanel>Geo - {featureType}</StyledFilterPanel>
-            <PanelHeaderAction
-              id={filter.id}
-              onClick={toggleFilterFeature}
-              tooltip={isVisible ? 'tooltip.hideFeature' : 'tooltip.showFeature'}
-              IconComponent={isVisible ? EyeSeen : EyeUnseen}
-              active={isVisible}
-            />
-          </FilterPanelHeader>
-          <StyledFilterContent className="filter-panel__content">
-            <div className="filter-panel__filter">
-              <PolygonFilter filter={filter} layers={layers} setLayers={onSetLayers} />
-            </div>
-          </StyledFilterContent>
-        </div>
-      );
-    }
-  );
-
-  PolygonFilterPanel.displayName = 'PolygonFilterPanel';
-
-  return PolygonFilterPanel;
+    throw new Error("STUB");
 }
 
 export default PolygonFilterPanelFactory;

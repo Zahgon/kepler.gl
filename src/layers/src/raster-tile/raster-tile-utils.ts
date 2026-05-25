@@ -37,15 +37,15 @@ type CommonNameOfTheBand = StacTypes.CommonNameOfTheBand;
 export const CATEGORICAL_TEXTURE_WIDTH = 256;
 
 export function isColormapAllowed(bandCombination: BandCombination): boolean {
-  return bandCombination !== BandCombination.Rgb;
+    throw new Error("STUB");
 }
 
 export function isRescalingAllowed(bandCombination: BandCombination): boolean {
-  return bandCombination === BandCombination.Rgb || bandCombination === BandCombination.Single;
+    throw new Error("STUB");
 }
 
 export function isFilterAllowed(bandCombination: BandCombination): boolean {
-  return bandCombination !== BandCombination.Rgb;
+    throw new Error("STUB");
 }
 
 /**
@@ -79,24 +79,11 @@ export const dtypeMaxValue: Record<DataTypeOfTheBand, number | null> = {
  * @return If True, supports searching
  */
 export function isSearchableStac(stac: CompleteSTACObject): boolean {
-  return stac.type === 'Collection';
-
-  // return stac.type !== 'Feature' && stac?.providers.some(
-  //   provider =>
-  //     provider.name.toLowerCase() === 'microsoft' &&
-  //     provider.url === 'https://planetarycomputer.microsoft.com'
-  // );
+    throw new Error("STUB");
 }
 
 function getZoomRange(stac: CompleteSTACObject): [number, number] {
-  if (ZOOM_RANGES[stac.id]) {
-    return ZOOM_RANGES[stac.id];
-  }
-
-  // For a single COG, having a full zoom range isn't really a problem.
-  // the /cog/info endpoint doesn't describe zoom levels because it doesn't know the projection to serve the image in.
-  // Default minzoom, maxzoom: [0, 20]
-  return [0, 20];
+    throw new Error("STUB");
 }
 
 /**
@@ -120,12 +107,12 @@ export function getDataType(
     }
 
     // Legacy: raster:bands
-    asset['raster:bands']?.forEach(band => band.data_type && dataTypes.add(band.data_type));
+    asset['raster:bands']?.forEach(band => { throw new Error("STUB"); });
 
     // Fallback: STAC 1.1.0+ core bands (only if no raster:bands on this asset)
     if (!asset['raster:bands']?.length) {
       const coreBands: CoreBand[] = asset.bands || [];
-      coreBands.forEach(band => band.data_type && dataTypes.add(band.data_type));
+      coreBands.forEach(band => { throw new Error("STUB"); });
     }
   }
 
@@ -148,28 +135,7 @@ function getPixelRange(
   dtype: DataTypeOfTheBand | null,
   [minRasterStatsValue, maxRasterStatsValue]: [number | undefined, number | undefined]
 ): [number, number] | null {
-  if (!dtype) {
-    return null;
-  }
-
-  // TODO: might not always be desired to leave min pixel value at 0
-  const minPixelValue = 0;
-  const maxPixelValue = dtypeMaxValue[dtype];
-
-  // TODO check if this early return is expected
-  if (!maxPixelValue) {
-    return null;
-  }
-
-  if (
-    !Number.isFinite(maxPixelValue) &&
-    typeof minRasterStatsValue === 'number' &&
-    typeof maxRasterStatsValue === 'number'
-  ) {
-    return [minRasterStatsValue, maxRasterStatsValue];
-  }
-
-  return [minPixelValue, maxPixelValue];
+    throw new Error("STUB");
 }
 
 /**
@@ -206,45 +172,7 @@ export function getBandIdsForCommonNames(
   commonNames: string[],
   bandOverrides?: Record<string, string> | null
 ): AssetRequestInfo | null {
-  // An array of strings describing asset identifiers, e.g. the "key" in the assets object
-  const assetIds: AssetIds = [];
-  // An array of integers giving the index of the band within that asset's data
-  // In general, data sources either have a single band per asset or all assets in a single band
-  const bandIndexes: BandIndexes = [];
-
-  for (const commonName of commonNames) {
-    const overrideName = bandOverrides?.[commonName];
-    let result: [string, number] | null = null;
-
-    if (overrideName) {
-      result = findAssetWithName(usableAssets, overrideName, 'name');
-      if (!result) {
-        result = findAssetWithName(usableAssets, overrideName, 'common_name');
-      }
-    }
-
-    if (!result) {
-      result = findAssetWithName(usableAssets, commonName, 'common_name');
-    }
-
-    if (result) {
-      const [assetName, bandIndex] = result;
-      assetIds.push(assetName);
-      bandIndexes.push(bandIndex);
-    }
-  }
-
-  if (assetIds.length === 0) {
-    return null;
-  }
-
-  const {loadAssetIds, loadBandIndexes, renderBandIndexes} = consolidateBandIndexes(
-    stac,
-    assetIds,
-    bandIndexes
-  );
-
-  return {loadAssetIds, loadBandIndexes, renderBandIndexes};
+    throw new Error("STUB");
 }
 
 /**
@@ -259,35 +187,7 @@ function consolidateBandIndexes(
   assetIds: AssetIds,
   bandIndexes: BandIndexes
 ): AssetRequestInfo {
-  let loadAssetIds: AssetIds;
-  let loadBandIndexes: BandIndexes;
-  let renderBandIndexes: RenderBandIndexes;
-
-  // All bands we want to load are in a single asset
-  if (assetIds.length === 1 || Array.from(new Set(assetIds)).length === 1) {
-    loadAssetIds = [assetIds[0]];
-
-    const asset = getAssets(stac)[loadAssetIds[0]];
-
-    // Request all bands in order, then reorder with renderBandIndexes
-    // NOTE: usually (e.g. with NAIP) if all bands are in a single asset, then there are only ~4
-    // bands. This approach of requesting all bands may be less efficient with more than 4 bands
-    // (because of larger download sizes). In the future may want separate loading paths if we
-    // encounter single asset objects with > 4 bands.
-
-    const eoBands = asset['eo:bands'] as EOBand[] | undefined;
-    const assetBands: EOBand[] | CoreBand[] | undefined = eoBands?.length
-      ? eoBands
-      : (asset?.bands as CoreBand[] | undefined);
-    loadBandIndexes = assetBands?.map((_: unknown, idx: number) => idx) ?? [];
-    renderBandIndexes = bandIndexes;
-  } else {
-    loadAssetIds = assetIds;
-    loadBandIndexes = bandIndexes;
-    renderBandIndexes = null;
-  }
-
-  return {loadAssetIds, loadBandIndexes, renderBandIndexes};
+    throw new Error("STUB");
 }
 
 /**
@@ -302,67 +202,14 @@ export function findAssetWithName(
   name: string,
   property: 'name' | 'common_name'
 ): [string, number] | null {
-  for (const [assetName, assetData] of Object.entries(assets)) {
-    const eoBands = assetData['eo:bands'] || [];
-
-    // Search eo:bands array of this asset
-    for (let i = 0; i < eoBands.length; i++) {
-      const eoBand = eoBands[i];
-      if (name === eoBand[property]) {
-        return [assetName, i];
-      }
-      if (property === 'common_name' && !eoBand.common_name) {
-        if (name === inferCommonNameFromDescription(eoBand.description)) {
-          return [assetName, i];
-        }
-      }
-    }
-
-    // Fall back to STAC 1.1.0+ core bands
-    if (eoBands.length === 0) {
-      const coreBands: CoreBand[] = assetData?.bands || [];
-      const coreProp = property === 'common_name' ? 'eo:common_name' : 'name';
-      for (let i = 0; i < coreBands.length; i++) {
-        if (name === coreBands[i][coreProp]) {
-          return [assetName, i];
-        }
-        if (property === 'common_name' && !coreBands[i]['eo:common_name']) {
-          if (name === inferCommonNameFromDescription(coreBands[i].description)) {
-            return [assetName, i];
-          }
-        }
-      }
-    }
-  }
-
-  return null;
+    throw new Error("STUB");
 }
 
 function getSingleBandInfo(
   usableAssets: CompleteSTACAssetLinks,
   singleBandInfo: PresetOption['singleBand']
 ): AssetRequestInfo | null {
-  if (!singleBandInfo?.assetId && Object.keys(usableAssets).length === 1) {
-    singleBandInfo = {
-      assetId: Object.keys(usableAssets)[0]
-    };
-  }
-
-  if (!singleBandInfo) {
-    return null;
-  }
-
-  const {assetId, bandIndex} = singleBandInfo;
-  if (!Object.keys(usableAssets).includes(assetId)) {
-    return null;
-  }
-
-  return {
-    loadAssetIds: [assetId],
-    loadBandIndexes: bandIndex ? [bandIndex] : [0],
-    // No reordering of bands on the GPU
-    renderBandIndexes: null
-  };
+    throw new Error("STUB");
 }
 
 export function getRasterStatisticsMinMax(
@@ -370,46 +217,14 @@ export function getRasterStatisticsMinMax(
   presetId: string,
   singleBandInfo: PresetOption['singleBand']
 ): [number | undefined, number | undefined] {
-  if (presetId !== 'singleBand') {
-    return [undefined, undefined];
-  }
-  let minCategoricalBandValue: number | undefined;
-  let maxCategoricalBandValue: number | undefined;
-  const usableAssets = getUsableAssets(stac);
-  let bandMetadata = usableAssets[singleBandInfo?.assetId || ''];
-  if (!bandMetadata) {
-    const assetId = Object.keys(usableAssets)[0];
-    bandMetadata = usableAssets[assetId];
-  }
-
-  if (bandMetadata) {
-    const bandIdx = singleBandInfo?.bandIndex ?? 0;
-    const coreBands = bandMetadata.bands as CoreBand[] | undefined;
-    const statistics =
-      bandMetadata['raster:bands']?.[bandIdx]?.statistics ?? coreBands?.[bandIdx]?.statistics;
-    minCategoricalBandValue = statistics?.minimum;
-    maxCategoricalBandValue = statistics?.maximum;
-  }
-
-  return [minCategoricalBandValue, maxCategoricalBandValue];
+    throw new Error("STUB");
 }
 
 export function getSingleBandPresetOptions(
   stac: CompleteSTACObject,
   singleBandName: string
 ): PresetOption['singleBand'] {
-  const usableAssets = getUsableAssets(stac);
-  let assetData = findAssetWithName(usableAssets, singleBandName, 'name');
-  if (!assetData) {
-    // some collections have common_name instead of name
-    assetData = findAssetWithName(usableAssets, singleBandName, 'common_name');
-  }
-  let singleBand: PresetOption['singleBand'];
-  if (assetData) {
-    const [assetId, bandIndex] = assetData;
-    singleBand = {assetId, bandIndex};
-  }
-  return singleBand;
+    throw new Error("STUB");
 }
 
 /**
@@ -418,26 +233,7 @@ export function getSingleBandPresetOptions(
  * @returns [minPixelValue, maxPixelValue]
  */
 export function getMinMaxFromTile2DHeaders(tiles: (Tile2DHeader | null)[]): [number, number] {
-  const minValues: (number | null)[] = tiles
-    .map((tile: Tile2DHeader | null) => {
-      if (!tile || !tile.data) {
-        return null;
-      }
-      const {minPixelValue} = tile.data;
-      return minPixelValue;
-    })
-    .filter(value => value);
-  const maxValues: (number | null)[] = tiles
-    .map((tile: Tile2DHeader | null) => {
-      if (!tile || !tile.data) {
-        return null;
-      }
-      const {maxPixelValue} = tile.data;
-      return maxPixelValue;
-    })
-    .filter(value => value);
-  // We can cast to number[] because we have filtered null values
-  return [Math.min(...(minValues as number[])), Math.max(...(maxValues as number[]))];
+    throw new Error("STUB");
 }
 
 /**
@@ -451,56 +247,7 @@ export function getDataSourceParams(
   presetId: string,
   presetOptions?: PresetOption
 ): DataSourceParams | null {
-  const usableAssets = getUsableAssets(stac);
-  const {commonNames, bandCombination} = PRESET_OPTIONS[presetId];
-  const [minZoom, maxZoom] = getZoomRange(stac);
-
-  let bandInfo: AssetRequestInfo | null = null;
-  if (bandCombination === 'single') {
-    bandInfo = getSingleBandInfo(usableAssets, presetOptions?.singleBand);
-  } else if (commonNames) {
-    bandInfo = getBandIdsForCommonNames(
-      stac,
-      usableAssets,
-      commonNames,
-      presetOptions?.bandOverrides
-    );
-  } else {
-    return null;
-  }
-
-  if (!bandInfo) return null;
-
-  const dtype = getDataType(usableAssets, bandInfo.loadAssetIds);
-  const [minRasterStatsValue, maxRasterStatsValue] = getRasterStatisticsMinMax(
-    stac,
-    presetId,
-    presetOptions?.singleBand
-  );
-  const pixelRange = getPixelRange(stac, dtype, [minRasterStatsValue, maxRasterStatsValue]);
-
-  if (!pixelRange || !dtype) {
-    return null;
-  }
-
-  const [minPixelValue, maxPixelValue] = pixelRange;
-  const {loadAssetIds, loadBandIndexes, renderBandIndexes} = bandInfo;
-  const globalBounds = getSTACBounds(stac);
-
-  return {
-    loadAssetIds,
-    loadBandIndexes,
-    renderBandIndexes,
-    minZoom,
-    maxZoom,
-    minPixelValue,
-    maxPixelValue,
-    // use min and max statistics values for categorical re-scale
-    minCategoricalBandValue: minRasterStatsValue,
-    maxCategoricalBandValue: maxRasterStatsValue,
-    globalBounds,
-    dataType: dtype
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -536,10 +283,7 @@ export function getEOBands(stac: CompleteSTACObject): EOBand[] | null {
     const assetBands = data['eo:bands'];
     if (Array.isArray(assetBands) && assetBands.length > 0) {
       eoBands.push(
-        ...assetBands.map(band => ({
-          ...band,
-          common_name: band.common_name || inferCommonNameFromDescription(band.description)
-        }))
+        ...assetBands.map(band => { throw new Error("STUB"); })
       );
     } else {
       const coreBands: CoreBand[] | undefined = data?.bands as CoreBand[] | undefined;
@@ -553,12 +297,7 @@ export function getEOBands(stac: CompleteSTACObject): EOBand[] | null {
 }
 
 function coreBandToEOBand(band: CoreBand): EOBand {
-  return {
-    name: band.name,
-    common_name: band['eo:common_name'] || inferCommonNameFromDescription(band.description),
-    center_wavelength: band['eo:center_wavelength'],
-    full_width_half_max: band['eo:full_width_half_max']
-  };
+    throw new Error("STUB");
 }
 
 const KNOWN_COMMON_NAMES: ReadonlySet<string> = new Set([
@@ -622,7 +361,7 @@ export function filterAvailablePresets(
 
     // True if all required common names of preset exist in STAC object
     const allBandsExist = commonNames?.every(commonName =>
-      eoBands.some(eoBand => eoBand.common_name === commonName)
+      { throw new Error("STUB"); }
     );
 
     if (allBandsExist || bandCombination === 'single') {
@@ -664,7 +403,7 @@ export function getUsableAssets(stac: CompleteSTACObject): CompleteSTACAssetLink
     if (
       Array.isArray(assetData.roles) &&
       assetData.roles.some(role =>
-        ['thumbnail', 'overview', 'metadata', 'visual'].includes(role)
+        { throw new Error("STUB"); }
       ) &&
       !assetData.roles.includes('data')
     ) {
@@ -689,7 +428,7 @@ export function getUsableAssets(stac: CompleteSTACObject): CompleteSTACAssetLink
 
 function hasCoreBandsWithDataType(assetData: Record<string, unknown>): boolean {
   const bands = assetData?.bands;
-  return Array.isArray(bands) && bands.some((band: CoreBand) => band.data_type);
+  return Array.isArray(bands) && bands.some((band: CoreBand) => { throw new Error("STUB"); });
 }
 
 /**
@@ -700,7 +439,7 @@ function hasCoreBandsWithDataType(assetData: Record<string, unknown>): boolean {
  * @return Number of permissible concurrent requests
  */
 export function getMaxRequests(rasterTileServerUrls: []): number {
-  return (rasterTileServerUrls.length || 1) * 6;
+    throw new Error("STUB");
 }
 
 /**
@@ -729,26 +468,7 @@ export function bboxIntersects(bbox1: number[], bbox2: number[]): boolean {
  * @param tiles Array of tiles in current viewport
  */
 export function computeZRange(tiles: (Tile2DHeader | null)[] | null): [number, number] | null {
-  // Abort if no tiles visible
-  if (!tiles) {
-    return null;
-  }
-
-  // Since getTileData returns an object with either {terrain, images} in 3d mode or {images} in
-  // 2D mode, we can grab that object using tile.content.terrain, then grab the bounding box from
-  // the header.
-  const ranges: [number, number][] = tiles
-    .map(tile => tile?.content?.terrain?.header?.boundingBox)
-    .flatMap(bounds => (bounds ? [[bounds[0][2], bounds[1][2]]] : []));
-
-  if (ranges.length === 0) {
-    return null;
-  }
-
-  const minZ = Math.min(...ranges.map(x => x[0]));
-  const maxZ = Math.max(...ranges.map(x => x[1]));
-
-  return [minZ, maxZ];
+    throw new Error("STUB");
 }
 
 /**
@@ -785,26 +505,5 @@ export function timeRangeToStacTemporalInterval(
   startDate: string,
   endDate: string
 ): {startDate: string; endDate: string} {
-  // TODO support multiple temporal intervals
-  const interval = stac.extent?.temporal?.interval?.[0];
-  if (!interval || !interval[0]) return {startDate, endDate};
-
-  const collectionStart = interval[0] ? new Date(interval[0]) : new Date();
-  const collectionEnd = interval[1] ? new Date(interval[1]) : new Date();
-
-  const layerStart = new Date(startDate);
-  const layerEnd = new Date(endDate);
-
-  const clippedStart =
-    layerStart < collectionStart || layerStart > collectionEnd ? collectionStart : layerStart;
-  let clippedEnd = layerEnd > collectionEnd ? collectionEnd : layerEnd;
-  if (clippedStart > clippedEnd) {
-    clippedEnd = new Date(clippedStart);
-    clippedEnd.setDate(clippedEnd.getDate() + 1);
-  }
-
-  return {
-    startDate: clippedStart.toISOString().split('T')[0],
-    endDate: clippedEnd.toISOString().split('T')[0]
-  };
+    throw new Error("STUB");
 }

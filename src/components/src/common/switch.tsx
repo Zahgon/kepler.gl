@@ -19,12 +19,7 @@ interface SwitchProps {
 }
 
 const Switch = (props: SwitchProps) => {
-  const switchProps = {
-    ...props,
-    switch: props.type !== 'checkbox'
-  };
-
-  return <Checkbox {...switchProps} />;
+    throw new Error("STUB");
 };
 
 export default Switch;

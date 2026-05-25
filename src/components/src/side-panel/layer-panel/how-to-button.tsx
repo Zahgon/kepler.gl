@@ -17,12 +17,6 @@ export type HowToButtonProps = {
   onClick: MouseEventHandler;
 };
 
-export const HowToButton: React.FC<HowToButtonProps> = ({onClick}: HowToButtonProps) => (
-  <StyledHowToButton>
-    <Button link small onClick={onClick}>
-      <FormattedMessage id={'layerConfiguration.howTo'} />
-    </Button>
-  </StyledHowToButton>
-);
+export const HowToButton: React.FC<HowToButtonProps> = ({onClick}: HowToButtonProps) => { throw new Error("STUB"); };
 
 export default HowToButton;

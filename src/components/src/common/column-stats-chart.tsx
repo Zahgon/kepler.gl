@@ -46,7 +46,7 @@ const ColorChartHeaderWrapper = styled.div.attrs({
 })`
   display: flex;
   justify-content: space-around;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   margin-left: ${HISTOGRAM_MARGIN.left}px;
   margin-right: ${HISTOGRAM_MARGIN.right}px;
   font-size: 9px;
@@ -90,15 +90,7 @@ const ColorChartTickContainer = styled.div.attrs({
 `;
 
 export const ColorChartHeader = ({minVal, meanVal, maxVal}) => {
-  return (
-    <ColorChartHeaderWrapper>
-      <ColorChartHeaderItem title={minVal}>MIN: {minVal}</ColorChartHeaderItem>
-      <ColorChartHeaderItem title={meanVal}>MEAN: {d3Format('.4~r')(meanVal)}</ColorChartHeaderItem>
-      <ColorChartHeaderItem title={maxVal} style={{textAlign: 'right'}}>
-        MAX: {maxVal}
-      </ColorChartHeaderItem>
-    </ColorChartHeaderWrapper>
-  );
+    throw new Error("STUB");
 };
 
 export type ColorChartTickProps = {
@@ -116,86 +108,7 @@ export const ColorChartTick: React.FC<ColorChartTickProps> = ({
   onTickMoving,
   onTickChanged
 }) => {
-  const [statePositions, setPositions] = useState(positions);
-  const [dragTick, setDragTick] = useState(-1);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setPositions(positions);
-    setDragTick(dragTick);
-  }, [positions, dragTick]);
-
-  const onMouseMove = useCallback(
-    e => {
-      if (dragTick >= 0) {
-        // @ts-ignore
-        const offsetX = containerRef.current.getBoundingClientRect().x;
-        statePositions[dragTick] = e.clientX - (offsetX ?? 0);
-        const leftBound = dragTick === 0 ? 0 : statePositions[dragTick - 1] + 1;
-        const rightBound =
-          dragTick === positions.length - 1 ? histogramWidth : statePositions[dragTick + 1] - 1;
-
-        // restrict user drag-n-move between left and right neighboring ticks
-        if (statePositions[dragTick] < leftBound) {
-          statePositions[dragTick] = leftBound;
-        }
-        if (statePositions[dragTick] > rightBound) {
-          statePositions[dragTick] = rightBound;
-        }
-        setPositions([...statePositions]);
-        onTickMoving(statePositions, dragTick);
-      }
-    },
-    [dragTick, onTickMoving, positions.length, statePositions, histogramWidth]
-  );
-
-  const onMouseUp = useCallback(
-    e => {
-      if (dragTick >= 0) {
-        onTickChanged();
-        setDragTick(-1);
-        e.stopPropagation();
-        e.preventDefault();
-      }
-    },
-    [dragTick, onTickChanged]
-  );
-
-  const onMouseDown = useCallback((e, tickIndex) => {
-    if (isNumber(tickIndex)) {
-      setDragTick(tickIndex);
-      e.stopPropagation();
-      e.preventDefault();
-    }
-  }, []);
-
-  return (
-    <ColorChartTickContainer
-      ref={containerRef}
-      onMouseMove={onMouseMove}
-      onMouseUp={onMouseUp}
-      onMouseLeave={onMouseUp}
-    >
-      {colors.map((color, index) => (
-        <div
-          draggable={true}
-          key={`color-chart-tick-${color}-${index}`}
-          onMouseDown={e => onMouseDown(e, index)}
-          style={{
-            backgroundColor: color,
-            left: `${statePositions[index] - COLOR_CHART_TICK_WIDTH / 2 - 1}px`,
-            borderWidth: `1px`,
-            borderStyle: 'solid',
-            borderColor: COLOR_CHART_TICK_BORDER_COLOR,
-            position: 'absolute',
-            width: `${COLOR_CHART_TICK_WIDTH}px`,
-            height: `${COLOR_CHART_TICK_HEIGHT}px`,
-            cursor: 'pointer'
-          }}
-        />
-      ))}
-    </ColorChartTickContainer>
-  );
+    throw new Error("STUB");
 };
 
 // only for numetic field
@@ -223,183 +136,7 @@ export type ColumnStatsChartProps = {
 function ColumnStatsChartFactory(
   HistogramPlot: ReturnType<typeof HistogramPlotFactory>
 ): React.FC<ColumnStatsChartWLoadingProps> {
-  const ColumnStatsChart: React.FC<ColumnStatsChartProps> = ({
-    allBins,
-    filteredBins,
-    isFiltered,
-    histogramDomain,
-    colorBreaks,
-    onChangedUpdater
-  }) => {
-    const [ticks, setTicks] = useState(colorBreaks);
-    const [ref, size] = useDimensions<HTMLDivElement>();
-    const histogramWidth = size
-      ? size.width - HISTOGRAM_MARGIN.left - HISTOGRAM_MARGIN.right
-      : HISTOGRAM_WIDTH;
-
-    // distinguish between props.colorBreaks and states.ticks
-    const isTickChangingRef = React.useRef(false);
-
-    useEffect(() => {
-      setTicks(ticks);
-      // reset isTickChanging once histogram domain is recomputed
-      isTickChangingRef.current = false;
-    }, [ticks]);
-
-    // histograms used by histogram-plot.js
-    const histogramsByGroup = useMemo(
-      () => ({
-        bins: allBins,
-        filteredBins
-      }),
-      [allBins, filteredBins]
-    );
-
-    // get colors from colorBreaks
-    const domainColors = useMemo(
-      () => (colorBreaks ? colorBreaks.map(c => c.data) : []),
-      [colorBreaks]
-    );
-
-    const tickPositions = useMemo(() => {
-      if (!isTickChangingRef.current) {
-        setTicks(colorBreaks);
-      }
-
-      const [valueMin, valueMax] = histogramDomain;
-      const widthScale = scaleLinear().domain([valueMin, valueMax]).range([0, histogramWidth]);
-      return ticks.slice(0, -1).map(cb => {
-        const pos = widthScale(cb.range[1]);
-        if (pos < 0) return 0;
-        else if (pos > histogramWidth) return histogramWidth;
-        return pos;
-      });
-    }, [histogramDomain, ticks, colorBreaks, histogramWidth]);
-
-    const domainColorWidths = useMemo(() => {
-      const n = tickPositions.length;
-      const widths = [tickPositions[0]];
-      for (let i = 1; i < n; ++i) {
-        widths.push(tickPositions[i] - tickPositions[i - 1]);
-      }
-      widths.push(histogramWidth - tickPositions[n - 1]);
-      return widths;
-    }, [tickPositions, histogramWidth]);
-
-    // handle tick drag-n-move
-    const onTickMovingHandler = useCallback(
-      (newTickPositions, tickIndex) => {
-        const [valueMin, valueMax] = histogramDomain;
-        const valueRange = valueMax - valueMin;
-        const breaks = [valueMin];
-        newTickPositions.forEach(element => {
-          breaks.push(valueMin + (valueRange * element) / histogramWidth);
-        });
-        breaks.push(valueMax);
-
-        for (let i = 0; i < ticks.length; ++i) {
-          const leftValue = i === tickIndex + 1 ? breaks[i] : ticks[i].range[0];
-          const rightValue = i + 1 === tickIndex + 1 ? breaks[i + 1] : ticks[i].range[1];
-
-          ticks[i] = {
-            ...ticks[i],
-            range: [leftValue, rightValue],
-            inputs: [leftValue, rightValue],
-            label: `${d3Format('.2f')(breaks[i])} to ${d3Format('.2f')(breaks[i + 1])}`
-          };
-        }
-        isTickChangingRef.current = true;
-        setTicks([...ticks]);
-      },
-      [histogramDomain, ticks, histogramWidth]
-    );
-
-    // update parent and sibling components when tick dragging ended
-    const onTickChangedHandler = useCallback(() => {
-      onChangedUpdater(ticks);
-    }, [onChangedUpdater, ticks]);
-
-    return (
-      <ColorChartContainer ref={ref}>
-        <ColorChartHeader
-          minVal={histogramDomain[0]}
-          maxVal={histogramDomain[1]}
-          meanVal={histogramDomain[2]}
-        />
-        <ColorChartWrapper>
-          <ColorPaletteWrapper>
-            <ColorPalette
-              colors={domainColors}
-              colorWidths={domainColorWidths}
-              height={HISTOGRAM_HEIGHT + 16}
-            />
-          </ColorPaletteWrapper>
-          <HistogramWrapper>
-            <HistogramPlot
-              histogramsByGroup={histogramsByGroup}
-              colorsByGroup={null}
-              isMasked={isFiltered ? HISTOGRAM_MASK_MODE.MaskWithOverlay : HISTOGRAM_MASK_MODE.Mask}
-              value={histogramDomain}
-              width={histogramWidth}
-              height={HISTOGRAM_HEIGHT}
-              margin={HISTOGRAM_MARGIN}
-              breakLines={tickPositions}
-            />
-          </HistogramWrapper>
-        </ColorChartWrapper>
-        <ColorChartTick
-          colors={domainColors.slice(0, -1)}
-          positions={tickPositions}
-          histogramWidth={histogramWidth}
-          onTickMoving={onTickMovingHandler}
-          onTickChanged={onTickChangedHandler}
-        />
-      </ColorChartContainer>
-    );
-  };
-
-  const ColumnStatsChartWLoading: React.FC<ColumnStatsChartWLoadingProps> = ({
-    colorField,
-    dataset,
-    colorBreaks,
-    allBins,
-    filteredBins,
-    isFiltered,
-    histogramDomain,
-    onChangedUpdater
-  }) => {
-    const fieldName = colorField?.name;
-    const field = useMemo(
-      () => (fieldName ? dataset.getColumnField(fieldName) : null),
-      [dataset, fieldName]
-    );
-
-    if (!isNumericColorBreaks(colorBreaks)) {
-      // TODO: implement display for ordinal breaks
-      return null;
-    }
-
-    if (field?.isLoadingStats) {
-      return (
-        <StyledContainer>
-          <LoadingSpinner />
-        </StyledContainer>
-      );
-    }
-
-    return (
-      <ColumnStatsChart
-        colorBreaks={colorBreaks}
-        allBins={allBins}
-        filteredBins={filteredBins}
-        isFiltered={isFiltered}
-        histogramDomain={histogramDomain}
-        onChangedUpdater={onChangedUpdater}
-      />
-    );
-  };
-
-  return ColumnStatsChartWLoading;
+    throw new Error("STUB");
 }
 
 export default ColumnStatsChartFactory;

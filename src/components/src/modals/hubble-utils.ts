@@ -17,8 +17,8 @@ type MapboxLayerRef = {
   id: string;
 } & Record<string, any>;
 
-const linear: (p: number) => number = p => p;
-const hold: (p: number) => number = p => (p === 1 ? 1 : 0);
+const linear: (p: number) => number = p => { throw new Error("STUB"); };
+const hold: (p: number) => number = p => { throw new Error("STUB"); };
 
 type TimeRangeFilterKeyframes = {
   keyframes: {value: number | [number, number]}[];
@@ -27,14 +27,7 @@ type TimeRangeFilterKeyframes = {
 };
 
 function getKeyFramesFree(filter: TimeRangeFilter): TimeRangeFilterKeyframes {
-  const delta = filter.value[1] - filter.value[0];
-  return {
-    keyframes: [
-      {value: [filter.domain[0], filter.domain[0] + delta]},
-      {value: [filter.domain[1] - delta, filter.domain[1]]}
-    ],
-    easings: linear
-  };
+    throw new Error("STUB");
 }
 
 export function getTimeRangeFilterKeyframes({
@@ -44,58 +37,14 @@ export function getTimeRangeFilterKeyframes({
   filter: TimeRangeFilter;
   timings: number[];
 }): TimeRangeFilterKeyframes {
-  if (filter.type !== FILTER_TYPES.timeRange) {
-    throw new Error("filter type must be 'timeRange'.");
-  }
-
-  const duration = timings[1] - timings[0];
-
-  switch (filter.animationWindow) {
-    default:
-    case 'free': {
-      return getKeyFramesFree(filter);
-    }
-    case 'incremental': {
-      return {
-        keyframes: [
-          {value: [filter.value[0], filter.value[0] + 1]},
-          {value: [filter.value[0], filter.domain[1]]}
-        ],
-        easings: linear
-      };
-    }
-    case 'point': {
-      return {
-        keyframes: [{value: filter.domain[0]}, {value: filter.domain[1]}],
-        easings: linear
-      };
-    }
-    case 'interval': {
-      const {plotType, timeBins, dataId} = filter;
-      const {interval} = plotType;
-
-      const bins = timeBins?.[dataId[0]]?.[interval];
-
-      if (!interval || !bins || bins.length === 0) {
-        return getKeyFramesFree(filter);
-      }
-
-      const delta = Math.round(duration / bins.length);
-
-      return {
-        timings: bins.map((_, idx) => timings[0] + delta * idx),
-        keyframes: bins.map(bin => ({value: [bin.x0, bin.x1]})),
-        easings: hold
-      };
-    }
-  }
+    throw new Error("STUB");
 }
 
 export function getBeforeLayerId(topMapStyle: any, bottomMapStyle: any): MapboxLayerRef | null {
   if (topMapStyle?.layers?.length && bottomMapStyle?.layers?.length) {
     const firstTopLayer = topMapStyle.layers[0];
     const firstTopLayerIdx = bottomMapStyle.layers.findIndex(
-      (layer: MapboxLayerRef) => layer.id === firstTopLayer.id
+      (layer: MapboxLayerRef) => { throw new Error("STUB"); }
     );
     const beforeIdx = firstTopLayerIdx - 1;
     return beforeIdx > -1 ? bottomMapStyle.layers[beforeIdx] : null;
@@ -114,10 +63,7 @@ export function getStaticMapProps(
   const isMapbox = getBaseMapLibrary(currentStyle) === 'mapbox';
 
   const mapboxTransformRequest = (url: string, resourceType: string) => {
-    if (isMapboxURL(url)) {
-      return transformMapboxUrl(url, resourceType, accessToken);
-    }
-    return {url};
+      throw new Error("STUB");
   };
 
   return {
@@ -192,7 +138,6 @@ export function getAnimatableFilters(keplerState: KeplerState): TimeRangeFilter[
   const filters = keplerState.visState?.filters || [];
   return filters.filter(
     (f: any) =>
-      f.type === FILTER_TYPES.timeRange &&
-      (f.view === FILTER_VIEW_TYPES.enlarged || f.syncedWithLayerTimeline)
+      { throw new Error("STUB"); }
   );
 }

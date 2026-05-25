@@ -21,29 +21,5 @@ const StyledFlexContainer = styled(FlexContainer)`
 `;
 
 export const CloudMaps = ({provider, onSelectMap, isLoading, maps, error}) => {
-  if (error) {
-    return <div>Error while fetching maps: {error.message}</div>;
-  }
-
-  if (isLoading) {
-    return (
-      <StyledSpinner>
-        <LoadingDialog size={64} />
-      </StyledSpinner>
-    );
-  }
-
-  return (
-    <StyledFlexContainer>
-      {(maps ?? []).length ? (
-        maps.map(vis => (
-          <CloudItem key={vis.id} onClick={() => onSelectMap(provider, vis)} vis={vis} />
-        ))
-      ) : (
-        <div className="visualization-list__message">
-          <FormattedMessage id={'modal.loadStorageMap.noSavedMaps'} />
-        </div>
-      )}
-    </StyledFlexContainer>
-  );
+    throw new Error("STUB");
 };

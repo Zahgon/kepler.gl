@@ -14,13 +14,7 @@ export function buildAggregatedBinMap(
   binCount: number,
   aggregator?: any
 ): Record<number, AggregatedBin> {
-  const bins: Record<number, AggregatedBin> = {};
-  for (let i = 0; i < binCount; i++) {
-    const val = binValues[i];
-    const count = aggregator?.getBin?.(i)?.count ?? 0;
-    bins[i] = {i, value: val, counts: count};
-  }
-  return bins;
+    throw new Error("STUB");
 }
 
 /**
@@ -46,40 +40,7 @@ export function classifyBinsByCustomBreaks(
   colorMap: ColorMap,
   rawValues: Float32Array
 ): void {
-  if (!rawValues || binCount === 0) return;
-
-  const thresholds: number[] = [];
-  for (const entry of colorMap) {
-    if (typeof entry[0] === 'number' && Number.isFinite(entry[0])) {
-      thresholds.push(entry[0]);
-    }
-  }
-  thresholds.sort((a, b) => a - b);
-
-  const numColors = colorMap.length;
-  const classified = new Float32Array(rawValues.length);
-  for (let i = 0; i < binCount; i++) {
-    const v = rawValues[i];
-    if (!Number.isFinite(v)) {
-      classified[i] = NaN;
-      continue;
-    }
-    let idx = numColors - 1;
-    for (let t = 0; t < thresholds.length; t++) {
-      if (v < thresholds[t]) {
-        idx = t;
-        break;
-      }
-    }
-    classified[i] = idx;
-  }
-  for (let i = binCount; i < classified.length; i++) {
-    classified[i] = NaN;
-  }
-
-  const classifiedAttr = {value: classified, type: 'float32', size: 1};
-  stateColors.input = classifiedAttr;
-  stateColors.attribute = classifiedAttr;
+    throw new Error("STUB");
 }
 
 // ---------------------------------------------------------------------------
@@ -111,35 +72,7 @@ export function classifyBinsByCustomBreaks(
  * @param channel     The aggregation channel index passed by deck.gl
  */
 export function enrichedAggregationUpdate(layer: any, ParentClass: any, channel: number): void {
-  (ParentClass.prototype as any)._onAggregationUpdate.call(layer, {channel});
-
-  if (channel !== 0) return;
-
-  const props = layer.getCurrentLayer().props;
-  const {aggregator} = layer.state;
-  const result = aggregator.getResult(0);
-  const binValues = result?.value as Float32Array | undefined;
-  if (!binValues || aggregator.binCount <= 0) return;
-
-  layer.setState({
-    rawColorBinValues: Float32Array.from(binValues.subarray(0, aggregator.binCount))
-  });
-
-  const domain = aggregator.getResultDomain(0);
-  const aggregatedBins = buildAggregatedBinMap(binValues, aggregator.binCount, aggregator);
-
-  if (props.colorMap) {
-    classifyBinsByCustomBreaks(layer.state.colors, aggregator.binCount, props.colorMap, binValues);
-  }
-
-  let enrichedDomain = domain;
-  if (props.colorScaleType === 'quantile') {
-    enrichedDomain = Array.from(binValues)
-      .slice(0, aggregator.binCount)
-      .filter(Number.isFinite)
-      .sort((a: number, b: number) => a - b);
-  }
-  props.onSetColorDomain?.({domain: enrichedDomain, aggregatedBins});
+    throw new Error("STUB");
 }
 
 /**
@@ -151,10 +84,5 @@ export function enrichedAggregationUpdate(layer: any, ParentClass: any, channel:
  * @returns The sublayers returned by the parent's renderLayers()
  */
 export function enrichedRenderLayers(layer: any, ParentClass: any): any {
-  const props = layer.getCurrentLayer().props;
-  const {colors, rawColorBinValues, aggregator} = layer.state;
-  if (props.colorMap && colors && rawColorBinValues && aggregator?.binCount > 0) {
-    classifyBinsByCustomBreaks(colors, aggregator.binCount, props.colorMap, rawColorBinValues);
-  }
-  return (ParentClass.prototype as any).renderLayers.call(layer);
+    throw new Error("STUB");
 }

@@ -83,7 +83,7 @@ export function getLinearDomain(
   valueAccessor?: dataValueAccessor
 ): [number, number] {
   const range = typeof valueAccessor === 'function' ? extent(data, valueAccessor) : extent(data);
-  return range.map((d: undefined | number, i: number) => (d === undefined ? i : d)) as [
+  return range.map((d: undefined | number, i: number) => { throw new Error("STUB"); }) as [
     number,
     number
   ];
@@ -181,23 +181,7 @@ function getThresholdLabels(
 ): Omit<ColorBreak, 'data'>[] {
   const genLength = scale.range().length;
   return scale.range().map((d, i) => {
-    const invert = scale.invertExtent(d);
-    const inputs = [
-      i === 0 ? null : reverseFormatNumber(labelFormat(invert[0])),
-      i === genLength - 1 ? null : reverseFormatNumber(labelFormat(invert[1]))
-    ];
-    return {
-      // raw value
-      range: invert,
-      // formatted value
-      inputs,
-      label:
-        i === 0
-          ? `Less than ${labelFormat(invert[1])}`
-          : i === genLength - 1
-          ? `${labelFormat(invert[0])} or more`
-          : `${labelFormat(invert[0])} to ${labelFormat(invert[1])}`
-    };
+      throw new Error("STUB");
   });
 }
 
@@ -209,24 +193,11 @@ function getScaleLabels(
   labelFormat: LabelFormat
 ): Omit<ColorBreak, 'data'>[] {
   return scale.range().map(d => {
-    // @ts-ignore
-    const invert = scale.invertExtent(d);
-    const inputs = [
-      reverseFormatNumber(labelFormat(invert[0])),
-      reverseFormatNumber(labelFormat(invert[1]))
-    ];
-
-    return {
-      label: `${labelFormat(invert[0])} to ${labelFormat(invert[1])}`,
-      // raw value
-      range: invert,
-      // formatted value
-      inputs
-    };
+      throw new Error("STUB");
   });
 }
 
-const customScaleLabelFormat = n => (n ? formatNumber(n, 'real') : 'no value');
+const customScaleLabelFormat = n => { throw new Error("STUB"); };
 /**
  * Get linear / quant scale color breaks
  */
@@ -235,7 +206,7 @@ export function getQuantLegends(scale: D3ScaleFunction, labelFormat: LabelFormat
     return [];
   }
   const thresholdLabelFormat = (n, type) =>
-    n && labelFormat ? labelFormat(n) : n ? formatNumber(n, type) : 'no value';
+    { throw new Error("STUB"); };
   const labels =
     scale.scaleType === 'threshold'
       ? getThresholdLabels(scale, thresholdLabelFormat)
@@ -245,10 +216,7 @@ export function getQuantLegends(scale: D3ScaleFunction, labelFormat: LabelFormat
 
   const data = scale.range();
 
-  return labels.map((label, index) => ({
-    data: Array.isArray(data[index]) ? rgbToHex(data[index] as RGBColor) : data[index],
-    ...label
-  }));
+  return labels.map((label, index) => { throw new Error("STUB"); });
 }
 
 /**
@@ -259,17 +227,14 @@ export function getOrdinalLegends(scale: D3ScaleFunction): ColorBreakOrdinal[] {
   const labels = scale.domain();
   const data = domain.map(scale);
 
-  return data.map((datum, index) => ({
-    data: isRgbColor(datum) ? rgbToHex(datum) : datum,
-    label: labels[index]
-  }));
+  return data.map((datum, index) => { throw new Error("STUB"); });
 }
 
-const defaultFormat = d => d;
+const defaultFormat = d => { throw new Error("STUB"); };
 
 const getTimeLabelFormat = domain => {
   const formatter = getTimeWidgetHintFormatter(domain);
-  return val => moment.utc(val).format(formatter);
+  return val => { throw new Error("STUB"); };
 };
 
 export function getQuantLabelFormat(domain, fieldType) {
@@ -278,7 +243,7 @@ export function getQuantLabelFormat(domain, fieldType) {
     ? getTimeLabelFormat(domain)
     : !fieldType
     ? defaultFormat
-    : n => (isNumber(n) ? formatNumber(n, fieldType) : 'no value');
+    : n => { throw new Error("STUB"); };
 }
 
 /**
@@ -368,11 +333,7 @@ export function getVisualChannelScaleByZoom({
   layer: Layer;
   mapState?: MapState;
 }): D3ScaleFunction | null {
-  if (scale?.byZoom) {
-    const z = layer.meta?.getZoom ? layer.meta.getZoom(mapState) : mapState?.zoom;
-    scale = Number.isFinite(z) ? scale(z) : null;
-  }
-  return scale;
+    throw new Error("STUB");
 }
 
 /**
@@ -383,7 +344,7 @@ export function getCategoricalColorMap(
   domain: (string | number | string[] | number[] | null)[]
 ): any {
   const uniqueValues = unique(domain).sort();
-  const colorMap = colors.map(color => [null, color]);
+  const colorMap = colors.map(color => { throw new Error("STUB"); });
 
   if (colors.length === 0 || uniqueValues.length === 0) {
     return colorMap;
@@ -429,28 +390,14 @@ export function getCategoricalColorMap(
 export function colorMapToCategoricalColorBreaks(
   colorMap?: ColorMap | null
 ): ColorBreakOrdinal[] | null {
-  if (!colorMap) {
-    return null;
-  }
-  const colorBreaks = colorMap.map(([value, color]) => {
-    return {
-      data: color,
-      label: value
-    };
-  });
-
-  return colorBreaks;
+    throw new Error("STUB");
 }
 
 /**
  * create categorical colorMap from colorBreaks
  */
 export function colorBreaksToCategoricalColorMap(colorBreaks: ColorBreakOrdinal[]): ColorMap {
-  // colorMap: [string | string[], hexstring]
-  const colors = uniq(colorBreaks.map(cb => cb.data));
-  const values = uniq(colorBreaks.map(cb => cb.label));
-
-  return getCategoricalColorMap(colors, values);
+    throw new Error("STUB");
 }
 
 /**
@@ -458,15 +405,7 @@ export function colorBreaksToCategoricalColorMap(colorBreaks: ColorBreakOrdinal[
  */
 export function colorBreaksToColorMap(colorBreaks: ColorBreak[] | ColorBreakOrdinal[]): ColorMap {
   const colorMap = colorBreaks.map((colorBreak, i) => {
-    // [value, hex]
-    return [
-      colorBreak.inputs
-        ? i === colorBreaks.length - 1
-          ? null // last
-          : colorBreak.inputs[1]
-        : colorBreak.label,
-      colorBreak.data
-    ];
+      throw new Error("STUB");
   });
 
   // @ts-ignore tuple
@@ -477,36 +416,7 @@ export function colorBreaksToColorMap(colorBreaks: ColorBreak[] | ColorBreakOrdi
  * Convert colorRange.colorMap into color breaks UI input
  */
 export function colorMapToColorBreaks(colorMap?: ColorMap | null): ColorBreak[] | null {
-  if (!colorMap) {
-    return null;
-  }
-  const colorBreaks = colorMap.map(([value, color], i) => {
-    const range =
-      i === 0
-        ? // first
-          [-Infinity, value]
-        : // last
-        i === colorMap.length - 1
-        ? [colorMap[i - 1][0], Infinity]
-        : // else
-          [colorMap[i - 1][0], value];
-    return {
-      data: color,
-      range,
-      inputs: range,
-      label:
-        // first
-        i === 0
-          ? `Less than ${value}`
-          : // last
-          i === colorMap.length - 1
-          ? `${colorMap[i - 1][0]} or more`
-          : `${colorMap[i - 1][0]} to ${value}`
-    };
-  });
-
-  // @ts-ignore implement conversion for ordinal
-  return colorBreaks;
+    throw new Error("STUB");
 }
 
 /**
@@ -528,57 +438,11 @@ export function getHistogramDomain({
   dataset?: KeplerTable;
   fieldValueAccessor: (idx: unknown) => number;
 }) {
-  let domainMin = Number.POSITIVE_INFINITY;
-  let domainMax = Number.NEGATIVE_INFINITY;
-  let nValid = 0;
-  let domainSum = 0;
-
-  if (aggregatedBins) {
-    Object.values(aggregatedBins).forEach(bin => {
-      const val = bin.value;
-      if (isNumber(val)) {
-        if (val < domainMin) domainMin = val;
-        if (val > domainMax) domainMax = val;
-        domainSum += val;
-        nValid += 1;
-      }
-    });
-  } else {
-    if (columnStats && columnStats.quantiles && columnStats.mean) {
-      // no need to recalcuate min/max/mean if its already in columnStats
-      return [
-        columnStats.quantiles[0].value,
-        columnStats.quantiles[columnStats.quantiles.length - 1].value,
-        columnStats.mean
-      ];
-    }
-    if (dataset && fieldValueAccessor) {
-      dataset.allIndexes.forEach(x => {
-        const val = fieldValueAccessor(x);
-        if (isNumber(val)) {
-          if (val < domainMin) domainMin = val;
-          if (val > domainMax) domainMax = val;
-          domainSum += val;
-          nValid += 1;
-        }
-      });
-    }
-  }
-  const histogramMean = nValid > 0 ? domainSum / nValid : 0;
-  return [nValid > 0 ? domainMin : 0, nValid > 0 ? domainMax : 0, histogramMean];
+    throw new Error("STUB");
 }
 
 export function resetCategoricalColorMapByIndex(colorMap: ColorMap, index: number): any {
-  if (!colorMap) {
-    return colorMap;
-  }
-  const newColorMap = colorMap.map((cm, i) => {
-    if (i === index) {
-      return [null, cm[1]];
-    }
-    return cm;
-  });
-  return newColorMap;
+    throw new Error("STUB");
 }
 
 /**
@@ -589,28 +453,7 @@ export function selectRestCategoricalColorMapByIndex(
   index: number,
   uniqueValues?: number[] | string[]
 ): ColorMap | undefined | null {
-  if (!colorMap || !uniqueValues) {
-    return colorMap;
-  }
-
-  // find unique values that has not been used in current colorMap
-  const uniqValueDict = Object.fromEntries(uniqueValues.map(val => [val, false]));
-  colorMap.forEach(cm => {
-    toArray(cm[0]).forEach(v => {
-      if (v) uniqValueDict[v] = true;
-    });
-  });
-  const rest = Object.keys(uniqValueDict).filter(v => !uniqValueDict[v]);
-
-  // use the not used unique values in the selected color map
-  const newColorMap = colorMap.map((cm, i) => {
-    if (i === index) {
-      return [[...rest, ...toArray(cm[0])], cm[1]];
-    }
-    return cm;
-  }) as ColorMap;
-
-  return newColorMap;
+    throw new Error("STUB");
 }
 
 /**
@@ -621,22 +464,7 @@ export function removeCategoricalValueFromColorMap(
   item: number | string,
   index: number
 ): ColorMap | null | undefined {
-  if (!colorMap) {
-    return colorMap;
-  }
-  const newColorMap = colorMap.map((cm, i) => {
-    if (i === index) {
-      if (!cm[0]) {
-        return [null, cm[1]];
-      }
-      const currentUniqueValues = toArray(cm[0]);
-      const updatedUniqueValues = currentUniqueValues.filter(v => v !== item);
-      return [updatedUniqueValues, cm[1]];
-    }
-    return cm;
-  }) as ColorMap;
-
-  return newColorMap;
+    throw new Error("STUB");
 }
 
 /**
@@ -647,34 +475,7 @@ export function addCategoricalValuesToColorMap(
   items: (string | number)[],
   index: number
 ): ColorMap {
-  if (!colorMap) {
-    return colorMap;
-  }
-
-  const newColorMap = colorMap.map((cm, i) => {
-    if (i === index) {
-      if (!cm[0]) {
-        return [items, cm[1]];
-      }
-      const currentUniqueValues = toArray(cm[0]);
-      const updatedUniqueValues = uniq(currentUniqueValues.concat(items));
-      return [updatedUniqueValues, cm[1]];
-    }
-    // remove value from other colorMap
-    const currentUniqueValues = cm[0];
-    if (Array.isArray(currentUniqueValues)) {
-      const updatedUniqueValues: string[] | number[] = (currentUniqueValues as any[]).filter(
-        v => !items.includes(v)
-      );
-      return [updatedUniqueValues, cm[1]];
-    } else if (currentUniqueValues && items.includes(currentUniqueValues)) {
-      return [null, cm[1]];
-    }
-
-    return cm;
-  }) as ColorMap;
-
-  return newColorMap;
+    throw new Error("STUB");
 }
 
 /**
@@ -692,15 +493,7 @@ export function getCategoricalColorScale(
   const range: number[][] = [];
   const domain: string[] = [];
   cMap.forEach(cm => {
-    if (Array.isArray(cm[0])) {
-      cm[0].forEach(val => {
-        domain.push(val);
-        range.push(useRgb ? hexToRgb(cm[1]) : cm[1]);
-      });
-    } else {
-      domain.push(cm[0]);
-      range.push(useRgb ? hexToRgb(cm[1]) : cm[1]);
-    }
+      throw new Error("STUB");
   });
 
   const scale = getScaleFunction(SCALE_TYPES.customOrdinal, range, domain, false);
@@ -724,26 +517,5 @@ export function initCustomPaletteByCustomScale({
   range: ColorRange;
   colorBreaks: ColorBreakOrdinal[] | null;
 }): ColorUI['customPalette'] {
-  const customPaletteName = `color.customPalette.${scale}.${field?.name || 'point-count'}`;
-  // reuse range.colorMap if the field and scale not changed
-  const reuseColorMap = range.colorMap && range.name === customPaletteName && range.type === scale;
-  const colorMap = reuseColorMap
-    ? range.colorMap
-    : scale === SCALE_TYPES.customOrdinal && ordinalDomain
-    ? getCategoricalColorMap(range.colors, ordinalDomain)
-    : colorBreaks && isNumericColorBreaks(colorBreaks)
-    ? colorBreaksToColorMap(colorBreaks)
-    : null;
-  const colors = reuseColorMap ? range.colors : colorMap ? colorMap.map(cm => cm[1]) : range.colors;
-
-  // update custom breaks
-  const customPalette: ColorUI['customPalette'] = {
-    category: 'Custom',
-    name: customPaletteName,
-    type: scale,
-    colorMap,
-    colors: colors || []
-  };
-
-  return customPalette;
+    throw new Error("STUB");
 }

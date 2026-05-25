@@ -71,11 +71,11 @@ const POPPER_OPTIONS = {
 const DropdownBottom = styled.div<{light?: boolean}>`
   border-top: 1px solid
     ${props =>
-      props.light ? props.theme.dropdownListBorderTopLT : props.theme.dropdownListBorderTop};
+      { throw new Error("STUB"); }};
 `;
 
 const StyledScaleSelectDropdown = styled.div`
-  box-shadow: ${props => props.theme.dropdownListShadow};
+  box-shadow: ${props => { throw new Error("STUB"); }};
   .list-selector {
     box-shadow: none;
     border-top: 0;
@@ -88,9 +88,9 @@ const DropdownWrapper = styled.div`
   border: 0;
   width: 100%;
   left: 0;
-  z-index: ${props => props.theme.dropdownWrapperZ};
+  z-index: ${props => { throw new Error("STUB"); }};
   position: absolute;
-  margin-top: ${props => props.theme.dropdownWapperMargin}px;
+  margin-top: ${props => { throw new Error("STUB"); }}px;
 `;
 
 const StyledColorScaleSelector = styled.div`
@@ -105,290 +105,13 @@ const StyledColorScaleSelector = styled.div`
 `;
 
 function hideTippy(tippyInstance) {
-  if (tippyInstance) {
-    tippyInstance.hide();
-  }
+    throw new Error("STUB");
 }
 ColorScaleSelectorFactory.deps = [ColorBreaksPanelFactory];
 
 function ColorScaleSelectorFactory(
   ColorBreaksPanel: ReturnType<typeof ColorBreaksPanelFactory>
 ): React.FC<ColorScaleSelectorProps> {
-  const ColorScaleSelectDropdown = props => (
-    <StyledScaleSelectDropdown>
-      <DropdownList {...props} />
-      <DropdownPropContext.Consumer>
-        {(context: any) => (
-          <DropdownBottom>
-            <ColorBreaksPanel {...context} />
-          </DropdownBottom>
-        )}
-      </DropdownPropContext.Consumer>
-    </StyledScaleSelectDropdown>
-  );
-
-  const ColorScaleSelector: React.FC<ColorScaleSelectorProps> = ({
-    layer,
-    field,
-    dataset,
-    onSelect,
-    scaleType,
-    domain,
-    aggregatedBins,
-    range,
-    setColorUI,
-    colorUIConfig,
-    channelKey,
-    ...dropdownSelectProps
-  }) => {
-    const displayOption = Accessor.generateOptionToStringFor(dropdownSelectProps.displayOption);
-    const getOptionValue = useMemo(
-      () => Accessor.generateOptionToStringFor(dropdownSelectProps.getOptionValue),
-      [dropdownSelectProps.getOptionValue]
-    );
-    const [tippyInstance, setTippyInstance] = useState<TippyInstance>();
-    const isEditingColorBreaks = colorUIConfig?.colorRangeConfig?.customBreaks;
-
-    // Stores the previous selection for live preview: when choosing Custom/Custom Ordinal, we apply a temporary palette.
-    // Cancel restores {scale, range} from this ref; Confirm keeps the change and clears the ref.
-    // If the user switches between different custom scale types (e.g., from "Custom" to "Custom Ordinal") or is already in a custom scale state,
-    // this ref is updated to always store the most recent non-custom selection. Only the latest non-custom selection is restorable on cancel.
-    const prevSelectionRef = React.useRef<{scale: string; range: ColorRange} | null>(null);
-
-    // when custom color scale - but Confirm is not clicked yet
-    const pendingOption = useMemo(
-      () =>
-        isEditingColorBreaks
-          ? (dropdownSelectProps.options || []).find(
-              o => getOptionValue(o) === colorUIConfig?.customPalette?.type
-            ) || null
-          : null,
-      [
-        isEditingColorBreaks,
-        dropdownSelectProps.options,
-        getOptionValue,
-        colorUIConfig?.customPalette?.type
-      ]
-    );
-    const colorScale = useMemo(
-      () =>
-        getLayerColorScale({
-          range,
-          domain,
-          scaleType,
-          layer
-        }),
-      [range, domain, scaleType, layer]
-    );
-
-    const colorBreaks = useMemo(() => {
-      return colorScale
-        ? getLegendOfScale({
-            scale: colorScale.byZoom && domain ? colorScale(domain?.length - 1) : colorScale,
-            scaleType,
-            fieldType: field?.type ?? ALL_FIELD_TYPES.real
-          })
-        : null;
-    }, [colorScale, scaleType, field?.type, domain]);
-
-    const columnStats = field?.filterProps?.columnStats;
-
-    const fieldValueAccessor = useMemo(() => {
-      return field
-        ? idx => dataset.getValue(field.name, idx)
-        : idx => dataset.dataContainer.rowAsArray(idx);
-    }, [dataset, field]);
-
-    const ordinalDomain = useMemo(() => {
-      return layer.config[layer.visualChannels[channelKey].domain] || [];
-    }, [channelKey, layer.config, layer.visualChannels]);
-
-    // aggregatedBins should be the raw data
-    const allBins = useMemo(() => {
-      if (field?.type === ALL_FIELD_TYPES.string) {
-        // Use ordinal bins for string columns, as d3 could potentially generate invalid numeric bins, and crash
-        return histogramFromOrdinal(ordinalDomain, dataset.allIndexes, fieldValueAccessor);
-      }
-
-      if (aggregatedBins) {
-        return histogramFromValues(
-          Object.values(aggregatedBins).map(bin => bin.i),
-          HISTOGRAM_BINS,
-          idx => aggregatedBins[idx].value
-        );
-      }
-      return columnStats?.bins
-        ? columnStats?.bins
-        : histogramFromValues(dataset.allIndexes, HISTOGRAM_BINS, fieldValueAccessor);
-    }, [aggregatedBins, columnStats, dataset, fieldValueAccessor, field?.type, ordinalDomain]);
-
-    const histogramDomain = useMemo(() => {
-      return getHistogramDomain({aggregatedBins, columnStats, dataset, fieldValueAccessor});
-    }, [dataset, fieldValueAccessor, aggregatedBins, columnStats]);
-
-    const isFiltered = aggregatedBins
-      ? false
-      : dataset.filteredIndexForDomain.length !== dataset.allIndexes.length;
-
-    // get filteredBins (not apply to aggregate layer)
-    const filteredBins = useMemo(() => {
-      if (!isFiltered) {
-        return allBins;
-      }
-      if (field?.type === ALL_FIELD_TYPES.string) {
-        return histogramFromOrdinal(
-          ordinalDomain as any,
-          dataset.filteredIndexForDomain,
-          fieldValueAccessor
-        );
-      }
-      // numeric thresholds
-      const filterEmptyBins = false;
-      const thresholds = allBins.map(b => b.x0);
-      return histogramFromThreshold(
-        thresholds,
-        dataset.filteredIndexForDomain,
-        fieldValueAccessor,
-        filterEmptyBins
-      );
-    }, [dataset, fieldValueAccessor, allBins, isFiltered, field?.type, ordinalDomain]);
-
-    const onSelectScale = useCallback(
-      val => {
-        // highlight selected option
-        if (!val) return;
-
-        const selectedScale = getOptionValue(val);
-        if (selectedScale === SCALE_TYPES.custom || selectedScale === SCALE_TYPES.customOrdinal) {
-          const customPalette = initCustomPaletteByCustomScale({
-            scale: selectedScale,
-            field,
-            range,
-            colorBreaks,
-            ...(selectedScale === SCALE_TYPES.customOrdinal ? {ordinalDomain} : {})
-          });
-          setColorUI({
-            showColorChart: true,
-            colorRangeConfig: {
-              customBreaks: true
-            },
-            customPalette
-          });
-          // store previous selection for cancel, then preview custom on the map
-          if (!prevSelectionRef.current) {
-            prevSelectionRef.current = {scale: scaleType, range};
-          }
-          onSelect(selectedScale, customPalette);
-        } else if (hasColorMap(range)) {
-          // not custom
-          // remove colorMap
-          // eslint-disable-next-line no-unused-vars
-          const {colorMap: _, ...newRange} = range;
-          // reset colorUI before changing the scale
-          setColorUI({
-            showColorChart: false,
-            colorRangeConfig: {
-              customBreaks: false
-            }
-          });
-          onSelect(selectedScale, newRange);
-        } else {
-          // reset colorUI before changing the scale
-          setColorUI({
-            showColorChart: false,
-            colorRangeConfig: {
-              customBreaks: false
-            }
-          });
-          onSelect(selectedScale);
-        }
-      },
-      [field, setColorUI, onSelect, range, getOptionValue, colorBreaks, ordinalDomain, scaleType]
-    );
-
-    const onApply = useCallback(() => {
-      // change scale type only if confirmed
-      const nextScaleType = colorUIConfig?.customPalette?.type || scaleType;
-      onSelect(nextScaleType, colorUIConfig.customPalette);
-      hideTippy(tippyInstance);
-      prevSelectionRef.current = null;
-    }, [onSelect, colorUIConfig.customPalette, tippyInstance, scaleType]);
-
-    const onCancel = useCallback(() => {
-      // restore previous selection if any
-      if (prevSelectionRef.current) {
-        const {scale: prevScale, range: prevRange} = prevSelectionRef.current;
-        onSelect(prevScale, prevRange);
-      }
-      hideTippy(tippyInstance);
-      prevSelectionRef.current = null;
-    }, [tippyInstance, onSelect]);
-
-    const isCustomBreaks =
-      scaleType === SCALE_TYPES.custom || scaleType === SCALE_TYPES.customOrdinal;
-
-    return (
-      <DropdownPropContext.Provider
-        value={{
-          setColorUI,
-          colorField: field,
-          dataset,
-          colorUIConfig,
-          colorBreaks,
-          isCustomBreaks,
-          allBins,
-          filteredBins,
-          isFiltered,
-          histogramDomain,
-          ordinalDomain,
-          onScaleChange: onSelect,
-          onApply,
-          onCancel
-        }}
-      >
-        <StyledColorScaleSelector>
-          <LazyTippy
-            trigger="click"
-            placement="bottom-start"
-            appendTo="parent"
-            interactive={true}
-            hideOnClick={!isEditingColorBreaks}
-            onCreate={setTippyInstance}
-            popperOptions={POPPER_OPTIONS}
-            render={attrs => (
-              <DropdownWrapper {...attrs}>
-                {/* @ts-ignore*/}
-                {!dropdownSelectProps.disabled && (
-                  <Typeahead
-                    {...dropdownSelectProps}
-                    displayOption={displayOption}
-                    // @ts-ignore
-                    getOptionValue={getOptionValue}
-                    onOptionSelected={onSelectScale}
-                    customListComponent={ColorScaleSelectDropdown}
-                    searchable={false}
-                    showOptionsWhenEmpty
-                    selectedItems={
-                      pendingOption ? [pendingOption] : dropdownSelectProps.selectedItems
-                    }
-                  />
-                )}
-              </DropdownWrapper>
-            )}
-          >
-            <div className="dropdown-select">
-              {/* @ts-ignore*/}
-              <DropdownSelect
-                {...dropdownSelectProps}
-                displayOption={displayOption}
-                value={pendingOption || dropdownSelectProps.selectedItems[0]}
-              />
-            </div>
-          </LazyTippy>
-        </StyledColorScaleSelector>
-      </DropdownPropContext.Provider>
-    );
-  };
-  return ColorScaleSelector;
+    throw new Error("STUB");
 }
 export default ColorScaleSelectorFactory;

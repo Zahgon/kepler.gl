@@ -25,10 +25,10 @@ export const ChickletButton: IStyledComponent<
   ChickletButtonProps
 > = styled.div<ChickletButtonProps>`
   background: ${props =>
-    props.$inputTheme === 'light' ? props.theme.chickletBgdLT : props.theme.chickletBgd};
+    { throw new Error("STUB"); }};
   border-radius: 1px;
   color: ${props =>
-    props.$inputTheme === 'light' ? props.theme.textColorLT : props.theme.textColor};
+    { throw new Error("STUB"); }};
   font-size: 11px;
   line-height: 20px;
   margin: 4px 10px 4px 3px;
@@ -39,7 +39,7 @@ export const ChickletButton: IStyledComponent<
 
   &:hover {
     color: ${props =>
-      props.$inputTheme === 'light' ? props.theme.textColorHlLT : props.theme.textColorHl};
+      { throw new Error("STUB"); }};
   }
 `;
 
@@ -62,12 +62,7 @@ interface ChickletProps {
   inputTheme?: string;
 }
 
-const Chicklet = ({disabled, name, remove, inputTheme}: ChickletProps) => (
-  <ChickletButton $inputTheme={inputTheme}>
-    <ChickletTag>{name}</ChickletTag>
-    <Delete height="16px" onClick={disabled ? undefined : remove} />
-  </ChickletButton>
-);
+const Chicklet = ({disabled, name, remove, inputTheme}: ChickletProps) => { throw new Error("STUB"); };
 
 export type ChickletedInputContainerProps = BaseComponentProps & {
   inputTheme?: string;
@@ -82,14 +77,10 @@ const ChickletedInputContainer: IStyledComponent<
   ChickletedInputContainerProps
 > = styled.div.withConfig({shouldForwardProp})<ChickletedInputContainerProps>`
   ${props =>
-    props.inputTheme === 'secondary'
-      ? props.theme.secondaryChickletedInput
-      : props.inputTheme === 'light'
-      ? props.theme.chickletedInputLT
-      : props.theme.chickletedInput}
+    { throw new Error("STUB"); }}
 
   color: ${props =>
-    props.hasPlaceholder ? props.theme.selectColorPlaceHolder : props.theme.selectColor};
+    { throw new Error("STUB"); }};
   overflow: hidden;
 `;
 
@@ -102,43 +93,7 @@ const ChickletedItem = ({
   disabled,
   itemId
 }) => {
-  const {attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({
-    id: itemId
-  });
-  const chickletProps = useMemo(
-    () => ({
-      inputTheme,
-      disabled,
-      name: displayOption(item),
-      displayOption,
-      item,
-      attributes,
-      listeners,
-      setNodeRef,
-      transform,
-      transition,
-      isDragging,
-      remove: e => removeItem(item, e)
-    }),
-    [
-      item,
-      removeItem,
-      displayOption,
-      inputTheme,
-      disabled,
-      attributes,
-      listeners,
-      setNodeRef,
-      transform,
-      transition,
-      isDragging
-    ]
-  );
-  return CustomChickletComponent ? (
-    <CustomChickletComponent {...chickletProps} />
-  ) : (
-    <Chicklet {...chickletProps} />
-  );
+    throw new Error("STUB");
 };
 
 type Item = string | number | boolean | object | undefined;
@@ -159,64 +114,12 @@ const ChickletedInput: React.FC<ChickletedInputProps> = ({
   selectedItems = [],
   placeholder = '',
   removeItem,
-  reorderItems = d => d,
-  displayOption = d => String(d),
+  reorderItems = d => { throw new Error("STUB"); },
+  displayOption = d => { throw new Error("STUB"); },
   inputTheme,
   CustomChickletComponent
 }) => {
-  const selectedItemIds = useMemo(
-    () => selectedItems.map(item => displayOption(item)),
-    [displayOption, selectedItems]
-  );
-  const handleDragEnd = useCallback(
-    ({active, over}) => {
-      if (!over) return;
-      if (active.id !== over.id) {
-        const oldIndex = selectedItemIds.findIndex(itemId => itemId === active.id);
-        const newIndex = selectedItemIds.findIndex(itemId => itemId === over.id);
-        reorderItems(arrayMove(selectedItems, oldIndex, newIndex));
-      }
-    },
-    [selectedItemIds, selectedItems, reorderItems]
-  );
-
-  return (
-    <ChickletedInputContainer
-      className={`${className} chickleted-input`}
-      onClick={onClick}
-      inputTheme={inputTheme}
-      hasPlaceholder={!selectedItems || !selectedItems.length}
-    >
-      <DndContext
-        onDragEnd={handleDragEnd}
-        modifiers={DND_MODIFIERS}
-        collisionDetection={pointerWithin}
-        autoScroll={false}
-      >
-        <SortableContext items={selectedItemIds}>
-          {selectedItems.length > 0 ? (
-            selectedItems.map((item, index) => (
-              <ChickletedItem
-                item={item}
-                itemId={displayOption(item)}
-                removeItem={removeItem}
-                displayOption={displayOption}
-                CustomChickletComponent={CustomChickletComponent}
-                disabled={disabled}
-                inputTheme={inputTheme}
-                key={`${displayOption(item)}_${index}`}
-              />
-            ))
-          ) : (
-            <span className={`${className} chickleted-input__placeholder`}>
-              <FormattedMessage id={placeholder || 'placeholder.enterValue'} />
-            </span>
-          )}
-        </SortableContext>
-        <DragOverlay dropAnimation={null} />
-      </DndContext>
-    </ChickletedInputContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default ChickletedInput;

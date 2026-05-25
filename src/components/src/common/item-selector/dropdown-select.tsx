@@ -44,17 +44,13 @@ export const StyledDropdownSelect = styled.div
   inputTheme: DropdownSelectProps<any>['inputTheme'];
 }>`
   ${props =>
-    props.inputTheme === 'secondary'
-      ? props.theme.secondaryInput
-      : props.inputTheme === 'light'
-      ? props.theme.inputLT
-      : props.theme.input};
+    { throw new Error("STUB"); }};
 
   height: ${props =>
-    props.size === 'small' ? props.theme.inputBoxHeightSmall : props.theme.inputBoxHeight};
+    { throw new Error("STUB"); }};
 
   .list__item__anchor {
-    ${props => props.theme.dropdownListAnchor};
+    ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -63,37 +59,29 @@ export const DropdownSelectValue = styled.span.withConfig({shouldForwardProp})<{
   hasPlaceholder: boolean;
 }>`
   color: ${props =>
-    props.hasPlaceholder && props.inputTheme === 'light'
-      ? props.theme.selectColorPlaceHolderLT
-      : props.hasPlaceholder
-      ? props.theme.selectColorPlaceHolder
-      : props.inputTheme === 'light'
-      ? props.theme.selectColorLT
-      : props.theme.selectColor};
+    { throw new Error("STUB"); }};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
   .list__item {
     ${props =>
-      props.inputTheme === 'light' ? props.theme.dropdownListItemLT : props.theme.dropdownListItem};
+      { throw new Error("STUB"); }};
   }
 
   .list__item__anchor {
     ${props =>
-      props.inputTheme === 'light'
-        ? props.theme.dropdownListAnchorLT
-        : props.theme.dropdownListAnchor};
+      { throw new Error("STUB"); }};
   }
 `;
 
 const DropdownSelectActionRight = styled.div`
   margin-right: 2px;
   display: flex;
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -113,42 +101,7 @@ function DropdownSelect<Option>({
   showDropdown,
   DropDownLineItemRenderComponent = ListItem
 }: DropdownSelectProps<Option>): JSX.Element {
-  const hasValue = notNullorUndefined(value);
-
-  return (
-    <StyledDropdownSelect
-      className={className}
-      onClick={onClick}
-      inputTheme={inputTheme}
-      size={size}
-    >
-      <DropdownSelectValue
-        hasPlaceholder={!hasValue}
-        inputTheme={inputTheme}
-        className="item-selector__dropdown__value"
-      >
-        {hasValue ? (
-          <DropDownLineItemRenderComponent
-            displayOption={displayOption as ListItemProps<any>['displayOption']}
-            value={value}
-            disabled={Boolean(disabled)}
-            light={inputTheme === 'light'}
-          />
-        ) : (
-          <FormattedMessage id={placeholder || 'placeholder.selectValue'} />
-        )}
-      </DropdownSelectValue>
-      {erasable && hasValue ? (
-        <DropdownSelectActionRight>
-          <Delete height="16px" onClick={onErase} />
-        </DropdownSelectActionRight>
-      ) : showArrow ? (
-        <DropdownSelectActionRight>
-          <ArrowDown height="14px" onClick={showDropdown} />
-        </DropdownSelectActionRight>
-      ) : null}
-    </StyledDropdownSelect>
-  );
+    throw new Error("STUB");
 }
 
 export default DropdownSelect;

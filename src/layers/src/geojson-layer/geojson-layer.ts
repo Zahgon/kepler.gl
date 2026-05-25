@@ -186,34 +186,25 @@ type ObjectInfo = {
 
 export const featureAccessor =
   ({geojson}: GeoJsonLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    dc.valueAt(d.index, geojson.fieldIdx);
+  { throw new Error("STUB"); };
 
 const geoColumnAccessor =
   ({geojson}: GeoJsonLayerColumnsConfig) =>
   (dc: DataContainerInterface): arrow.Vector | null =>
-    dc.getColumn?.(geojson.fieldIdx) as arrow.Vector;
+    { throw new Error("STUB"); };
 
 const getTableModeValueAccessor = feature => {
-  // Called from gpu-filter-utils.getFilterValueAccessor()
-  return field => feature.properties.values.map(v => field.valueAccessor(v));
+    throw new Error("STUB");
 };
 
 const getTableModeFieldValue = (field, data) => {
-  let rv;
-  if (typeof data === 'function') {
-    rv = data(field);
-  } else {
-    rv = defaultGetFieldValue(field, data);
-  }
-  return rv;
+    throw new Error("STUB");
 };
 
 const geoFieldAccessor =
   ({geojson}: GeoJsonLayerColumnsConfig) =>
   (dc: DataContainerInterface): ProtoDatasetField | null =>
-    dc.getField ? dc.getField(geojson.fieldIdx) : null;
+    { throw new Error("STUB"); };
 
 // access feature properties from geojson sub layer
 export const defaultElevation = 500;
@@ -257,57 +248,34 @@ export default class GeoJsonLayer extends Layer {
   };
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(geojsonVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      featureAccessor(this.config.columns)(dataContainer);
-    this._layerInfoModal = {
-      [COLUMN_MODE_TABLE]: GeojsonInfoModalFactory(COLUMN_MODE_TABLE),
-      [COLUMN_MODE_GEOJSON]: GeojsonInfoModalFactory(COLUMN_MODE_GEOJSON)
-    };
+      throw new Error("STUB");
   }
 
   get type() {
-    return GeoJsonLayer.type;
+      throw new Error("STUB");
   }
   static get type(): 'geojson' {
-    return 'geojson';
+      throw new Error("STUB");
   }
 
   get name(): 'Polygon' {
-    return 'Polygon';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return GeojsonLayerIcon;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get layerInfoModal() {
-    return {
-      [COLUMN_MODE_GEOJSON]: {
-        id: 'iconInfo',
-        template: this._layerInfoModal[COLUMN_MODE_GEOJSON],
-        modalProps: {
-          title: 'modal.polygonInfo.title'
-        }
-      },
-      [COLUMN_MODE_TABLE]: {
-        id: 'iconInfo',
-        template: this._layerInfoModal[COLUMN_MODE_TABLE],
-        modalProps: {
-          title: 'modal.polygonInfo.titleTable'
-        }
-      }
-    };
+      throw new Error("STUB");
   }
 
   accessVSFieldValue() {
@@ -318,79 +286,16 @@ export default class GeoJsonLayer extends Layer {
   }
 
   get visualChannels() {
-    const visualChannels = super.visualChannels;
-    return {
-      color: {
-        ...visualChannels.color,
-        accessor: 'getFillColor',
-        condition: config => config.visConfig.filled,
-        nullValue: visualChannels.color.nullValue,
-        getAttributeValue: config => d => d.properties.fillColor || config.color,
-        // used this to get updateTriggers
-        defaultValue: config => config.color
-      },
-      strokeColor: {
-        property: 'strokeColor',
-        field: 'strokeColorField',
-        scale: 'strokeColorScale',
-        domain: 'strokeColorDomain',
-        range: 'strokeColorRange',
-        key: 'strokeColor',
-        channelScaleType: CHANNEL_SCALES.color,
-        accessor: 'getLineColor',
-        condition: config => config.visConfig.stroked,
-        nullValue: visualChannels.color.nullValue,
-        getAttributeValue: config => d =>
-          d.properties.lineColor || config.visConfig.strokeColor || config.color,
-        // used this to get updateTriggers
-        defaultValue: config => config.visConfig.strokeColor || config.color
-      },
-      size: {
-        ...visualChannels.size,
-        property: 'stroke',
-        accessor: 'getLineWidth',
-        condition: config => config.visConfig.stroked,
-        nullValue: 0,
-        getAttributeValue: () => d => d.properties.lineWidth || defaultLineWidth
-      },
-      height: {
-        property: 'height',
-        field: 'heightField',
-        scale: 'heightScale',
-        domain: 'heightDomain',
-        range: 'heightRange',
-        key: 'height',
-        fixed: 'fixedHeight',
-        channelScaleType: CHANNEL_SCALES.size,
-        accessor: 'getElevation',
-        condition: config => config.visConfig.enable3d,
-        nullValue: 0,
-        getAttributeValue: () => d => d.properties.elevation || defaultElevation
-      },
-      radius: {
-        property: 'radius',
-        field: 'radiusField',
-        scale: 'radiusScale',
-        domain: 'radiusDomain',
-        range: 'radiusRange',
-        key: 'radius',
-        channelScaleType: CHANNEL_SCALES.radius,
-        accessor: 'getPointRadius',
-        nullValue: 0,
-        getAttributeValue: () => d => d.properties.radius || defaultRadius
-      }
-    };
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps({label, fields = []}: KeplerTable) {
     const geojsonColumns = fields
       .filter(
         f =>
-          (f.type === 'geojson' || f.type === 'geoarrow') &&
-          f.analyzerType &&
-          SUPPORTED_ANALYZER_TYPES[f.analyzerType]
+          { throw new Error("STUB"); }
       )
-      .map(f => f.name);
+      .map(f => { throw new Error("STUB"); });
 
     const defaultColumns = {
       geojson: uniq([...GEOJSON_FIELDS.geojson, ...geojsonColumns])
@@ -402,11 +307,7 @@ export default class GeoJsonLayer extends Layer {
     }
 
     return {
-      props: foundColumns.map(columns => ({
-        label: (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || this.type,
-        columns,
-        isVisible: true
-      }))
+      props: foundColumns.map(columns => { throw new Error("STUB"); })
     };
   }
 
@@ -448,21 +349,7 @@ export default class GeoJsonLayer extends Layer {
   }
 
   getFilteredItemCount() {
-    // return -polygons-fill or -polygons-stroke
-    // + -linestrings
-    // + -points-circle
-    if (Object.keys(this.filteredItemCount).length) {
-      const polygonCount =
-        this.filteredItemCount[`${this.id}-polygons-fill`] ||
-        this.filteredItemCount[`${this.id}-polygons-stroke`] ||
-        0;
-      const linestringCount = this.filteredItemCount[`${this.id}-linestrings`] || 0;
-      const pointCount = this.filteredItemCount[`${this.id}-points-circle`] || 0;
-
-      return polygonCount + linestringCount + pointCount;
-    }
-
-    return null;
+      throw new Error("STUB");
   }
 
   calculateDataAttribute(dataset: KeplerTable) {
@@ -498,7 +385,7 @@ export default class GeoJsonLayer extends Layer {
     // for geojson, this should work as well and more efficient. But we need to update some test cases e.g. #GeojsonLayer -> formatLayerData
     switch (this.config.columnMode) {
       case COLUMN_MODE_GEOJSON: {
-        return filteredIndex.map(i => this.dataToFeature[i]).filter(d => d);
+        return filteredIndex.map(i => { throw new Error("STUB"); }).filter(d => { throw new Error("STUB"); });
       }
 
       case COLUMN_MODE_TABLE:
@@ -525,8 +412,8 @@ export default class GeoJsonLayer extends Layer {
 
     const textLabelData = supportsTextLabels
       ? ((data as GeojsonDataMaps) || [])
-          .filter(d => d && 'properties' in d)
-          .map(d => ({index: (d as Feature).properties?.index}))
+          .filter(d => { throw new Error("STUB"); })
+          .map(d => { throw new Error("STUB"); })
       : [];
 
     const textLabels = formatTextLabelData({
@@ -541,39 +428,39 @@ export default class GeoJsonLayer extends Layer {
     let filterValueAccessor;
     let dataAccessor;
     if (this.config.columnMode === COLUMN_MODE_GEOJSON) {
-      filterValueAccessor = (dc, d, fieldIndex) => dc.valueAt(d.properties.index, fieldIndex);
+      filterValueAccessor = (dc, d, fieldIndex) => { throw new Error("STUB"); };
       // For GEOJSON mode, properties.index is the row index in the data container
-      dataAccessor = () => d => ({index: d.properties.index});
+      dataAccessor = () => { throw new Error("STUB"); };
     } else {
       filterValueAccessor = getTableModeValueAccessor;
       // For TABLE mode, properties.index is the feature index (not row index).
       // Use the first row from properties.values to get field values for color/size.
-      dataAccessor = () => d => d.properties.values[0];
+      dataAccessor = () => { throw new Error("STUB"); };
     }
 
-    const indexAccessor = f => f.properties.index;
-    const textLabelIndexAccessor = f => f.index;
+    const indexAccessor = f => { throw new Error("STUB"); };
+    const textLabelIndexAccessor = f => { throw new Error("STUB"); };
     const accessors = this.getAttributeAccessors({dataAccessor, dataContainer});
 
     const isFilteredAccessor = d => {
-      return this.filteredIndex ? this.filteredIndex[d.properties.index] : 1;
+        throw new Error("STUB");
     };
 
     const textLabelFilteredAccessor = d => {
-      return this.filteredIndex ? this.filteredIndex[d.index] : 1;
+        throw new Error("STUB");
     };
 
     return {
       data,
       textLabelData,
-      getPosition: d => this.centroids[d.index] || [0, 0],
+      getPosition: d => { throw new Error("STUB"); },
       getFilterValue: gpuFilter.filterValueAccessor(dataContainer)(
         indexAccessor,
         filterValueAccessor
       ),
       textLabelFilterValue: gpuFilter.filterValueAccessor(dataContainer)(
         textLabelIndexAccessor,
-        (dc, d, fieldIndex) => dc.valueAt(d.index, fieldIndex)
+        (dc, d, fieldIndex) => { throw new Error("STUB"); }
       ),
       getFiltered: isFilteredAccessor,
       textLabelFiltered: textLabelFilteredAccessor,
@@ -696,140 +583,14 @@ export default class GeoJsonLayer extends Layer {
   }
 
   hasHoveredObject(objectInfo: ObjectInfo): Feature | null {
-    return this.geoArrowMode
-      ? getHoveredObjectFromArrow(
-          objectInfo,
-          this.dataContainer,
-          this.id,
-          geoColumnAccessor(this.config.columns),
-          geoFieldAccessor(this.config.columns)
-        )
-      : super.hasHoveredObject(objectInfo);
+      throw new Error("STUB");
   }
 
   getElevationZoomFactor({zoom, zoomOffset = 0}) {
-    return this.config.visConfig.fixedHeight ? 1 : Math.pow(2, Math.max(8 - zoom + zoomOffset, 0));
+      throw new Error("STUB");
   }
 
   renderLayer(opts) {
-    const {data: dataProps, gpuFilter, objectHovered, mapState, interactionConfig} = opts;
-
-    const {fixedRadius, featureTypes} = this.meta;
-    const radiusScale = this.getRadiusScaleByZoom(mapState, fixedRadius);
-    const zoomFactor = this.getZoomFactor(mapState);
-    const eleZoomFactor = this.getElevationZoomFactor(mapState);
-
-    const {visConfig} = this.config;
-
-    const layerProps = {
-      lineWidthScale: visConfig.thickness * zoomFactor * 8,
-      elevationScale: visConfig.elevationScale * eleZoomFactor,
-      pointRadiusScale: radiusScale,
-      lineMiterLimit: 4
-    };
-
-    const updateTriggers = {
-      ...this.getVisualChannelUpdateTriggers(),
-      getFilterValue: gpuFilter.filterValueUpdateTriggers,
-      getFiltered: this.filteredIndexTrigger
-    };
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const opaOverwrite = {
-      opacity: visConfig.strokeOpacity
-    };
-
-    const pickable = interactionConfig.tooltip.enabled && visConfig.allowHover;
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    const {data, ...props} = dataProps;
-
-    const getPixelOffset = getTextOffsetByRadius(radiusScale, dataProps.getRadius, mapState);
-    const sharedProps = {
-      getFilterValue: dataProps.getFilterValue,
-      extensions: [...defaultLayerProps.extensions, new FilterArrowExtension()],
-      filterRange: defaultLayerProps.filterRange,
-      visible: defaultLayerProps.visible
-    };
-
-    // arrow table can have multiple chunks, a deck.gl layer is created for each chunk
-    const deckLayerData = this.geoArrowMode ? data : [data];
-    const deckLayers = deckLayerData.map((d, i) => {
-      return new DeckGLGeoJsonLayer({
-        ...defaultLayerProps,
-        ...layerProps,
-        ...props,
-        data: d,
-        id: deckLayerData.length > 1 ? `${this.id}-${i}` : this.id,
-        pickable,
-        highlightColor: HIGHLIGH_COLOR_3D,
-        autoHighlight: visConfig.enable3d && pickable,
-        stroked: visConfig.stroked,
-        filled: visConfig.filled,
-        extruded: visConfig.enable3d,
-        wireframe: visConfig.wireframe,
-        wrapLongitude: false,
-        lineMiterLimit: 2,
-        capRounded: true,
-        jointRounded: true,
-        updateTriggers,
-        extensions: [...defaultLayerProps.extensions, new FilterArrowExtension()],
-        _subLayerProps: {
-          ...(featureTypes?.polygon ? {'polygons-stroke': opaOverwrite} : {}),
-          ...(featureTypes?.line ? {linestrings: opaOverwrite} : {}),
-          ...(featureTypes?.point
-            ? {
-                points: {
-                  lineOpacity: visConfig.strokeOpacity
-                }
-              }
-            : {})
-        }
-      });
-    });
-
-    return [
-      ...deckLayers,
-      // hover layer
-      ...(hoveredObject && !visConfig.enable3d
-        ? [
-            new DeckGLGeoJsonLayer({
-              ...this.getDefaultHoverLayerProps(),
-              ...layerProps,
-              visible: defaultLayerProps.visible,
-              wrapLongitude: false,
-              data: [hoveredObject] as Feature[],
-              getLineWidth: props.getLineWidth,
-              getPointRadius: props.getPointRadius,
-              getElevation: props.getElevation,
-              getLineColor: this.config.highlightColor,
-              getFillColor: this.config.highlightColor,
-              // always draw outline
-              stroked: true,
-              filled: false
-            } as unknown as GeoJsonLayerProps)
-          ]
-        : []),
-      // text label layer
-      ...(dataProps.textLabelData.length > 0
-        ? this.renderTextLabelLayer(
-            {
-              getPosition: dataProps.getPosition,
-              sharedProps,
-              getPixelOffset,
-              updateTriggers,
-              getFiltered: dataProps.textLabelFiltered
-            },
-            {
-              ...opts,
-              data: {
-                ...dataProps,
-                data: dataProps.textLabelData,
-                getFilterValue: dataProps.textLabelFilterValue
-              }
-            }
-          )
-        : [])
-    ];
+      throw new Error("STUB");
   }
 }

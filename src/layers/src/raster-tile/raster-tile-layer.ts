@@ -77,8 +77,8 @@ import {default as KeplerLayer, LayerBaseConfigPartial} from '../base-layer';
 function extractSTACAttribution(stac: CompleteSTACObject): {title: string; url: string} | null {
   const providers = (stac as any).providers || (stac as any).properties?.providers;
   if (Array.isArray(providers) && providers.length > 0) {
-    const producer = providers.find(p => p.roles?.includes('producer'));
-    const host = providers.find(p => p.roles?.includes('host'));
+    const producer = providers.find(p => { throw new Error("STUB"); });
+    const host = providers.find(p => { throw new Error("STUB"); });
     const provider = producer || host || providers[0];
     if (provider?.name) {
       return {title: provider.name, url: provider.url || ''};
@@ -87,7 +87,7 @@ function extractSTACAttribution(stac: CompleteSTACObject): {title: string; url: 
 
   const title = (stac as any).title || (stac as any).properties?.title || (stac as any).collection;
   if (title && typeof title === 'string') {
-    const selfLink = ((stac as any).links || []).find(l => l.rel === 'self');
+    const selfLink = ((stac as any).links || []).find(l => { throw new Error("STUB"); });
     return {title, url: selfLink?.href || ''};
   }
 
@@ -111,15 +111,7 @@ export const getNumRasterTilesBeingLoaded = () => {
 export const LOAD_ELEVATION_AFTER_ZOOM = 8.9;
 
 const getShouldLoadTerrain = (stac, mapState, visConfig) => {
-  return Boolean(
-    // we need a raster tile server for elevations even when we user PMTiles
-    stac.rasterTileServerUrls?.length > 0 &&
-      // check the switch from the layer configurator
-      visConfig.enableTerrain &&
-      // disabled in Top view by default
-      (mapState.dragRotate || visConfig.enableTerrainTopView) &&
-      (stac.rasterServerSupportsElevation ?? getApplicationConfig().rasterServerSupportsElevation)
-  );
+    throw new Error("STUB");
 };
 
 export type RasterTileLayerVisConfigCommonSettings = {
@@ -181,23 +173,7 @@ export default class RasterTileLayer extends KeplerLayer {
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   constructor(props) {
-    super(props);
-    this.registerVisConfig(rasterVisConfigs);
-
-    // No two STAC ids may be the same within a single collection, though it's conceivably possible
-    // across multiple STAC collections there could be an id collision. Note: STAC Collection
-    // objects don't have a `collection` key; STAC Item objects have a `collection` key (which
-    // matches the collection's `id`).
-    const resolver = (stac: CompleteSTACObject, preset: string, presetOptions: PresetOption) =>
-      `${stac.id}-${stac.collection}-${preset}-${presetOptions.singleBand?.assetId}-${
-        presetOptions.singleBand?.bandIndex
-      }-${JSON.stringify(presetOptions.bandOverrides || null)}`;
-    this.getDataSourceParams = memoize(
-      (stac, preset, presetOptions) => getDataSourceParams(stac, preset, presetOptions),
-      resolver
-    );
-
-    this.meta = {zRange: null};
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps(dataset: KeplerDataset): FindDefaultLayerPropsReturnValue {
@@ -215,38 +191,27 @@ export default class RasterTileLayer extends KeplerLayer {
   }
 
   get type(): string {
-    return LAYER_TYPES.rasterTile;
+      throw new Error("STUB");
   }
 
   get name(): string {
-    return 'Raster Tile';
+      throw new Error("STUB");
   }
 
   get layerIcon(): KeplerLayer['layerIcon'] {
-    return RasterIcon;
+      throw new Error("STUB");
   }
 
   get supportedDatasetTypes(): DatasetType[] {
-    return [DatasetType.RASTER_TILE];
+      throw new Error("STUB");
   }
 
   get visualChannels(): Record<string, VisualChannel> {
-    const {
-      visConfig: {
-        colorRange: {colorLegends: categoricalColorLegends}
-      }
-    } = this.config;
-    if (categoricalColorLegends) {
-      return {
-        color: super.visualChannels.color
-      };
-    } else {
-      return {};
-    }
+      throw new Error("STUB");
   }
 
   get requireData(): boolean {
-    return true;
+      throw new Error("STUB");
   }
 
   getDefaultLayerConfig(
@@ -260,7 +225,7 @@ export default class RasterTileLayer extends KeplerLayer {
         format: '',
         type: 'string',
         fieldIdx: -1,
-        valueAccessor: () => '',
+        valueAccessor: () => { throw new Error("STUB"); },
         displayName: 'Category'
       }
     };
@@ -272,7 +237,7 @@ export default class RasterTileLayer extends KeplerLayer {
 
   // We can render without columns, so we redefine this method
   shouldRenderLayer(): boolean {
-    return Boolean(this.type && this.config.isVisible);
+      throw new Error("STUB");
   }
 
   formatLayerData(datasets: Datasets, oldLayerData?: any) {
@@ -409,16 +374,7 @@ export default class RasterTileLayer extends KeplerLayer {
    * @param tiles Array of tiles in current viewport
    */
   onViewportLoad(tiles: (Tile2DHeader | null)[]): void {
-    this.updateMinMaxPixelValue(tiles);
-    const newZRange = computeZRange(tiles);
-    if (!newZRange) {
-      return;
-    }
-
-    const {zRange} = this.meta;
-    if (!zRange || newZRange[0] < zRange[0] || newZRange[1] > zRange[1]) {
-      this.meta.zRange = newZRange;
-    }
+      throw new Error("STUB");
   }
 
   /**
@@ -426,9 +382,7 @@ export default class RasterTileLayer extends KeplerLayer {
    * @param tiles - deck.gl tiles
    */
   updateMinMaxPixelValue(tiles: (Tile2DHeader | null)[]): void {
-    const [min, max] = getMinMaxFromTile2DHeaders(tiles);
-    this.minViewportPixelValue = min;
-    this.maxViewportPixelValue = max;
+      throw new Error("STUB");
   }
 
   /**
@@ -456,254 +410,15 @@ export default class RasterTileLayer extends KeplerLayer {
 
   // generate a deck layer
   renderLayer(opts): TileLayer<any>[] {
-    const {data, layerCallbacks} = opts;
-
-    // Store callback to trigger map redraw when sublayers need async re-render
-    this.onRedrawNeeded = layerCallbacks?.onRedrawNeeded;
-
-    // Detect preset changes and schedule a deferred redraw so that
-    // deck.gl re-renders sublayers after the new pipeline compiles
-    const currentPreset = this.config.visConfig?.preset;
-    if (this._lastRenderedPreset !== undefined && this._lastRenderedPreset !== currentPreset) {
-      if (this._redrawTimeout) clearTimeout(this._redrawTimeout);
-      this._redrawTimeout = setTimeout(() => {
-        this._redrawTimeout = undefined;
-        this.onRedrawNeeded?.();
-      }, 100);
-    }
-    this._lastRenderedPreset = currentPreset;
-
-    if (data?.dataset?.metadata?.pmtilesType === PMTilesType.RASTER) {
-      return this.renderPMTilesLayer(opts);
-    }
-    return this.renderStacLayer(opts);
+      throw new Error("STUB");
   }
 
   private renderStacLayer(opts): TileLayer<any>[] {
-    const {data, mapState, experimentalContext, layerCallbacks} = opts;
-    const stac = data?.dataset?.metadata as GetTileDataCustomProps['stac'];
-
-    // If a tabular dataset is loaded, and then the layer type is switched from Point to Raster Tile
-    // layer, this `stac` object will exist but will not be raster metadata
-    if (!stac || !stac.stac_version) {
-      return [];
-    }
-
-    const {visConfig} = this.config;
-    const {id, opacity, visible} = this.getDefaultDeckLayerProps(opts);
-
-    const hasShadowEffect = experimentalContext?.hasShadowEffect;
-
-    const {
-      preset,
-      colormapId,
-      linearRescaling,
-      linearRescalingFactor,
-      nonLinearRescaling,
-      gammaContrastFactor,
-      sigmoidalContrastFactor,
-      sigmoidalBiasFactor,
-      saturationValue,
-      filterEnabled,
-      filterRange,
-      useSTACSearching,
-      stacSearchProvider,
-      startDate,
-      endDate,
-      _stacQuery,
-      singleBandName,
-      colorRange: {colorMap: categoricalColorMap},
-      dynamicColor,
-      bandOverrides
-    } = visConfig;
-
-    const shouldLoadTerrain = getShouldLoadTerrain(stac, mapState, visConfig);
-
-    if (new Date(endDate) < new Date(startDate)) {
-      return [];
-    }
-
-    const {bandCombination} = PRESET_OPTIONS[preset];
-
-    const singleBand = getSingleBandPresetOptions(stac, singleBandName);
-    let parsedOverrides: Record<string, string> | null = null;
-    if (bandOverrides && typeof bandOverrides === 'string') {
-      try {
-        parsedOverrides = JSON.parse(bandOverrides);
-      } catch {
-        parsedOverrides = null;
-      }
-    } else if (bandOverrides) {
-      parsedOverrides = bandOverrides as unknown as Record<string, string>;
-    }
-    const dataSourceParams: DataSourceParams | null = this.getDataSourceParams(stac, preset, {
-      singleBand,
-      bandOverrides: parsedOverrides
-    });
-
-    if (!dataSourceParams) {
-      return [];
-    }
-
-    const {
-      minZoom,
-      maxZoom,
-      globalBounds,
-      loadAssetIds,
-      loadBandIndexes,
-      renderBandIndexes,
-      dataType,
-      minPixelValue: dsMinPixelValue,
-      maxPixelValue: dsMaxPixelValue,
-      minCategoricalBandValue,
-      maxCategoricalBandValue
-    } = dataSourceParams;
-
-    const minPixelValue =
-      !dynamicColor && Number.isFinite(dsMinPixelValue)
-        ? dsMinPixelValue
-        : this.minViewportPixelValue;
-    const maxPixelValue =
-      !dynamicColor && Number.isFinite(dsMaxPixelValue)
-        ? dsMaxPixelValue
-        : this.maxViewportPixelValue;
-
-    const getTileDataCustomProps: GetTileDataCustomProps = {
-      stac,
-      loadAssetIds,
-      loadBandIndexes,
-      colormapId,
-      shouldLoadTerrain,
-      globalBounds,
-      useSTACSearching,
-      stacSearchProvider,
-      startDate,
-      endDate,
-      _stacQuery,
-      categoricalColorMap,
-      minCategoricalBandValue,
-      maxCategoricalBandValue
-    };
-
-    const tileLayer = new TileLayer<any, RenderSubLayersProps>({
-      id,
-      minZoom,
-      maxZoom,
-      tileSize: 512 / devicePixelRatio,
-      zoomOffset: visConfig.zoomOffset || 0,
-      getTileData: (args: any) => this.getTileData({...args, ...getTileDataCustomProps}),
-      onViewportLoad: this.onViewportLoad.bind(this),
-      // @ts-expect-error - TS doesn't know we'll pass appropriate props here
-      renderSubLayers: renderSubLayersStac,
-      maxRequests: getMaxRequests(stac.rasterTileServerUrls || []),
-      // Passing visible on to TileLayer is necessary for split view to work
-      visible,
-      updateTriggers: {
-        getTileData: [
-          shouldLoadTerrain,
-          // Colormap has changed
-          colormapId,
-          // assets to be loaded has changed
-          ...loadAssetIds,
-          // band indexes to be loaded has changed
-          ...loadBandIndexes,
-          useSTACSearching,
-          stacSearchProvider,
-          startDate,
-          endDate,
-          _stacQuery,
-          categoricalColorMap,
-          minCategoricalBandValue,
-          maxCategoricalBandValue
-        ]
-      },
-      // Props for 3D mode
-      ...(shouldLoadTerrain
-        ? {
-            zRange: this.meta.zRange || null,
-            refinementStrategy: 'no-overlap'
-          }
-        : {}),
-      renderBandIndexes,
-      opacity,
-      linearRescaling,
-      linearRescalingFactor,
-      nonLinearRescaling,
-      minPixelValue,
-      maxPixelValue,
-      gammaContrastFactor,
-      sigmoidalContrastFactor,
-      sigmoidalBiasFactor,
-      saturationValue,
-      bandCombination,
-      filterEnabled,
-      filterRange,
-      dataType,
-      minCategoricalBandValue,
-      maxCategoricalBandValue,
-      hasCategoricalColorMap: Boolean(categoricalColorMap),
-      hasShadowEffect,
-      onRedrawNeeded: layerCallbacks?.onRedrawNeeded,
-      showTileBorders: visConfig.showTileBorders
-    });
-
-    return [tileLayer];
+      throw new Error("STUB");
   }
 
   private renderPMTilesLayer(opts): TileLayer<any>[] {
-    const {id, opacity, visible} = this.getDefaultDeckLayerProps(opts);
-
-    const {data, mapState, layerCallbacks} = opts;
-    const metadata = data?.dataset?.metadata as VectorTileMetadata;
-    const {visConfig} = this.config;
-
-    const tileSource = data.tileSource;
-    const showTileBorders = visConfig.showTileBorders;
-    const minZoom = metadata.minZoom || 0;
-    const maxZoom = metadata.maxZoom || 30;
-
-    const shouldLoadTerrain = getShouldLoadTerrain(metadata, mapState, visConfig);
-
-    return [
-      new TileLayer<any, RasterTileLayerVisConfigCommonSettings>({
-        id,
-        getTileData: (args: any) =>
-          this.getTileDataPMTiles({...args, shouldLoadTerrain, metadata}, tileSource),
-
-        // Assume the pmtiles file support HTTP/2, so we aren't limited by the browser to a certain number per domain.
-        maxRequests: 20,
-
-        pickable: true,
-        autoHighlight: showTileBorders,
-
-        onViewportLoad: this.onViewportLoad.bind(this),
-
-        minZoom,
-        maxZoom,
-        tileSize: 512 / devicePixelRatio,
-        zoomOffset: (devicePixelRatio === 1 ? -1 : 0) + (visConfig.zoomOffset || 0),
-        // @ts-expect-error - TS doesn't know we'll pass appropriate props here
-        renderSubLayers: renderSubLayersPMTiles,
-
-        tileSource,
-        showTileBorders,
-
-        visible,
-        opacity,
-
-        updateTriggers: {
-          getTileData: [shouldLoadTerrain]
-        },
-        // Props for 3D mode
-        ...(shouldLoadTerrain
-          ? {
-              zRange: this.meta.zRange || null,
-              refinementStrategy: 'no-overlap'
-            }
-          : {}),
-        onRedrawNeeded: layerCallbacks?.onRedrawNeeded
-      })
-    ];
+      throw new Error("STUB");
   }
 
   async getTileData(props: GetTileDataProps): Promise<GetTileDataOutput> {
@@ -801,149 +516,12 @@ export default class RasterTileLayer extends KeplerLayer {
     },
     tileSource
   ): Promise<any> {
-    const {
-      shouldLoadTerrain,
-      globalBounds,
-      bbox: {west, south, east, north},
-      index: {z: zoom},
-      metadata
-    } = props;
-
-    if (globalBounds && !bboxIntersects(globalBounds, [west, south, east, north])) {
-      // tile is outside of STAC object's bounding box; don't fetch tile
-      return null;
-    }
-
-    tilesBeingLoaded++;
-
-    try {
-      const [image] = await Promise.all([tileSource.getTileData(props)]);
-      // For nwo check if the base tile exists, as this can cause loading to get stuck with "sparse" PMTiles.
-      const terrain =
-        image && shouldLoadTerrain && LOAD_ELEVATION_AFTER_ZOOM < zoom
-          ? await loadTerrain({
-              boundsForGeometry: [west, north, east, south],
-              index: props.index,
-              signal: props.signal,
-              rasterTileServerUrls: metadata.rasterTileServerUrls,
-              rasterServerMaxRetries: metadata.rasterServerMaxRetries,
-              rasterServerRetryDelay: metadata.rasterServerRetryDelay,
-              rasterServerServerErrorsToRetry: metadata.rasterServerServerErrorsToRetry,
-              rasterServerMaxPerServerRequests: metadata.rasterServerMaxPerServerRequests
-            })
-          : null;
-
-      let minPixelValue: number | null = null;
-      let maxPixelValue: number | null = null;
-      if (image) {
-        const [min, max] = this.getMinMaxPixelValues([{data: image}]);
-        minPixelValue = min;
-        maxPixelValue = max;
-      }
-      tilesBeingLoaded--;
-
-      // Add terrain data only if we requested it above
-      return {image, minPixelValue, maxPixelValue, ...(terrain ? {terrain} : {})};
-    } catch (error) {
-      tilesBeingLoaded--;
-
-      if ((error as Error).name === 'AbortError') {
-        // tile was aborted
-        return null;
-      }
-
-      // Some other unhandled error
-      throw error;
-    }
+      throw new Error("STUB");
   }
 }
 
 function renderSubLayersStac(props: RenderSubLayersProps): DeckLayer<any> | DeckLayer<any>[] {
-  const {
-    tile,
-    data,
-    minPixelValue: globalMinPixelValue,
-    maxPixelValue: globalMaxPixelValue
-  } = props;
-  const bbox = tile.bbox as GeoBoundingBox;
-  const {west, south, east, north} = bbox;
-
-  if (!data) {
-    return [];
-  }
-
-  const {
-    images,
-    terrain,
-    minPixelValue: tileMinPixelValue,
-    maxPixelValue: tileMaxPixelValue
-  } = data;
-  if (!images || (Array.isArray(images) && images.length === 0)) {
-    return [];
-  }
-
-  const minPixelValue = Number.isFinite(globalMinPixelValue)
-    ? globalMinPixelValue
-    : tileMinPixelValue;
-  const maxPixelValue = Number.isFinite(globalMaxPixelValue)
-    ? globalMaxPixelValue
-    : tileMaxPixelValue;
-  if (typeof minPixelValue !== 'number' || typeof maxPixelValue !== 'number') {
-    return [];
-  }
-
-  const {modules, moduleProps} = getModules({
-    images,
-    props: {...props, minPixelValue, maxPixelValue}
-  });
-
-  const idSuffix = props.hasShadowEffect ? 'shadow' : '';
-
-  const rasterLayer = terrain
-    ? new RasterMeshLayer(props, {
-        id: `raster-3d-layer-${props.id}-${idSuffix}`,
-        data: [1],
-        mesh: terrain,
-        images,
-        modules,
-        moduleProps,
-
-        getPolygonOffset: null,
-        coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
-        getColor: [255, 255, 255]
-      })
-    : new RasterLayer(props, {
-        id: `raster-2d-layer-${props.id}-${idSuffix}`,
-        images,
-        modules,
-        moduleProps,
-        bounds: [west, south, east, north],
-        _imageCoordinateSystem: COORDINATE_SYSTEM.CARTESIAN
-      });
-
-  if (props.showTileBorders) {
-    const borderColor: [number, number, number, number] = [0, 255, 0, 200];
-    return [
-      rasterLayer,
-      new PathLayer({
-        id: `${props.id}-border`,
-        data: [
-          [
-            [west, north],
-            [west, south],
-            [east, south],
-            [east, north],
-            [west, north]
-          ]
-        ],
-        getPath: d => d,
-        getColor: borderColor,
-        widthMinPixels: 2
-      })
-    ];
-  }
-
-  return rasterLayer;
+    throw new Error("STUB");
 }
 
 function renderSubLayersPMTiles(props: {
@@ -955,97 +533,9 @@ function renderSubLayersPMTiles(props: {
   maxZoom: number;
   tile: any;
 }) {
-  const {
-    tileSource,
-    showTileBorders,
-    minZoom,
-    maxZoom,
-    tile: {
-      index: {z: zoom},
-      bbox: {west, south, east, north}
-    }
-  } = props;
-
-  const layers: any[] = [];
-
-  if (props.data?.image) {
-    switch (tileSource.mimeType) {
-      case 'image/png':
-      case 'image/jpeg':
-      case 'image/webp':
-      case 'image/avif':
-        layers.push(getRasterLayerPMTiles(props));
-        break;
-
-      default:
-        break;
-    }
-  }
-
-  const borderColor: [number, number, number, number] =
-    zoom <= minZoom || zoom >= maxZoom ? [255, 0, 0, 255] : [0, 0, 255, 255];
-  if (showTileBorders) {
-    layers.push(
-      new PathLayer({
-        id: `${props.id}-border`,
-        data: [
-          [
-            [west, north],
-            [west, south],
-            [east, south],
-            [east, north],
-            [west, north]
-          ]
-        ],
-        getPath: d => d,
-        getColor: borderColor,
-        widthMinPixels: 4
-      })
-    );
-  }
-
-  return layers;
+    throw new Error("STUB");
 }
 
 function getRasterLayerPMTiles(props: {id: string; data: any; tile: any}) {
-  const {tile, data} = props;
-  const bbox = tile.bbox as GeoBoundingBox;
-  const {west, south, east, north} = bbox;
-
-  if (!data?.image) {
-    return [];
-  }
-
-  const images = {imageRgba: {data: data.image}};
-  const {terrain} = data;
-
-  const {modules, moduleProps} = getModules({
-    images
-  });
-
-  return terrain
-    ? new RasterMeshLayer(props, {
-        id: `raster-3d-layer-${props.id}`,
-        // Dummy data
-        data: [1],
-        mesh: terrain,
-        images,
-        modules,
-        moduleProps,
-
-        getPolygonOffset: null,
-        coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
-        // Color to use if surfaceImage is unavailable
-        getColor: [255, 255, 255]
-        // material: false
-      })
-    : new RasterLayer(props, {
-        id: `raster-2d-layer-${props.id}`,
-        data: null as never,
-        images,
-        modules,
-        moduleProps,
-        bounds: [west, south, east, north],
-        _imageCoordinateSystem: COORDINATE_SYSTEM.CARTESIAN
-      });
+    throw new Error("STUB");
 }

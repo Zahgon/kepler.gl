@@ -28,75 +28,7 @@ function LayerSelectorPanelFactory(
   MapControlTooltip: ReturnType<typeof MapControlTooltipFactory>,
   MapControlPanel: ReturnType<typeof MapControlPanelFactory>
 ) {
-  /** @type {import('./layer-selector-panel').LayerSelectorPanelComponent} */
-  const LayerSelectorPanel: React.FC<LayerSelectorPanelProps> = ({
-    onMapToggleLayer,
-    onToggleMapControl,
-    layers,
-    layersToRender,
-    isSplit,
-    mapControls,
-    readOnly
-  }) => {
-    const visibleLayers = mapControls?.visibleLayers || ({} as MapControlItem);
-    const {active: isActive, show, disableClose} = visibleLayers || {};
-
-    const legendLayers = useMemo(
-      () =>
-        layers
-          .filter(({config}) => config.isVisible)
-          .map(({id, config}) => ({
-            id,
-            name: config.label,
-            // layer
-            isVisible: layersToRender[id]
-          })),
-      [layers, layersToRender]
-    );
-
-    const isVisible = useMemo(
-      () => isSplit && show && readOnly !== true,
-      [isSplit, show, readOnly]
-    );
-
-    const onToggleMenuPanel = useCallback(
-      event => {
-        event.preventDefault();
-        onToggleMapControl('visibleLayers');
-      },
-      [onToggleMapControl]
-    );
-
-    return isVisible ? (
-      !isActive ? (
-        <MapControlButton
-          key={1}
-          onClick={onToggleMenuPanel}
-          className={classnames('map-control-button', 'toggle-layer', {isActive})}
-          data-tip
-          data-for="toggle-layer"
-        >
-          <Layers height="16px" />
-          <MapControlTooltip
-            id="toggle-layer"
-            message={isActive ? 'tooltip.hideLayerPanel' : 'tooltip.showLayerPanel'}
-          />
-        </MapControlButton>
-      ) : (
-        <MapControlPanel
-          header="header.visibleLayers"
-          onClick={onToggleMenuPanel}
-          disableClose={disableClose}
-        >
-          <MapLayerSelector layers={legendLayers} onMapToggleLayer={onMapToggleLayer} />
-        </MapControlPanel>
-      )
-    ) : null;
-  };
-
-  LayerSelectorPanel.displayName = 'LayerSelectorPanel';
-
-  return React.memo(LayerSelectorPanel);
+    throw new Error("STUB");
 }
 
 export default LayerSelectorPanelFactory;

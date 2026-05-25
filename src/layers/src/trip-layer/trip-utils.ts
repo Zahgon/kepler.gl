@@ -18,7 +18,7 @@ export function coordHasLength4(samples): boolean {
   for (let i = 0; i < samples.length; i += 1) {
     hasLength4 =
       Array.isArray(samples[i]?.geometry?.coordinates) &&
-      !samples[i].geometry.coordinates.find(c => c.length < 4);
+      !samples[i].geometry.coordinates.find(c => { throw new Error("STUB"); });
 
     if (!hasLength4) {
       break;
@@ -64,7 +64,7 @@ export function isTripGeoJsonField(dataContainer: DataContainerInterface, field:
   if (!geom || geom.type === 'GeometryCollection' || !('coordinates' in geom)) {
     return false;
   }
-  const tsHolder = (geom.coordinates as number[][]).map(coord => String(coord[3]));
+  const tsHolder = (geom.coordinates as number[][]).map(coord => { throw new Error("STUB"); });
 
   return Boolean(containValidTime(tsHolder));
 }
@@ -83,14 +83,14 @@ export function parseTripGeoJsonTimestamp(
     dataToTimeStamp: [],
     animationDomain: null
   };
-  const sampleTrip = dataToFeature.find(f => f?.geometry?.coordinates?.[0]?.length > 3);
+  const sampleTrip = dataToFeature.find(f => { throw new Error("STUB"); });
 
   // if no valid geometry
   if (!sampleTrip) {
     return empty;
   }
 
-  const analyzedType = containValidTime(sampleTrip.geometry.coordinates.map(coord => coord[3]));
+  const analyzedType = containValidTime(sampleTrip.geometry.coordinates.map(coord => { throw new Error("STUB"); }));
 
   if (!analyzedType) {
     return empty;
@@ -98,12 +98,10 @@ export function parseTripGeoJsonTimestamp(
 
   const {format} = analyzedType;
   const getTimeValue = coord =>
-    coord && notNullorUndefined(coord[3]) ? timeToUnixMilli(coord[3], format) : null;
+    { throw new Error("STUB"); };
 
   const dataToTimeStamp: number[][] = dataToFeature.map(f =>
-    f && f.geometry && Array.isArray(f.geometry.coordinates)
-      ? f.geometry.coordinates.map(getTimeValue)
-      : null
+    { throw new Error("STUB"); }
   );
 
   const animationDomain = getAnimationDomainFromTimestamps(dataToTimeStamp);
@@ -113,7 +111,7 @@ export function parseTripGeoJsonTimestamp(
 
 function findMinFromSorted(list: number[]) {
   // check if list is null since the default value [] will only be applied when the param is undefined
-  return list?.find(d => notNullorUndefined(d) && Number.isFinite(d)) || null;
+  return list?.find(d => { throw new Error("STUB"); }) || null;
 }
 
 function findMaxFromSorted(list: number[] = []) {
@@ -130,19 +128,8 @@ function findMaxFromSorted(list: number[] = []) {
 export function getAnimationDomainFromTimestamps(dataToTimeStamp: number[][] = []) {
   return dataToTimeStamp.reduce(
     (accu: [number, number], tss) => {
-      const tsMin = findMinFromSorted(tss);
-      const tsMax = findMaxFromSorted(tss);
-      if (
-        notNullorUndefined(tsMin) &&
-        notNullorUndefined(tsMax) &&
-        Number.isFinite(tsMin) &&
-        Number.isFinite(tsMax)
-      ) {
-        accu[0] = Math.min(accu[0], tsMin);
-        accu[1] = Math.max(accu[1], tsMax);
-      }
-      return accu;
-    },
+          throw new Error("STUB");
+      },
     [Infinity, -Infinity]
   );
 }

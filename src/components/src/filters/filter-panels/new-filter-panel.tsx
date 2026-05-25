@@ -20,9 +20,7 @@ export function getSupportedFilterFields(
   supportedFilterTypes: KeplerTable['supportedFilterTypes'],
   fields: Field[]
 ) {
-  return supportedFilterTypes
-    ? fields.filter(field => supportedFilterTypes.includes(field.type))
-    : fields;
+    throw new Error("STUB");
 }
 
 function NewFilterPanelFactory(
@@ -30,53 +28,7 @@ function NewFilterPanelFactory(
   SourceDataSelector: ReturnType<typeof SourceDataSelectorFactory>,
   FieldSelector: ReturnType<typeof FieldSelectorFactory>
 ) {
-  const NewFilterPanel: FilterPanelComponent<FilterBase<LineChart>> = React.memo(
-    ({idx, filter, datasets, allAvailableFields, setFilter, removeFilter}) => {
-      const onFieldSelector = useCallback(
-        field => setFilter(idx, 'name', field.name),
-        [idx, setFilter]
-      );
-
-      const onSourceDataSelector = useCallback(
-        value => setFilter(idx, 'dataId', value, 0),
-        [idx, setFilter]
-      );
-
-      const dataset: KeplerTable = datasets[filter.dataId[0]];
-      const supportedFields = useMemo(
-        () => getSupportedFilterFields(dataset.supportedFilterTypes, allAvailableFields),
-        [dataset.supportedFilterTypes, allAvailableFields]
-      );
-
-      return (
-        <>
-          <FilterPanelHeader datasets={[dataset]} filter={filter} removeFilter={removeFilter}>
-            <FieldSelector
-              inputTheme="secondary"
-              fields={supportedFields}
-              value={Array.isArray(filter.name) ? filter.name[0] : filter.name}
-              erasable={false}
-              onSelect={onFieldSelector}
-            />
-          </FilterPanelHeader>
-          <StyledFilterContent className="filter-panel__content">
-            {Object.keys(datasets).length > 1 && (
-              <SourceDataSelector
-                inputTheme="secondary"
-                datasets={datasets}
-                dataId={filter.dataId}
-                onSelect={onSourceDataSelector}
-              />
-            )}
-          </StyledFilterContent>
-        </>
-      );
-    }
-  );
-
-  NewFilterPanel.displayName = 'NewFilterPanel';
-
-  return NewFilterPanel;
+    throw new Error("STUB");
 }
 
 export default NewFilterPanelFactory;

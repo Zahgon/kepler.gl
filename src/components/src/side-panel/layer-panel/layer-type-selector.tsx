@@ -42,46 +42,14 @@ const StyledLayerTypeSelector = styled.div`
 
 LayerTypeSelectorFactory.deps = [LayerTypeListItemFactory, LayerTypeDropdownListFactory];
 
-const getDisplayOption = (op: Option) => op.label;
-const getOptionValue = (op: Option) => op.id;
+const getDisplayOption = (op: Option) => { throw new Error("STUB"); };
+const getOptionValue = (op: Option) => { throw new Error("STUB"); };
 
 function LayerTypeSelectorFactory(
   LayerTypeListItem: ReturnType<typeof LayerTypeListItemFactory>,
   LayerTypeDropdownList: ReturnType<typeof LayerTypeDropdownListFactory>
 ) {
-  const LayerTypeSelector: React.FC<LayerTypeSelectorProps> = ({
-    selected,
-    options,
-    onSelect,
-    disabled
-  }) => {
-    const selectedItems = useMemo(
-      () => options.find(op => op.id === selected),
-      [options, selected]
-    );
-
-    return (
-      <SidePanelSection>
-        <StyledLayerTypeSelector className="layer-config__type">
-          <ItemSelector
-            selectedItems={selectedItems}
-            options={options}
-            multiSelect={false}
-            disabled={disabled}
-            placeholder="placeholder.selectType"
-            onChange={onSelect}
-            getOptionValue={getOptionValue}
-            filterOption="label"
-            displayOption={getDisplayOption}
-            DropDownLineItemRenderComponent={LayerTypeListItem}
-            DropDownRenderComponent={LayerTypeDropdownList}
-          />
-        </StyledLayerTypeSelector>
-      </SidePanelSection>
-    );
-  };
-
-  return withTheme(LayerTypeSelector) as React.FC<Omit<LayerTypeSelectorProps, 'theme'>>;
+    throw new Error("STUB");
 }
 
 export default LayerTypeSelectorFactory;

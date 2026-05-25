@@ -46,45 +46,7 @@ export function ChannelByValueSelectorFactory(
     setColorUI,
     disabled
   }) => {
-    const {channelScaleType, field, key, property, scale, defaultMeasure, supportedFieldTypes} =
-      channel;
-    const channelSupportedFieldTypes =
-      supportedFieldTypes || CHANNEL_SCALE_SUPPORTED_FIELDS[channelScaleType];
-    const supportedFields = fields.filter(({type}) => channelSupportedFieldTypes.includes(type));
-    const showScale = !layer.isAggregated && layer.config[scale] && layer.config[field];
-    const defaultDescription = 'layerConfiguration.defaultDescription';
-    const updateField = useCallback(
-      val => {
-        onChange({[field]: val}, key);
-      },
-      [onChange, field, key]
-    );
-
-    return (
-      <div className="channel-by-value-selector">
-        <VisConfigByFieldSelector
-          description={description || defaultDescription}
-          fields={supportedFields}
-          id={layer.id}
-          key={`${key}-channel-selector`}
-          property={property}
-          disabled={disabled}
-          placeholder={defaultMeasure || 'placeholder.selectField'}
-          selectedField={layer.config[field]}
-          updateField={updateField}
-        />
-        {showScale && !disabled ? (
-          <DimensionScaleSelector
-            layer={layer}
-            channel={channel}
-            dataset={dataset}
-            label={`${property} scale`}
-            setColorUI={setColorUI}
-            onChange={onChange}
-          />
-        ) : null}
-      </div>
-    );
+      throw new Error("STUB");
   };
 
   return ChannelByValueSelector;

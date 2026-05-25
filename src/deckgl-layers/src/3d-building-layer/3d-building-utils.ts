@@ -27,8 +27,8 @@ export function getTileData(
   }${MAP_SOURCE}/${z}/${x}/${y}.vector.pbf?access_token=${token}`;
 
   return fetch(mapSource)
-    .then(response => response.arrayBuffer())
-    .then(buffer => decodeTile(x, y, z, buffer));
+    .then(response => { throw new Error("STUB"); })
+    .then(buffer => { throw new Error("STUB"); });
 }
 
 export function decodeTile(
@@ -57,10 +57,7 @@ export function decodeTile(
     // @ts-ignore
     const features = vectorTileFeatureToProp(vectorTileFeature, projectFunc);
     features.forEach(f => {
-      f.properties.layer = layerName;
-      if (f.properties.height) {
-        result.push(f);
-      }
+        throw new Error("STUB");
     });
   }
   return result;
@@ -94,10 +91,7 @@ export function vectorTileFeatureToProp(
     }
   }
 
-  return coords.map(coordinates => ({
-    coordinates,
-    properties: vectorTileFeature.properties
-  }));
+  return coords.map(coordinates => { throw new Error("STUB"); });
 }
 
 function getCoordinates(vectorTileFeature: VectorTileFeature): FlatFigure[] {

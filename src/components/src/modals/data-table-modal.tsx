@@ -40,7 +40,7 @@ const DatasetCatalog = styled.div`
     overflow-x: auto;
     overflow-y: hidden;
     flex-direction: row;
-    ${props => props.theme.modalScrollBar}
+    ${props => { throw new Error("STUB"); }}
   }
 `;
 
@@ -53,7 +53,7 @@ export const DatasetModalTab: IStyledComponent<
   DatasetModalTabProps
 > = styled.div<DatasetModalTabProps>`
   align-items: center;
-  border-bottom: 3px solid ${props => (props.$active ? 'black' : 'transparent')};
+  border-bottom: 3px solid ${props => { throw new Error("STUB"); }};
   cursor: pointer;
   display: flex;
   height: 35px;
@@ -87,22 +87,7 @@ const DatasetTabsUnmemoized: React.FC<DatasetTabsUnmemoizedProps> = ({
   activeDataset,
   datasets,
   showDatasetTable
-}) => (
-  <DatasetCatalog className="dataset-modal-catalog">
-    <div className="overflow-horizontal">
-      {Object.values(datasets).map((dataset: KeplerTable) => (
-        <DatasetModalTab
-          className="dataset-modal-tab"
-          $active={dataset === activeDataset}
-          key={dataset.id}
-          onClick={() => showDatasetTable(dataset.id)}
-        >
-          <DatasetLabel dataset={dataset} />
-        </DatasetModalTab>
-      ))}
-    </div>
-  </DatasetCatalog>
-);
+}) => { throw new Error("STUB"); };
 
 export const DatasetTabs = React.memo(DatasetTabsUnmemoized);
 
@@ -143,181 +128,7 @@ function DataTableModalFactory(
   DataTable: ReturnType<typeof DataTableFactory>,
   DataTableConfig: ReturnType<typeof DataTableConfigFactory>
 ): React.ComponentType<Omit<DataTableModalProps, 'theme'>> {
-  const DataTableModal: React.FC<DataTableModalProps> = ({
-    theme,
-    dataId = '',
-    sortTableColumn,
-    pinTableColumn,
-    copyTableColumn: copyTableColumnProp,
-    datasets,
-    showDatasetTable,
-    showTab = true,
-    setColumnDisplayFormat: setColumnDisplayFormatProp,
-    uiStateActions,
-    uiState
-  }) => {
-    const [showConfig, setShowConfig] = useState(false);
-    const datasetCellSizeCache = useRef<Record<string, any>>({});
-
-    const fields = useMemo(
-      () => (datasets && dataId ? (datasets[dataId] || {}).fields : undefined),
-      [datasets, dataId]
-    );
-
-    const columns = useMemo(() => fields?.map(f => f.name) || [], [fields]);
-
-    const colMeta = useMemo(
-      () =>
-        fields?.reduce(
-          (acc, {name, displayName, type, filterProps, format, displayFormat}) => ({
-            ...acc,
-            [name]: {
-              name: displayName || name,
-              type,
-              ...(format ? {format} : {}),
-              ...(displayFormat ? {displayFormat} : {}),
-              ...(filterProps?.columnStats ? {columnStats: filterProps.columnStats} : {})
-            }
-          }),
-          {}
-        ) || {},
-      [fields]
-    );
-
-    const cellSizeCache = useMemo(() => {
-      if (!datasets || !dataId || !datasets[dataId]) {
-        return {};
-      }
-      const {fields, dataContainer} = datasets[dataId];
-
-      let showCalculate: boolean | null = null;
-      if (!datasetCellSizeCache.current[dataId]) {
-        showCalculate = true;
-      } else if (
-        datasetCellSizeCache.current[dataId].fields !== fields ||
-        datasetCellSizeCache.current[dataId].dataContainer !== dataContainer
-      ) {
-        showCalculate = true;
-      }
-
-      if (!showCalculate) {
-        return datasetCellSizeCache.current[dataId].cellSizeCache;
-      }
-
-      const cellSizeCache = fields.reduce(
-        (acc, field, colIdx) => ({
-          ...acc,
-          [field.name]: renderedSize({
-            text: {
-              dataContainer,
-              column: field.displayName
-            },
-            colIdx,
-            type: field.type,
-            fontSize: theme.cellFontSize,
-            font: theme.fontFamily,
-            minCellSize: MIN_STATS_CELL_SIZE
-          })
-        }),
-        {}
-      );
-
-      datasetCellSizeCache.current[dataId] = {
-        cellSizeCache,
-        fields,
-        dataContainer
-      };
-      return cellSizeCache;
-    }, [dataId, datasets, theme]);
-
-    const handleCopyTableColumn = useCallback(
-      (column: string) => {
-        copyTableColumnProp(dataId, column);
-      },
-      [copyTableColumnProp, dataId]
-    );
-
-    const handlePinTableColumn = useCallback(
-      (column: string) => {
-        pinTableColumn(dataId, column);
-      },
-      [pinTableColumn, dataId]
-    );
-
-    const handleSortTableColumn = useCallback(
-      (column: string, mode?: string) => {
-        sortTableColumn(dataId, column, mode);
-      },
-      [sortTableColumn, dataId]
-    );
-
-    const handleSetColumnDisplayFormat = useCallback(
-      formats => {
-        if (dataId) setColumnDisplayFormatProp(dataId, formats);
-      },
-      [setColumnDisplayFormatProp, dataId]
-    );
-
-    const onOpenConfig = useCallback(() => {
-      setShowConfig(true);
-    }, []);
-
-    const onCloseConfig = useCallback(() => {
-      setShowConfig(false);
-    }, []);
-
-    if (!datasets || !dataId) {
-      return null;
-    }
-
-    const activeDataset = datasets[dataId];
-
-    return (
-      <StyledModal className="dataset-modal" id="dataset-modal">
-        <CanvasHack />
-        <TableContainer>
-          {showTab ? (
-            <DatasetTabs
-              activeDataset={activeDataset}
-              datasets={datasets}
-              showDatasetTable={showDatasetTable}
-            />
-          ) : null}
-          <StyledConfigureButton className="display-config-button">
-            <Gear onClick={onOpenConfig} />
-            <Portaled right={240} top={20} isOpened={showConfig} onClose={onCloseConfig}>
-              <DataTableConfig
-                columns={columns}
-                colMeta={colMeta}
-                setColumnDisplayFormat={handleSetColumnDisplayFormat}
-                onClose={onCloseConfig}
-              />
-            </Portaled>
-          </StyledConfigureButton>
-          {datasets[dataId] ? (
-            <DataTable
-              key={dataId}
-              dataId={dataId}
-              columns={columns}
-              colMeta={colMeta}
-              cellSizeCache={cellSizeCache}
-              dataContainer={activeDataset.dataContainer}
-              pinnedColumns={activeDataset.pinnedColumns}
-              sortOrder={activeDataset.sortOrder}
-              sortColumn={activeDataset.sortColumn || DEFAULT_SORT_COLUMN}
-              copyTableColumn={handleCopyTableColumn}
-              pinTableColumn={handlePinTableColumn}
-              sortTableColumn={handleSortTableColumn}
-              setColumnDisplayFormat={handleSetColumnDisplayFormat}
-              hasStats={false}
-            />
-          ) : null}
-        </TableContainer>
-      </StyledModal>
-    );
-  };
-
-  return withTheme(DataTableModal) as React.ComponentType<Omit<DataTableModalProps, 'theme'>>;
+    throw new Error("STUB");
 }
 
 export default DataTableModalFactory;

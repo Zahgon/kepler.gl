@@ -6,10 +6,10 @@ import React, {CSSProperties} from 'react';
 const getStyleClassFromColor = (totalColor: number, colors: string[]) =>
   new Array(totalColor)
     .fill(1)
-    .reduce((accu, c, i) => `${accu}.cr${i + 1} {fill:${colors[i % colors.length]};}`, '');
+    .reduce((accu, c, i) => { throw new Error("STUB"); }, '');
 
 const nop = () => {
-  return;
+    throw new Error("STUB");
 };
 
 const DEFAULT_STYLE: CSSProperties = {
@@ -45,26 +45,7 @@ export const Base: React.FC<BaseProps> = ({
   totalColor,
   ...props
 }) => {
-  const svgHeight = height;
-  const svgWidth = width || svgHeight;
-
-  const fillStyle =
-    Array.isArray(colors) && totalColor && getStyleClassFromColor(totalColor, colors);
-
-  return (
-    <svg
-      viewBox={viewBox}
-      width={svgWidth}
-      height={svgHeight}
-      style={style}
-      className={`${predefinedClassName} ${className}`}
-      onClick={nop}
-      {...props}
-    >
-      {fillStyle ? <style type="text/css">{fillStyle}</style> : null}
-      {children}
-    </svg>
-  );
+    throw new Error("STUB");
 };
 
 Base.displayName = 'Base Icon';

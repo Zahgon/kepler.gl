@@ -5,15 +5,7 @@ import type {Texture} from '@luma.gl/core';
 import {GetUniformsOutput, ShaderModule} from '../types';
 
 function getUniforms(opts: {imageRgba?: Texture} = {}): GetUniformsOutput {
-  const {imageRgba} = opts;
-
-  if (!imageRgba) {
-    return null;
-  }
-
-  return {
-    bitmapTextureRgba: imageRgba
-  };
+    throw new Error("STUB");
 }
 
 const fs1 = `\

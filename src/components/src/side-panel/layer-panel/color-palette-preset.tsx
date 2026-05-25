@@ -50,28 +50,6 @@ const PresetColorPalette: React.FC<PresetColorPaletteProps> = ({
   themes,
   onSelectColor,
   selectedColor
-}: PresetColorPaletteProps) => (
-  <StyledColorPalette>
-    {themes.map(theme => (
-      <StyledColorColumn key={theme} className="single-color-palette__column">
-        {range(1, ROWS + 1, 1).map(key => (
-          <StyledColorBlock
-            className="single-color-palette__block"
-            style={{
-              backgroundColor: ColorsByTheme[theme][key],
-              borderColor:
-                selectedColor === ColorsByTheme[theme][key].toUpperCase()
-                  ? 'white'
-                  : ColorsByTheme[theme][key]
-            }}
-            key={`${theme}_${key}`}
-            selected={selectedColor === ColorsByTheme[theme][key].toUpperCase()}
-            onClick={e => onSelectColor(ColorsByTheme[theme][key], e)}
-          />
-        ))}
-      </StyledColorColumn>
-    ))}
-  </StyledColorPalette>
-);
+}: PresetColorPaletteProps) => { throw new Error("STUB"); };
 
 export default PresetColorPalette;

@@ -6,10 +6,10 @@ import React, {Component, CSSProperties} from 'react';
 const getStyleClassFromColor = (totalColor: number, colors: string[]) =>
   new Array(totalColor)
     .fill(1)
-    .reduce((accu, c, i) => `${accu}.cr${i + 1} {fill:${colors[i % colors.length]};}`, '');
+    .reduce((accu, c, i) => { throw new Error("STUB"); }, '');
 
 const nop = () => {
-  return;
+    throw new Error("STUB");
 };
 
 export type BaseProps = {

@@ -40,72 +40,7 @@ const TIMELINE_INDICATOR_STYLE: CSSProperties = {
 };
 
 function RangeSliderTimelineFactory() {
-  const RangeSliderTimeline = ({subAnimation, scaledValue, style}) => {
-    const {startTime, endTime, syncMode, Icon, label} = subAnimation;
-
-    const progressStyle: CSSProperties = {
-      left: `${startTime}%`,
-      top: '0',
-      width: `${endTime - startTime}%`,
-      height: '100%',
-      position: 'absolute',
-      backgroundColor: '#5558DB'
-    };
-
-    const progressBarContainer = useMemo(
-      () => ({
-        ...BACKGROUND_LINE_STYLE,
-        flex: 1,
-        ...style
-      }),
-      [style]
-    );
-
-    const value = scaledValue[syncMode];
-
-    const leftMarketStyle = useMemo(
-      () => ({
-        left: `calc(${startTime}% - 4px)`,
-        ...TIMELINE_MARKER_STYLE
-      }),
-      [startTime]
-    );
-
-    const rightMarketStyle = useMemo(
-      () => ({
-        left: `calc(${endTime}% - 4px)`,
-        ...TIMELINE_MARKER_STYLE
-      }),
-      [endTime]
-    );
-
-    const indicatorStyle = useMemo(
-      () => ({
-        ...TIMELINE_INDICATOR_STYLE,
-        left: `calc(${value}% - 3px)`
-      }),
-      [value]
-    );
-
-    return (
-      <div style={containerStyle}>
-        <div data-tip data-for={label} style={iconWrapperStyle}>
-          <Icon height="24px" color="#F7F8FA" />
-          <Tooltip id={label} place="right" effect="solid">
-            <span>{label}</span>
-          </Tooltip>
-        </div>
-        <div style={progressBarContainer}>
-          <div style={progressStyle} />
-          <ArrowDownFull style={leftMarketStyle} />
-          <ArrowDownFull style={rightMarketStyle} />
-          <TimelineMarker style={indicatorStyle} />
-        </div>
-      </div>
-    );
-  };
-
-  return RangeSliderTimeline;
+    throw new Error("STUB");
 }
 
 export default RangeSliderTimelineFactory;

@@ -23,17 +23,5 @@ export default function MapPopoverContentFactory(
   LayerHoverInfo: ReturnType<typeof LayerHoverInfoFactory>,
   CoordinateInfo: ReturnType<typeof CoordinateInfoFactory>
 ) {
-  const MapPopoverContent: React.FC<MapPopoverContentProps & IntlProps> = ({
-    coordinate,
-    layerHoverProp,
-    zoom
-  }) => {
-    return (
-      <>
-        {Array.isArray(coordinate) && <CoordinateInfo coordinate={coordinate} zoom={zoom} />}
-        {layerHoverProp && <LayerHoverInfo {...layerHoverProp} />}
-      </>
-    );
-  };
-  return injectIntl(MapPopoverContent);
+    throw new Error("STUB");
 }

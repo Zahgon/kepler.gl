@@ -8,13 +8,5 @@ import {FormattedMessage} from '@kepler.gl/localization';
 import {MultiSelectFilterProps} from './types';
 
 export default function MultiSelectFilterFactory() {
-  const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({filter, setFilter}) => (
-    <div>
-      <PanelLabel htmlFor={`filter-${filter.id}`}>
-        <FormattedMessage id={'misc.valuesIn'} />
-      </PanelLabel>
-      <ItemSelector options={filter.domain} selectedItems={filter.value} onChange={setFilter} />
-    </div>
-  );
-  return MultiSelectFilter;
+    throw new Error("STUB");
 }

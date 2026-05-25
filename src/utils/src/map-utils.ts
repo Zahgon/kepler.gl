@@ -53,7 +53,7 @@ export const getMapLayersFromSplitMaps = (
   splitMaps: SplitMap[],
   mapIndex?: number
 ): SplitMapLayers | undefined | null => {
-  return splitMaps[mapIndex || 0]?.layers;
+    throw new Error("STUB");
 };
 
 /**

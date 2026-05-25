@@ -25,13 +25,13 @@ interface SliderInputProps {
   $inputSize?: string;
 }
 const noop = () => {
-  return;
+    throw new Error("STUB");
 };
 const SliderInput = styled(Input)<SliderInputProps>`
-  width: ${props => props.theme.sliderInputWidth}px;
-  margin-left: ${props => (props.$flush ? 0 : props.$inputSize === 'tiny' ? 12 : 18)}px;
-  font-size: ${props => props.theme.sliderInputFontSize}; // 10px // 12px;
-  padding: ${props => props.theme.sliderInputPadding}; // 4px 6px; // 6px 12px;
+  width: ${props => { throw new Error("STUB"); }}px;
+  margin-left: ${props => { throw new Error("STUB"); }}px;
+  font-size: ${props => { throw new Error("STUB"); }}; // 10px // 12px;
+  padding: ${props => { throw new Error("STUB"); }}; // 4px 6px; // 6px 12px;
 `;
 
 interface SliderWrapperProps {
@@ -42,7 +42,7 @@ interface SliderWrapperProps {
 const SliderWrapper = styled.div<SliderWrapperProps>`
   display: flex;
   position: relative;
-  align-items: ${props => (!props.$isRanged && props.$showInput ? 'center' : 'flex-start')};
+  align-items: ${props => { throw new Error("STUB"); }};
 `;
 
 const RangeInputWrapper = styled.div`
@@ -106,15 +106,7 @@ export default function RangeSliderFactory(
     };
 
     static getDerivedStateFromProps(props, state) {
-      let update: {value1?: any; prevValue1?: any; value0?: any; prevValue0?: any} | null = null;
-      const {value0, value1} = props;
-      if (props.value0 !== state.prevValue0 && !isNaN(value0)) {
-        update = {...(update || {}), value0, prevValue0: value0};
-      }
-      if (props.value1 !== state.prevValue1 && !isNaN(value1)) {
-        update = {...(update || {}), value1, prevValue1: value1};
-      }
-      return update;
+        throw new Error("STUB");
     }
 
     state = {
@@ -128,108 +120,56 @@ export default function RangeSliderFactory(
     sliderContainer: HTMLDivElement | null = null;
 
     componentDidMount() {
-      if (this.sliderContainer instanceof Element) {
-        observeDimensions(this.sliderContainer, this._resize, 100);
-      }
+        throw new Error("STUB");
     }
 
     componentWillUnmount() {
-      if (this.sliderContainer instanceof Element) {
-        unobserveDimensions(this.sliderContainer);
-      }
+        throw new Error("STUB");
     }
 
     setSliderContainer: React.LegacyRef<HTMLDivElement> = element => {
-      this.sliderContainer = element;
-      this._resize();
+        throw new Error("STUB");
     };
     inputValue0 = createRef<HTMLInputElement>();
     inputValue1 = createRef<HTMLInputElement>();
-    value0Selector = props => props.value0;
-    value1Selector = props => props.value1;
+    value0Selector = props => { throw new Error("STUB"); };
+    value1Selector = props => { throw new Error("STUB"); };
     filterValueSelector = createSelector(
       this.value0Selector,
       this.value1Selector,
-      (value0, value1) => [value0, value1]
+      (value0, value1) => { throw new Error("STUB"); }
     );
 
     _isTimeFilter = () => {
-      return typeof this.props.timeFormat === 'string';
+        throw new Error("STUB");
     };
 
     _getDisplayRangeInfo = () => {
-      const {range, bins, isRanged} = this.props;
-      if (!range) {
-        return {displayRange: range, binStep: 0};
-      }
-
-      if (!bins || !isRanged) {
-        return {displayRange: range, binStep: 0};
-      }
-
-      const groupKeys = Object.keys(bins).filter(k => bins[k]?.length > 0);
-      if (groupKeys.length === 0) {
-        return {displayRange: range, binStep: 0};
-      }
-
-      const group = bins[groupKeys[0]];
-      const idx = group.length > 1 ? 1 : 0;
-      const binStep = group[idx].x1 - group[idx].x0;
-
-      if (binStep <= 0) {
-        return {displayRange: range, binStep: 0};
-      }
-
-      if (this._isTimeFilter()) {
-        const displayRange = [range[0] - binStep, range[1] + binStep];
-        return {displayRange, binStep};
-      }
-
-      // Non-time range filters: pad by half a bin so edge bars aren't clipped
-      const pad = binStep / 2;
-      const displayRange = [range[0] - pad, range[1] + pad];
-      return {displayRange, binStep: pad};
+        throw new Error("STUB");
     };
 
     _getDisplayRange = () => {
-      return this._getDisplayRangeInfo().displayRange;
+        throw new Error("STUB");
     };
 
     _roundValToStep = val => {
-      const {range, step} = this.props;
-      if (!range || !step) return;
-      return roundValToStep(range[0], step, val);
+        throw new Error("STUB");
     };
 
     _setRangeVal1 = val => {
-      const {value0, onChange = noop} = this.props;
-      const dr = this._getDisplayRange();
-      if (!dr) return;
-      const val1 = Number(val);
-      onChange([value0, clamp([value0, dr[1]], this._roundValToStep(val1))]);
-      return true;
+        throw new Error("STUB");
     };
 
     _setRangeVal0 = val => {
-      const {value1, onChange = noop} = this.props;
-      const dr = this._getDisplayRange();
-      if (!dr) return;
-      const val0 = Number(val);
-      onChange([clamp([dr[0], value1], this._roundValToStep(val0)), value1]);
-      return true;
+        throw new Error("STUB");
     };
 
     _resize = () => {
-      if (this.sliderContainer) {
-        const width = this.sliderContainer.offsetWidth;
-        if (width !== this.state.width) {
-          this.setState({width});
-        }
-      }
+        throw new Error("STUB");
     };
 
     _onChangeInput = (key, e) => {
-      this.setState({[key]: e.target.value});
+        throw new Error("STUB");
     };
 
     _renderInput(key) {
@@ -253,10 +193,7 @@ export default function RangeSliderFactory(
           value={this.state[key]}
           onChange={onChange}
           onKeyPress={e => {
-            if (e.key === 'Enter') {
-              update(e);
-              (ref.current as any).blur();
-            }
+              throw new Error("STUB");
           }}
           onBlur={update}
           $flush={key === 'value0'}
@@ -298,7 +235,7 @@ export default function RangeSliderFactory(
       const rawValue = this.props.plotValue || this.filterValueSelector(this.props);
       const value =
         displayRange && Array.isArray(rawValue)
-          ? (rawValue.map(v => clamp([displayRange[0], displayRange[1]], v)) as typeof rawValue)
+          ? (rawValue.map(v => { throw new Error("STUB"); }) as typeof rawValue)
           : rawValue;
       const scaledValue =
         subAnimations?.length && range
@@ -320,7 +257,7 @@ export default function RangeSliderFactory(
                   plotType={plotType}
                   invertTrendColor={invertTrendColor}
                   isEnlarged={this.props.isEnlarged}
-                  onBrush={(val0, val1) => onChange([val0, val1])}
+                  onBrush={(val0, val1) => { throw new Error("STUB"); }}
                   marks={this.props.marks}
                   animationWindow={animationWindow}
                   filter={filter}
@@ -371,7 +308,7 @@ export default function RangeSliderFactory(
                   onSlider0Change={this._setRangeVal0}
                   onSlider1Change={this._setRangeVal1}
                   onSliderBarChange={(val0, val1) => {
-                    onChange([val0, val1]);
+                      throw new Error("STUB");
                   }}
                   enableBarDrag
                 />

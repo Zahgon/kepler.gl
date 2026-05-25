@@ -11,7 +11,7 @@ const DatasetName = styled.div.attrs({
 })`
   font-weight: 500;
   font-size: 12px;
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   white-space: nowrap;
 `;
 
@@ -22,11 +22,6 @@ interface DatasetLabelType {
   };
 }
 
-const DatasetLabel = ({dataset}: DatasetLabelType) => (
-  <CenterFlexbox>
-    <DatasetSquare className="dataset-color" backgroundColor={dataset.color} />
-    <DatasetName>{dataset.label}</DatasetName>
-  </CenterFlexbox>
-);
+const DatasetLabel = ({dataset}: DatasetLabelType) => { throw new Error("STUB"); };
 
 export default DatasetLabel;

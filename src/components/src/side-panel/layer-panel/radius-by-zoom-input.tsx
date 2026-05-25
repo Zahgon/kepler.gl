@@ -15,7 +15,7 @@ import {Icons, Input, PanelLabel, Button} from '../../common';
 const SliderInput = styled(Input)`
   width: 48px;
   margin: 0 4px 0 8px;
-  font-size: ${props => props.theme.list1Size};
+  font-size: ${props => { throw new Error("STUB"); }};
 `;
 
 type StyledInputRowProps = {
@@ -28,7 +28,7 @@ const StyledInputRow = styled.div<StyledInputRowProps>`
   width: 100%;
   justify-content: space-between;
   .layer__drag-handle {
-    visibility: ${props => (props.isEditing ? 'visible' : 'hidden')};
+    visibility: ${props => { throw new Error("STUB"); }};
   }
   .side-panel-panel__label {
     margin-bottom: 0;
@@ -41,15 +41,15 @@ type StyledTrashProps = {
 };
 
 const StyledTrash = styled.div<StyledTrashProps>`
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   align-items: center;
   margin-left: 8px;
-  visibility: ${props => (props.isEditing ? 'visible' : 'hidden')};
+  visibility: ${props => { throw new Error("STUB"); }};
 
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.subtextColorActive};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -61,7 +61,7 @@ const StyledDragHandle = styled.div`
 
 const dragHandleActive = css`
   .layer__drag-handle {
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
     opacity: 1;
     cursor: move;
   }
@@ -71,7 +71,7 @@ const StyledSortableItem = styled.div`
   display: flex;
   align-items: center;
   padding: 4px 0;
-  z-index: ${props => props.theme.dropdownWrapperZ + 1};
+  z-index: ${props => { throw new Error("STUB"); }};
   margin-left: -6px;
 
   &:not(.sorting) {
@@ -81,22 +81,14 @@ const StyledSortableItem = styled.div`
   }
 
   &.sorting-colors {
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
     ${dragHandleActive};
   }
 `;
 
-const SortableContainer = sortableContainer(({children}) => <div>{children}</div>);
-const DragHandle = sortableHandle(({className, children}) => (
-  <StyledDragHandle className={className}>{children}</StyledDragHandle>
-));
-const SortableItem = sortableElement(({children, isSorting}) => (
-  <StyledSortableItem
-    className={classnames('custom-palette__sortable-items', {sorting: isSorting})}
-  >
-    {children}
-  </StyledSortableItem>
-));
+const SortableContainer = sortableContainer(({children}) => { throw new Error("STUB"); });
+const DragHandle = sortableHandle(({className, children}) => { throw new Error("STUB"); });
+const SortableItem = sortableElement(({children, isSorting}) => { throw new Error("STUB"); });
 
 function stringToNumber(val) {
   return val === '' ? null : Number(val);
@@ -120,38 +112,7 @@ const InputRow: React.FC<InputRowProps> = ({
   onChange,
   onRemove
 }) => {
-  return (
-    <SortableItem key={idx} index={idx} isSorting={isSorting}>
-      <StyledInputRow isEditing={isEditing}>
-        <DragHandle className="layer__drag-handle">
-          <Icons.VertDots height="20px" />
-        </DragHandle>
-        <PanelLabel>zoom</PanelLabel>
-        <SliderInput
-          className="vis-config-zoom__input__stop"
-          type="number"
-          id={`${idx}-stop`}
-          key={`${idx}-stop`}
-          value={stop}
-          onChange={e => onChange([stringToNumber(e.target.value), value])}
-          disabled={!isEditing}
-        />
-        <SliderInput
-          className="vis-config-zoom__input__value"
-          type="number"
-          id={`${idx}-value`}
-          key={`${idx}-value`}
-          value={value}
-          onChange={e => onChange([stop, stringToNumber(e.target.value)])}
-          disabled={!isEditing}
-        />
-        <PanelLabel>px</PanelLabel>
-        <StyledTrash isEditing={isEditing}>
-          <Icons.Trash onClick={onRemove} height="16px" />
-        </StyledTrash>
-      </StyledInputRow>
-    </SortableItem>
-  );
+    throw new Error("STUB");
 };
 
 function insertStop(stops: ZoomStops): ZoomStops {
@@ -183,7 +144,7 @@ type VisConfigByZoomInputContainerProps = {
 };
 
 const VisConfigByZoomInputContainer = styled.div<VisConfigByZoomInputContainerProps>`
-  background-color: ${props => (props.isEditing ? props.theme.AZURE950 : 'transparent')};
+  background-color: ${props => { throw new Error("STUB"); }};
   margin: 8px 8px 12px 8px;
 
   .bottom-action {
@@ -207,77 +168,7 @@ type Props = {
 };
 
 const VisConfigByZoomInput: React.FC<Props> = ({config = {}, property, onChange}) => {
-  const [stopsState, setStops] = useState(config.stops || []);
-  const [isSorting, toggleSorting] = useState(false);
-  const [isEditing, toggleEditing] = useState(false);
-
-  const onConfirm = useCallback(() => {
-    onChange({
-      [property]: {
-        ...config,
-        stops: stopsState
-      }
-    });
-    toggleEditing(false);
-  }, [property, config, stopsState, onChange, toggleEditing]);
-  const addStop = useCallback(() => setStops(insertStop(stopsState)), [setStops, stopsState]);
-  const removeStop = useCallback(
-    i => setStops([...stopsState.slice(0, i), ...stopsState.slice(i + 1)]),
-    [setStops, stopsState]
-  );
-  const onSortEnd = useCallback(
-    ({oldIndex, newIndex}) => {
-      const newStopsState = arrayMove(stopsState, oldIndex, newIndex);
-      setStops(newStopsState);
-      toggleSorting(false);
-    },
-    [stopsState, setStops, toggleSorting]
-  );
-  const onSortStart = useCallback(() => {
-    toggleSorting(true);
-  }, [toggleSorting]);
-
-  return (
-    <VisConfigByZoomInputContainer isEditing={isEditing}>
-      <SortableContainer
-        className="custom-palette-container"
-        onSortEnd={onSortEnd}
-        onSortStart={onSortStart}
-        lockAxis="y"
-        helperClass="sorting-colors"
-        useDragHandle
-      >
-        {stopsState.map((stop, idx) => (
-          <InputRow
-            isEditing={isEditing}
-            key={`input-${idx}`}
-            idx={idx}
-            stop={stop[0]}
-            value={stop[1]}
-            isSorting={isSorting}
-            onChange={v => setStops(Object.assign([...(stopsState || [])], {[idx]: v}))}
-            onRemove={() => removeStop(idx)}
-          />
-        ))}
-      </SortableContainer>
-      {isEditing ? (
-        <div className="bottom-action editing">
-          <Button secondary onClick={addStop} small>
-            <Icons.Add height="16px" /> Add Stop
-          </Button>
-          <Button onClick={onConfirm} small>
-            Confirm
-          </Button>
-        </div>
-      ) : (
-        <div className="bottom-action">
-          <Button onClick={() => toggleEditing(true)} small>
-            Edit
-          </Button>
-        </div>
-      )}
-    </VisConfigByZoomInputContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default VisConfigByZoomInput;

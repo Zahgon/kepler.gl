@@ -34,11 +34,11 @@ const StyledListItem = styled.div<StyledListItemProps>`
     overflow: hidden;
 
     .layer-type-selector__item__icon {
-      color: ${props => props.theme.activeColor};
-      background-size: ${props => props.theme.layerTypeIconSizeSM}px
-        ${props => props.theme.layerTypeIconSizeSM}px;
-      height: ${props => props.theme.layerTypeIconSizeSM}px;
-      width: ${props => props.theme.layerTypeIconSizeSM}px;
+      color: ${props => { throw new Error("STUB"); }};
+      background-size: ${props => { throw new Error("STUB"); }}px
+        ${props => { throw new Error("STUB"); }}px;
+      height: ${props => { throw new Error("STUB"); }}px;
+      width: ${props => { throw new Error("STUB"); }}px;
       margin-right: 12px;
     }
 
@@ -50,43 +50,26 @@ const StyledListItem = styled.div<StyledListItemProps>`
   }
 
   .layer-type-selector__item__icon {
-    color: ${props => props.theme.labelColor};
+    color: ${props => { throw new Error("STUB"); }};
     display: flex;
-    background-image: url(${props => `${props.cdnUrl}/images/kepler.gl-layer-icon-bg.png`});
-    background-size: ${props => props.theme.layerTypeIconSizeL}px
-      ${props => props.theme.layerTypeIconSizeL}px;
-    height: ${props => props.theme.layerTypeIconSizeL}px;
-    width: ${props => props.theme.layerTypeIconSizeL}px;
+    background-image: url(${props => { throw new Error("STUB"); }});
+    background-size: ${props => { throw new Error("STUB"); }}px
+      ${props => { throw new Error("STUB"); }}px;
+    height: ${props => { throw new Error("STUB"); }}px;
+    width: ${props => { throw new Error("STUB"); }}px;
   }
 
   .layer-type-selector__item__label {
     text-transform: capitalize;
     font-size: 12px;
     text-align: center;
-    color: ${props => props.theme.selectColor};
-    max-width: ${props => props.theme.layerTypeIconSizeL}px;
+    color: ${props => { throw new Error("STUB"); }};
+    max-width: ${props => { throw new Error("STUB"); }}px;
   }
 `;
 
 export function LayerTypeListItemFactory() {
-  const LayerTypeListItem: React.FC<WithThemeProps> = ({value, isTile, theme, className}) => (
-    <StyledListItem
-      className={classNames('layer-type-selector__item__inner', className, {
-        list: !isTile
-      })}
-      cdnUrl={getApplicationConfig().cdnUrl}
-    >
-      <div className="layer-type-selector__item__icon">
-        <value.icon height={`${isTile ? theme.layerTypeIconSizeL : theme.layerTypeIconSizeSM}px`} />
-      </div>
-      <div className="layer-type-selector__item__label">
-        <FormattedMessage
-          id={`layer.type.${value.label.toLowerCase()}`}
-          defaultMessage={value.label}
-        />
-      </div>
-    </StyledListItem>
-  );
+  const LayerTypeListItem: React.FC<WithThemeProps> = ({value, isTile, theme, className}) => { throw new Error("STUB"); };
 
   return withTheme(LayerTypeListItem) as React.FC<LayerTypeListItemProps>;
 }

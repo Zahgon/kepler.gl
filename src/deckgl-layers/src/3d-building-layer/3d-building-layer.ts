@@ -13,28 +13,10 @@ export default class ThreeDBuildingLayer extends CompositeLayer<ThreeDBuildingLa
   // this layer add its subLayers to the redux store, and push sample data
 
   renderSubLayers(props: SolidPolygonLayerProps<any>) {
-    return new SolidPolygonLayer<TileDataItem>({
-      ...props,
-      parameters: BLEND_PARAMS_ALPHA,
-      extruded: true,
-      opacity: 1,
-      filled: true,
-      getElevation: (feature: TileDataItem) => feature.properties.height || 0,
-      getPolygon: (feature: TileDataItem) => feature.coordinates,
-      getFillColor: this.props.threeDBuildingColor
-    });
+      throw new Error("STUB");
   }
 
   renderLayers() {
-    return [
-      new DeckGLTileLayer({
-        id: `${this.id}-deck-3d-building` as string,
-        getTileData: (tile: TileLoadProps) =>
-          getTileData(this.props.mapboxApiUrl, this.props.mapboxApiAccessToken, tile),
-        minZoom: 13,
-        renderSubLayers: this.renderSubLayers.bind(this),
-        updateTriggers: this.props.updateTriggers
-      })
-    ];
+      throw new Error("STUB");
   }
 }

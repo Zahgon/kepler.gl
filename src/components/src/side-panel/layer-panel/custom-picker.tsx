@@ -21,23 +21,23 @@ type StyledPickerProps = {
 const StyledPicker = styled.div<StyledPickerProps>`
   .sketch-picker {
     span {
-      color: ${props => props.theme.labelColor} !important;
-      font-family: ${props => props.theme.fontFamily};
+      color: ${props => { throw new Error("STUB"); }} !important;
+      font-family: ${props => { throw new Error("STUB"); }};
     }
     input {
       text-align: center;
-      font-family: ${props => props.theme.fontFamily};
-      color: ${props => props.theme.inputColor} !important;
-      border-color: ${props => props.theme.secondaryInputBgd} !important;
+      font-family: ${props => { throw new Error("STUB"); }};
+      color: ${props => { throw new Error("STUB"); }} !important;
+      border-color: ${props => { throw new Error("STUB"); }} !important;
       box-shadow: none !important;
-      background-color: ${props => props.theme.inputBgdHover} !important;
+      background-color: ${props => { throw new Error("STUB"); }} !important;
 
       &:hover {
-        cursor: ${props => (props.type === 'number' || props.type === 'text' ? 'text' : 'pointer')};
+        cursor: ${props => { throw new Error("STUB"); }};
         background-color: ${props =>
-          props.active ? props.theme.inputBgdActive : props.theme.inputBgdHover};
+          { throw new Error("STUB"); }};
         border-color: ${props =>
-          props.active ? props.theme.inputBorderActiveColor : props.theme.inputBorderHoverColor};
+          { throw new Error("STUB"); }};
       }
 
       &:active,
@@ -45,13 +45,13 @@ const StyledPicker = styled.div<StyledPickerProps>`
       &.focus,
       &.active {
         outline: 0;
-        background-color: ${props => props.theme.inputBgdActive};
-        border-color: ${props => props.theme.inputBorderActiveColor};
-        box-shadow: ${props => props.theme.inputBoxShadowActive};
+        background-color: ${props => { throw new Error("STUB"); }};
+        border-color: ${props => { throw new Error("STUB"); }};
+        box-shadow: ${props => { throw new Error("STUB"); }};
       }
     }
     label {
-      color: ${props => props.theme.subtextColor} !important;
+      color: ${props => { throw new Error("STUB"); }} !important;
     }
   }
 `;
@@ -72,37 +72,13 @@ const defaultProps: CustomPickerProps = {
     panelBackground
   },
   onChange: () => {
-    // no-op
+      throw new Error("STUB");
   }
 };
 
 // Note: When using SketchPicker, the parent component CustomPicker can be invoked as a function without props by ReactDOM.
 const CustomPicker: React.FC<CustomPickerProps> = (props = defaultProps) => {
-  const {color, onChange, theme} = props;
-
-  const pickerStyle = useMemo(
-    () => ({
-      picker: {
-        width: '200px',
-        padding: '10px 10px 8px',
-        boxSizing: 'initial',
-        background: theme.panelBackground
-      }
-    }),
-    [theme.panelBackground]
-  );
-
-  return (
-    <StyledPicker>
-      <SketchPicker
-        color={color}
-        onChange={onChange}
-        presetColors={PRESET_COLORS}
-        styles={pickerStyle}
-        disableAlpha
-      />
-    </StyledPicker>
-  );
+    throw new Error("STUB");
 };
 
 export default withTheme(CustomPicker) as React.FC<Omit<CustomPickerProps, 'theme'>>;

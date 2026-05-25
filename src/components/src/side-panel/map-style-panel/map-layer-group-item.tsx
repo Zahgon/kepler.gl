@@ -29,7 +29,7 @@ const StyledLayerGroupItem = styled.div`
 `;
 
 const LayerLabel = styled(PanelLabelBold)<{$active: boolean}>`
-  color: ${props => (props.$active ? props.theme.textColor : props.theme.labelColor)};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 export type LayerGroupItemActionIcons = {
@@ -55,87 +55,7 @@ export type LayerGroupItemProps = {
 LayerGroupItemFactory.deps = [LayerGroupColorPickerFactory];
 
 function LayerGroupItemFactory(LayerGroupColorPicker) {
-  const LayerGroupItem: React.FC<LayerGroupItemProps> = ({
-    PanelHeaderAction,
-    onChange,
-    slug,
-    layers,
-    topLayers,
-    actionIcons,
-    color,
-    onColorChange,
-    isVisibilityToggleAvailable = true,
-    isMoveToTopAvailable = true,
-    isColorPickerAvailable = false
-  }) => {
-    const onVisibilityToggle = useCallback(() => {
-      onChange({
-        visibleLayerGroups: {
-          ...layers,
-          [slug]: !layers[slug]
-        }
-      });
-    }, [onChange, layers, slug]);
-
-    const onMoveToTopToggle = useCallback(() => {
-      onChange({
-        topLayerGroups: {
-          ...topLayers,
-          [slug]: !topLayers[slug]
-        }
-      });
-    }, [onChange, topLayers, slug]);
-
-    return (
-      <StyledLayerGroupItem className="layer-group__select">
-        {isVisibilityToggleAvailable ? (
-          <PanelLabelWrapper>
-            <PanelHeaderAction
-              className="layer-group__visibility-toggle"
-              id={`${slug}-toggle`}
-              tooltip={layers[slug] ? 'tooltip.hide' : 'tooltip.show'}
-              onClick={onVisibilityToggle}
-              IconComponent={layers[slug] ? actionIcons.visible : actionIcons.hidden}
-              active={layers[slug]}
-              flush
-            />
-            <LayerLabel $active={layers[slug]}>
-              <FormattedMessage id={`mapLayers.${camelize(slug)}`} />
-            </LayerLabel>
-          </PanelLabelWrapper>
-        ) : (
-          <CenterFlexbox>
-            <LayerLabel style={{marginLeft: '28px'}} $active={true}>
-              <FormattedMessage id={`mapLayers.${camelize(slug)}`} />
-            </LayerLabel>
-          </CenterFlexbox>
-        )}
-        <CenterFlexbox className="layer-group__trailing-actions">
-          {isColorPickerAvailable && color ? (
-            <LayerGroupColorPicker
-              slug={slug}
-              color={color}
-              onColorChange={onColorChange}
-              extraMarginRight={isMoveToTopAvailable}
-              disabled={isVisibilityToggleAvailable && !layers[slug]}
-            />
-          ) : null}
-          {isMoveToTopAvailable ? (
-            <PanelHeaderAction
-              id={`${slug}-top`}
-              tooltip="tooltip.moveToTop"
-              disabled={!layers[slug]}
-              IconComponent={actionIcons.top}
-              active={topLayers[slug]}
-              onClick={onMoveToTopToggle}
-            />
-          ) : null}
-        </CenterFlexbox>
-      </StyledLayerGroupItem>
-    );
-  };
-
-  return LayerGroupItem;
+    throw new Error("STUB");
 }
 
 export default LayerGroupItemFactory;

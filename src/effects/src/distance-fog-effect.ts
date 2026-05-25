@@ -13,16 +13,7 @@ class DistanceFogEffect extends Effect {
   }
 
   _initializeEffect() {
-    const effectDesc = POSTPROCESSING_EFFECTS.distanceFog;
-    if (!effectDesc) return;
-
-    const defaultParameters: Record<string, any> = {};
-    for (const param of effectDesc.parameters) {
-      defaultParameters[param.name] = param.defaultValue ?? param.min;
-    }
-    this.parameters = {...defaultParameters, ...this.parameters};
-
-    this.deckEffect = new DeckDistanceFogEffect(this.parameters as DistanceFogProps);
+      throw new Error("STUB");
   }
 
   getDefaultProps(props: EffectPropsPartial = {}) {

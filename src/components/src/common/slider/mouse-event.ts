@@ -12,7 +12,7 @@ import {
 import {StyleRangeSliderType} from './slider';
 
 function nope() {
-  return;
+    throw new Error("STUB");
 }
 
 type MouseEventHandlerProps = {
@@ -45,63 +45,38 @@ export default class MouseEventHandler {
   }
 
   handleMouseDown: ReactMouseEventHandler = (e: MouseEvent) => {
-    document.addEventListener('mouseup', this.mouseup);
-    document.addEventListener('mousemove', this.mousemove);
-    if (this.setAnchor) {
-      const pos = this.getMousePos(e);
-      this.setAnchor(this.getDistanceToTrack(pos));
-    }
-    this.toggleMouseOver();
+      throw new Error("STUB");
   };
 
   private getMousePos(e: MouseEvent) {
-    return this.vertical ? e.clientY : e.clientX;
+      throw new Error("STUB");
   }
 
   private getTouchPosition(e: TouchEvent) {
-    return this.vertical ? e.touches[0].clientY : e.touches[0].clientX;
+      throw new Error("STUB");
   }
 
   private mouseup = () => {
-    document.removeEventListener('mouseup', this.mouseup);
-    document.removeEventListener('mousemove', this.mousemove);
-    this.toggleMouseOver();
+      throw new Error("STUB");
   };
 
   private getDistanceToTrack(pos: number) {
-    if (!this.track.current) {
-      return 0;
-    }
-    const trackRect = this.track.current.getBoundingClientRect();
-    return pos - (this.vertical ? trackRect.bottom : trackRect.left);
+      throw new Error("STUB");
   }
 
   private mousemove = (e: MouseEvent) => {
-    e.preventDefault();
-    const pos = this.getMousePos(e);
-    this.valueListener(this.getDistanceToTrack(pos));
+      throw new Error("STUB");
   };
 
   handleTouchStart: TouchEventHandler = (e: TouchEvent) => {
-    // TODO: fix touch event
-    document.addEventListener('touchend', this.touchend);
-    document.addEventListener('touchmove', this.touchmove);
-    if (this.setAnchor) {
-      const pos = this.getTouchPosition(e);
-      this.setAnchor(this.getDistanceToTrack(pos));
-    }
-    this.toggleMouseOver();
+      throw new Error("STUB");
   };
 
   private touchmove = (e: TouchEvent) => {
-    // TODO: touch not tested
-    const pos = this.getTouchPosition(e);
-    this.valueListener(this.getDistanceToTrack(pos));
+      throw new Error("STUB");
   };
 
   private touchend = () => {
-    document.removeEventListener('touchend', this.touchend);
-    document.removeEventListener('touchmove', this.touchmove);
-    this.toggleMouseOver();
+      throw new Error("STUB");
   };
 }

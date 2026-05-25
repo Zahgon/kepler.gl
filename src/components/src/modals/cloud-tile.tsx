@@ -22,18 +22,18 @@ const StyledTileWrapper: IStyledComponent<'web', StyledTileWrapperProps> = style
   justify-content: flex-start;
   border-radius: 2px;
   border: 1px solid
-    ${props => (props.selected ? props.theme.primaryBtnBgd : props.theme.selectBorderColorLT)};
-  color: ${props => (props.selected ? props.theme.primaryBtnBgd : props.theme.selectBorderColorLT)};
+    ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
   font-weight: 500;
   width: 120px;
   height: 168px;
   background-color: #ffffff;
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   position: relative;
   &:hover {
-    border: 1px solid ${props => props.theme.primaryBtnBgd};
-    color: ${props => props.theme.primaryBtnBgd};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   .button {
@@ -56,7 +56,7 @@ const StyledUserName = styled.div`
   font-size: 11px;
   margin-top: 8px;
   text-align: center;
-  color: ${props => props.theme.primaryBtnActBgd};
+  color: ${props => { throw new Error("STUB"); }};
   overflow: hidden;
   width: 100px;
   text-overflow: ellipsis;
@@ -66,19 +66,9 @@ interface OnClickProps {
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const LoginButton = ({onClick}: OnClickProps) => (
-  <Button className="login-button" link small onClick={onClick}>
-    <Login />
-    Login
-  </Button>
-);
+const LoginButton = ({onClick}: OnClickProps) => { throw new Error("STUB"); };
 
-const LogoutButton = ({onClick}: OnClickProps) => (
-  <Button className="logout-button" link small onClick={onClick}>
-    <Logout />
-    Logout
-  </Button>
-);
+const LogoutButton = ({onClick}: OnClickProps) => { throw new Error("STUB"); };
 
 const NewTag = styled.div`
   width: 37px;
@@ -99,8 +89,8 @@ const NewTag = styled.div`
 `;
 
 export const StyledWarning = styled.span`
-  color: ${props => props.theme.errorColor};
-  font-weight: ${props => props.theme.selectFontWeightBold};
+  color: ${props => { throw new Error("STUB"); }};
+  font-weight: ${props => { throw new Error("STUB"); }};
 `;
 
 interface CloudTileProps {
@@ -116,91 +106,7 @@ interface CloudTileProps {
  * @constructor
  */
 const CloudTile: React.FC<CloudTileProps> = ({provider, actionName}) => {
-  const [user, setUser] = useState<CloudUser | null>(null);
-  const [error, setError] = useState<Error | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const {provider: currentProvider, setProvider} = useCloudListProvider();
-  const isSelected = provider === currentProvider;
-
-  useEffect(() => {
-    if (!provider) {
-      return;
-    }
-    setError(null);
-    setIsLoading(true);
-    setError(null);
-    provider
-      .getUser()
-      .then(setUser)
-      .catch(setError)
-      .finally(() => {
-        setError(null);
-        setIsLoading(false);
-      });
-  }, [provider]);
-
-  const onLogin = useCallback(async () => {
-    setError(null);
-    setIsLoading(true);
-    try {
-      const user = await provider.login();
-      setUser(user);
-      setProvider(provider);
-    } catch (error) {
-      setError(error as Error);
-    }
-    setIsLoading(false);
-  }, [provider, setProvider]);
-
-  const onSelect = useCallback(async () => {
-    if (isLoading) {
-      return;
-    }
-    if (user) {
-      setProvider(provider);
-      return;
-    }
-    try {
-      await onLogin();
-      setProvider(provider);
-    } catch (err) {
-      setError(err as Error);
-      setProvider(null);
-    }
-  }, [setProvider, provider, user, isLoading, onLogin]);
-
-  const onLogout = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      await provider.logout();
-    } catch (error) {
-      setError(error as Error);
-    }
-    setIsLoading(false);
-    setUser(null);
-    setProvider(null);
-  }, [provider, setProvider]);
-
-  const {displayName, name} = provider;
-
-  return (
-    <StyledBox>
-      {provider.isNew ? <NewTag>New</NewTag> : null}
-      <div />
-      <StyledTileWrapper onClick={onSelect} selected={isSelected}>
-        <StyledCloudName>{displayName || name}</StyledCloudName>
-        {provider.icon ? <provider.icon height="64px" /> : null}
-        {isLoading ? (
-          <div>Loading ...</div>
-        ) : (
-          <>{user ? <StyledUserName>{actionName || user.name}</StyledUserName> : null}</>
-        )}
-        {isSelected ? <CheckMark /> : null}
-      </StyledTileWrapper>
-      {user || error ? <LogoutButton onClick={onLogout} /> : <LoginButton onClick={onLogin} />}
-      {error ? <StyledWarning>{error.message}</StyledWarning> : null}
-    </StyledBox>
-  );
+    throw new Error("STUB");
 };
 
 export default CloudTile;

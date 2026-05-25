@@ -39,44 +39,7 @@ export default function useFetchJson({
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const getAndProcessMetadata = async () => {
-      setError(null);
-      setData(null);
-      if (url) {
-        setLoading(true);
-
-        try {
-          let rawMetadata: PMTilesMetadata | JsonObjectOrArray | null = null;
-          if (rasterTileType === RasterTileType.PMTILES) {
-            const tileSource = PMTilesSource.createDataSource(url, {});
-            rawMetadata = await tileSource.metadata;
-          } else {
-            const response = await fetch(url, options);
-            if (!response.ok) {
-              throw new Error(`Failed Fetch ${url}`);
-            }
-            rawMetadata = await response.json();
-          }
-
-          if (!rawMetadata) {
-            throw new Error('Failed to fetch metadata');
-          }
-
-          const processedMetadata = process(rawMetadata, {rasterTileType, metadataUrl: url});
-          if (processedMetadata instanceof Error) {
-            setError(processedMetadata);
-          } else {
-            setError(null);
-            setData(processedMetadata);
-          }
-        } catch (metadataError) {
-          setError(metadataError as Error);
-        }
-        setLoading(false);
-      }
-    };
-
-    getAndProcessMetadata();
+      throw new Error("STUB");
   }, [url, rasterTileType, options, process]);
 
   return {data, loading, error};

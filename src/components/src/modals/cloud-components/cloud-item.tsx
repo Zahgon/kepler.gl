@@ -7,22 +7,10 @@ import styled from 'styled-components';
 import {Base} from '../../common/icons';
 
 const MapIcon = props => {
-  return (
-    <div {...props}>
-      {props.children}
-      <Base height="32px" viewBox={'0 0 16 16'}>
-        <path
-          fill="#d3d8d6"
-          d="m13.6 11.572-3.2 2.1336v-9.2776l3.2-2.1336zm-12-7.144 3.2-2.1336v9.2776l-3.2 2.1336zm13.244 8.2376c0.2224-0.148 0.356-0.3984 0.356-0.6656v-11.2c0-0.2952-0.1624-0.5664-0.4224-0.7048-0.26-0.14-0.576-0.1248-0.8216 0.0392l-4.3128 2.876-3.5432-2.8352c-0.1208-0.0936-0.2952-0.1624-0.472-0.1688-0.1648-0.0064-0.348 0.0464-0.472 0.128l-4.8 3.2c-0.2224 0.1488-0.356 0.3984-0.356 0.6656v11.2c0 0.2952 0.1624 0.5664 0.4224 0.7056 0.1184 0.0632 0.248 0.0944 0.3776 0.0944 0.1552 0 0.3096-0.0448 0.444-0.1344l4.3128-2.876 3.5432 2.8352c0.1448 0.116 0.3216 0.1752 0.5 0.1752 0.1184 0 0.236-0.0248 0.3464-0.0784z"
-        />
-      </Base>
-    </div>
-  );
+    throw new Error("STUB");
 };
 
-const PrivacyBadge = ({privateMap}) => (
-  <span className="vis_item-privacy">{privateMap ? 'Private' : 'Public'}</span>
-);
+const PrivacyBadge = ({privateMap}) => { throw new Error("STUB"); };
 
 const StyledVisualizationItem = styled.div`
   flex: 0 0 auto;
@@ -107,29 +95,5 @@ const StyledVisualizationItem = styled.div`
 `;
 
 export const CloudItem = ({vis, onClick}) => {
-  const thumbnailStyle = {backgroundImage: `url(${vis.thumbnail})`};
-  return (
-    <StyledVisualizationItem onClick={onClick}>
-      {vis.thumbnail ? (
-        <div role="thumbnail-wrapper" className="vis_item-thumb" style={thumbnailStyle}>
-          {Object.prototype.hasOwnProperty.call(vis, 'privateMap') ? (
-            <PrivacyBadge privateMap={vis.privateMap} />
-          ) : null}
-        </div>
-      ) : (
-        <MapIcon role="map-icon" className="vis_item-icon">
-          {Object.prototype.hasOwnProperty.call(vis, 'privateMap') ? (
-            <PrivacyBadge privateMap={vis.privateMap} />
-          ) : null}
-        </MapIcon>
-      )}
-      <span className="vis_item-title">{vis.title}</span>
-      {vis.description?.length > 0 && (
-        <span className="vis_item-description">{vis.description}</span>
-      )}
-      <span className="vis_item-modification-date">
-        Last modified {moment.utc(vis.updatedAt).fromNow()}
-      </span>
-    </StyledVisualizationItem>
-  );
+    throw new Error("STUB");
 };

@@ -23,71 +23,7 @@ const useDndLayers: (layers: Layer[], layerOrder: string[]) => DndEffectsHook = 
   layers,
   layerOrder
 ) => {
-  const dispatch = useDispatch();
-
-  const [activeLayer, setActiveLayer]: [
-    activeEffect: Layer | undefined,
-    setActiveEffect: (effect: Layer | undefined) => void
-  ] = useState();
-
-  const onDragStart = useCallback(
-    event => {
-      const {active} = event;
-      const newActiveLayer = layers.find(layer => layer.id === active.id);
-      if (newActiveLayer) {
-        setActiveLayer(newActiveLayer);
-        if (newActiveLayer?.config.isConfigActive) {
-          dispatch(layerConfigChange(newActiveLayer, {isConfigActive: false}));
-        }
-      }
-    },
-    [dispatch, layers]
-  );
-
-  const onDragEnd = useCallback(
-    event => {
-      const {active, over} = event;
-
-      const {id: activeLayerId} = active;
-      const overType = over?.data?.current?.type;
-
-      if (!overType) {
-        setActiveLayer(undefined);
-        return;
-      }
-
-      switch (overType) {
-        // moving layers into maps
-        case DROPPABLE_MAP_CONTAINER_TYPE: {
-          const mapIndex = over.data.current?.index ?? 0;
-          dispatch(toggleLayerForMap(mapIndex, activeLayerId));
-          break;
-        }
-        // swaping layers
-        case SORTABLE_LAYER_TYPE: {
-          const newLayerOrder = reorderLayerOrder(layerOrder, activeLayerId, over.id);
-          dispatch(reorderLayer(newLayerOrder));
-          break;
-        }
-        //  moving layers within side panel
-        case SORTABLE_SIDE_PANEL_TYPE:
-          // move layer to the end of the list
-          dispatch(
-            reorderLayer(
-              reorderLayerOrder(layerOrder, activeLayerId, layerOrder[layerOrder.length - 1])
-            )
-          );
-          break;
-        default:
-          break;
-      }
-
-      setActiveLayer(undefined);
-    },
-    [dispatch, layerOrder]
-  );
-
-  return {activeLayer, onDragStart, onDragEnd};
+    throw new Error("STUB");
 };
 
 export default useDndLayers;

@@ -62,19 +62,11 @@ const brushingExtension = new BrushingExtension();
 
 export const iconPosAccessor =
   ({lat, lng, altitude}: IconLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    [
-      dc.valueAt(d.index, lng.fieldIdx),
-      dc.valueAt(d.index, lat.fieldIdx),
-      altitude?.fieldIdx > -1 ? dc.valueAt(d.index, altitude.fieldIdx) : 0
-    ];
+  { throw new Error("STUB"); };
 
 export const iconAccessor =
   ({icon}: IconLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    dc.valueAt(d.index, icon.fieldIdx);
+  { throw new Error("STUB"); };
 
 export const iconRequiredColumns: ['lat', 'lng', 'icon'] = ['lat', 'lng', 'icon'];
 export const iconOptionalColumns: ['altitude'] = ['altitude'];
@@ -98,15 +90,7 @@ export const pointVisConfigs: {
 const BOTTOM_ANCHOR_ICONS = ['place'];
 
 function flatterIconPositions(icon) {
-  // had to flip y, since @luma modal has changed
-  return icon.mesh.cells.reduce((prev, cell) => {
-    cell.forEach(p => {
-      prev.push(
-        ...[icon.mesh.positions[p][0], -icon.mesh.positions[p][1], icon.mesh.positions[p][2]]
-      );
-    });
-    return prev;
-  }, []);
+    throw new Error("STUB");
 }
 
 /**
@@ -116,32 +100,7 @@ function flatterIconPositions(icon) {
  * GEOCODER_ICON_SIZE must compensate for this scale (original_size / scale).
  */
 function anchorIconAtBottom(positions: number[]): number[] {
-  const anchored = positions.slice();
-  let minY = Infinity;
-  for (let i = 1; i < anchored.length; i += 3) {
-    if (anchored[i] < minY) minY = anchored[i];
-  }
-  // Shift tip to y=0
-  for (let i = 1; i < anchored.length; i += 3) {
-    anchored[i] -= minY;
-  }
-  // Compute the maximum distance from origin across all vertices
-  let maxDist = 0;
-  for (let i = 0; i < anchored.length; i += 3) {
-    const x = anchored[i];
-    const y = anchored[i + 1];
-    const dist = Math.sqrt(x * x + y * y);
-    if (dist > maxDist) maxDist = dist;
-  }
-  // Normalize so all vertices fit within the unit circle
-  if (maxDist > 1) {
-    const scale = 1 / maxDist;
-    for (let i = 0; i < anchored.length; i += 3) {
-      anchored[i] *= scale;
-      anchored[i + 1] *= scale;
-    }
-  }
-  return anchored;
+    throw new Error("STUB");
 }
 
 export default class IconLayer extends Layer {
@@ -162,79 +121,39 @@ export default class IconLayer extends Layer {
       svgIcons?: any[];
     } & LayerBaseConfigPartial
   ) {
-    super(props);
-
-    this.registerVisConfig(pointVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      iconPosAccessor(this.config.columns)(dataContainer);
-    this.getIconAccessor = dataContainer => iconAccessor(this.config.columns)(dataContainer);
-
-    this._layerInfoModal = IconInfoModalFactory(props.svgIcons);
-    this.iconGeometry = props.iconGeometry || null;
-    this.iconGeometryVersion = 0;
-
-    if (isTest()) {
-      return;
-    }
-    if (props.svgIcons) {
-      // if svg icons are passed in then bypass fetching of remote svg icons
-      this.setSvgIcons(props.svgIcons);
-    } else {
-      // prepare layer info modal and fetch remote svg icons
-      this.getSvgIcons();
-    }
+      throw new Error("STUB");
   }
 
   get svgIconUrl() {
-    return `${getApplicationConfig().cdnUrl}/icons/svg-icons.json`;
+      throw new Error("STUB");
   }
 
   get type(): 'icon' {
-    return 'icon';
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns() {
-    return iconRequiredColumns;
+      throw new Error("STUB");
   }
 
   get optionalColumns() {
-    return iconOptionalColumns;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return IconLayerIcon;
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    return {
-      color: {
-        ...super.visualChannels.color,
-        accessor: 'getFillColor',
-        defaultValue: config => config.color
-      },
-      size: {
-        ...super.visualChannels.size,
-        property: 'radius',
-        range: 'radiusRange',
-        channelScaleType: 'radius',
-        accessor: 'getRadius',
-        defaultValue: 1
-      }
-    };
+      throw new Error("STUB");
   }
 
   get layerInfoModal() {
-    return {
-      id: 'iconInfo',
-      template: this._layerInfoModal,
-      modalProps: {
-        title: 'modal.iconInfo.title'
-      }
-    };
+      throw new Error("STUB");
   }
 
   getZoomFactor({zoom, zoomOffset = 0}: {zoom: number; zoomOffset?: number}) {
@@ -242,52 +161,11 @@ export default class IconLayer extends Layer {
   }
 
   getSvgIcons() {
-    const fetchConfig = {
-      method: 'GET',
-      mode: 'cors',
-      cache: 'no-cache'
-    };
-
-    if (Window.fetch && this.svgIconUrl) {
-      Window.fetch(this.svgIconUrl, fetchConfig)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`Failed to load svg-icons.json: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((parsed: {svgIcons?: any[]} = {}) => {
-          this.setSvgIcons(parsed.svgIcons);
-        })
-        .catch(err => {
-          console.error('Error fetching or parsing svg-icons.json:', err);
-          // Fallback to empty geometry to allow default icon rendering
-          this.iconGeometry = {};
-          this.iconGeometryVersion += 1;
-        });
-    } else {
-      // No fetch available; set empty geometry so layer can render default icons
-      this.iconGeometry = {};
-      this.iconGeometryVersion += 1;
-    }
+      throw new Error("STUB");
   }
 
   setSvgIcons(svgIcons: any[] = []) {
-    this.iconGeometry = svgIcons.reduce(
-      (accu, curr) => ({
-        ...accu,
-        [curr.id]: flatterIconPositions(curr)
-      }),
-      {}
-    );
-
-    // Increment version when SVG icons are loaded to trigger layer re-render
-    this.iconGeometryVersion += 1;
-
-    this._layerInfoModal = IconInfoModalFactory(svgIcons);
-
-    // Trigger a map redraw so deck.gl picks up the new geometry
-    this.onRedrawNeeded?.();
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps({
@@ -300,11 +178,7 @@ export default class IconLayer extends Layer {
     }
 
     const iconFields = fields.filter(({name}) =>
-      name
-        .replace(/[_,.]+/g, ' ')
-        .trim()
-        .split(' ')
-        .some(seg => ICON_FIELDS.icon.some(t => t.includes(seg)))
+      { throw new Error("STUB"); }
     );
 
     if (!iconFields.length) {
@@ -315,31 +189,13 @@ export default class IconLayer extends Layer {
     const ptPair = fieldPairs[0];
     const columns = assignPointPairToLayerColumn(ptPair, true);
 
-    const props = iconFields.map(iconField => ({
-      label: iconField.name.replace(/[_,.]+/g, ' ').trim(),
-      columns: {
-        ...columns,
-        icon: {
-          value: iconField.name,
-          fieldIdx: iconField.fieldIdx
-        }
-      },
-      isVisible: true
-    }));
+    const props = iconFields.map(iconField => { throw new Error("STUB"); });
 
     return {props};
   }
 
   getFilteredItemCount() {
-    // use total
-    if (Object.keys(this.filteredItemCount).length) {
-      return Object.values(this.filteredItemCount).reduce(
-        (total, curr) => (Number.isFinite(curr) ? total + curr : total),
-        0
-      );
-    }
-
-    return null;
+      throw new Error("STUB");
   }
 
   calculateDataAttribute({dataContainer, filteredIndex}: KeplerTable, getPosition) {
@@ -403,104 +259,6 @@ export default class IconLayer extends Layer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter, objectHovered, mapState, interactionConfig, layerCallbacks} = opts;
-
-    // Store callback to trigger map redraw when icon geometry loads asynchronously
-    this.onRedrawNeeded = layerCallbacks?.onRedrawNeeded;
-
-    const radiusScale = this.getRadiusScaleByZoom(mapState);
-
-    const layerProps = {
-      radiusScale,
-      billboard: this.config.visConfig.billboard,
-      ...(this.config.visConfig.fixedRadius ? {} : {radiusMaxPixels: 500})
-    };
-
-    const updateTriggers = {
-      getPosition: this.config.columns,
-      getFilterValue: gpuFilter.filterValueUpdateTriggers,
-      ...this.getVisualChannelUpdateTriggers()
-    };
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const brushingProps = this.getBrushingExtensionProps(interactionConfig);
-    const getPixelOffset = getTextOffsetByRadius(radiusScale, data.getRadius, mapState);
-    const extensions = [...defaultLayerProps.extensions, brushingExtension];
-
-    // shared Props between layer and label layer
-    const sharedProps = {
-      getFilterValue: data.getFilterValue,
-      extensions,
-      filterRange: defaultLayerProps.filterRange,
-      ...brushingProps
-    };
-
-    const labelLayers = [
-      ...this.renderTextLabelLayer(
-        {
-          getPosition: data.getPosition,
-          sharedProps,
-          getPixelOffset,
-          updateTriggers
-        },
-        opts
-      )
-    ];
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    const parameters = {
-      // icons will be flat on the map when the altitude column is not used
-      depthTest: this.config.columns.altitude?.fieldIdx > -1,
-      cullMode: CULL_MODE.FRONT
-    };
-
-    // Append geometry version to layer id so deck.gl treats it as new layer when geometry changes
-    const baseLayerId = defaultLayerProps.id || this.id;
-    const layerIdWithVersion = `${baseLayerId}_${this.iconGeometryVersion}`;
-
-    const isGeocoderLayer = this.id === GEOCODER_LAYER_ID;
-    const getIconGeometry = isGeocoderLayer
-      ? (id: string) => {
-          const geo = this.iconGeometry?.[id];
-          return geo && BOTTOM_ANCHOR_ICONS.includes(id) ? anchorIconAtBottom(geo) : geo;
-        }
-      : (id: string) => this.iconGeometry?.[id];
-
-    return [
-      new SvgIconLayer({
-        ...defaultLayerProps,
-        id: layerIdWithVersion,
-        ...brushingProps,
-        ...layerProps,
-        ...data,
-        parameters,
-        getIconGeometry,
-
-        // update triggers
-        updateTriggers,
-        extensions
-      }),
-
-      // hover layer
-      ...(hoveredObject
-        ? [
-            new SvgIconLayer({
-              ...this.getDefaultHoverLayerProps(),
-              id: `${layerIdWithVersion}-hover`,
-              ...layerProps,
-              visible: defaultLayerProps.visible,
-              data: [hoveredObject],
-              parameters,
-              getPosition: data.getPosition,
-              getRadius: data.getRadius,
-              getFillColor: this.config.highlightColor,
-              getIconGeometry
-            })
-          ]
-        : []),
-
-      // text label layer
-      ...labelLayers
-    ];
+      throw new Error("STUB");
   }
 }

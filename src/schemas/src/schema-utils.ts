@@ -19,19 +19,7 @@ export function loadPropertiesOrApplySchema(state, properties) {
 
 export function getPropertyValueFromSchema(operation, state, properties) {
   return Object.keys(properties).reduce(
-    (accu, key) => ({
-      ...accu,
-      ...(key in state
-        ? properties[key]
-          ? // if it's another schema
-            properties[key][operation]
-            ? // call save or load
-              properties[key][operation](state[key], state)
-            : // if it's another property object
-              getPropertyValueFromSchema(operation, state[key], properties[key])
-          : {[key]: state[key]}
-        : {})
-    }),
+    (accu, key) => { throw new Error("STUB"); },
     {}
   );
 }

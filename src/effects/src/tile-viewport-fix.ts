@@ -2,7 +2,7 @@
 // Copyright contributors to the kepler.gl project
 
 const noop = (): void => {
-  /* no tiles patched */
+    throw new Error("STUB");
 };
 
 /**
@@ -24,26 +24,7 @@ export function patchTileViewportIds(opts: {
   viewports?: {id: string}[];
   layers?: any[];
 }): () => void {
-  const viewportId = opts.viewports?.[0]?.id;
-  if (!viewportId || !opts.layers) return noop;
-
-  const patched: any[] = [];
-  for (const layer of opts.layers) {
-    const tile = (layer as any).props?.tile;
-    if (tile?.viewportIds && tile.selected && !tile.viewportIds.includes(viewportId)) {
-      tile.viewportIds.push(viewportId);
-      patched.push(tile);
-    }
-  }
-
-  return () => {
-    for (const tile of patched) {
-      const idx = tile.viewportIds.indexOf(viewportId);
-      if (idx !== -1) {
-        tile.viewportIds.splice(idx, 1);
-      }
-    }
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -55,9 +36,5 @@ export function patchTileViewportIds(opts: {
  * depth reconstruction (depth * 2 − 1) to produce incorrect z values.
  */
 export function resetDepthRange(model: {device: any} | null): void {
-  if (!model) return;
-  const gl = (model.device as any).gl as WebGL2RenderingContext | undefined;
-  if (gl) {
-    gl.depthRange(0, 1);
-  }
+    throw new Error("STUB");
 }

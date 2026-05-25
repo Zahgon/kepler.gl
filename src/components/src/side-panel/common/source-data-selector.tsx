@@ -14,31 +14,5 @@ SourceDataSelectorFactory.deps = [SourceDataSelectorContentFactory];
 export default function SourceDataSelectorFactory(
   DataSourceSelectorContent: ReturnType<typeof SourceDataSelectorContentFactory>
 ): React.FC<SourceDataSelectorProps> {
-  const SourceDataSelector: React.FC<SourceDataSelectorProps> = React.memo(
-    ({
-      dataId,
-      datasets,
-      disabled,
-      onSelect,
-      defaultValue = 'Select A Dataset',
-      inputTheme
-    }: SourceDataSelectorProps) => (
-      <SidePanelSection className="data-source-selector">
-        <PanelLabel>
-          <FormattedMessage id={'misc.dataSource'} />
-        </PanelLabel>
-        <DataSourceSelectorContent
-          inputTheme={inputTheme}
-          datasets={datasets}
-          dataId={dataId}
-          onSelect={onSelect}
-          defaultValue={defaultValue}
-          disabled={disabled}
-        />
-      </SidePanelSection>
-    )
-  );
-
-  SourceDataSelector.displayName = 'SourceDataSelector';
-  return SourceDataSelector;
+    throw new Error("STUB");
 }

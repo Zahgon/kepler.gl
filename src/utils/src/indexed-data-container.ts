@@ -15,11 +15,7 @@ function* rowsIterator(
   indices: number[],
   sharedRow: SharedRowOptions
 ): Generator<DataRow> {
-  const numRows = indices.length;
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    const mappedRowIndex = indices[rowIndex];
-    yield dataContainer.row(mappedRowIndex, sharedRow);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -33,11 +29,7 @@ function* columnIterator(
   indices: number[],
   columnIndex: number
 ): Generator<any> {
-  const numRows = indices.length;
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    const mappedRowIndex = indices[rowIndex];
-    yield dataContainer.valueAt(mappedRowIndex, columnIndex);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -85,22 +77,22 @@ export class IndexedDataContainer implements DataContainerInterface {
   }
 
   rows(sharedRow?: SharedRowOptions) {
-    return rowsIterator(this._parentDataContainer, this._indices, sharedRow);
+      throw new Error("STUB");
   }
 
   column(columnIndex: number) {
-    return columnIterator(this._parentDataContainer, this._indices, columnIndex);
+      throw new Error("STUB");
   }
 
   getPlainIndex(): number[] {
-    return this._indices.map((_, i) => i);
+    return this._indices.map((_, i) => { throw new Error("STUB"); });
   }
 
   flattenData(): any[][] {
     const tSharedRow = DataRow.createSharedRow(true);
 
     return this._indices.map((_, i) => {
-      return this.row(i, tSharedRow).values();
+        throw new Error("STUB");
     }, this);
   }
 

@@ -22,7 +22,7 @@ const Spinner = styled.div`
   width: 14px;
   height: 14px;
   margin-right: 8px;
-  border: 2px solid ${props => props.theme.textColorHl};
+  border: 2px solid ${props => { throw new Error("STUB"); }};
   border-top-color: transparent;
   border-radius: 50%;
   animation: ${spin} 0.8s linear infinite;
@@ -31,13 +31,13 @@ const Spinner = styled.div`
 
 export const StyledContainer = styled.div<StyledContainerProps>`
   position: absolute;
-  left: ${props => props.$left}px;
-  bottom: ${props => props.theme.sidePanel.margin.left + props.$bottomOffset}px;
+  left: ${props => { throw new Error("STUB"); }}px;
+  bottom: ${props => { throw new Error("STUB"); }}px;
   z-index: 1;
-  color: ${props => props.theme.textColor};
-  opacity: ${props => (props.$isVisible ? 1 : 0)};
+  color: ${props => { throw new Error("STUB"); }};
+  opacity: ${props => { throw new Error("STUB"); }};
   transition: opacity 0.5s ease-in-out;
-  background-color: ${props => props.theme.sidePanelBg};
+  background-color: ${props => { throw new Error("STUB"); }};
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 500;
@@ -65,48 +65,7 @@ const LoadingIndicator: React.FC<LoadingIndicatorProps & {theme: any}> = ({
   hasAttributionLogos,
   theme
 }) => {
-  const left =
-    (activeSidePanel ? (sidePanelWidth || 0) + LEFT_POSITION_ADJUSTMENT : 0) +
-    theme.sidePanel.margin.left;
-  const bottomOffset = hasAttributionLogos ? 24 : 0;
-
-  // Helper message to track number of tiles that are being loaded
-  const numRasterTilesInProgress = getNumRasterTilesBeingLoaded();
-  const numVectorTilesInProgress = getNumVectorTilesBeingLoaded();
-
-  let extraMessage = '';
-  if (numRasterTilesInProgress > 0 && numVectorTilesInProgress > 0) {
-    // Both types loading: show combined count
-    const totalTiles = numRasterTilesInProgress + numVectorTilesInProgress;
-    extraMessage = `${totalTiles} tile${totalTiles === 1 ? ' is' : 's are'} being loaded`;
-  } else if (numRasterTilesInProgress > 0) {
-    // Only raster tiles loading
-    extraMessage = `${numRasterTilesInProgress} raster tile${
-      numRasterTilesInProgress === 1 ? ' is' : 's are'
-    } being loaded`;
-  } else if (numVectorTilesInProgress > 0) {
-    // Only vector tiles loading
-    extraMessage = `${numVectorTilesInProgress} vector tile${
-      numVectorTilesInProgress === 1 ? ' is' : 's are'
-    } being loaded`;
-  }
-
-  // Preserve the last message during fade-out
-  const lastMessageRef = useRef(extraMessage);
-  useEffect(() => {
-    if (isVisible && extraMessage) {
-      lastMessageRef.current = extraMessage;
-    }
-  }, [isVisible, extraMessage]);
-
-  const displayMessage = isVisible ? extraMessage : lastMessageRef.current;
-
-  return (
-    <StyledContainer $isVisible={isVisible} $left={left} $bottomOffset={bottomOffset}>
-      <Spinner />
-      <span>{`Loading... ${displayMessage}`}</span>
-    </StyledContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default withTheme(LoadingIndicator) as React.FC<PropsWithChildren<LoadingIndicatorProps>>;

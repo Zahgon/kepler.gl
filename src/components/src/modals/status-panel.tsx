@@ -16,7 +16,7 @@ const StyledUploader = styled.div`
 `;
 
 const StyledMapIcon = styled.div`
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   margin-right: 16px;
   margin-top: 4px;
 `;
@@ -25,14 +25,14 @@ const StyledSvg = styled.svg`
   margin-right: 16px;
 
   line {
-    stroke: ${props => props.theme.selectBorderColorLT};
+    stroke: ${props => { throw new Error("STUB"); }};
     stroke-width: 4;
     stroke-linecap: square;
     stroke-dasharray: 5 12;
     animation: dash-animation 25s infinite linear;
   }
   circle {
-    fill: ${props => props.theme.selectBorderColorLT};
+    fill: ${props => { throw new Error("STUB"); }};
   }
 
   @keyframes dash-animation {
@@ -42,25 +42,13 @@ const StyledSvg = styled.svg`
   }
 `;
 
-const Line = () => (
-  <StyledSvg height="5px" width="150px">
-    <line x1="0" y1="4" x2="150" y2="4" />
-  </StyledSvg>
-);
+const Line = () => { throw new Error("STUB"); };
 
 interface UploadAnimationProps {
   icon?: ComponentType<IconProps> | null;
 }
 
-export const UploadAnimation: React.FC<UploadAnimationProps> = props => (
-  <StyledUploader>
-    <StyledMapIcon>
-      <MapIcon height="48px" />
-    </StyledMapIcon>
-    <Line />
-    {props.icon && <props.icon height="64px" />}
-  </StyledUploader>
-);
+export const UploadAnimation: React.FC<UploadAnimationProps> = props => { throw new Error("STUB"); };
 
 interface StatusPanelProps {
   error?: string | null;
@@ -68,22 +56,6 @@ interface StatusPanelProps {
   providerIcon?: ComponentType<IconProps> | null;
 }
 
-const StatusPanel: React.FC<StatusPanelProps> = ({error, isLoading, providerIcon}) => (
-  <StyledExportSection>
-    <div className="description">
-      <div className="title">
-        {isLoading ? (
-          <FormattedMessage id={'modal.statusPanel.mapUploading'} />
-        ) : error ? (
-          <FormattedMessage id={'modal.statusPanel.error'} />
-        ) : null}
-      </div>
-    </div>
-    <div className="selection">
-      {isLoading && <UploadAnimation icon={providerIcon} />}
-      {error && <ErrorDisplay error={error} />}
-    </div>
-  </StyledExportSection>
-);
+const StatusPanel: React.FC<StatusPanelProps> = ({error, isLoading, providerIcon}) => { throw new Error("STUB"); };
 
 export default StatusPanel;

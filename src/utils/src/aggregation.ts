@@ -4,7 +4,7 @@
 import {deviation, min, max, mean, median, sum, variance} from 'd3-array';
 import {ValueOf} from '@kepler.gl/types';
 import {AGGREGATION_TYPES, AggregationTypes} from '@kepler.gl/constants';
-const identity = d => d;
+const identity = d => { throw new Error("STUB"); };
 
 export const getFrequency = (
   data: any[],
@@ -21,7 +21,7 @@ export const getFrequency = (
 export const getMode = (data, accessor) => {
   const occur = getFrequency(data, accessor);
   return Object.keys(occur).reduce(
-    (prev, key) => (occur[prev] >= occur[key] ? prev : key),
+    (prev, key) => { throw new Error("STUB"); },
     Object.keys(occur)[0]
   );
 };
@@ -29,10 +29,7 @@ export const getMode = (data, accessor) => {
 export const countUnique = (data, accessor = identity) => {
   return Object.keys(
     data.reduce((uniques, d) => {
-      const val = accessor(d);
-      uniques[val] = uniques[val] || 0;
-      uniques[val] += 1;
-      return uniques;
+        throw new Error("STUB");
     }, {})
   ).length;
 };

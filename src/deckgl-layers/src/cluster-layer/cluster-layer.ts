@@ -21,32 +21,18 @@ import {RGBAColor} from '@kepler.gl/types';
 const defaultRadius = LAYER_VIS_CONFIGS.clusterRadius.defaultValue;
 const defaultRadiusRange = LAYER_VIS_CONFIGS.clusterRadiusRange.defaultValue;
 
-const defaultGetColorValue = (points: Record<string, unknown>[]) => points.length;
+const defaultGetColorValue = (points: Record<string, unknown>[]) => { throw new Error("STUB"); };
 const defaultGetRadiusValue = (cell: {filteredPoints?: unknown[]; points: unknown[]}) =>
-  cell.filteredPoints ? cell.filteredPoints.length : cell.points.length;
+  { throw new Error("STUB"); };
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function processGeoJSON(this: CPUAggregator, step, props, aggregation, {viewport}) {
-  const {data, getPosition, filterData} = props;
-  const geoJSON = getGeoJSON(data, getPosition, filterData);
-  const clusterBuilder = new ClusterBuilder();
-
-  this.setState({geoJSON, clusterBuilder});
+    throw new Error("STUB");
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function getClusters(this: CPUAggregator, step, props, aggregation, {viewport}) {
-  const {geoJSON, clusterBuilder} = this.state;
-  const {clusterRadius, zoom, width, height} = props;
-  const {longitude, latitude} = viewport;
-
-  // zoom needs to be an integer for the different map utils. Also helps with cache key.
-  const bbox = geoViewport.bounds([longitude, latitude], zoom, [width, height]);
-  const clusters = clusterBuilder?.clustersAtZoom({bbox, clusterRadius, geoJSON, zoom}) ?? [];
-
-  this.setState({
-    layerData: {data: clusters}
-  });
+    throw new Error("STUB");
 }
 
 function getSubLayerRadius(
@@ -54,11 +40,7 @@ function getSubLayerRadius(
   dimension: DimensionType,
   layerProps: Record<string, any>
 ) {
-  return (cell: Record<string, unknown>): number => {
-    const {getRadiusValue} = layerProps;
-    const {scaleFunc} = dimensionState;
-    return scaleFunc(getRadiusValue(cell));
-  };
+    throw new Error("STUB");
 }
 
 export const clusterAggregation: AggregationType = {
@@ -100,12 +82,7 @@ export const clusterAggregation: AggregationType = {
 };
 
 function getRadiusValueDomain(this: CPUAggregator, step, props, dimensionUpdater) {
-  const {key} = dimensionUpdater;
-  const {getRadiusValue} = props;
-  const {layerData} = this.state;
-
-  const valueDomain = [0, max(layerData.data as unknown as number[], getRadiusValue)];
-  this._setDimensionState(key, {valueDomain});
+    throw new Error("STUB");
 }
 
 const clusterLayerDimensions: [DimensionType<RGBAColor>, DimensionType<number>] = [
@@ -137,11 +114,7 @@ const clusterLayerDimensions: [DimensionType<RGBAColor>, DimensionType<number>] 
     ],
     getSubLayerAccessor: getSubLayerRadius,
     getPickingInfo: (dimensionState, cell, layerProps) => {
-      const radiusValue = layerProps.getRadiusValue(cell);
-      const {scaleFunc} = dimensionState;
-      const scaledRadiusValue = scaleFunc ? scaleFunc(radiusValue) : radiusValue;
-
-      return {radiusValue, scaledRadiusValue};
+        throw new Error("STUB");
     }
   }
 ];
@@ -153,7 +126,7 @@ const defaultProps = {
   colorScaleType: SCALE_TYPES.quantize,
   radiusScaleType: SCALE_TYPES.sqrt,
   radiusRange: defaultRadiusRange,
-  getPosition: {type: 'accessor', value: x => x.position},
+  getPosition: {type: 'accessor', value: x => { throw new Error("STUB"); }},
   getColorValue: {type: 'accessor', value: defaultGetColorValue},
   getRadiusValue: {type: 'accessor', value: defaultGetRadiusValue}
 };
@@ -165,15 +138,7 @@ interface ClusterLayerState {
 
 export default class ClusterLayer extends CompositeLayer {
   initializeState() {
-    const cpuAggregator = new CPUAggregator({
-      aggregation: clusterAggregation,
-      dimensions: clusterLayerDimensions
-    });
-
-    this.state = {
-      cpuAggregator,
-      aggregatorState: cpuAggregator.state
-    };
+      throw new Error("STUB");
   }
 
   updateState({
@@ -185,75 +150,23 @@ export default class ClusterLayer extends CompositeLayer {
     props: Record<string, any>;
     changeFlags: Record<string, any>;
   }) {
-    this.setState({
-      aggregatorState: (this.state as unknown as ClusterLayerState).cpuAggregator.updateState(
-        {oldProps, props, changeFlags},
-        {
-          viewport: this.context.viewport,
-          // @ts-expect-error props passed for internal calculation
-          numInstances: this.getNumInstances(props)
-        }
-      )
-    });
+      throw new Error("STUB");
   }
 
   getPickingInfo({info}: GetPickingInfoParams): PickingInfo {
-    const obj = (this.state as unknown as ClusterLayerState).cpuAggregator.getPickingInfo(
-      {info},
-      this.props
-    );
-    if (obj?.object) {
-      const distanceScale = getDistanceScales(this.context.viewport);
-      const metersPerPixel = distanceScale.metersPerPixel[0];
-      obj.object.scaledRadiusValue = obj.object.scaledRadiusValue * metersPerPixel;
-    }
-
-    return obj as PickingInfo;
+      throw new Error("STUB");
   }
 
   _getSublayerUpdateTriggers() {
-    return (this.state as unknown as ClusterLayerState).cpuAggregator.getUpdateTriggers(this.props);
+      throw new Error("STUB");
   }
 
   _getSubLayerAccessors() {
-    return {
-      getRadius: (this.state as unknown as ClusterLayerState).cpuAggregator.getAccessor(
-        'radius',
-        this.props
-      ),
-      getFillColor: (this.state as unknown as ClusterLayerState).cpuAggregator.getAccessor(
-        'fillColor',
-        this.props
-      )
-    };
+      throw new Error("STUB");
   }
 
   renderLayers() {
-    const {id, radiusScale, visible, opacity, pickable, autoHighlight, highlightColor} = this
-      .props as Record<string, any>;
-    const {cpuAggregator} = this.state as unknown as ClusterLayerState;
-    const updateTriggers = this._getSublayerUpdateTriggers();
-    const accessors = this._getSubLayerAccessors();
-
-    const distanceScale = getDistanceScales(this.context.viewport);
-    const metersPerPixel = distanceScale.metersPerPixel[0];
-
-    // return props to the sublayer constructor
-    return new ScatterplotLayer({
-      id: `${id}-cluster`,
-      data: cpuAggregator.state.layerData.data,
-      radiusScale: metersPerPixel * radiusScale,
-      visible,
-      opacity,
-      pickable,
-      autoHighlight,
-      highlightColor,
-      updateTriggers,
-      parameters: {
-        depthMask: false
-      },
-      ...accessors
-    });
+      throw new Error("STUB");
   }
 }
 

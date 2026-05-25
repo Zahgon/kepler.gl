@@ -498,8 +498,8 @@ export const rightPanelMarginRight = 12;
 
 const input = css<InputProps>`
   &::placeholder {
-    color: ${props => props.theme.inputPlaceholderColor};
-    font-weight: ${props => props.theme.inputPlaceholderFontWeight};
+    color: ${props => { throw new Error("STUB"); }};
+    font-weight: ${props => { throw new Error("STUB"); }};
   }
 
   /* Disable Arrows on Number Inputs */
@@ -510,120 +510,102 @@ const input = css<InputProps>`
   }
 
   align-items: center;
-  background-color: ${props => props.theme.inputBgd};
+  background-color: ${props => { throw new Error("STUB"); }};
   border: 1px solid
     ${props =>
-      props.active
-        ? props.theme.inputBorderActiveColor
-        : props.error
-        ? props.theme.errorColor
-        : props.theme.inputBgd};
+      { throw new Error("STUB"); }};
   border-radius: 2px;
-  caret-color: ${props => props.theme.inputBorderActiveColor};
-  color: ${props => props.theme.inputColor};
+  caret-color: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   font-size: ${props =>
-    ['small', 'tiny'].includes(props.size)
-      ? props.theme.inputFontSizeSmall
-      : props.theme.inputFontSize};
-  font-weight: ${props => props.theme.inputFontWeight};
-  font-family: ${props => props.theme.fontFamily};
+    { throw new Error("STUB"); }};
+  font-weight: ${props => { throw new Error("STUB"); }};
+  font-family: ${props => { throw new Error("STUB"); }};
   height: ${props =>
-    props.size === 'small'
-      ? props.theme.inputBoxHeightSmall
-      : props.size === 'tiny'
-      ? props.theme.inputBoxHeightTiny
-      : props.theme.inputBoxHeight};
+    { throw new Error("STUB"); }};
   justify-content: space-between;
   outline: none;
   overflow: hidden;
   padding: ${props =>
-    props.size === 'small'
-      ? props.theme.inputPaddingSmall
-      : props.size === 'tiny'
-      ? props.theme.inputPaddingTiny
-      : props.theme.inputPadding};
+    { throw new Error("STUB"); }};
   text-overflow: ellipsis;
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   white-space: nowrap;
   width: 100%;
   word-wrap: normal;
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
-  opacity: ${props => (props.disabled ? 0.5 : 1)};
-  box-shadow: ${props => props.theme.inputBoxShadow};
+  pointer-events: ${props => { throw new Error("STUB"); }};
+  opacity: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    cursor: ${props => (props.type === 'number' || props.type === 'text' ? 'text' : 'pointer')};
+    cursor: ${props => { throw new Error("STUB"); }};
     background-color: ${props =>
-      props.active ? props.theme.inputBgdActive : props.theme.inputBgdHover};
+      { throw new Error("STUB"); }};
     border-color: ${props =>
-      props.active ? props.theme.inputBorderActiveColor : props.theme.inputBorderHoverColor};
+      { throw new Error("STUB"); }};
   }
 
   &:active,
   &:focus,
   &.focus,
   &.active {
-    background-color: ${props => props.theme.inputBgdActive};
-    border-color: ${props => props.theme.inputBorderActiveColor};
-    box-shadow: ${props => props.theme.inputBoxShadowActive};
+    background-color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
+    box-shadow: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const inputLT = css<InputProps>`
   &::placeholder {
-    color: ${props => props.theme.inputPlaceholderColorLT};
+    color: ${props => { throw new Error("STUB"); }};
     font-weight: 400;
   }
   ${input}
 
-  background-color: ${props => props.theme.selectBackgroundLT};
+  background-color: ${props => { throw new Error("STUB"); }};
   border: 1px solid
     ${props =>
-      props.active
-        ? props.theme.selectActiveBorderColor
-        : props.error
-        ? props.theme.errorColor
-        : props.theme.selectBorderColorLT};
-  color: ${props => props.theme.selectColorLT};
-  caret-color: ${props => props.theme.inputBorderActiveColorLT};
+      { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  caret-color: ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    background-color: ${props => props.theme.inputBgdActiveLT};
-    cursor: ${props => (['number', 'text'].includes(props.type) ? 'text' : 'pointer')};
+    background-color: ${props => { throw new Error("STUB"); }};
+    cursor: ${props => { throw new Error("STUB"); }};
     border-color: ${props =>
-      props.active ? props.theme.inputBorderActiveColorLT : props.theme.inputBorderHoverColorLT};
+      { throw new Error("STUB"); }};
   }
 
   &:active,
   &:focus,
   &.focus,
   &.active {
-    background-color: ${props => props.theme.inputBgdActiveLT};
-    border-color: ${props => props.theme.inputBorderActiveColorLT};
-    box-shadow: ${props => props.theme.inputBoxShadowActiveLT};
+    background-color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
+    box-shadow: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const secondaryInput = css<SecondaryInputProps>`
-  ${props => props.theme.input}
-  color: ${props => props.theme.secondaryInputColor};
-  background-color: ${props => props.theme.secondaryInputBgd};
+  ${props => { throw new Error("STUB"); }}
+  color: ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
   border: 1px solid
-    ${props => (props.error ? props.theme.errorColor : props.theme.secondaryInputBorderColor)};
+    ${props => { throw new Error("STUB"); }};
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.secondaryInputBgdHover};
-    border-color: ${props => props.theme.secondaryInputBgdHover};
+    background-color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
 
   &:active,
   &:focus,
   &.focus,
   &.active {
-    background-color: ${props => props.theme.secondaryInputBgdActive};
-    border-color: ${props => props.theme.secondaryInputBorderActiveColor};
+    background-color: ${props => { throw new Error("STUB"); }};
+    border-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -643,19 +625,19 @@ const chickletedInputContainer = css`
 `;
 
 const chickletedInput = css`
-  ${props => props.theme.input} ${props => props.theme.chickletedInputContainer};
+  ${props => { throw new Error("STUB"); }} ${props => { throw new Error("STUB"); }};
 `;
 
 const chickletedInputLT = css`
-  ${props => props.theme.inputLT} ${props => props.theme.chickletedInputContainer};
+  ${props => { throw new Error("STUB"); }} ${props => { throw new Error("STUB"); }};
 `;
 
 const secondaryChickletedInput = css`
-  ${props => props.theme.secondaryInput} ${props => props.theme.chickletedInputContainer};
+  ${props => { throw new Error("STUB"); }} ${props => { throw new Error("STUB"); }};
 `;
 
 const inlineInput = css`
-  ${props => props.theme.input} color: ${props => props.theme.textColor};
+  ${props => { throw new Error("STUB"); }} color: ${props => { throw new Error("STUB"); }};
   font-size: 13px;
   letter-spacing: 0.43px;
   line-height: 18px;
@@ -670,69 +652,66 @@ const inlineInput = css`
     height: 24px;
     cursor: text;
     background-color: transparent;
-    border: 1px solid ${props => props.theme.labelColor};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
   }
 
   &:active,
   .active,
   &:focus {
     background-color: transparent;
-    border: 1px solid ${props => props.theme.inputBorderActiveColor};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const switchTrack = css<SwitchableProps>`
   background: ${props =>
-    props.checked ? props.theme.switchTrackBgdActive : props.theme.switchTrackBgd};
+    { throw new Error("STUB"); }};
   position: absolute;
   top: 0;
-  left: ${props => -props.theme.switchLabelMargin}px;
+  left: ${props => { throw new Error("STUB"); }}px;
   content: '';
   display: block;
-  width: ${props => props.theme.switchWidth}px;
-  height: ${props => props.theme.switchHeight}px;
-  border-radius: ${props => props.theme.switchTrackBorderRadius};
+  width: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
+  border-radius: ${props => { throw new Error("STUB"); }};
 `;
 
 const switchButton = css<SwitchableProps>`
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   position: absolute;
-  top: ${props => (props.theme.switchHeight - props.theme.switchBtnHeight) / 2}px;
+  top: ${props => { throw new Error("STUB"); }}px;
   left: ${props =>
-    (props.checked
-      ? props.theme.switchWidth / 2
-      : (props.theme.switchHeight - props.theme.switchBtnHeight) / 2) -
-    props.theme.switchLabelMargin}px;
+    { throw new Error("STUB"); }}px;
   content: '';
   display: block;
-  height: ${props => props.theme.switchBtnHeight}px;
-  width: ${props => props.theme.switchBtnWidth}px;
+  height: ${props => { throw new Error("STUB"); }}px;
+  width: ${props => { throw new Error("STUB"); }}px;
   background: ${props =>
-    props.checked ? props.theme.switchBtnBgdActive : props.theme.switchBtnBgd};
-  box-shadow: ${props => props.theme.switchBtnBoxShadow};
-  border-radius: ${props => props.theme.switchBtnBorderRadius};
+    { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
 `;
 
 const inputSwitch = css`
   user-select: none;
   cursor: pointer;
-  line-height: ${props => props.theme.switchHeight}px;
+  line-height: ${props => { throw new Error("STUB"); }}px;
   font-weight: 500;
   font-size: 12px;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   position: relative;
   display: inline-block;
   padding-top: 0;
   padding-right: 0;
   padding-bottom: 0;
-  padding-left: ${props => props.theme.switchWidth}px;
+  padding-left: ${props => { throw new Error("STUB"); }}px;
 
   &:before {
-    ${props => props.theme.switchTrack};
+    ${props => { throw new Error("STUB"); }};
   }
 
   &:after {
-    ${props => props.theme.switchButton};
+    ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -742,13 +721,13 @@ const checkboxBox = css<SwitchableProps>`
   position: absolute;
   top: 0;
   left: 0;
-  width: ${props => props.theme.checkboxWidth}px;
-  height: ${props => props.theme.checkboxHeight}px;
+  width: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   background: ${props =>
-    props.checked ? props.theme.checkboxBoxBgdChecked : props.theme.checkboxBoxBgd};
+    { throw new Error("STUB"); }};
   border: 1px solid
     ${props =>
-      props.checked ? props.theme.checkboxBoxBgdChecked : props.theme.checkboxBorderColor};
+      { throw new Error("STUB"); }};
   border-radius: 2px;
   content: '';
 `;
@@ -763,7 +742,7 @@ const checkboxCheck = css<SwitchableProps>`
   transform: rotate(-45deg);
   display: block;
   position: absolute;
-  opacity: ${props => (props.checked ? 1 : 0)};
+  opacity: ${props => { throw new Error("STUB"); }};
   content: '';
 `;
 
@@ -776,82 +755,82 @@ const inputCheckbox = css`
   vertical-align: middle;
   cursor: pointer;
   font-size: 12px;
-  color: ${props => props.theme.labelColor};
-  margin-left: -${props => props.theme.switchLabelMargin}px;
+  color: ${props => { throw new Error("STUB"); }};
+  margin-left: -${props => { throw new Error("STUB"); }}px;
 
   &:before {
-    ${props => props.theme.checkboxBox};
+    ${props => { throw new Error("STUB"); }};
   }
 
   &:after {
-    ${props => props.theme.checkboxCheck};
+    ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const radioTrack = css`
-  ${props => props.theme.checkboxBox}
-  width: ${props => props.theme.radioRadius * 2}px;
-  height: ${props => props.theme.radioRadius * 2}px;
-  border-radius: ${props => props.theme.radioBorderRadius}px;
-  background-color: ${props => props.theme.switchTrackBgd};
-  border-color: ${props => props.theme.radioBorderColor};
+  ${props => { throw new Error("STUB"); }}
+  width: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
+  border-radius: ${props => { throw new Error("STUB"); }}px;
+  background-color: ${props => { throw new Error("STUB"); }};
+  border-color: ${props => { throw new Error("STUB"); }};
 `;
 
 const radioButton = css`
   border: 0;
   display: table;
-  top: ${props => props.theme.radioRadius - props.theme.radioButtonRadius}px;
-  left: ${props => props.theme.radioRadius - props.theme.radioButtonRadius}px;
-  width: ${props => props.theme.radioButtonRadius * 2}px;
-  height: ${props => props.theme.radioButtonRadius * 2}px;
-  border-radius: ${props => props.theme.radioButtonRadius * 2}px;
-  background-color: ${props => props.theme.radioButtonBgdColor};
+  top: ${props => { throw new Error("STUB"); }}px;
+  left: ${props => { throw new Error("STUB"); }}px;
+  width: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
+  border-radius: ${props => { throw new Error("STUB"); }}px;
+  background-color: ${props => { throw new Error("STUB"); }};
 `;
 
 const inputRadio = css`
-  ${props => props.theme.inputCheckbox}
-  padding-left: ${props => props.theme.radioRadius * 2 + 8}px;
+  ${props => { throw new Error("STUB"); }}
+  padding-left: ${props => { throw new Error("STUB"); }}px;
   margin-bottom: 0;
   margin-left: 0;
-  line-height: ${props => props.theme.radioRadius * 2}px;
-  color: ${props => props.theme.textColorHl};
+  line-height: ${props => { throw new Error("STUB"); }}px;
+  color: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
 
   &:before {
-    ${props => props.theme.radioTrack}
+    ${props => { throw new Error("STUB"); }}
   }
 
   &:after {
-    ${props => props.theme.radioButton}
+    ${props => { throw new Error("STUB"); }}
   }
 `;
 
 const secondaryRadio = css<SwitchableProps>`
-  ${props => props.theme.inputRadio}
+  ${props => { throw new Error("STUB"); }}
 
   &:before {
-    ${props => props.theme.radioTrack} background: ${props => props.theme.secondarySwitchTrackBgd};
+    ${props => { throw new Error("STUB"); }} background: ${props => { throw new Error("STUB"); }};
   }
 
   &:after {
-    ${props => props.theme.radioButton}
+    ${props => { throw new Error("STUB"); }}
     background: ${props =>
-      props.checked ? props.theme.switchBtnBgdActive : props.theme.secondarySwitchBtnBgd};
+      { throw new Error("STUB"); }};
   }
 `;
 
 const secondarySwitch = css<SwitchableProps>`
-  ${props => props.theme.inputSwitch}
+  ${props => { throw new Error("STUB"); }}
 
   &:before {
-    ${props => props.theme.switchTrack} background: ${props =>
-      props.checked ? props.theme.switchTrackBgdActive : props.theme.secondarySwitchTrackBgd};
+    ${props => { throw new Error("STUB"); }} background: ${props =>
+      { throw new Error("STUB"); }};
   }
 
   &:after {
-    ${props => props.theme.switchButton}
+    ${props => { throw new Error("STUB"); }}
     background: ${props =>
-      props.checked ? props.theme.switchBtnBgdActive : props.theme.secondarySwitchBtnBgd};
+      { throw new Error("STUB"); }};
   }
 `;
 
@@ -862,62 +841,62 @@ const dropdownScrollBar = css`
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${props => props.theme.dropdownListBgd};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-track {
-    background: ${props => props.theme.dropdownListBgd};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: ${props => props.theme.labelColor};
-    border: 3px solid ${props => props.theme.dropdownListBgd};
+    background: ${props => { throw new Error("STUB"); }};
+    border: 3px solid ${props => { throw new Error("STUB"); }};
   }
 
   &:vertical:hover {
-    background: ${props => props.theme.textColorHl};
+    background: ${props => { throw new Error("STUB"); }};
     cursor: pointer;
   }
 `;
 
 const dropdownScrollBarLT = css`
   ${dropdownScrollBar} ::-webkit-scrollbar-corner {
-    background: ${props => props.theme.dropdownListBgdLT};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-track {
-    background: ${props => props.theme.dropdownListBgdLT};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: ${props => props.theme.scrollbarThumbColorLT};
-    border: 3px solid ${props => props.theme.dropdownListBgdLT};
+    background: ${props => { throw new Error("STUB"); }};
+    border: 3px solid ${props => { throw new Error("STUB"); }};
   }
 
   &:vertical:hover {
-    background: ${props => props.theme.scrollbarThumbColorHoverLT};
+    background: ${props => { throw new Error("STUB"); }};
     cursor: pointer;
   }
 `;
 
 const dropdownListAnchor = css`
-  color: ${props => props.theme.selectColor};
+  color: ${props => { throw new Error("STUB"); }};
   padding-left: 3px;
-  font-size: ${props => props.theme.selectFontSize};
-  line-height: ${props => props.theme.dropdownListLineHeight}px;
+  font-size: ${props => { throw new Error("STUB"); }};
+  line-height: ${props => { throw new Error("STUB"); }}px;
   overflow: hidden;
   text-overflow: ellipsis;
 
   &.disabled {
-    color: ${props => props.theme.subtextColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const dropdownListAnchorLT = css`
   ${dropdownListAnchor}
-  color: ${props => props.theme.selectColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const dropdownListSize = css`
@@ -931,104 +910,104 @@ const dropdownListItem = css`
   ${dropdownListSize} &.hover,
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.dropdownListHighlightBg};
+    background-color: ${props => { throw new Error("STUB"); }};
 
     .list__item__anchor {
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
   &.selected {
-    background-color: ${props => props.theme.dropdownListHighlightBg};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const dropdownListItemLT = css`
   ${dropdownListSize}
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 
   &.hover,
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.textColorHlLT};
-    background-color: ${props => props.theme.dropdownListHighlightBgLT};
+    color: ${props => { throw new Error("STUB"); }};
+    background-color: ${props => { throw new Error("STUB"); }};
 
     .list__item__anchor {
-      color: ${props => props.theme.selectColorLT};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
   &.selected {
-    background-color: ${props => props.theme.dropdownListHighlightBgLT};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const dropdownListHeader = css`
   font-size: 11px;
   padding: 5px 9px;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const dropdownListSection = css`
   padding: 0 0 4px 0;
   margin-bottom: 4px;
-  border-bottom: 1px solid ${props => props.theme.labelColor};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
 `;
 
 const dropdownList = css`
   overflow-y: auto;
   max-height: 280px;
-  box-shadow: ${props => props.theme.dropdownListShadow};
+  box-shadow: ${props => { throw new Error("STUB"); }};
   border-radius: 2px;
 
   .list__section {
-    ${props => props.theme.dropdownListSection};
+    ${props => { throw new Error("STUB"); }};
   }
   .list__header {
-    ${props => props.theme.dropdownListHeader};
+    ${props => { throw new Error("STUB"); }};
   }
 
   .list__item {
-    ${props => props.theme.dropdownListItem};
+    ${props => { throw new Error("STUB"); }};
   }
 
   .list__item__anchor {
-    ${props => props.theme.dropdownListAnchor};
+    ${props => { throw new Error("STUB"); }};
   }
 
-  ${props => props.theme.dropdownScrollBar};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const dropdownListLT = css`
   ${dropdownList} .list__item {
-    ${props => props.theme.dropdownListItemLT};
+    ${props => { throw new Error("STUB"); }};
   }
 
   .list__item__anchor {
-    ${props => props.theme.dropdownListAnchorLT};
+    ${props => { throw new Error("STUB"); }};
   }
 
-  ${props => props.theme.dropdownScrollBarLT};
+  ${props => { throw new Error("STUB"); }};
 `;
 const sidePanelScrollBar = css`
   &::-webkit-scrollbar {
-    height: ${props => props.theme.sidePanelScrollBarHeight}px;
-    width: ${props => props.theme.sidePanelScrollBarWidth}px;
+    height: ${props => { throw new Error("STUB"); }}px;
+    width: ${props => { throw new Error("STUB"); }}px;
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${props => props.theme.sidePanelBg};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-track {
-    background: ${props => props.theme.sidePanelBg};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: ${props => props.theme.panelBackgroundHover};
-    border: 3px solid ${props => props.theme.sidePanelBg};
+    background: ${props => { throw new Error("STUB"); }};
+    border: 3px solid ${props => { throw new Error("STUB"); }};
 
     &:hover {
-      background: ${props => props.theme.labelColor};
+      background: ${props => { throw new Error("STUB"); }};
       cursor: pointer;
     }
   }
@@ -1041,19 +1020,19 @@ const panelDropdownScrollBar = css`
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-track {
-    background: ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: ${props => props.theme.panelBackgroundHover};
-    border: 3px solid ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
+    border: 3px solid ${props => { throw new Error("STUB"); }};
     &:hover {
-      background: ${props => props.theme.labelColor};
+      background: ${props => { throw new Error("STUB"); }};
       cursor: pointer;
     }
   }
@@ -1066,25 +1045,25 @@ const scrollBar = css`
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-track {
-    background: ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: ${props => props.theme.labelColor};
-    border: 3px solid ${props => props.theme.panelBackground};
+    background: ${props => { throw new Error("STUB"); }};
+    border: 3px solid ${props => { throw new Error("STUB"); }};
 
     :vertical:hover {
-      background: ${props => props.theme.textColorHl};
+      background: ${props => { throw new Error("STUB"); }};
       cursor: pointer;
     }
 
     :horizontal:hover {
-      background: ${props => props.theme.textColorHl};
+      background: ${props => { throw new Error("STUB"); }};
       cursor: pointer;
     }
   }
@@ -1100,19 +1079,19 @@ export const modalScrollBar = css`
     background: white;
   }
   &::-webkit-scrollbar-track:horizontal {
-    background: ${props => props.theme.textColorHl};
+    background: ${props => { throw new Error("STUB"); }};
   }
   &::-webkit-scrollbar-thumb {
-    background: ${props => props.theme.scrollbarThumbColorLT};
+    background: ${props => { throw new Error("STUB"); }};
     border: 4px solid white;
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${props => props.theme.textColorHl};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: ${props => props.theme.scrollbarThumbColorHoverLT};
+    background: ${props => { throw new Error("STUB"); }};
   }
 
   &::-webkit-scrollbar-thumb:vertical {
@@ -1121,7 +1100,7 @@ export const modalScrollBar = css`
 
   &::-webkit-scrollbar-thumb:horizontal {
     border-radius: 9px;
-    border: 4px solid ${props => props.theme.textColorHl};
+    border: 4px solid ${props => { throw new Error("STUB"); }};
   }
 `;
 

@@ -12,62 +12,7 @@ import {Provider, MapListItem} from '@kepler.gl/cloud-providers';
 LoadStorageMapFactory.deps = [CloudHeaderFactory];
 
 function LoadStorageMapFactory(CloudHeader: ReturnType<typeof CloudHeaderFactory>) {
-  const LoadStorageMap = ({onLoadCloudMap}) => {
-    const {provider: currentProvider, setProvider, cloudProviders} = useCloudListProvider();
-    const [isLoading, setIsLoading] = useState(false);
-    const [maps, setMaps] = useState<MapListItem[] | null>(null);
-    const [error, setError] = useState(null);
-
-    const setProviderInfo = useCallback((provider: Provider | null) => {
-      setMaps(null);
-      setError(null);
-      if (provider) {
-        setIsLoading(true);
-        provider
-          .listMaps()
-          .then(setMaps)
-          .catch(setError)
-          .finally(() => setIsLoading(false));
-      } else {
-        setIsLoading(false);
-      }
-    }, []);
-
-    useEffect(() => {
-      setProviderInfo(currentProvider);
-    }, [currentProvider, setProviderInfo]);
-
-    const onSelectMap = useCallback(
-      (provider, map) => {
-        onLoadCloudMap({
-          loadParams: map.loadParams,
-          provider
-        });
-      },
-      [onLoadCloudMap]
-    );
-
-    return (
-      <FlexColContainer>
-        {!currentProvider ? (
-          <ProviderSelect cloudProviders={cloudProviders} />
-        ) : (
-          <>
-            <CloudHeader provider={currentProvider} onBack={() => setProvider(null)} />
-            <CloudMaps
-              isLoading={isLoading}
-              onSelectMap={onSelectMap}
-              provider={currentProvider}
-              error={error}
-              maps={maps}
-            />
-          </>
-        )}
-      </FlexColContainer>
-    );
-  };
-
-  return LoadStorageMap;
+    throw new Error("STUB");
 }
 
 export default LoadStorageMapFactory;

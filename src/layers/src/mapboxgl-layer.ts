@@ -29,67 +29,63 @@ const SUPPORTED_COLUMN_MODES = [
 ];
 
 export const pointColResolver = ({lat, lng, geoarrow}: MapboxLayerGLColumns, columnMode?: string) =>
-  `${columnMode}-${lat.fieldIdx}-${lng.fieldIdx}-${geoarrow?.fieldIdx}`;
+  { throw new Error("STUB"); };
 
 class MapboxLayerGL extends Layer {
   declare config: MapboxLayerGLConfig;
 
   get overlayType() {
-    return OVERLAY_TYPE_CONST.mapboxgl;
+      throw new Error("STUB");
   }
 
   get type(): string | null {
-    return null;
+      throw new Error("STUB");
   }
 
   get isAggregated(): true {
-    return true;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return [];
+      throw new Error("STUB");
   }
 
   get visualChannels(): VisualChannels {
-    return {};
+      throw new Error("STUB");
   }
-  datasetSelector = (config: MapboxLayerGLConfig) => config.dataId;
+  datasetSelector = (config: MapboxLayerGLConfig) => { throw new Error("STUB"); };
   gpuFilterSelector = (config: MapboxLayerGLConfig, datasets) =>
-    ((config.dataId && datasets[config.dataId]) || {}).gpuFilter;
+    { throw new Error("STUB"); };
   columnsSelector = (config: MapboxLayerGLConfig) =>
-    pointColResolver(config.columns, config.columnMode);
+    { throw new Error("STUB"); };
 
   sourceSelector = createSelector(
     this.datasetSelector,
     this.columnsSelector,
-    (datasetId, columns) => `${datasetId}-${columns}`
+    (datasetId, columns) => { throw new Error("STUB"); }
   );
 
   filterSelector = createSelector(this.gpuFilterSelector, gpuFilter =>
-    gpuFilterToMapboxFilter(gpuFilter)
+    { throw new Error("STUB"); }
   );
 
   isValidFilter(filter) {
-    // mapbox will crash if filter is not an array or empty
-    return Array.isArray(filter) && filter.length;
+      throw new Error("STUB");
   }
 
   getDataUpdateTriggers({filteredIndex, gpuFilter, id}: KeplerTable): any {
     const {columns} = this.config;
 
     const visualChannelFields = Object.values(this.visualChannels).reduce(
-      (accu, v) => ({
-        ...accu,
-        ...(this.config[v.field] ? {[v.field]: this.config[v.field].name} : {})
-      }),
+      (accu, v) => { throw new Error("STUB"); },
       {}
     );
 
@@ -120,38 +116,25 @@ class MapboxLayerGL extends Layer {
     const getGeometry = d => this.getGeometry(getPosition(d));
 
     const vcFields = Object.values(this.visualChannels)
-      .map(v => this.config[v.field])
-      .filter(v => v);
+      .map(v => { throw new Error("STUB"); })
+      .filter(v => { throw new Error("STUB"); });
 
     const getPropertyFromVisualChanel = vcFields.length
       ? d =>
-          vcFields.reduce(
-            (accu, field) => ({
-              ...accu,
-              [field.name]: field.valueAccessor(d)
-            }),
-            {}
-          )
-      : () => ({});
+          { throw new Error("STUB"); }
+      : () => { throw new Error("STUB"); };
 
     const {filterValueUpdateTriggers, filterValueAccessor} = gpuFilter;
 
     // gpuField To property
-    const hasFilter = Object.values(filterValueUpdateTriggers).filter(d => d).length;
+    const hasFilter = Object.values(filterValueUpdateTriggers).filter(d => { throw new Error("STUB"); }).length;
     const valueAccessor = filterValueAccessor(dataContainer)();
 
     const getPropertyFromFilter = hasFilter
       ? d => {
-          const filterValue = valueAccessor(d);
-          return Object.values(filterValueUpdateTriggers).reduce(
-            (accu: any, gpu: any, i) => ({
-              ...accu,
-              ...(gpu?.name ? {[prefixGpuField(gpu.name)]: filterValue[i]} : {})
-            }),
-            {} as {[id: string]: number | number[]}
-          ) as Record<string, number | number[]>;
-        }
-      : () => ({} as Record<string, number | number[]>);
+          throw new Error("STUB");
+      }
+      : () => { throw new Error("STUB"); };
 
     const getProperties = d => ({
       ...getPropertyFromVisualChanel(d),
@@ -164,7 +147,7 @@ class MapboxLayerGL extends Layer {
   // this layer is rendered at mapbox level
   // todo: maybe need to find a better solution for this one
   shouldRenderLayer() {
-    return typeof this.type === 'string' && this.config.isVisible && this.hasAllColumns();
+      throw new Error("STUB");
   }
 }
 

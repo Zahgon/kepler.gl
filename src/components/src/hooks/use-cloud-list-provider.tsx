@@ -10,26 +10,7 @@ type CloudListProviderProps = PropsWithChildren<{
 }>;
 
 export const CloudListProvider: React.FC<CloudListProviderProps> = ({children, providers = []}) => {
-  const [currentCloudProvider, setCurrentCloudProvider] = useState<Provider | null>(null);
-  const cloudProviders = useRef(providers);
-
-  const setProvider = useCallback(
-    provider => {
-      setCurrentCloudProvider(currentCloudProvider === provider ? null : provider);
-    },
-    [currentCloudProvider]
-  );
-
-  const value = useMemo(
-    () => ({
-      provider: currentCloudProvider,
-      setProvider,
-      cloudProviders: cloudProviders.current
-    }),
-    [currentCloudProvider, setProvider]
-  );
-
-  return <CloudProviderContext.Provider value={value}>{children}</CloudProviderContext.Provider>;
+    throw new Error("STUB");
 };
 
 /**

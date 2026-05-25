@@ -84,19 +84,7 @@ export function getStacApiUrlParams(options: {
   }
 
   const bandIndexAssets = loadAssetIds.map(assetId => {
-    const mapping = DEFAULT_BAND_MAPPINGS[stac.id];
-    if (!mapping) {
-      // TODO provide a UI to setup custom band mapping
-      return assetId;
-    }
-
-    const bandIndex = mapping[assetId];
-    if (bandIndex) {
-      return bandIndex;
-    }
-
-    // This is most likely incorrect as BXX is expected, not common name
-    return assetId;
+      throw new Error("STUB");
   });
 
   return new URLSearchParams({
@@ -115,13 +103,13 @@ export function bandIndexesToURLParams(
   if (useNewFormat) {
     // for newer titiler versions
     bandIndexes.forEach(bandIndex => {
-      urlParams.append('bidx', String(bandIndex + 1));
+        throw new Error("STUB");
     });
   } else {
     // The parameter in titiler is `bands` for landsat/sentinel and `bidx` for COG
     // GDAL/Rasterio/rio-tiler start band indexing at one
     // older titiler versions
-    urlParams.append('bidx', bandIndexes.map(val => val + 1).join(','));
+    urlParams.append('bidx', bandIndexes.map(val => { throw new Error("STUB"); }).join(','));
   }
 
   return urlParams;
@@ -235,6 +223,6 @@ export function getMeshMaxError(z: number, multiplier: number): number {
 
 export const RasterLayerResources = {
   rasterColorMap: (colormapId: string) => {
-    return `${getApplicationConfig().cdnUrl}/raster/colormaps/${colormapId}.png`;
-  }
+        throw new Error("STUB");
+    }
 };

@@ -102,62 +102,7 @@ function getBinaryGeometriesFromWKBArrow(
   let bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
 
   chunks.forEach(chunk => {
-    const geojsonFeatures: Feature[] = [];
-    for (let i = 0; i < chunk.length; ++i) {
-      // ignore features without any geometry
-      if (chunk.valueOffsets[i + 1] - chunk.valueOffsets[i] > 0) {
-        const valuesSlice = chunk.values.slice(chunk.valueOffsets[i], chunk.valueOffsets[i + 1]);
-
-        const geometry = WKBLoader?.parseSync?.(valuesSlice.buffer, {
-          wkb: {shape: 'geojson-geometry'}
-        }) as Geometry;
-        const feature: Feature = {
-          type: 'Feature',
-          geometry,
-          properties: {index: featureIndex}
-        };
-        geojsonFeatures.push(feature);
-
-        const {type} = geometry;
-        featureTypes.polygon = type === 'Polygon' || type === 'MultiPolygon';
-        featureTypes.point = type === 'Point' || type === 'MultiPoint';
-        featureTypes.line = type === 'LineString' || type === 'MultiLineString';
-      }
-
-      featureIndex++;
-    }
-
-    const geojsonToBinaryOptions = {
-      triangulate: true,
-      fixRingWinding: true
-    };
-    const binaryFeatures = geojsonToBinary(geojsonFeatures, geojsonToBinaryOptions);
-
-    // Need to update globalFeatureIds, to take into account previous batches,
-    // as geojsonToBinary doesn't have such option.
-    const featureTypesArr = ['points', 'lines', 'polygons'];
-    featureTypesArr.forEach(prop => {
-      const features = binaryFeatures[prop] as
-        | BinaryPointFeature
-        | BinaryLineFeature
-        | BinaryPolygonFeature;
-      if (features) {
-        bounds = updateBoundsFromGeoArrowSamples(
-          features.positions.value as Float64Array,
-          features.positions.size,
-          bounds
-        );
-
-        const {globalFeatureIds, numericProps} = features;
-        const {index} = numericProps;
-        const len = globalFeatureIds.value.length;
-        for (let i = 0; i < len; ++i) {
-          globalFeatureIds.value[i] = index.value[i];
-        }
-      }
-    });
-
-    dataToFeature.push(binaryFeatures);
+      throw new Error("STUB");
   });
 
   return {
@@ -232,37 +177,7 @@ export function getHoveredObjectFromArrow(
   columnAccessor,
   fieldAccessor
 ): Feature | null {
-  // hover object returns the index of the object in the data array
-  // NOTE: this could be done in Deck.gl getPickingInfo(params) and binaryToGeojson()
-  if (isLayerHoveredFromArrow(objectInfo, layerId) && objectInfo.index >= 0 && dataContainer) {
-    const col = columnAccessor(dataContainer);
-    const rawGeometry = col?.get(objectInfo.index);
-
-    const field = fieldAccessor(dataContainer);
-    const encoding = field?.metadata?.get(GEOARROW_METADATA_KEY);
-
-    const hoveredFeature = convertGeoArrowGeometryToGeoJSON(rawGeometry, encoding);
-
-    const properties = dataContainer.rowAsArray(objectInfo.index).reduce((prev, cur, i) => {
-      const fieldName = dataContainer?.getField?.(i).name;
-      if (fieldName !== field.name) {
-        prev[fieldName] = cur;
-      }
-      return prev;
-    }, {});
-
-    return hoveredFeature
-      ? {
-          type: 'Feature',
-          geometry: hoveredFeature,
-          properties: {
-            ...properties,
-            index: objectInfo.index
-          }
-        }
-      : null;
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 /**
@@ -272,7 +187,7 @@ export function getColumnModeRequiredColumns(
   supportedColumnModes: SupportedColumnMode[] | null,
   columnMode?: string
 ): string[] | undefined {
-  return supportedColumnModes?.find(({key}) => key === columnMode)?.requiredColumns;
+    throw new Error("STUB");
 }
 
 /**
@@ -281,12 +196,7 @@ export function getColumnModeRequiredColumns(
  * @returns geoarrow fields with ARROW:extension:name POINT metadata
  */
 export function getGeoArrowPointFields(fields: Field[]): Field[] {
-  return fields.filter(field => {
-    return (
-      field.type === 'geoarrow' &&
-      field.metadata?.get(GEOARROW_METADATA_KEY) === GEOARROW_EXTENSIONS.POINT
-    );
-  });
+    throw new Error("STUB");
 }
 
 /**
@@ -375,22 +285,7 @@ export function getNeighbors(
   index: number,
   getPosition: ({index}: {index: number}) => number[]
 ): {index: number; position: number[]}[] {
-  if (!neighborsField || neighborsField.fieldIdx < 0) return [];
-
-  let neighborIndices = dataContainer.valueAt(index, neighborsField.fieldIdx);
-  // In case of arrow column with an array of indices.
-  if (neighborIndices.toArray) {
-    neighborIndices = Array.from(neighborIndices.toArray());
-  }
-  if (!Array.isArray(neighborIndices)) return [];
-
-  // find neighbor
-  const neighborsData = neighborIndices.map(idx => ({
-    index: idx,
-    position: getPosition({index: idx})
-  }));
-
-  return neighborsData;
+    throw new Error("STUB");
 }
 
 /**
@@ -439,17 +334,7 @@ export function getSatisfiedColumnMode(
   fields?: KeplerTable['fields']
 ): SupportedColumnMode | undefined {
   return columnModes?.find(mode => {
-    return mode.requiredColumns?.every(requriedCol => {
-      const column = columns?.[requriedCol];
-      if (column?.value) {
-        if (mode.verifyField && fields?.[column.fieldIdx]) {
-          const field = fields[column.fieldIdx];
-          return mode.verifyField(field);
-        }
-        return true;
-      }
-      return false;
-    });
+      throw new Error("STUB");
   });
 }
 
@@ -474,12 +359,7 @@ export function getGeoArrowPointLayerProps(dataset: KeplerTable) {
   const {label} = dataset;
   const altProps: FindDefaultLayerProps[] = [];
   dataset.fields.forEach(field => {
-    if (isGeoArrowPointField(field)) {
-      altProps.push({
-        label: (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || field.name,
-        columns: {geoarrow: {value: field.name, fieldIdx: field.fieldIdx}}
-      });
-    }
+      throw new Error("STUB");
   });
   return altProps;
 }

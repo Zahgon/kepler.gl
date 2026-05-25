@@ -72,8 +72,8 @@ export function getViewportBbox(mapState: MapState): [number, number, number, nu
     vp.unproject([0, mapState.height])
   ];
 
-  const lngs = corners.map(c => c[0]);
-  const lats = corners.map(c => c[1]);
+  const lngs = corners.map(c => { throw new Error("STUB"); });
+  const lats = corners.map(c => { throw new Error("STUB"); });
 
   const minLng = Math.min(...lngs);
   const maxLng = Math.max(...lngs);
@@ -99,43 +99,43 @@ export function getViewportBbox(mapState: MapState): [number, number, number, nu
 
 const StyledContainer = styled.div<StyledContainerProps>`
   position: relative;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
 
   .geocoder-input {
-    box-shadow: ${props => props.theme.boxShadow};
+    box-shadow: ${props => { throw new Error("STUB"); }};
 
     .geocoder-input__search {
       position: absolute;
-      height: ${props => props.theme.geocoderInputHeight}px;
+      height: ${props => { throw new Error("STUB"); }}px;
       width: 30px;
       padding-left: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: ${props => props.theme.subtextColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     input {
       padding: 4px 36px;
-      height: ${props => props.theme.geocoderInputHeight}px;
+      height: ${props => { throw new Error("STUB"); }}px;
       caret-color: unset;
     }
   }
 
   .geocoder-results {
-    box-shadow: ${props => props.theme.boxShadow};
-    background-color: ${props => props.theme.panelBackground};
+    box-shadow: ${props => { throw new Error("STUB"); }};
+    background-color: ${props => { throw new Error("STUB"); }};
     position: absolute;
-    width: ${props => (Number.isFinite(props.width) ? props.width : props.theme.geocoderWidth)}px;
-    margin-top: ${props => props.theme.dropdownWapperMargin}px;
+    width: ${props => { throw new Error("STUB"); }}px;
+    margin-top: ${props => { throw new Error("STUB"); }}px;
   }
 
   .geocoder-item {
-    ${props => props.theme.dropdownListItem};
-    ${props => props.theme.textTruncate};
+    ${props => { throw new Error("STUB"); }};
+    ${props => { throw new Error("STUB"); }};
 
     &.active {
-      background-color: ${props => props.theme.dropdownListHighlightBg};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
   }
 
@@ -143,13 +143,13 @@ const StyledContainer = styled.div<StyledContainerProps>`
     position: absolute;
     right: 16px;
     top: 0px;
-    height: ${props => props.theme.geocoderInputHeight}px;
+    height: ${props => { throw new Error("STUB"); }}px;
     display: flex;
     align-items: center;
 
     &:hover {
       cursor: pointer;
-      color: ${props => props.theme.textColorHl};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -188,7 +188,7 @@ const GeoCoder: React.FC<GeocoderProps & IntlProps> = ({
   className = '',
   limit = 5,
   timeout = 300,
-  formatItem = item => item.place_name,
+  formatItem = item => { throw new Error("STUB"); },
   viewport,
   mapState,
   limitSearch = false,
@@ -199,175 +199,7 @@ const GeoCoder: React.FC<GeocoderProps & IntlProps> = ({
   width,
   intl
 }) => {
-  const [inputValue, setInputValue] = useState('');
-  const [showResults, setShowResults] = useState(false);
-  const [showDelete, setShowDelete] = useState(false);
-  const initialResults: Result[] = [];
-  const [results, setResults] = useState(initialResults);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const client = useMemo(
-    () => (isTest() ? null : geocoderService({accessToken: mapboxApiAccessToken})),
-    [mapboxApiAccessToken]
-  );
-
-  const onChange = useCallback(
-    event => {
-      const queryString = event.target.value;
-      setInputValue(queryString);
-      const resultCoordinates = testForCoordinates(queryString);
-      if (resultCoordinates[0]) {
-        if (debounceTimeout) {
-          clearTimeout(debounceTimeout);
-        }
-        const [_isValid, longitude, latitude] = resultCoordinates;
-        setShowResults(true);
-        setResults([{center: [longitude, latitude], place_name: queryString}]);
-      } else {
-        if (debounceTimeout) {
-          clearTimeout(debounceTimeout);
-        }
-        debounceTimeout = setTimeout(async () => {
-          if (limit > 0 && Boolean(queryString)) {
-            try {
-              const geocodeParams: {
-                query: string;
-                limit: number;
-                bbox?: [number, number, number, number];
-              } = {
-                query: queryString,
-                limit
-              };
-              if (limitSearch && mapState) {
-                const bbox = getViewportBbox(mapState);
-                if (bbox) {
-                  geocodeParams.bbox = bbox;
-                }
-              }
-              const response = await client.forwardGeocode(geocodeParams).send();
-              if (response.body.features) {
-                setShowResults(true);
-                setResults(response.body.features);
-              }
-            } catch (e) {
-              // TODO: show geocode error
-              // eslint-disable-next-line no-console
-              console.log(e);
-            }
-          }
-        }, timeout);
-      }
-    },
-    [client, limit, timeout, setResults, setShowResults, limitSearch, mapState]
-  );
-
-  const onBlur = useCallback(() => {
-    setTimeout(() => {
-      setShowResults(false);
-    }, timeout);
-  }, [setShowResults, timeout]);
-
-  const onFocus = useCallback(() => setShowResults(true), [setShowResults]);
-
-  const onItemSelected = useCallback(
-    item => {
-      const newViewport = new WebMercatorViewport(viewport);
-      const {bbox, center} = item;
-
-      const gotoViewport = bbox
-        ? newViewport.fitBounds([
-            [bbox[0], bbox[1]],
-            [bbox[2], bbox[3]]
-          ])
-        : {
-            longitude: center[0],
-            latitude: center[1],
-            zoom: pointZoom
-          };
-
-      const {longitude, latitude, zoom} = gotoViewport;
-
-      onSelected({...viewport, ...{longitude, latitude, zoom, transitionDuration}}, item);
-
-      setShowResults(false);
-      setInputValue(formatItem(item));
-      setShowDelete(true);
-    },
-    [viewport, onSelected, transitionDuration, pointZoom, formatItem]
-  );
-
-  const onMarkDeleted = useCallback(() => {
-    setShowDelete(false);
-    setInputValue('');
-    onDeleteMarker?.();
-  }, [onDeleteMarker]);
-
-  const onKeyDown = useCallback(
-    e => {
-      if (!results || results.length === 0) {
-        return;
-      }
-      switch (e.keyCode) {
-        case KeyEvent.DOM_VK_UP:
-          setSelectedIndex(selectedIndex > 0 ? selectedIndex - 1 : selectedIndex);
-          break;
-        case KeyEvent.DOM_VK_DOWN:
-          setSelectedIndex(selectedIndex < results.length - 1 ? selectedIndex + 1 : selectedIndex);
-          break;
-        case KeyEvent.DOM_VK_ENTER:
-        case KeyEvent.DOM_VK_RETURN:
-          if (results[selectedIndex]) {
-            onItemSelected(results[selectedIndex]);
-          }
-          break;
-        default:
-          break;
-      }
-    },
-    [results, selectedIndex, setSelectedIndex, onItemSelected]
-  );
-
-  return (
-    <StyledContainer className={className} width={width}>
-      <div className="geocoder-input">
-        <div className="geocoder-input__search">
-          <Search height="20px" />
-        </div>
-        <Input
-          type="text"
-          onChange={onChange}
-          onBlur={onBlur}
-          onFocus={onFocus}
-          onKeyDown={onKeyDown}
-          value={inputValue}
-          placeholder={
-            intl
-              ? intl.formatMessage({id: 'geocoder.title', defaultMessage: PLACEHOLDER})
-              : PLACEHOLDER
-          }
-        />
-        {showDelete ? (
-          <div className="remove-result">
-            <Delete height="16px" onClick={onMarkDeleted} />
-          </div>
-        ) : null}
-      </div>
-
-      {showResults ? (
-        <div className="geocoder-results">
-          {results.map((item, index) => (
-            <div
-              key={index}
-              className={classnames('geocoder-item', {active: selectedIndex === index})}
-              onClick={() => onItemSelected(item)}
-            >
-              {formatItem(item)}
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </StyledContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default injectIntl(GeoCoder);

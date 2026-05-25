@@ -16,28 +16,7 @@ export type CustomPanelsProps = {
 
 // This is a dummy component that can be replaced to inject more side panel sub panels into the side bar
 function CustomPanelsFactory<P>() {
-  const CustomPanels: React.FC<CustomPanelsProps> & CustomPanelsStaticProps<P> = () => {
-    return <div />;
-  };
-  // provide a list of additional panels
-  CustomPanels.panels = [
-    // {
-    //   id: 'rocket',
-    //   label: 'Rocket',
-    //   iconComponent: Icons.Rocket
-    // },
-    // {
-    //   id: 'chart',
-    //   label: 'Chart',
-    //   iconComponent: Icons.LineChart
-    // }
-  ];
-
-  // prop selector from side panel props
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  CustomPanels.getProps = (sidePanelProps: SidePanelProps) => ({} as P);
-
-  return CustomPanels;
+    throw new Error("STUB");
 }
 
 export default CustomPanelsFactory;

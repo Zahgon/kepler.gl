@@ -112,13 +112,7 @@ const DEFAULT_MAP_LEGEND_CONTROL = {
 export const DEFAULT_MAP_CONTROLS: MapControls = (
   Object.keys(MAP_CONTROLS) as Array<keyof typeof MAP_CONTROLS>
 ).reduce(
-  (final, current) => ({
-    ...final,
-    [current]:
-      current === MAP_CONTROLS.mapLegend
-        ? DEFAULT_MAP_LEGEND_CONTROL
-        : DEFAULT_MAP_CONTROLS_FEATURES
-  }),
+  (final, current) => { throw new Error("STUB"); },
   {} as MapControls
 );
 
@@ -299,10 +293,7 @@ export const initUiStateUpdater = (
     type?: (typeof ActionTypes)['INIT'];
     payload: KeplerGlInitPayload;
   }
-): UiState => ({
-  ...state,
-  ...(action.payload || {}).initialUiState
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Toggle active side panel
@@ -317,12 +308,7 @@ export const toggleSidePanelUpdater = (
   state: UiState,
   {payload: id}: UIStateActions.ToggleSidePanelUpdaterAction
 ): UiState => {
-  return id === state.activeSidePanel
-    ? state
-    : {
-        ...state,
-        activeSidePanel: id
-      };
+    throw new Error("STUB");
 };
 
 /**
@@ -356,20 +342,14 @@ export const toggleModalUpdater = (
 export const showExportDropdownUpdater = (
   state: UiState,
   {payload: id}: UIStateActions.ShowExportDropdownUpdaterAction
-): UiState => ({
-  ...state,
-  visibleDropdown: id
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Hide side panel header dropdown, activated by clicking the share link on top of the side panel
  * @memberof uiStateUpdaters
  * @public
  */
-export const hideExportDropdownUpdater = (state: UiState): UiState => ({
-  ...state,
-  visibleDropdown: null
-});
+export const hideExportDropdownUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * Toggle side panel close button on top left of the side panel
@@ -379,10 +359,7 @@ export const hideExportDropdownUpdater = (state: UiState): UiState => ({
 export const toggleSidePanelCloseButtonUpdater = (
   state: UiState,
   {payload: {show}}: UIStateActions.ToggleSidePanelCloseButtonUpdaterAction
-): UiState => ({
-  ...state,
-  isSidePanelCloseButtonVisible: show
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Toggle active map control panel
@@ -470,20 +447,7 @@ export const setMapControlVisibilityUpdater = (
   state: UiState,
   {payload: {panelId, show}}: UIStateActions.setMapControlVisibilityUpdaterAction
 ): UiState => {
-  if (!state.mapControls?.[panelId]) {
-    return state;
-  }
-
-  return {
-    ...state,
-    mapControls: {
-      ...state.mapControls,
-      [panelId]: {
-        ...state.mapControls[panelId],
-        show: Boolean(show)
-      }
-    }
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -525,11 +489,7 @@ export const setMapControlSettingsUpdater = (
 export const openDeleteModalUpdater = (
   state: UiState,
   {payload: datasetKeyToRemove}: UIStateActions.OpenDeleteModalUpdaterAction
-): UiState => ({
-  ...state,
-  currentModal: DELETE_DATA_ID,
-  datasetKeyToRemove
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Set `exportImage.legend` to `true` or `false`
@@ -542,16 +502,7 @@ export const setExportImageSettingUpdater = (
   state: UiState,
   {payload: newSetting}: UIStateActions.SetExportImageSettingUpdaterAction
 ): UiState => {
-  const updated = {...state.exportImage, ...newSetting};
-  const imageSize = calculateExportImageSize(updated) || state.exportImage.imageSize;
-
-  return {
-    ...state,
-    exportImage: {
-      ...updated,
-      imageSize
-    }
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -567,17 +518,7 @@ export const setExportImageDataUriUpdater = (
   state: UiState,
   {payload: dataUri}: UIStateActions.SetExportImageDataUriUpdaterAction
 ): UiState => {
-  if (dataUri === state.exportImage.imageDataUri) {
-    return state;
-  }
-  return {
-    ...state,
-    exportImage: {
-      ...state.exportImage,
-      processing: false,
-      imageDataUri: dataUri
-    }
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -587,31 +528,14 @@ export const setExportImageDataUriUpdater = (
 export const setExportImageErrorUpdater = (
   state: UiState,
   {payload: error}: UIStateActions.SetExportImageErrorUpdaterAction
-): UiState => ({
-  ...state,
-  exportImage: {
-    ...state.exportImage,
-    processing: false,
-    error
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Delete cached export image
  * @memberof uiStateUpdaters
  * @public
  */
-export const cleanupExportImageUpdater = (state: UiState): UiState => ({
-  ...state,
-  exportImage: {
-    ...state.exportImage,
-    exporting: false,
-    imageDataUri: '',
-    error: false,
-    processing: false,
-    center: false
-  }
-});
+export const cleanupExportImageUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * Set `exportVideo` settings: mediaType, cameraPreset, fileName, resolution, durationMs
@@ -625,13 +549,7 @@ export const cleanupExportImageUpdater = (state: UiState): UiState => ({
 export const setExportVideoSettingUpdater = (
   state: UiState,
   {payload: newSetting}: UIStateActions.SetExportVideoSettingUpdaterAction
-): UiState => ({
-  ...state,
-  exportVideo: {
-    ...state.exportVideo,
-    ...newSetting
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Start image exporting flow
@@ -645,15 +563,7 @@ export const startExportingImageUpdater = (
   state: UiState,
   {payload: options = {}}: {payload: Partial<ExportImage>}
 ): UiState => {
-  const imageSettings = {
-    ...options,
-    exporting: true
-  };
-
-  return compose_([
-    cleanupExportImageUpdater,
-    apply_(setExportImageSettingUpdater, payload_(imageSettings))
-  ])(state);
+    throw new Error("STUB");
 };
 
 /**
@@ -668,13 +578,7 @@ export const startExportingImageUpdater = (
 export const setExportSelectedDatasetUpdater = (
   state: UiState,
   {payload: dataset}: UIStateActions.SetExportSelectedDatasetUpdaterAction
-): UiState => ({
-  ...state,
-  exportData: {
-    ...state.exportData,
-    selectedDataset: dataset
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Set data format for exporting data
@@ -688,13 +592,7 @@ export const setExportSelectedDatasetUpdater = (
 export const setExportDataTypeUpdater = (
   state: UiState,
   {payload: dataType}: UIStateActions.SetExportDataTypeUpdaterAction
-): UiState => ({
-  ...state,
-  exportData: {
-    ...state.exportData,
-    dataType
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Whether to export filtered data, `true` or `false`
@@ -708,13 +606,7 @@ export const setExportDataTypeUpdater = (
 export const setExportFilteredUpdater = (
   state: UiState,
   {payload: filtered}: UIStateActions.SetExportFilteredUpdaterAction
-): UiState => ({
-  ...state,
-  exportData: {
-    ...state.exportData,
-    filtered
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Whether to including data in map config, toggle between `true` or `false`
@@ -723,16 +615,7 @@ export const setExportFilteredUpdater = (
  * @returns nextState
  * @public
  */
-export const setExportDataUpdater = (state: UiState): UiState => ({
-  ...state,
-  exportMap: {
-    ...state.exportMap,
-    [EXPORT_MAP_FORMATS.JSON]: {
-      ...state.exportMap[EXPORT_MAP_FORMATS.JSON],
-      hasData: !state.exportMap[EXPORT_MAP_FORMATS.JSON].hasData
-    }
-  }
-});
+export const setExportDataUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * whether to export a mapbox access to HTML single page
@@ -745,16 +628,7 @@ export const setExportDataUpdater = (state: UiState): UiState => ({
 export const setUserMapboxAccessTokenUpdater = (
   state: UiState,
   {payload: userMapboxToken}: UIStateActions.SetUserMapboxAccessTokenUpdaterAction
-): UiState => ({
-  ...state,
-  exportMap: {
-    ...state.exportMap,
-    [EXPORT_MAP_FORMATS.HTML]: {
-      ...state.exportMap[EXPORT_MAP_FORMATS.HTML],
-      userMapboxToken
-    }
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Sets the export map format
@@ -766,14 +640,7 @@ export const setUserMapboxAccessTokenUpdater = (
 export const setExportMapFormatUpdater = (
   state: UiState,
   {payload: format}: UIStateActions.SetExportMapFormatUpdaterAction
-): UiState => ({
-  ...state,
-  exportMap: {
-    ...state.exportMap,
-    // @ts-expect-error
-    format
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Set the export html map mode
@@ -785,16 +652,7 @@ export const setExportMapFormatUpdater = (
 export const setExportMapHTMLModeUpdater = (
   state: UiState,
   {payload: mode}: UIStateActions.SetExportHTMLMapModeUpdaterAction
-): UiState => ({
-  ...state,
-  exportMap: {
-    ...state.exportMap,
-    [EXPORT_MAP_FORMATS.HTML]: {
-      ...state.exportMap[EXPORT_MAP_FORMATS.HTML],
-      mode
-    }
-  }
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Adds a new notification.
@@ -813,12 +671,12 @@ export const addNotificationUpdater = (
   const oldNotifications = state.notifications || [];
   // @ts-expect-error
   const payloadId = payload?.id;
-  const notificationToUpdate = payloadId ? oldNotifications.find(n => n.id === payloadId) : null;
+  const notificationToUpdate = payloadId ? oldNotifications.find(n => { throw new Error("STUB"); }) : null;
 
   let notifications;
   if (notificationToUpdate) {
     notifications = oldNotifications.map(n =>
-      n.id === payloadId ? createNotification({...payload, count: n.count + 1}) : n
+      { throw new Error("STUB"); }
     );
   } else {
     notifications = [...oldNotifications, createNotification(payload)];
@@ -839,10 +697,7 @@ export const addNotificationUpdater = (
 export const removeNotificationUpdater = (
   state: UiState,
   {payload: id}: UIStateActions.RemoveNotificationUpdaterAction
-): UiState => ({
-  ...state,
-  notifications: state.notifications.filter(n => n.id !== id)
-});
+): UiState => { throw new Error("STUB"); };
 
 /**
  * Fired when file loading begin
@@ -851,13 +706,7 @@ export const removeNotificationUpdater = (
  * @returns nextState
  * @public
  */
-export const loadFilesUpdater = (state: UiState): UiState => ({
-  ...state,
-  loadFiles: {
-    ...state.loadFiles,
-    fileLoading: true
-  }
-});
+export const loadFilesUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * Handles loading file success and set fileLoading property to false
@@ -865,13 +714,7 @@ export const loadFilesUpdater = (state: UiState): UiState => ({
  * @param state `uiState`
  * @returns nextState
  */
-export const loadFilesSuccessUpdater = (state: UiState): UiState => ({
-  ...state,
-  loadFiles: {
-    ...state.loadFiles,
-    fileLoading: false
-  }
-});
+export const loadFilesSuccessUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * Handles load file error and set fileLoading property to false
@@ -883,21 +726,7 @@ export const loadFilesSuccessUpdater = (state: UiState): UiState => ({
  * @public
  */
 export const loadFilesErrUpdater = (state: UiState, {error}: LoadFilesErrUpdaterAction): UiState =>
-  addNotificationUpdater(
-    {
-      ...state,
-      loadFiles: {
-        ...state.loadFiles,
-        fileLoading: false
-      }
-    },
-    {
-      payload: errorNotification({
-        message: (error || {}).message || 'Failed to upload files',
-        topic: DEFAULT_NOTIFICATION_TOPICS.global
-      })
-    }
-  );
+  { throw new Error("STUB"); };
 
 /**
  * Handles toggle map split and reset all map control index to 0
@@ -906,19 +735,7 @@ export const loadFilesErrUpdater = (state: UiState, {error}: LoadFilesErrUpdater
  * @returns nextState
  * @public
  */
-export const toggleSplitMapUpdater = (state: UiState): UiState => ({
-  ...state,
-  mapControls: Object.entries(state.mapControls).reduce(
-    (acc, entry) => ({
-      ...acc,
-      [entry[0]]: {
-        ...entry[1],
-        activeMapIndex: 0
-      }
-    }),
-    {} as MapControls
-  )
-});
+export const toggleSplitMapUpdater = (state: UiState): UiState => { throw new Error("STUB"); };
 
 /**
  * Toggle modal data
@@ -928,7 +745,7 @@ export const toggleSplitMapUpdater = (state: UiState): UiState => ({
  * @public
  */
 export const showDatasetTableUpdater = (state: UiState): UiState =>
-  toggleModalUpdater(state, {payload: DATA_TABLE_ID});
+  { throw new Error("STUB"); };
 
 /**
  * Set the locale of the UI
@@ -961,19 +778,7 @@ export const togglePanelListViewUpdater = (
   state: UiState,
   {payload: {panelId, listView}}: UIStateActions.TogglePanelListViewAction
 ): UiState => {
-  const stateProp =
-    panelId === 'layer'
-      ? 'layerPanelListView'
-      : panelId === 'filter'
-      ? 'filterPanelListView'
-      : null;
-  if (!stateProp || state[stateProp] === listView) {
-    return state;
-  }
-  return {
-    ...state,
-    [stateProp]: listView
-  };
+    throw new Error("STUB");
 };
 
 /**

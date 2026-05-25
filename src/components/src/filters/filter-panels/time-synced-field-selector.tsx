@@ -8,7 +8,7 @@ import {ALL_FIELD_TYPES} from '@kepler.gl/constants';
 import FieldTokenFactory from '../../common/field-token';
 
 const StyledSyncTimeHeader = styled.div`
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
   flex: 1;
   cursor: auto;
   display: grid;
@@ -21,14 +21,7 @@ const StyledSyncTimeHeader = styled.div`
 TimeSyncedFieldSelectorFactory.deps = [FieldTokenFactory];
 
 function TimeSyncedFieldSelectorFactory(FieldToken) {
-  const TimeSyncedFieldSelector = () => (
-    <StyledSyncTimeHeader>
-      <FieldToken type={ALL_FIELD_TYPES.timestamp} />
-      <span>Synced</span>
-    </StyledSyncTimeHeader>
-  );
-
-  return TimeSyncedFieldSelector;
+    throw new Error("STUB");
 }
 
 export default TimeSyncedFieldSelectorFactory;

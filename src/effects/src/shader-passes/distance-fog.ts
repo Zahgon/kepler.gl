@@ -179,22 +179,7 @@ export class DeckDistanceFogEffect {
   }
 
   setup({device}) {
-    this.model = new ClipSpace(device, {
-      id: 'distance-fog-pass',
-      fs: DISTANCE_FOG_FS,
-      modules: [distanceFogModule, screenModule],
-      parameters: {
-        depthWriteEnabled: false,
-        depthCompare: 'always' as const,
-        blend: true,
-        blendColorSrcFactor: 'one' as const,
-        blendColorDstFactor: 'one-minus-src-alpha' as const,
-        blendAlphaSrcFactor: 'one' as const,
-        blendAlphaDstFactor: 'one-minus-src-alpha' as const,
-        blendColorOperation: 'add' as const,
-        blendAlphaOperation: 'add' as const
-      }
-    });
+      throw new Error("STUB");
   }
 
   setProps(props: Partial<DistanceFogProps>) {
@@ -204,93 +189,11 @@ export class DeckDistanceFogEffect {
   private _unpatchViewports: (() => void) | null = null;
 
   preRender(opts?: any): void {
-    if (this.isExportMode && opts) {
-      this._unpatchViewports = patchTileViewportIds(opts);
-    }
-    resetDepthRange(this.model);
+      throw new Error("STUB");
   }
 
   postRender(params: any): any {
-    if (this._unpatchViewports) {
-      this._unpatchViewports();
-      this._unpatchViewports = null;
-    }
-    const {inputBuffer, swapBuffer, target} = params;
-    const outputBuffer = target !== undefined ? target : swapBuffer;
-
-    if (!this.model) return inputBuffer;
-
-    const depthAttachment = inputBuffer.depthStencilAttachment;
-    if (!depthAttachment) return inputBuffer;
-
-    let nearPlane = 0.1;
-    let farPlane = 1000;
-    let invCol0 = [1, 0, 0, 0];
-    let invCol1 = [0, 1, 0, 0];
-    let invCol2 = [0, 0, 1, 0];
-    let invCol3 = [0, 0, 0, 1];
-    let viewportWidth = 1;
-    let viewportHeight = 1;
-
-    if (params.viewports?.length > 0) {
-      const viewport = params.viewports[0];
-
-      viewportWidth = viewport.width;
-      viewportHeight = viewport.height;
-
-      const pm = viewport.projectionMatrix;
-      if (pm) {
-        const n = pm[14] / (pm[10] - 1);
-        const f = pm[14] / (pm[10] + 1);
-        if (Number.isFinite(n) && Number.isFinite(f) && n > 0 && f > n) {
-          nearPlane = n;
-          farPlane = f;
-        }
-      }
-
-      const pum = viewport.pixelUnprojectionMatrix;
-      if (pum) {
-        invCol0 = [pum[0], pum[1], pum[2], pum[3]];
-        invCol1 = [pum[4], pum[5], pum[6], pum[7]];
-        invCol2 = [pum[8], pum[9], pum[10], pum[11]];
-        invCol3 = [pum[12], pum[13], pum[14], pum[15]];
-      }
-    }
-
-    const texSize: [number, number] = [inputBuffer.width, inputBuffer.height];
-
-    this.model.shaderInputs.setProps({
-      screen: {
-        texSrc: inputBuffer.colorAttachments[0],
-        texSize
-      },
-      distanceFog: {
-        texDepth: depthAttachment,
-        density: this.props.density,
-        fogStart: this.props.fogStart,
-        fogRange: this.props.fogRange,
-        nearPlane,
-        farPlane,
-        fogColor: this.props.fogColor,
-        invCol0,
-        invCol1,
-        invCol2,
-        invCol3,
-        viewportWidth,
-        viewportHeight
-      }
-    });
-
-    const renderPass = this.model.device.beginRenderPass({
-      framebuffer: outputBuffer,
-      parameters: {viewport: [0, 0, ...texSize]},
-      clearColor: params.clearCanvas !== false ? [0, 0, 0, 0] : false,
-      clearDepth: params.clearCanvas !== false ? 1 : false
-    });
-    this.model.draw(renderPass);
-    renderPass.end();
-
-    return outputBuffer || inputBuffer;
+      throw new Error("STUB");
   }
 
   cleanup(): void {

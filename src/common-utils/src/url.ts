@@ -15,7 +15,7 @@ export function parseUri(str: string): {[key: string]: any} {
 
   uri[o.q.name] = {};
   uri[o.key[12]].replace(o.q.parser, ($0, $1, $2) => {
-    if ($1) uri[o.q.name][$1] = $2;
+      throw new Error("STUB");
   });
 
   return uri;

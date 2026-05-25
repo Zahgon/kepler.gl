@@ -44,13 +44,10 @@ function loadHubble(): Promise<HubbleModule> {
   if (_hubblePromise) return _hubblePromise;
   _hubblePromise = import('@hubble.gl/react').then(
     mod => {
-      _hubbleModule = mod as unknown as HubbleModule;
-      return _hubbleModule;
-    },
+          throw new Error("STUB");
+      },
     err => {
-      // Allow retry on next call
-      _hubblePromise = null;
-      throw err;
+        throw new Error("STUB");
     }
   );
   return _hubblePromise;
@@ -59,30 +56,12 @@ function loadHubble(): Promise<HubbleModule> {
 const DEFAULT_FILENAME = 'kepler.gl';
 
 function ExportVideoModalTabsFactory() {
-  const ModalTabs: React.FC<{
-    currentMethod: string;
-    toggleMethod: (method: {id: string; label: string}) => void;
-    loadingMethods: Array<{id: string; label: string}>;
-  }> = ({currentMethod, toggleMethod, loadingMethods}) => (
-    <StyledModalTab>
-      {loadingMethods.map(method => (
-        <StyledTabItem
-          key={method.id}
-          className={currentMethod === method.id ? 'active' : ''}
-          onClick={() => toggleMethod(method)}
-        >
-          <FormattedMessage id={method.label} />
-        </StyledTabItem>
-      ))}
-    </StyledModalTab>
-  );
-
-  return ModalTabs;
+    throw new Error("STUB");
 }
 
 const StyledModalTab = styled.div`
   display: flex;
-  border-bottom: 1px solid ${props => props.theme.borderColorLT};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
   margin-bottom: 24px;
 `;
 
@@ -90,21 +69,21 @@ const StyledTabItem = styled.div`
   padding: 8px 16px;
   cursor: pointer;
   font-size: 14px;
-  color: ${props => props.theme.subtextColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   border-bottom: 2px solid transparent;
 
   &.active {
-    color: ${props => props.theme.textColorLT};
-    border-bottom: 2px solid ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
+    border-bottom: 2px solid ${props => { throw new Error("STUB"); }};
     font-weight: 500;
   }
 
   &:hover {
-    color: ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
-const LightItemSelector: React.FC<any> = props => <ItemSelector {...props} inputTheme="light" />;
+const LightItemSelector: React.FC<any> = props => { throw new Error("STUB"); };
 
 const SLIDER_LIGHT_OVERRIDES = {
   sliderBarColor: '#A0A7B4',
@@ -118,13 +97,7 @@ const SLIDER_LIGHT_OVERRIDES = {
 };
 
 const LightSlider: React.FC<any> = props => {
-  const theme = useTheme();
-  const lightTheme = useMemo(() => ({...theme, ...SLIDER_LIGHT_OVERRIDES}), [theme]);
-  return (
-    <ThemeProvider theme={lightTheme}>
-      <Slider {...props} />
-    </ThemeProvider>
-  );
+    throw new Error("STUB");
 };
 
 const KEPLER_UI: {[key: string]: any} = {
@@ -153,12 +126,12 @@ const StyledExportVideoModalContent = styled(StyledModalContent)`
   .data-ex-icons-play > path:last-child,
   .data-ex-icons-stop > path:last-child {
     fill: rgba(255, 255, 255, 0) !important;
-    stroke: ${props => props.theme.primaryBtnActBgd};
+    stroke: ${props => { throw new Error("STUB"); }};
     stroke-width: 3px;
   }
   .data-ex-icons-play > path:last-child:hover,
   .data-ex-icons-stop > path:last-child:hover {
-    fill: ${props => props.theme.primaryBtnActBgd} !important;
+    fill: ${props => { throw new Error("STUB"); }} !important;
   }
   #deck-canvas::after {
     content: '';
@@ -204,258 +177,7 @@ const EXPORT_VIDEO_MODAL_MAX_WIDTH = 1080;
 const MODAL_HORIZONTAL_PADDING = 144;
 
 const ExportVideoModalFactory = () => {
-  const ExportVideoModal: React.FC<ExportVideoModalProps> = ({
-    mapboxApiAccessToken,
-    mapboxApiUrl = DEFAULT_MAPBOX_API_URL,
-    mapState,
-    mapStyle,
-    visState,
-    exportVideo,
-    containerW,
-    visStateActions,
-    uiStateActions,
-    onClose
-  }) => {
-    const [hubble, setHubble] = useState<HubbleModule | null>(_hubbleModule);
-    const shadowCompositingRef = useRef<InstanceType<typeof DeckShadowCompositingEffect> | null>(
-      null
-    );
-
-    useEffect(() => {
-      patchDeckRendererForPostProcessing();
-    }, []);
-
-    const [hubbleError, setHubbleError] = useState<string | null>(null);
-
-    useEffect(() => {
-      if (!hubble && !hubbleError) {
-        loadHubble()
-          .then(setHubble)
-          .catch(err => {
-            setHubbleError(err?.message || 'Failed to load video export module');
-          });
-      }
-    }, [hubble, hubbleError]);
-
-    useEffect(() => {
-      return () => {
-        if (shadowCompositingRef.current) {
-          shadowCompositingRef.current.cleanup();
-          shadowCompositingRef.current = null;
-        }
-      };
-    }, []);
-
-    const exportVideoWidth = useMemo(() => {
-      const modalInnerW =
-        Math.min(EXPORT_VIDEO_MODAL_MAX_WIDTH, containerW * 0.7, containerW) -
-        MODAL_HORIZONTAL_PADDING;
-      return Math.max(320, Math.min(540, modalInnerW - HUBBLE_PANEL_OVERHEAD));
-    }, [containerW]);
-
-    const keplerState = useMemo(() => {
-      if (mapStyle?.styleType === NO_MAP_ID) {
-        const noMapEntry = mapStyle.mapStyles?.[NO_MAP_ID];
-        if (noMapEntry && !noMapEntry.url) {
-          const bg = mapStyle.backgroundColor;
-          const bgStyle = {
-            ...EMPTY_MAPBOX_STYLE,
-            layers: bg
-              ? [
-                  {
-                    id: 'background',
-                    type: 'background',
-                    paint: {
-                      'background-color': `rgb(${bg[0]},${bg[1]},${bg[2]})`
-                    }
-                  }
-                ]
-              : []
-          };
-          const emptyStyleUrl = `data:application/json,${encodeURIComponent(
-            JSON.stringify(bgStyle)
-          )}`;
-          return {
-            visState,
-            mapState,
-            mapStyle: {
-              ...mapStyle,
-              mapStyles: {
-                ...mapStyle.mapStyles,
-                [NO_MAP_ID]: {...noMapEntry, url: emptyStyleUrl}
-              }
-            }
-          };
-        }
-      }
-      return {visState, mapState, mapStyle};
-    }, [visState, mapState, mapStyle]);
-
-    const onUpdateMap = useCallback(
-      (viewPort: Viewport) => {
-        uiStateActions.setExportVideoSetting(viewPort as any);
-      },
-      [uiStateActions]
-    );
-
-    const hubbleDeckGlProps = useMemo(
-      () => getHubbleDeckGlProps(keplerState, mapboxApiAccessToken, mapboxApiUrl),
-      [keplerState, mapboxApiAccessToken, mapboxApiUrl]
-    );
-
-    const [videoEffects] = useState<Effect[]>(() =>
-      (visState.effects || []).map((effect: Effect) => effect.clone())
-    );
-
-    const [videoConfiguration, setVideoConfiguration] = useState<VideoConfiguration>({
-      ...exportVideo
-    });
-    const onUpdateVideoConfiguration = useCallback(
-      (values: VideoConfiguration) => setVideoConfiguration(prev => ({...prev, ...values})),
-      []
-    );
-
-    const hubbleContainerRef = useRef<any>(null);
-
-    useFogHeightAnimation(videoEffects, hubbleContainerRef);
-
-    const deckEffects = useMemo(() => {
-      if (videoEffects.length === 0) return [];
-      const effectOrder = visState.effectOrder || videoEffects.map((e: Effect) => e.id);
-      const effects = computeDeckEffects({
-        visState: {...visState, effects: videoEffects, effectOrder},
-        mapState,
-        isExport: true
-      });
-
-      const hasShadow = effects.some((e: any) => e.shadow === true);
-      const hasPostProcess = effects.some((e: any) => typeof e.postRender === 'function');
-      if (hasShadow && !hasPostProcess) {
-        if (!shadowCompositingRef.current) {
-          shadowCompositingRef.current = new DeckShadowCompositingEffect();
-        }
-        effects.push(shadowCompositingRef.current as any);
-      }
-
-      return effects;
-    }, [visState, videoEffects, mapState]);
-
-    const deckPropsWithEffects = useMemo(
-      () => ({
-        ...hubbleDeckGlProps,
-        _isExport: true,
-        effects: deckEffects
-      }),
-      [hubbleDeckGlProps, deckEffects]
-    );
-
-    const onViewChange = useCallback(
-      (viewState: Record<string, any>) =>
-        onViewPortChange(viewState as Viewport, onUpdateMap as any),
-      [onUpdateMap]
-    );
-
-    const staticMapProps = useMemo(
-      () => getStaticMapProps(keplerState, onViewChange, mapboxApiAccessToken, mapboxApiUrl),
-      [keplerState, onViewChange, mapboxApiAccessToken, mapboxApiUrl]
-    );
-
-    const trueDevicePixelRatio = useRef(
-      typeof window !== 'undefined' ? window.devicePixelRatio : 1
-    );
-
-    useEffect(() => {
-      const trueDpr = trueDevicePixelRatio.current;
-      const descriptor = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
-
-      Object.defineProperty(window, 'devicePixelRatio', {
-        get: () => trueDpr,
-        set: () => {
-          // no-op: prevent hubble.gl from changing DPR
-        },
-        configurable: true
-      });
-
-      return () => {
-        if (descriptor) {
-          Object.defineProperty(window, 'devicePixelRatio', descriptor);
-        } else {
-          delete (window as any).devicePixelRatio;
-        }
-      };
-    }, []);
-
-    const onFilterFrameUpdate = useCallback(
-      (filterIdx: number, name: string, value: any) => {
-        visStateActions.setFilterAnimationTime(filterIdx, name, value);
-      },
-      [visStateActions]
-    );
-
-    const onTripFrameUpdate = useCallback(
-      (value: any) => {
-        visStateActions.setLayerAnimationTime(value);
-      },
-      [visStateActions]
-    );
-
-    const topLayer = useMemo(
-      () => getBeforeLayerId(mapStyle?.topMapStyle, mapStyle?.bottomMapStyle),
-      [mapStyle?.topMapStyle, mapStyle?.bottomMapStyle]
-    );
-
-    const animatableFilters = useMemo(() => getAnimatableFilters(keplerState), [keplerState]);
-
-    if (!hubble) {
-      return (
-        <StyledExportVideoModalContent className="export-video-modal">
-          {hubbleError ? (
-            <div style={{padding: '20px', textAlign: 'center', color: '#d9534f'}}>
-              <p>{hubbleError}</p>
-              <Button
-                onClick={() => {
-                  setHubbleError(null);
-                }}
-              >
-                Retry
-              </Button>
-            </div>
-          ) : (
-            <LoadingSpinner />
-          )}
-        </StyledExportVideoModalContent>
-      );
-    }
-
-    const {ExportVideoPanelContainer, KeplerUIContext} = hubble;
-
-    return (
-      <KeplerUIContext.Provider value={KEPLER_UI}>
-        <StyledExportVideoModalContent className="export-video-modal">
-          <ExportVideoPanelContainer
-            ref={hubbleContainerRef}
-            initialState={videoConfiguration}
-            mapData={keplerState}
-            onSettingsChange={onUpdateVideoConfiguration}
-            header={false}
-            handleClose={onClose}
-            exportVideoWidth={exportVideoWidth}
-            onFilterFrameUpdate={onFilterFrameUpdate}
-            onTripFrameUpdate={onTripFrameUpdate}
-            deckProps={deckPropsWithEffects}
-            mapProps={staticMapProps}
-            disableBaseMap={false}
-            mapboxLayerBeforeId={topLayer?.id}
-            defaultFileName={DEFAULT_FILENAME}
-            animatableFilters={animatableFilters}
-            getTimeRangeFilterKeyframes={getTimeRangeFilterKeyframes}
-          />
-        </StyledExportVideoModalContent>
-      </KeplerUIContext.Provider>
-    );
-  };
-
-  return ExportVideoModal;
+    throw new Error("STUB");
 };
 
 export default ExportVideoModalFactory;

@@ -14,23 +14,23 @@ interface IconButtonProps extends ButtonProps {
 }
 
 export const IconButton = styled(Button)<IconButtonProps>`
-  width: ${props => (props.collapsed ? 0 : 32)}px;
+  width: ${props => { throw new Error("STUB"); }}px;
   height: 32px;
-  color: ${props => props.theme.playbackButtonColor};
-  background-color: ${props => props.theme.playbackButtonBgColor};
+  color: ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
   border-radius: 4px;
   margin-left: 7px;
   border: 0;
   padding: 0;
 
   .__react_component_tooltip {
-    font-family: ${props => props.theme.fontFamily};
+    font-family: ${props => { throw new Error("STUB"); }};
   }
   svg {
     margin: 0;
   }
   &.active {
-    background-color: ${props => props.theme.playbackButtonActBgColor};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 

@@ -56,41 +56,22 @@ export default class Schema {
     return {
       [this.key]: this.properties
         ? Object.keys(this.properties).reduce((accu, key) => {
-            return {
-              ...accu,
-              ...(key in node
-                ? // @ts-expect-error
-                  this.properties[key]
-                  ? // if it's another schema
-                    // @ts-expect-error
-                    this.properties[key][operation]
-                    ? // call save or load
-                      // @ts-expect-error
-                      this.properties[key][internal](node[key], [...parents, node], accu)
-                    : {}
-                  : {[key]: node[key]}
-                : {})
-            };
-          }, {})
+            throw new Error("STUB");
+        }, {})
         : node
     };
   }
 
   _isCurrentVersion() {
-    return this.version === CURRENT_VERSION;
+      throw new Error("STUB");
   }
 
   outdatedVersionError() {
-    if (!this._isCurrentVersion()) {
-      Console.error(`${this.key} ${this.version} is outdated. save should not be called anymore`);
-    }
+      throw new Error("STUB");
   }
 
   _save(...args) {
-    // make sure nothing is saved to an outdated version
-    this.outdatedVersionError();
-    // @ts-expect-error
-    return this.save(...args);
+      throw new Error("STUB");
   }
 
   save(node: any, parents: object[] = [], accumulator: any = {}): {[key: string]: any} {
@@ -98,8 +79,7 @@ export default class Schema {
   }
 
   _load(...args) {
-    // @ts-expect-error
-    return this.load(...args);
+      throw new Error("STUB");
   }
 
   load(node: any, parents: object[] = [], accumulator: any = {}): {[key: string]: any} {

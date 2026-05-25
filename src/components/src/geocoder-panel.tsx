@@ -52,12 +52,7 @@ const ICON_LAYER = {
 };
 
 function generateConfig(layerOrder) {
-  return {
-    visState: {
-      layers: [ICON_LAYER],
-      layerOrder: [ICON_LAYER.id, ...layerOrder]
-    }
-  };
+    throw new Error("STUB");
 }
 
 export type StyledGeocoderPanelProps = BaseComponentProps & {
@@ -71,41 +66,16 @@ const StyledGeocoderPanel: IStyledComponent<
   StyledGeocoderPanelProps
 > = styled.div<StyledGeocoderPanelProps>`
   position: absolute;
-  top: ${props => props.theme.geocoderTop}px;
+  top: ${props => { throw new Error("STUB"); }}px;
   right: ${props =>
-    props.unsyncedViewports
-      ? // 2 geocoders: split mode and unsynced viewports
-        Number.isFinite(props.index) && props.index === 0
-        ? `calc(50% + ${props.theme.geocoderRight}px)` // unsynced left geocoder (index 0)
-        : `${props.theme.geocoderRight}px` // unsynced right geocoder (index 1)
-      : // 1 geocoder: single mode OR split mode and synced viewports
-        `${props.theme.geocoderRight}px`};
-  width: ${props => (Number.isFinite(props.width) ? props.width : props.theme.geocoderWidth)}px;
-  box-shadow: ${props => props.theme.boxShadow};
+    { throw new Error("STUB"); }};
+  width: ${props => { throw new Error("STUB"); }}px;
+  box-shadow: ${props => { throw new Error("STUB"); }};
   z-index: 100;
 `;
 
 function generateGeocoderDataset(lat: number, lon: number, text?: string): ProtoDataset | null {
-  const data = processRowObject([
-    {
-      lt: lat,
-      ln: lon,
-      icon: 'place',
-      text
-    }
-  ]);
-  if (!data) {
-    return null;
-  }
-
-  return {
-    data,
-    info: {
-      hidden: true,
-      id: GEOCODER_DATASET_NAME,
-      label: GEOCODER_DATASET_NAME
-    }
-  };
+    throw new Error("STUB");
 }
 
 function isValid(key) {
@@ -117,16 +87,7 @@ export function getUpdateVisDataPayload(
   lon: number,
   text?: string
 ): [ProtoDataset[], AddDataToMapOptions] | null {
-  const dataset = generateGeocoderDataset(lat, lon, text);
-  if (!dataset) {
-    return null;
-  }
-  return [
-    [dataset],
-    {
-      keepExistingConfig: true
-    }
-  ];
+    throw new Error("STUB");
 }
 
 interface GeocoderPanelProps {
@@ -148,102 +109,5 @@ interface GeocoderPanelProps {
 }
 
 export default function GeocoderPanelFactory(): React.FC<GeocoderPanelProps> {
-  const GeocoderPanel = ({
-    isGeocoderEnabled,
-    mapState,
-    mapboxApiAccessToken,
-    updateVisData,
-    removeDataset,
-    updateMap,
-    layerOrder,
-    limitSearch = false,
-    transitionDuration = 3000,
-    width,
-    className,
-    index,
-    unsyncedViewports
-  }: GeocoderPanelProps) => {
-    const removeGeocoderDataset = useCallback(() => {
-      removeDataset(GEOCODER_DATASET_NAME);
-    }, [removeDataset]);
-
-    const onSelected = useCallback(
-      (_viewport: Viewport | null = null, geoItem: Result) => {
-        const {
-          center: [lon, lat],
-          text,
-          bbox
-        } = geoItem;
-
-        const updateVisDataPayload = getUpdateVisDataPayload(lat, lon, text);
-        if (updateVisDataPayload) {
-          removeGeocoderDataset();
-          updateVisData(...updateVisDataPayload, generateConfig(layerOrder));
-        }
-
-        const bounds = bbox || [
-          lon - GEOCODER_GEO_OFFSET,
-          lat - GEOCODER_GEO_OFFSET,
-          lon + GEOCODER_GEO_OFFSET,
-          lat + GEOCODER_GEO_OFFSET
-        ];
-        const centerAndZoom = getCenterAndZoomFromBounds(bounds, {
-          width: mapState.width,
-          height: mapState.height
-        });
-
-        if (!centerAndZoom) {
-          // failed to fit bounds
-          return;
-        }
-
-        updateMap(
-          {
-            latitude: centerAndZoom.center[1],
-            longitude: centerAndZoom.center[0],
-            // For marginal or invalid bounds, zoom may be NaN. Make sure to provide a valid value in order
-            // to avoid corrupt state and potential crashes as zoom is expected to be a number
-            ...(Number.isFinite(centerAndZoom.zoom) ? {zoom: centerAndZoom.zoom} : {}),
-            pitch: 0,
-            bearing: 0,
-            transitionDuration,
-            transitionInterpolator: new FlyToInterpolator()
-          },
-          index
-        );
-      },
-      [
-        index,
-        layerOrder,
-        mapState,
-        removeGeocoderDataset,
-        transitionDuration,
-        updateMap,
-        updateVisData
-      ]
-    );
-
-    return (
-      <StyledGeocoderPanel
-        className={classnames('geocoder-panel', className)}
-        width={width}
-        index={index}
-        unsyncedViewports={unsyncedViewports}
-        style={{display: isGeocoderEnabled ? 'block' : 'none'}}
-      >
-        {isValid(mapboxApiAccessToken) && (
-          <Geocoder
-            mapboxApiAccessToken={mapboxApiAccessToken}
-            onSelected={onSelected}
-            onDeleteMarker={removeGeocoderDataset}
-            width={width}
-            mapState={mapState}
-            limitSearch={limitSearch}
-          />
-        )}
-      </StyledGeocoderPanel>
-    );
-  };
-
-  return GeocoderPanel;
+    throw new Error("STUB");
 }

@@ -3,6 +3,6 @@
 
 import Modal from '../common/modal';
 
-const ModalDialogFactory = () => Modal;
+const ModalDialogFactory = () => { throw new Error("STUB"); };
 
 export default ModalDialogFactory;

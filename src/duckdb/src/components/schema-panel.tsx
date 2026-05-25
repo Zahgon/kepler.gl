@@ -25,10 +25,10 @@ type State = {
 };
 
 const StyledSchemaPanel = styled.div`
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
   padding: 12px;
-  font-family: ${props => props.theme.fontFamily};
+  font-family: ${props => { throw new Error("STUB"); }};
   height: 100%;
 `;
 
@@ -52,15 +52,7 @@ async function getColumnSchema(connection: DatabaseConnection, tableName: string
       tableName: tableName
     },
     children: columnResult.schema.fields.map((field, fieldIndex) => {
-      return {
-        key: field.name,
-        object: {
-          type: 'column',
-          name: field.name,
-          arrowType: field.type,
-          fieldType: keplerFields[fieldIndex].type
-        }
-      };
+        throw new Error("STUB");
     })
   };
 }
@@ -69,11 +61,7 @@ export type SchemaSuggestion = {column_name: string; table_name: string};
 
 function getSchemaSuggestion(result: {key: string; children: {key: string}[]}[]) {
   return result.reduce((accu, data) => {
-    const columns = data.children.map(child => ({
-      column_name: child.key,
-      table_name: data.key
-    }));
-    return accu.concat(columns);
+      throw new Error("STUB");
   }, [] as SchemaSuggestion[]);
 }
 
@@ -108,16 +96,7 @@ const StyledAddIcon = styled(Icons.Add)`
 `;
 
 export const SchemaPanelDropMessage = () => {
-  return (
-    <StyledSchemaPanelDropMessage>
-      <div className="header">
-        <StyledAddIcon /> Add files to DuckDB
-      </div>
-      <div className="bold">Supported formats: </div>
-      <div>.csv, .json, .geojson, .parquet, .arrow</div>
-      <div>Files you add will stay local to your browser.</div>
-    </StyledSchemaPanelDropMessage>
-  );
+    throw new Error("STUB");
 };
 
 export const SchemaPanel = ({
@@ -125,60 +104,5 @@ export const SchemaPanel = ({
   droppedFile,
   schemaUpdateTrigger
 }: SchemaPanelProps) => {
-  const [columnSchemas, setColumnSchemas] = useState<TreeNodeData<{type: string}>[]>([]);
-  const datasets = useSelector((state: State) => state?.demo?.keplerGl?.map?.visState.datasets);
-
-  const getTableSchema = useCallback(async () => {
-    const db = getApplicationConfig().database;
-    if (!db) {
-      console.error('The database is not configured properly.');
-      return;
-    }
-    const c = await db.connect();
-
-    const tableResult = await c.query('SHOW TABLES;');
-
-    const tableNames: string[] | undefined = tableResult.getChildAt(0)?.toJSON();
-
-    const result = await Promise.all((tableNames || [])?.map(name => getColumnSchema(c, name)));
-    const tableSchema = getSchemaSuggestion(result);
-
-    setColumnSchemas(result);
-    setTableSchema(tableSchema);
-    await c.close();
-
-    // schemaUpdateTrigger indicates possible change in DuckDB
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setColumnSchemas, setTableSchema, schemaUpdateTrigger]);
-
-  useEffect(() => {
-    getTableSchema();
-  }, [datasets, droppedFile, getTableSchema]);
-
-  return (
-    <StyledSchemaPanel>
-      {columnSchemas?.length ? (
-        columnSchemas.map(data => (
-          <Tree
-            key={data.key}
-            treeData={data}
-            renderNode={node => {
-              if (node.object.type === 'dataset') {
-                return <DatasetNode node={node} />;
-              } else if (node.object.type === 'column') {
-                return <ColumnNode node={node} />;
-              }
-              return null;
-            }}
-          />
-        ))
-      ) : droppedFile ? (
-        <StyledLoadingSpinnerWrapper>
-          <LoadingSpinner />
-        </StyledLoadingSpinnerWrapper>
-      ) : (
-        <SchemaPanelDropMessage />
-      )}
-    </StyledSchemaPanel>
-  );
+    throw new Error("STUB");
 };

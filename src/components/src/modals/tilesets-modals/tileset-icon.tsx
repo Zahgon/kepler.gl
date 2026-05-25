@@ -16,14 +16,14 @@ type TileIconProps = {
 };
 
 const TileIcon = styled.div<TileIconProps>`
-  background-color: ${props => props.theme.GREY10};
+  background-color: ${props => { throw new Error("STUB"); }};
   color: ${props =>
-    props.selected ? props.theme.primaryBtnBgdHover : props.theme.secondaryBtnBgd};
-  opacity: ${props => (props.selected ? 1 : 0.5)};
+    { throw new Error("STUB"); }};
+  opacity: ${props => { throw new Error("STUB"); }};
 `;
 
 const TileLabel = styled.div<TileIconProps>`
-  font-weight: ${props => (props.selected ? 'bold' : 'normal')};
+  font-weight: ${props => { throw new Error("STUB"); }};
 `;
 
 type TilesetIconProps = {
@@ -33,11 +33,6 @@ type TilesetIconProps = {
   selected?: boolean;
 };
 
-const TilesetIcon: React.FC<TilesetIconProps> = ({Icon, name, onClick, selected = false}) => (
-  <TileIconContainer onClick={onClick}>
-    <TileIcon selected={selected}>{Icon}</TileIcon>
-    <TileLabel selected={selected}>{name}</TileLabel>
-  </TileIconContainer>
-);
+const TilesetIcon: React.FC<TilesetIconProps> = ({Icon, name, onClick, selected = false}) => { throw new Error("STUB"); };
 
 export default TilesetIcon;

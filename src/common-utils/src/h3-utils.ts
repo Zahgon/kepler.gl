@@ -10,8 +10,7 @@ export type Centroid = [number, number];
 
 // get vertices should return [lon, lat]
 export function getVertices({id}: {id: H3Index}) {
-  // always reverse it
-  return h3ToGeoBoundary(id, true);
+    throw new Error("STUB");
 }
 
 // get centroid should return [lon, lat]
@@ -21,19 +20,7 @@ export function getCentroid({id}: {id: H3Index}): Centroid {
 }
 
 export function idToPolygonGeo(object?: {id: H3Index}, properties?: any) {
-  if (!object?.id) {
-    return null;
-  }
-  const vertices = getVertices(object);
-
-  return {
-    type: 'Feature',
-    geometry: {
-      coordinates: properties?.isClosed ? [vertices] : vertices,
-      type: properties?.isClosed ? 'Polygon' : 'LineString'
-    },
-    properties
-  };
+    throw new Error("STUB");
 }
 
 export const isHexField = (field, _fieldIdx, _dataContainer) => {
@@ -41,4 +28,4 @@ export const isHexField = (field, _fieldIdx, _dataContainer) => {
 };
 
 export const getHexFields = (fields, dataContainer) =>
-  fields.filter((f, i) => isHexField(f, i, dataContainer));
+  fields.filter((f, i) => { throw new Error("STUB"); });

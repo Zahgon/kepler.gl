@@ -207,7 +207,7 @@ export type DEFAULT_LAYER_GROUP = {
 
 export const BACKGROUND_LAYER_GROUP: DEFAULT_LAYER_GROUP = {
   slug: BACKGROUND_LAYER_GROUP_SLUG,
-  filter: () => false,
+  filter: () => { throw new Error("STUB"); },
   defaultVisibility: false,
   isVisibilityToggleAvailable: false,
   isMoveToTopAvailable: false,
@@ -217,7 +217,7 @@ export const BACKGROUND_LAYER_GROUP: DEFAULT_LAYER_GROUP = {
 export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   {
     slug: 'label',
-    filter: ({id, type}) => id.match(/(?=(label|place-|poi-))/) || type?.match(/(?=(symbol))/),
+    filter: ({id, type}) => { throw new Error("STUB"); },
     defaultVisibility: true,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -225,7 +225,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: 'road',
-    filter: ({id}) => id.match(/(?=(road|railway|tunnel|street|bridge))(?!.*label)/),
+    filter: ({id}) => { throw new Error("STUB"); },
     defaultVisibility: true,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -233,7 +233,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: 'border',
-    filter: ({id}) => id.match(/border|boundaries|boundary/),
+    filter: ({id}) => { throw new Error("STUB"); },
     defaultVisibility: false,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -241,7 +241,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: 'building',
-    filter: ({id}) => id.match(/building/),
+    filter: ({id}) => { throw new Error("STUB"); },
     defaultVisibility: true,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -249,7 +249,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: 'water',
-    filter: ({id}) => id.match(/(?=(water|stream|ferry))/),
+    filter: ({id}) => { throw new Error("STUB"); },
     defaultVisibility: true,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -257,7 +257,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: 'land',
-    filter: ({id}) => id.match(/(?=(parks|landcover|industrial|sand|hillshade))/),
+    filter: ({id}) => { throw new Error("STUB"); },
     defaultVisibility: true,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -265,7 +265,7 @@ export const DEFAULT_LAYER_GROUPS: DEFAULT_LAYER_GROUP[] = [
   },
   {
     slug: THREE_D_BUILDING_LAYER_GROUP_SLUG,
-    filter: () => false,
+    filter: () => { throw new Error("STUB"); },
     defaultVisibility: false,
     isVisibilityToggleAvailable: true,
     isMoveToTopAvailable: true,
@@ -546,38 +546,38 @@ export const TABLE_OPTION_LIST: TableOption[] = [
     value: TABLE_OPTION.SORT_ASC,
     display: 'Sort Ascending',
     icon: 'ArrowUp',
-    condition: props => props.sortTableColumn && props.sortMode !== SORT_ORDER.ASCENDING
+    condition: props => { throw new Error("STUB"); }
   },
   {
     value: TABLE_OPTION.SORT_DES,
     display: 'Sort Descending',
     icon: 'ArrowDown',
-    condition: props => props.sortTableColumn && props.sortMode !== SORT_ORDER.DESCENDING
+    condition: props => { throw new Error("STUB"); }
   },
   {
     value: TABLE_OPTION.UNSORT,
     display: 'Unsort Column',
     icon: 'Cancel',
-    condition: props => props.isSorted
+    condition: props => { throw new Error("STUB"); }
   },
   {
     value: TABLE_OPTION.PIN,
     display: 'Pin Column',
     icon: 'Pin',
-    condition: props => !props.isPinned
+    condition: props => { throw new Error("STUB"); }
   },
   {
     value: TABLE_OPTION.UNPIN,
     display: 'Unpin Column',
     icon: 'Cancel',
-    condition: props => props.isPinned
+    condition: props => { throw new Error("STUB"); }
   },
   {value: TABLE_OPTION.COPY, display: 'Copy Column', icon: 'Clipboard'},
   {
     value: TABLE_OPTION.FORMAT_COLUMN,
     display: 'Format Column',
     icon: 'Hash',
-    condition: props => props.setDisplayFormat
+    condition: props => { throw new Error("STUB"); }
   }
 ];
 
@@ -689,17 +689,7 @@ export const AGGREGATION_TYPES: {
 
 export const AGGREGATION_TYPE_OPTIONS: {id: string; label: string}[] = Object.entries(
   AGGREGATION_TYPES
-).map(([key, value]) => ({
-  id: key,
-  label:
-    key === 'stdev'
-      ? 'Std Deviation'
-      : key === 'countUnique'
-      ? 'Count Unique'
-      : typeof value === 'string'
-      ? value.charAt(0).toUpperCase() + value.slice(1)
-      : value
-}));
+).map(([key, value]) => { throw new Error("STUB"); });
 
 export const linearFieldScaleFunctions = {
   [CHANNEL_SCALES.color]: [SCALE_TYPES.quantize, SCALE_TYPES.quantile, SCALE_TYPES.custom],
@@ -725,8 +715,7 @@ export const linearFieldAggrScaleFunctions = {
     AGGREGATION_TYPES.variance,
     AGGREGATION_TYPES.count
   ].reduce((prev, cur) => {
-    prev[cur] = DEFAULT_AGGREGATION_COLOR_SCALES;
-    return prev;
+      throw new Error("STUB");
   }, {}),
 
   [CHANNEL_SCALES.sizeAggr]: {
@@ -791,7 +780,7 @@ export const FIELD_OPTS = {
       ...ordinalFieldAggrScaleFunctions
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: []
     }
   },
@@ -802,7 +791,7 @@ export const FIELD_OPTS = {
       ...linearFieldAggrScaleFunctions
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: [
         TOOLTIP_FORMAT_TYPES.NONE,
         TOOLTIP_FORMAT_TYPES.DECIMAL,
@@ -817,7 +806,7 @@ export const FIELD_OPTS = {
       ...notSupportAggrOpts
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: [
         TOOLTIP_FORMAT_TYPES.NONE,
         TOOLTIP_FORMAT_TYPES.DATE,
@@ -838,7 +827,7 @@ export const FIELD_OPTS = {
       ...linearFieldAggrScaleFunctions
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: [
         TOOLTIP_FORMAT_TYPES.NONE,
         TOOLTIP_FORMAT_TYPES.DECIMAL,
@@ -853,7 +842,7 @@ export const FIELD_OPTS = {
       ...ordinalFieldAggrScaleFunctions
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: [TOOLTIP_FORMAT_TYPES.NONE, TOOLTIP_FORMAT_TYPES.BOOLEAN]
     }
   },
@@ -864,7 +853,7 @@ export const FIELD_OPTS = {
       ...ordinalFieldAggrScaleFunctions
     },
     format: {
-      legend: d => d,
+      legend: d => { throw new Error("STUB"); },
       tooltip: [TOOLTIP_FORMAT_TYPES.NONE, TOOLTIP_FORMAT_TYPES.DATE]
     }
   },
@@ -875,7 +864,7 @@ export const FIELD_OPTS = {
       ...notSupportAggrOpts
     },
     format: {
-      legend: () => '...',
+      legend: () => { throw new Error("STUB"); },
       tooltip: []
     }
   },
@@ -886,7 +875,7 @@ export const FIELD_OPTS = {
       ...notSupportAggrOpts
     },
     format: {
-      legend: () => '...',
+      legend: () => { throw new Error("STUB"); },
       tooltip: []
     }
   },
@@ -894,7 +883,7 @@ export const FIELD_OPTS = {
     type: 'numerical',
     scale: {},
     format: {
-      legend: () => '...',
+      legend: () => { throw new Error("STUB"); },
       tooltip: []
     }
   },
@@ -902,7 +891,7 @@ export const FIELD_OPTS = {
     type: 'numerical',
     scale: {},
     format: {
-      legend: () => '...',
+      legend: () => { throw new Error("STUB"); },
       tooltip: []
     }
   },
@@ -913,19 +902,14 @@ export const FIELD_OPTS = {
       ...notSupportAggrOpts
     },
     format: {
-      legend: () => '...',
+      legend: () => { throw new Error("STUB"); },
       tooltip: []
     }
   }
 };
 
 export const CHANNEL_SCALE_SUPPORTED_FIELDS = Object.keys(CHANNEL_SCALES).reduce(
-  (accu, key) => ({
-    ...accu,
-    [key]: Object.keys(FIELD_OPTS).filter(
-      ft => FIELD_OPTS[ft].scale[key] && Object.keys(FIELD_OPTS[ft].scale[key]).length
-    )
-  }),
+  (accu, key) => { throw new Error("STUB"); },
   {} as {[id: string]: string[]}
 );
 
@@ -1005,29 +989,23 @@ export type ImageRatioOption = {
 export const ScreenRatioOption: ImageRatioOption = {
   id: EXPORT_IMG_RATIOS.SCREEN,
   label: 'modal.exportImage.ratioOriginalScreen',
-  getSize: (screenW, screenH) => ({width: screenW, height: screenH})
+  getSize: (screenW, screenH) => { throw new Error("STUB"); }
 };
 export const CustomRatioOption: ImageRatioOption = {
   id: EXPORT_IMG_RATIOS.CUSTOM,
   hidden: true,
   label: 'modal.exportImage.ratioCustom',
-  getSize: (mapW, mapH) => ({width: mapW, height: mapH})
+  getSize: (mapW, mapH) => { throw new Error("STUB"); }
 };
 export const FourByThreeRatioOption: ImageRatioOption = {
   id: EXPORT_IMG_RATIOS.FOUR_BY_THREE,
   label: 'modal.exportImage.ratio4_3',
-  getSize: screenW => ({
-    width: screenW,
-    height: Math.round(screenW * 0.75)
-  })
+  getSize: screenW => { throw new Error("STUB"); }
 };
 export const SixteenByNineRatioOption: ImageRatioOption = {
   id: EXPORT_IMG_RATIOS.SIXTEEN_BY_NINE,
   label: 'modal.exportImage.ratio16_9',
-  getSize: screenW => ({
-    width: screenW,
-    height: Math.round(screenW * 0.5625)
-  })
+  getSize: screenW => { throw new Error("STUB"); }
 };
 
 export const EXPORT_IMG_RATIO_OPTIONS: ReadonlyArray<ImageRatioOption> = [
@@ -1061,10 +1039,7 @@ export const OneXResolutionOption: ImageResolutionOption = {
   label: '1x',
   available: true,
   scale: 1,
-  getSize: (screenW, screenH) => ({
-    width: screenW,
-    height: screenH
-  })
+  getSize: (screenW, screenH) => { throw new Error("STUB"); }
 };
 
 export const TwoXResolutionOption: ImageResolutionOption = {
@@ -1072,10 +1047,7 @@ export const TwoXResolutionOption: ImageResolutionOption = {
   label: '2x',
   available: true,
   scale: 2,
-  getSize: (screenW, screenH) => ({
-    width: screenW * 2,
-    height: screenH * 2
-  })
+  getSize: (screenW, screenH) => { throw new Error("STUB"); }
 };
 
 // Fixed dimension options
@@ -1083,56 +1055,56 @@ export const Resolution1920x1080Option: ImageResolutionOption = {
   id: '1920x1080',
   label: '1920 × 1080 (16:9)',
   available: true,
-  getSize: () => ({width: 1920, height: 1080})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1280x720Option: ImageResolutionOption = {
   id: '1280x720',
   label: '1280 × 720 (16:9)',
   available: true,
-  getSize: () => ({width: 1280, height: 720})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution2560x1440Option: ImageResolutionOption = {
   id: '2560x1440',
   label: '2560 × 1440 (16:9)',
   available: true,
-  getSize: () => ({width: 2560, height: 1440})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1600x900Option: ImageResolutionOption = {
   id: '1600x900',
   label: '1600 × 900 (16:9)',
   available: true,
-  getSize: () => ({width: 1600, height: 900})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1024x768Option: ImageResolutionOption = {
   id: '1024x768',
   label: '1024 × 768 (4:3)',
   available: true,
-  getSize: () => ({width: 1024, height: 768})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1280x960Option: ImageResolutionOption = {
   id: '1280x960',
   label: '1280 × 960 (4:3)',
   available: true,
-  getSize: () => ({width: 1280, height: 960})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1600x1200Option: ImageResolutionOption = {
   id: '1600x1200',
   label: '1600 × 1200 (4:3)',
   available: true,
-  getSize: () => ({width: 1600, height: 1200})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const Resolution1920x1440Option: ImageResolutionOption = {
   id: '1920x1440',
   label: '1920 × 1440 (4:3)',
   available: true,
-  getSize: () => ({width: 1920, height: 1440})
+  getSize: () => { throw new Error("STUB"); }
 };
 
 export const EXPORT_IMG_RESOLUTION_OPTIONS: ReadonlyArray<ImageResolutionOption> = [
@@ -1197,11 +1169,7 @@ export const EXPORT_HTML_MAP_MODES = keyMirror({
 
 // Export map options
 export const EXPORT_MAP_FORMAT_OPTIONS = Object.entries(EXPORT_MAP_FORMATS).map(
-  (entry: [string, any]) => ({
-    id: entry[0],
-    label: entry[1].toLowerCase(),
-    available: true
-  })
+  (entry: [string, any]) => { throw new Error("STUB"); }
 );
 
 export function getHTMLMapModeTileUrl(mode: string): string {
@@ -1209,12 +1177,7 @@ export function getHTMLMapModeTileUrl(mode: string): string {
 }
 
 export const EXPORT_HTML_MAP_MODE_OPTIONS = Object.entries(EXPORT_HTML_MAP_MODES).map(
-  (entry: [string, any]) => ({
-    id: entry[0],
-    label: `modal.exportMap.html.${entry[1].toLowerCase()}`,
-    available: true,
-    url: getHTMLMapModeTileUrl(entry[1])
-  })
+  (entry: [string, any]) => { throw new Error("STUB"); }
 );
 
 export const DEFAULT_UUID_COUNT = 6;
@@ -1701,7 +1664,7 @@ export const POSTPROCESSING_EFFECTS: {[key: string]: EffectDescription} = {
 
 export const EFFECT_DESCRIPTIONS: EffectDescription[] = [
   LIGHT_AND_SHADOW_EFFECT,
-  ...Object.keys(POSTPROCESSING_EFFECTS).map(keyName => POSTPROCESSING_EFFECTS[keyName])
+  ...Object.keys(POSTPROCESSING_EFFECTS).map(keyName => { throw new Error("STUB"); })
 ];
 
 export type EffectType =

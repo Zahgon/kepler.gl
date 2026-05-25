@@ -18,21 +18,8 @@ export interface DeleteDatasetModalProps {
 }
 
 export const DeleteDatasetModal: React.FC<DeleteDatasetModalProps> = ({dataset, layers = []}) => {
-  // retrieve only layers related to the current dataset
-  const currDatasetLayers = layers.filter(layer => layer.config.dataId === (dataset && dataset.id));
-
-  return (
-    <div className="delete-dataset-modal">
-      <DatasetLabel dataset={dataset} />
-      <StyledMsg className="delete-dataset-msg">
-        <FormattedMessage
-          id={'modal.deleteData.warning'}
-          values={{length: currDatasetLayers.length}}
-        />
-      </StyledMsg>
-    </div>
-  );
+    throw new Error("STUB");
 };
 
-const DeleteDatasetModalFactory = () => DeleteDatasetModal;
+const DeleteDatasetModalFactory = () => { throw new Error("STUB"); };
 export default DeleteDatasetModalFactory;

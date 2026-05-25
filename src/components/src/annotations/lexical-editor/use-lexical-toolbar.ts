@@ -48,56 +48,17 @@ export const useLexicalTextFormat = ({
   const [isUnderline, setIsUnderline] = useState(false);
 
   const updateTextFormat = useCallback(() => {
-    const selection = $getSelection();
-    if ($isRangeSelection(selection)) {
-      setIsBold(selection.hasFormat('bold'));
-      setIsItalic(selection.hasFormat('italic'));
-      setIsUnderline(selection.hasFormat('underline'));
-    }
+      throw new Error("STUB");
   }, []);
 
   useEffect(() => {
-    return mergeRegister(
-      editor.registerUpdateListener(({editorState}) => {
-        editorState.read(() => {
-          updateTextFormat();
-        });
-      }),
-      editor.registerCommand(
-        SELECTION_CHANGE_COMMAND,
-        () => {
-          updateTextFormat();
-          return false;
-        },
-        LOW_PRIORITY_COMMAND
-      )
-    );
+      throw new Error("STUB");
   }, [editor, updateTextFormat]);
 
   const handleToggleTextFormat = useCallback(
     (format: string) => {
-      const wasEditable = editor.isEditable();
-      if (!wasEditable) {
-        editor.setEditable(true);
-      }
-      editor.update(() => {
-        let selection = $getSelection();
-        if (!$isRangeSelection(selection) || selection.isCollapsed()) {
-          const root = $getRoot();
-          const newSelection = $createRangeSelection();
-          newSelection.focus.set(root.getKey(), 0, 'element');
-          newSelection.anchor.set(root.getKey(), root.getChildrenSize(), 'element');
-          $setSelection(newSelection);
-          selection = $getSelection();
-        }
-        if ($isRangeSelection(selection)) {
-          selection.formatText(format as TextFormatType);
-        }
-      });
-      if (!wasEditable) {
-        setTimeout(() => editor.setEditable(false), 0);
-      }
-    },
+          throw new Error("STUB");
+      },
     [editor]
   );
   return {isBold, isItalic, isUnderline, handleToggleTextFormat};
@@ -127,13 +88,7 @@ export const useLexicalTextStyle = ({
   }>;
 }): UseLexicalTextStyleReturn => {
   const defaultValues = useMemo(
-    () => ({
-      fontSize: DEFAULT_FONT_SIZE,
-      fontColor: DEFAULT_FONT_COLOR,
-      bgColor: DEFAULT_BG_COLOR,
-      fontFamily: DEFAULT_FONT_FAMILY,
-      ...defaultSettings
-    }),
+    () => { throw new Error("STUB"); },
     [defaultSettings]
   );
 
@@ -143,97 +98,24 @@ export const useLexicalTextStyle = ({
   const [fontFamily, setFontFamily] = useState<string>(defaultValues.fontFamily);
 
   const updateTextStyle = useCallback(() => {
-    const selection = $getSelection();
-    if ($isRangeSelection(selection)) {
-      setFontSize(
-        $getSelectionStyleValueForProperty(selection, 'font-size', defaultValues.fontSize)
-      );
-      setFontColor($getSelectionStyleValueForProperty(selection, 'color', defaultValues.fontColor));
-      setBgColor($getSelectionStyleValueForProperty(selection, 'background-color', 'transparent'));
-      setFontFamily(
-        $getSelectionStyleValueForProperty(selection, 'font-family', defaultValues.fontFamily)
-      );
-    }
+      throw new Error("STUB");
   }, [defaultValues.fontColor, defaultValues.fontFamily, defaultValues.fontSize]);
 
   useEffect(() => {
-    return mergeRegister(
-      editor.registerUpdateListener(({editorState}) => {
-        editorState.read(() => {
-          updateTextStyle();
-        });
-      }),
-      editor.registerCommand(
-        SELECTION_CHANGE_COMMAND,
-        () => {
-          updateTextStyle();
-          return false;
-        },
-        LOW_PRIORITY_COMMAND
-      )
-    );
+      throw new Error("STUB");
   }, [editor, updateTextStyle]);
 
   const handleChangeStyle = useCallback(
     (style: string, option: string) => {
-      const wasEditable = editor.isEditable();
-      if (!wasEditable) {
-        editor.setEditable(true);
-      }
-      editor.update(
-        () => {
-          let selection = $getSelection();
-          if (!$isRangeSelection(selection) || selection.isCollapsed()) {
-            const root = $getRoot();
-            const newSelection = $createRangeSelection();
-            newSelection.focus.set(root.getKey(), 0, 'element');
-            newSelection.anchor.set(root.getKey(), root.getChildrenSize(), 'element');
-            $setSelection(newSelection);
-            selection = $getSelection();
-          }
-          if ($isRangeSelection(selection)) {
-            $patchStyleText(selection, {[style]: option});
-          }
-        },
-        {
-          onUpdate: () => {
-            if (!wasEditable) {
-              editor.setEditable(false);
-            }
-          }
-        }
-      );
-    },
+          throw new Error("STUB");
+      },
     [editor]
   );
 
   const handleAlignHorizontal = useCallback(
     (alignment: 'left' | 'right' | 'center' | 'justify') => {
-      const wasEditable = editor.isEditable();
-      if (!wasEditable) {
-        editor.setEditable(true);
-      }
-      editor.update(
-        () => {
-          let selection = $getSelection();
-          if (!$isRangeSelection(selection) || selection.isCollapsed()) {
-            const root = $getRoot();
-            const newSelection = $createRangeSelection();
-            newSelection.focus.set(root.getKey(), 0, 'element');
-            newSelection.anchor.set(root.getKey(), root.getChildrenSize(), 'element');
-            $setSelection(newSelection);
-          }
-        },
-        {
-          onUpdate: () => {
-            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, alignment);
-            if (!wasEditable) {
-              editor.setEditable(false);
-            }
-          }
-        }
-      );
-    },
+          throw new Error("STUB");
+      },
     [editor]
   );
 
@@ -259,61 +141,15 @@ export const useInsertLexicalLink = ({
   const [isLink, setIsLink] = useState(false);
 
   const updateLink = useCallback(() => {
-    const selection = $getSelection();
-    if ($isRangeSelection(selection)) {
-      const node = getSelectedNode(selection);
-      const parent = node.getParent();
-      if ($isLinkNode(parent) || $isLinkNode(node)) {
-        setIsLink(true);
-      } else {
-        setIsLink(false);
-      }
-    }
+      throw new Error("STUB");
   }, []);
 
   useEffect(() => {
-    return mergeRegister(
-      editor.registerUpdateListener(({editorState}) => {
-        editorState.read(() => {
-          updateLink();
-        });
-      }),
-      editor.registerCommand(
-        SELECTION_CHANGE_COMMAND,
-        () => {
-          updateLink();
-          return false;
-        },
-        LOW_PRIORITY_COMMAND
-      )
-    );
+      throw new Error("STUB");
   }, [editor, updateLink]);
 
   const insertLink = useCallback(() => {
-    const wasEditable = editor.isEditable();
-    if (!wasEditable) {
-      editor.setEditable(true);
-    }
-    editor.update(() => {
-      let selection = $getSelection();
-      if (!$isRangeSelection(selection) || selection.isCollapsed()) {
-        const root = $getRoot();
-        const newSelection = $createRangeSelection();
-        newSelection.focus.set(root.getKey(), 0, 'element');
-        newSelection.anchor.set(root.getKey(), root.getChildrenSize(), 'element');
-        $setSelection(newSelection);
-      }
-    });
-    setTimeout(() => {
-      if (!isLink) {
-        editor.dispatchCommand(TOGGLE_LINK_COMMAND, DEFAULT_LINK_NODE_PROPS);
-      } else {
-        editor.dispatchCommand(TOGGLE_LINK_COMMAND, null);
-      }
-      if (!wasEditable) {
-        editor.setEditable(false);
-      }
-    }, 0);
+      throw new Error("STUB");
   }, [editor, isLink]);
 
   return {isLink, insertLink};

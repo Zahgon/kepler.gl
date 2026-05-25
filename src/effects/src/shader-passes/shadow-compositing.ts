@@ -56,53 +56,15 @@ export class DeckShadowCompositingEffect {
   private model: InstanceType<typeof ClipSpace> | null = null;
 
   setup({device}) {
-    this.model = new ClipSpace(device, {
-      id: 'shadow-compositing-pass',
-      fs: BLIT_FS,
-      modules: [screenModule],
-      parameters: {
-        depthWriteEnabled: false,
-        depthCompare: 'always' as const,
-        blend: true,
-        blendColorSrcFactor: 'one' as const,
-        blendColorDstFactor: 'one-minus-src-alpha' as const,
-        blendAlphaSrcFactor: 'one' as const,
-        blendAlphaDstFactor: 'one-minus-src-alpha' as const,
-        blendColorOperation: 'add' as const,
-        blendAlphaOperation: 'add' as const
-      }
-    });
+      throw new Error("STUB");
   }
 
   preRender(): void {
-    // no-op — required by the effect interface
+      throw new Error("STUB");
   }
 
   postRender(params: any): any {
-    const {inputBuffer, swapBuffer, target} = params;
-    const outputBuffer = target !== undefined ? target : swapBuffer;
-
-    if (!this.model) return inputBuffer;
-
-    const texSize: [number, number] = [inputBuffer.width, inputBuffer.height];
-
-    this.model.shaderInputs.setProps({
-      screen: {
-        texSrc: inputBuffer.colorAttachments[0],
-        texSize
-      }
-    });
-
-    const renderPass = this.model.device.beginRenderPass({
-      framebuffer: outputBuffer,
-      parameters: {viewport: [0, 0, ...texSize]},
-      clearColor: params.clearCanvas !== false ? [0, 0, 0, 0] : false,
-      clearDepth: params.clearCanvas !== false ? 1 : false
-    });
-    this.model.draw(renderPass);
-    renderPass.end();
-
-    return outputBuffer || inputBuffer;
+      throw new Error("STUB");
   }
 
   cleanup(): void {

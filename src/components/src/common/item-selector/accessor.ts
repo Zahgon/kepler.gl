@@ -2,26 +2,16 @@
 // Copyright contributors to the kepler.gl project
 
 const Accessor = {
-  IDENTITY_FN: input => input,
+  IDENTITY_FN: input => { throw new Error("STUB"); },
 
-  generateAccessor: (field: string) => (object: object) => object[field],
+  generateAccessor: (field: string) => { throw new Error("STUB"); },
 
   generateOptionToStringFor: function generateOptionToStringFor(prop) {
-    if (typeof prop === 'string') {
-      return this.generateAccessor(prop);
-    } else if (typeof prop === 'function') {
-      return prop;
-    }
-    return this.IDENTITY_FN;
+      throw new Error("STUB");
   },
 
   valueForOption: (option, object) => {
-    if (typeof option === 'string') {
-      return object[option];
-    } else if (typeof option === 'function') {
-      return option(object);
-    }
-    return object;
+      throw new Error("STUB");
   }
 };
 

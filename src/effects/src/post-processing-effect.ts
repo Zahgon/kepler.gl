@@ -100,9 +100,7 @@ export const getDefaultValueForParameter = (
   effectDescription: EffectParameterDescription[],
   uniformsDesc: any
 ) => {
-  const description = effectDescription.find(param => param.name === name);
-  const uniform = uniformsDesc[name];
-  return description?.defaultValue ?? uniform?.value ?? uniform ?? description?.min;
+    throw new Error("STUB");
 };
 
 class PostProcessingEffect extends Effect {
@@ -113,21 +111,7 @@ class PostProcessingEffect extends Effect {
   }
 
   _initializeEffect() {
-    const effectDesc = POSTPROCESSING_EFFECTS_DESCS.find(desc => desc.type === this.type);
-    if (effectDesc) {
-      this.deckEffect = new DeckPostProcessEffect(effectDesc.class, this.parameters);
-
-      const propTypes = this.deckEffect?.module?.propTypes;
-      if (propTypes) {
-        const keys = Object.keys(propTypes);
-        const defaultParameters = {};
-        keys.forEach(key => {
-          defaultParameters[key] = getDefaultValueForParameter(key, this._uiConfig, propTypes);
-        });
-        this.parameters = {...defaultParameters, ...this.parameters};
-        this.deckEffect?.setProps(this.parameters);
-      }
-    }
+      throw new Error("STUB");
   }
 
   getDefaultProps(props: EffectPropsPartial = {}) {

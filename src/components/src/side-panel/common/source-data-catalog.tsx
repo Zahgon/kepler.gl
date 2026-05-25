@@ -13,7 +13,7 @@ import DatasetTitleFactory from './dataset-title';
 import DatasetInfoFactory from './dataset-info';
 
 const SourceDataCatalogWrapper = styled.div`
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
 `;
 
 type MiniDataset = {
@@ -43,32 +43,7 @@ function SourceDataCatalogFactory(
   DatasetTitle: ReturnType<typeof DatasetTitleFactory>,
   DatasetInfo: ReturnType<typeof DatasetInfoFactory>
 ) {
-  const SourceDataCatalog: React.FC<SourceDataCatalogProps> = ({
-    datasets,
-    showDatasetTable,
-    removeDataset,
-    onTitleClick,
-    updateTableColor,
-    showDeleteDataset = false
-  }: SourceDataCatalogProps) => (
-    <SourceDataCatalogWrapper className="source-data-catalog">
-      {Object.values(datasets).map(dataset => (
-        <SidePanelSection key={dataset.id}>
-          <DatasetTitle
-            showDatasetTable={showDatasetTable}
-            showDeleteDataset={showDeleteDataset}
-            removeDataset={removeDataset}
-            dataset={dataset}
-            onTitleClick={onTitleClick}
-            updateTableColor={updateTableColor}
-          />
-          {showDatasetTable ? <DatasetInfo dataset={dataset} /> : null}
-        </SidePanelSection>
-      ))}
-    </SourceDataCatalogWrapper>
-  );
-
-  return SourceDataCatalog;
+    throw new Error("STUB");
 }
 
 export default SourceDataCatalogFactory;

@@ -60,7 +60,7 @@ function PadNum(c) {
  * @returns hex string
  */
 export function rgbToHex([r, g, b]: RGBColor | RGBAColor): HexColor {
-  return `#${[r, g, b].map(n => PadNum(n)).join('')}`.toUpperCase();
+  return `#${[r, g, b].map(n => { throw new Error("STUB"); }).join('')}`.toUpperCase();
 }
 
 /**
@@ -79,9 +79,7 @@ export function hasColorMap(colorRange: ColorRange): boolean {
 export function createLinearGradient(direction: string, colors: RGBColor[]): string {
   const step = parseFloat((100.0 / colors.length).toFixed(2));
   const bands = colors.map((rgb, index) => {
-    return `rgba(${rgb.join(',')}, 1) ${step * index}%, rgba(${rgb.join(',')}, 1) ${
-      step * (index + 1)
-    }%`;
+      throw new Error("STUB");
   });
 
   return `linear-gradient(to ${direction}, ${bands.join(',')})`;
@@ -114,7 +112,7 @@ export function isRgbColor(color: unknown): boolean {
     color &&
       Array.isArray(color) &&
       color.length === 3 &&
-      color.every(n => Number.isFinite(n) && n <= 255 && n >= 0)
+      color.every(n => { throw new Error("STUB"); })
   );
 }
 
@@ -122,16 +120,14 @@ export function isRgbColor(color: unknown): boolean {
  * Take color values in 0-255 range and map to [0, 1]
  */
 export function normalizeColor(color: number[]): number[] {
-  return color.map(component => component / 255.0);
+  return color.map(component => { throw new Error("STUB"); });
 }
 
 /**
  * Convert color to Hex
  */
 export function colorMaybeToHex(color: unknown): HexColor {
-  const rgbColor = colorMaybeToRGB(color);
-  if (rgbColor) return rgbToHex(rgbColor);
-  return '#000000';
+    throw new Error("STUB");
 }
 
 /**
@@ -139,73 +135,22 @@ export function colorMaybeToHex(color: unknown): HexColor {
  */
 
 export function interpolateHex(hex1: HexColor, hex2: HexColor): HexColor {
-  return d3Rgb(interpolate(hex1, hex2)(0.5)).hex().toUpperCase();
+    throw new Error("STUB");
 }
 
 function addNewCategoricalStepAtIndex(colorMap, index, newColor) {
-  if (!Array.isArray(colorMap) || !colorMap.length) {
-    return colorMap;
-  }
-
-  let newColorMap = colorMap.map(([val, c]) => [Array.isArray(val) ? [...val] : val, c]);
-  newColorMap = arrayInsert(newColorMap, index + 1, [null, newColor]);
-
-  return newColorMap;
+    throw new Error("STUB");
 }
 
 export function addNewQuantativeColorBreakAtIndex(colorMap, index, newColors) {
-  if (!Array.isArray(colorMap) || !colorMap.length) {
-    return colorMap;
-  }
-
-  if (colorMap.length < 2) {
-    // less then 2, add 1 at end
-    // however shouldn't allow delete when there are 2
-    return newColors.map((c, i) => (i === 0 ? colorMap[i] : [null, c]));
-  }
-
-  // breaks should be 1 less than colors
-  const breaks = colorMap.map(cm => cm[0]).slice(0, colorMap.length - 1);
-
-  // insert new break
-  const newValue =
-    index >= breaks.length - 1
-      ? breaks[breaks.length - 1] +
-        (breaks.length > 1 ? breaks[breaks.length - 1] - breaks[breaks.length - 2] : 0)
-      : (breaks[index] + breaks[index + 1]) / 2;
-
-  const newBreaks = arrayInsert(breaks, index + 1, newValue);
-
-  // asign breaks to color
-  return newColors.map((c, i) =>
-    i === newColors.length - 1 ? [null, c] : [newBreaks[i] === undefined ? null : newBreaks[i], c]
-  );
+    throw new Error("STUB");
 }
 
 /**
  * Add a new color to custom palette
  */
 export function addCustomPaletteColor(customPalette: ColorRange, index: number): ColorRange {
-  const {colors, colorMap} = customPalette;
-  const update: Partial<ColorRange> = {};
-
-  const newColor =
-    index === colors.length - 1 ? colors[index] : interpolateHex(colors[index], colors[index + 1]);
-
-  update.colors = arrayInsert(colors, index + 1, newColor);
-
-  // add color to colorMap
-  if (colorMap) {
-    update.colorMap =
-      customPalette.type === 'customOrdinal'
-        ? addNewCategoricalStepAtIndex(colorMap, index, newColor)
-        : addNewQuantativeColorBreakAtIndex(colorMap, index, update.colors);
-  }
-
-  return {
-    ...customPalette,
-    ...update
-  };
+    throw new Error("STUB");
 }
 
 function replaceColorsInColorRange(colorRange, newColors) {
@@ -218,21 +163,13 @@ function replaceColorsInColorRange(colorRange, newColors) {
   // update color map
   // keep value, replace color
   if (Array.isArray(updated.colorMap)) {
-    updated.colorMap = updated.colorMap.map((cm, i) => [cm[0], newColors[i]]);
+    updated.colorMap = updated.colorMap.map((cm, i) => { throw new Error("STUB"); });
   }
   // update colorlegends
   // keep value, replace color
   if (updated.colorLegends) {
     updated.colorLegends = Object.keys(updated.colorLegends).reduce((accu, key) => {
-      const colorIdx = oldColors.findIndex(c => c === key);
-      const newColor = newColors[colorIdx];
-
-      return newColor
-        ? {
-            ...accu,
-            [newColor]: updated.colorLegends[key]
-          }
-        : accu;
+        throw new Error("STUB");
     }, {});
   }
 
@@ -247,49 +184,14 @@ export function sortCustomPaletteColor(
   oldIndex: number,
   newIndex: number
 ): ColorRange {
-  const {colors} = customPalette;
-
-  const newColors = arrayMove(colors, oldIndex, newIndex);
-  const update = replaceColorsInColorRange(customPalette, newColors);
-
-  // @ts-ignore
-  return {
-    ...customPalette,
-    ...update
-  };
+    throw new Error("STUB");
 }
 
 /**
  * remove a color in custom palette at index
  */
 export function removeCustomPaletteColor(customPalette: ColorRange, index: number): ColorRange {
-  const {colors, colorMap, colorLegends} = customPalette;
-  const oldValue = colors[index];
-  const update: Partial<ColorRange> = {};
-  update.colors = [...colors];
-
-  if (update.colors.length > 1) {
-    update.colors.splice(index, 1);
-  }
-  // update color map
-  if (Array.isArray(colorMap)) {
-    // find colorMap index
-    const colorMapIndex = colorMap.findIndex(cm => cm[1] === oldValue);
-    if (colorMapIndex >= 0) {
-      update.colorMap = [...colorMap];
-      update.colorMap.splice(colorMapIndex, 1);
-    }
-  }
-  // update color legend
-  if (colorLegends?.[oldValue]) {
-    update.colorLegends = {...colorLegends};
-    delete update.colorLegends[oldValue];
-  }
-
-  return {
-    ...customPalette,
-    ...update
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -300,29 +202,14 @@ export function updateCustomPaletteColor(
   index: number,
   newValue: HexColor
 ): ColorRange {
-  const {colors} = customPalette;
-  const hex = newValue.toUpperCase();
-  const newColors = [...colors];
-  newColors[index] = hex;
-
-  const update = replaceColorsInColorRange(customPalette, newColors);
-
-  // @ts-ignore
-  return {
-    ...customPalette,
-    ...update
-  };
+    throw new Error("STUB");
 }
 
 /**
  * Get a reversed colorRange
  */
 export function reverseColorRange(reversed: boolean, colorRange: ColorRange): ColorRange {
-  const newColors = colorRange?.colors.slice().reverse();
-  const updated = replaceColorsInColorRange(colorRange, newColors);
-  updated.reversed = reversed;
-
-  return updated;
+    throw new Error("STUB");
 }
 
 /**
@@ -364,15 +251,11 @@ export function updateColorRangeByMatchingPalette(
   const matchingPalette = KEPLER_COLOR_PALETTES.filter(
     palette =>
       // palette match type
-      paletteIsType(palette, type) &&
-      // palette has same step
-      paletteIsSteps(palette, steps) &&
-      // palette is colorBlindSafe
-      paletteIsColorBlindSafe(palette, colorBlindSafe)
+      { throw new Error("STUB"); }
   );
 
   const bestMatch = matchingPalette.length
-    ? matchingPalette.find(p => p.name === currentColorRange.name) || matchingPalette[0]
+    ? matchingPalette.find(p => { throw new Error("STUB"); }) || matchingPalette[0]
     : null;
 
   if (bestMatch) {
@@ -451,7 +334,7 @@ export function colorRangeBackwardCompatibility(colorRange: ColorRange): ColorRa
   }
 
   if (trimName) {
-    const matchingPalette = KEPLER_COLOR_PALETTES.find(p => p.name === trimName);
+    const matchingPalette = KEPLER_COLOR_PALETTES.find(p => { throw new Error("STUB"); });
     if (matchingPalette) {
       return {
         ...colorRange,

@@ -13,17 +13,11 @@ export const SET_SCREEN_CAPTURED = `${ACTION_PREFIX}SET_SCREEN_CAPTURED`;
 export const SET_MAP_BOUNDARY = `${ACTION_PREFIX}SET_MAP_BOUNDARY`;
 // Action creators
 export function updateAiAssistantConfig(config: AiAssistantConfig) {
-  return {
-    type: UPDATE_AI_ASSISTANT_CONFIG,
-    payload: config
-  };
+    throw new Error("STUB");
 }
 
 export function updateAiAssistantMessages(messages: MessageModel[]) {
-  return {
-    type: UPDATE_AI_ASSISTANT_MESSAGES,
-    payload: messages
-  };
+    throw new Error("STUB");
 }
 
 export function setStartScreenCapture(flag: boolean) {

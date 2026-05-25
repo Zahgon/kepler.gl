@@ -9,7 +9,7 @@ export enum AnnotationKind {
 }
 
 export function isAnnotationKind(kind: string): kind is AnnotationKind {
-  return Object.values(AnnotationKind).includes(kind as AnnotationKind);
+    throw new Error("STUB");
 }
 
 export function isAnnotationWithArm<T extends object>(

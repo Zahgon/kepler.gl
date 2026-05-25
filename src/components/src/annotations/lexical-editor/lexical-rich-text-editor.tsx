@@ -54,8 +54,8 @@ const Container = styled.div<ContainerProps>`
   flex-direction: column;
 
   .editor-inner {
-    ${props => (props.$width ? `width: ${props.$width}px` : '')};
-    ${props => (props.$height ? `height: ${props.$height}px` : '')};
+    ${props => { throw new Error("STUB"); }};
+    ${props => { throw new Error("STUB"); }};
     border: none;
     display: flex;
     flex-direction: column;
@@ -98,74 +98,9 @@ const Container = styled.div<ContainerProps>`
 `;
 
 const LexicalEditorInner: FC<LexicalRichTextEditorProps> = ({isEditable, onChange}) => {
-  const [editor] = useLexicalComposerContext();
-
-  useEffect(() => {
-    editor.setEditable(isEditable);
-    if (!isEditable) {
-      const rootElement = editor.getRootElement();
-      if (rootElement && rootElement.contains(document.activeElement)) {
-        (document.activeElement as HTMLElement)?.blur();
-      }
-      const domSelection = window.getSelection();
-      if (domSelection && rootElement && rootElement.contains(domSelection.anchorNode)) {
-        domSelection.removeAllRanges();
-      }
-    }
-  }, [editor, isEditable]);
-
-  const handleChange = useCallback(
-    (state: EditorState) => {
-      state.read(() => {
-        const root = $getRoot();
-        onChange({text: root.getTextContent(), editorState: state.toJSON()});
-      });
-    },
-    [onChange]
-  );
-
-  return (
-    <div className="editor-inner">
-      <RichTextPlugin
-        contentEditable={<ContentEditable className="editor-input" />}
-        placeholder={<></>}
-        ErrorBoundary={LexicalErrorBoundary}
-      />
-      <LinkPlugin />
-      <ClickableLinkPlugin newTab={true} />
-      <HistoryPlugin />
-      <OnChangePlugin onChange={handleChange} ignoreSelectionChange={true} />
-      <FloatingLinkEditorPlugin />
-    </div>
-  );
+    throw new Error("STUB");
 };
 
 export const LexicalRichTextEditor: FC<LexicalRichTextEditorProps> = props => {
-  const {width, height, isEditable, editorState, initialText, children} = props;
-
-  const initialConfig = useMemo(
-    () => ({
-      ...LEXICAL_EDITOR_CONFIG,
-      editable: isEditable,
-      editorState: (editor: any) => {
-        if (editorState) {
-          updateEditorState(editor, editorState);
-        } else if (initialText) {
-          $getRoot().append($createParagraphNode().append($createTextNode(initialText)));
-        }
-      }
-    }),
-    // Only use initial values
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  );
-
-  return (
-    <LexicalComposer initialConfig={initialConfig}>
-      <Container className="editor-container" $width={width} $height={height}>
-        {children}
-        <LexicalEditorInner {...props} />
-      </Container>
-    </LexicalComposer>
-  );
+    throw new Error("STUB");
 };

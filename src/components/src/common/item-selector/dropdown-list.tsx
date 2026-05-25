@@ -25,14 +25,9 @@ export type ListItemProps<Option> = {
   light?: boolean;
 };
 
-const defaultDisplay = d => d;
+const defaultDisplay = d => { throw new Error("STUB"); };
 export const ListItem = ({value, displayOption = defaultDisplay, disabled}: ListItemProps<any>) => {
-  const displayValue = displayOption(value);
-  return (
-    <span title={displayValue} className={classNames(classList.listItemAnchor, {disabled})}>
-      {displayValue}
-    </span>
-  );
+    throw new Error("STUB");
 };
 
 export type DropdownListWrapperProps = BaseComponentProps & {
@@ -44,11 +39,11 @@ const DropdownListWrapper: IStyledComponent<
   DropdownListWrapperProps
 > = styled.div<DropdownListWrapperProps>`
   background-color: ${props =>
-    props.$light ? props.theme.dropdownListBgdLT : props.theme.dropdownListBgd};
+    { throw new Error("STUB"); }};
   border-top: 1px solid
     ${props =>
-      props.$light ? props.theme.dropdownListBorderTopLT : props.theme.dropdownListBorderTop};
-  ${props => (props.$light ? props.theme.dropdownListLT : props.theme.dropdownList)};
+      { throw new Error("STUB"); }};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const DropdownFooterWrapper = styled.div`
@@ -89,7 +84,7 @@ export default class DropdownList extends Component<DropdownListProps, DropdownL
     customValues: [],
     displayOption: defaultDisplay,
     onOptionSelected: () => {
-      return;
+        throw new Error("STUB");
     },
     defaultClassNames: true,
     selectionIndex: null
@@ -112,75 +107,28 @@ export default class DropdownList extends Component<DropdownListProps, DropdownL
   }
 
   componentDidMount() {
-    const options = this._getOptions(this.page);
-    this.setState({options});
-
-    const divOptions = {
-      root: null,
-      rootMargin: '0%',
-      threshold: 1.0
-    };
-
-    if (this.loadingRef.current) {
-      this.observer = new IntersectionObserver(this.handleObserver, divOptions);
-      this.observer.observe(this.loadingRef.current);
-    }
+      throw new Error("STUB");
   }
 
   getSnapshotBeforeUpdate(prevProps: DropdownListProps) {
-    if (prevProps.options !== this.props.options) {
-      // check if user searching, reset state.options at the first time
-      const options = this._getOptions(0);
-      this.setState({options});
-    }
-    return null;
+      throw new Error("STUB");
   }
 
   // prevent console warning: getSnapshotBeforeUpdate() should be used with componentDidUpdate().
   componentDidUpdate() {
-    return;
+      throw new Error("STUB");
   }
 
   componentWillUnmount() {
-    if (this.loadingRef.current) {
-      this.observer?.unobserve(this.loadingRef?.current);
-      this.page = 0;
-      this.prevY = 0;
-    }
+      throw new Error("STUB");
   }
 
   handleObserver = entities => {
-    const y = entities[0].boundingClientRect.y;
-    if (this.prevY > y) {
-      const options = this._getOptions(this.page);
-      if (options) this.setState({options});
-    }
-    this.prevY = y;
+      throw new Error("STUB");
   };
 
   _getOptions(page) {
-    if (!this.props.options) {
-      return [];
-    }
-
-    const n = this.props.options.length;
-    if (n === 0) {
-      return [];
-    }
-    const start = page * this.initNumberOfOptions;
-    const end = start + this.initNumberOfOptions > n ? n : start + this.initNumberOfOptions;
-
-    if (start < end && end <= n) {
-      this.page = page + 1;
-      // in case of user searching, props.options will be updated
-      // so "page" value will be set to 0 and previous state.options will be discarded
-      return [
-        ...(page > 0 ? this.state.options || [] : []),
-        ...this.props.options.slice(start, end)
-      ];
-    }
-
-    return null;
+      throw new Error("STUB");
   }
 
   _onClick(result, event) {
@@ -222,45 +170,11 @@ export default class DropdownList extends Component<DropdownListProps, DropdownL
 
         {valueOffset > 0 ? (
           <div className={classList.listSection}>
-            {fixedOptions?.map((value, i) => (
-              <div
-                className={classNames(
-                  classList.listItem,
-                  {
-                    hover: this.props.selectionIndex === i,
-                    [classList.listItemFixed]: true
-                  },
-                  this.props.customClasses?.listItem
-                )}
-                key={`${display(value)}_${i}`}
-                onMouseDown={e => this._onClick(value, e)}
-                onClick={e => this._onClick(value, e)}
-              >
-                <CustomListItemComponent value={value} displayOption={display} light={light} />
-              </div>
-            ))}
+            {fixedOptions?.map((value, i) => { throw new Error("STUB"); })}
           </div>
         ) : null}
 
-        {this.state.options?.map((value, i) => (
-          <div
-            className={classNames(
-              classList.listItem,
-              {
-                hover: this.props.selectionIndex === i + valueOffset,
-                selected: (this.props.selectedItems || []).find(
-                  item => display(item) === display(value)
-                )
-              },
-              this.props.customClasses?.listItem
-            )}
-            key={`${display(value)}_${i}`}
-            onMouseDown={e => this._onClick(value, e)}
-            onClick={e => this._onClick(value, e)}
-          >
-            <CustomListItemComponent value={value} displayOption={display} />
-          </div>
-        ))}
+        {this.state.options?.map((value, i) => { throw new Error("STUB"); })}
 
         <DropdownFooterWrapper ref={this.loadingRef} />
       </DropdownListWrapper>

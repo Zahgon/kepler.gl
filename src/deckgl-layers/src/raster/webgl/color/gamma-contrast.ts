@@ -55,38 +55,7 @@ function getUniforms(
     gammaContrastValue4?: number;
   } = {}
 ): GetUniformsOutput {
-  const {
-    gammaContrastValue,
-    gammaContrastValue1,
-    gammaContrastValue2,
-    gammaContrastValue3,
-    gammaContrastValue4
-  } = opts;
-
-  // Gamma must be > 0, so not using Number.isFinite is fine
-
-  if (gammaContrastValue) {
-    return {
-      gamma1: gammaContrastValue,
-      gamma2: gammaContrastValue,
-      gamma3: gammaContrastValue,
-      gamma4: gammaContrastValue
-    };
-  } else if (
-    gammaContrastValue1 ||
-    gammaContrastValue2 ||
-    gammaContrastValue3 ||
-    gammaContrastValue4
-  ) {
-    return {
-      gamma1: gammaContrastValue1 || 1,
-      gamma2: gammaContrastValue2 || 1,
-      gamma3: gammaContrastValue3 || 1,
-      gamma4: gammaContrastValue4 || 1
-    };
-  }
-
-  return null;
+    throw new Error("STUB");
 }
 
 export const gammaContrast: ShaderModule = {

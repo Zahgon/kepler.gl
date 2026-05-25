@@ -69,15 +69,7 @@ export function isArrowVector(data: any): data is arrow.Vector {
  * @returns true if data is an Arrow FixedSizeList DataType (type guarded)
  */
 export function isArrowFixedSizeList(data: any): data is arrow.FixedSizeList {
-  return (
-    typeof data === 'object' &&
-    data !== null &&
-    'typeId' in data &&
-    'listSize' in data &&
-    typeof data.listSize === 'number' &&
-    'children' in data &&
-    Array.isArray(data.children)
-  );
+    throw new Error("STUB");
 }
 
 /**
@@ -88,14 +80,7 @@ export function isArrowFixedSizeList(data: any): data is arrow.FixedSizeList {
  * @returns true if data is an Arrow Struct DataType (type guarded)
  */
 export function isArrowStruct(data: any): data is arrow.Struct {
-  return (
-    typeof data === 'object' &&
-    data !== null &&
-    'typeId' in data &&
-    'children' in data &&
-    Array.isArray(data.children) &&
-    !('listSize' in data)
-  );
+    throw new Error("STUB");
 }
 
 /**
@@ -103,10 +88,7 @@ export function isArrowStruct(data: any): data is arrow.Struct {
  * @param sharedRow
  */
 function* rowsIterator(dataContainer: DataContainerInterface, sharedRow: SharedRowOptions) {
-  const numRows = dataContainer.numRows();
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    yield dataContainer.row(rowIndex, sharedRow);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -114,10 +96,7 @@ function* rowsIterator(dataContainer: DataContainerInterface, sharedRow: SharedR
  * @param columnIndex
  */
 function* columnIterator(dataContainer: DataContainerInterface, columnIndex: number) {
-  const numRows = dataContainer.numRows();
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    yield dataContainer.valueAt(rowIndex, columnIndex);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -136,22 +115,7 @@ export class ArrowDataContainer implements DataContainerInterface {
   _arrowTable: arrow.Table;
 
   constructor(data: ArrowDataContainerInput) {
-    if (!data.cols) {
-      throw Error('ArrowDataContainer: no columns provided');
-    }
-
-    if (!Array.isArray(data.cols)) {
-      throw Error("ArrowDataContainer: columns object isn't an array");
-    }
-
-    this._cols = data.cols;
-    this._numColumns = data.cols.length;
-    this._numRows = data.cols[0].length;
-    this._fields = data.fields || [];
-    this._numChunks = data.cols[0].data.length;
-    // this._colData = data.cols.map(c => c.toArray());
-
-    this._arrowTable = data.arrowTable || this._createTable();
+      throw new Error("STUB");
   }
 
   /**
@@ -161,7 +125,7 @@ export class ArrowDataContainer implements DataContainerInterface {
   private _createTable() {
     const creaOpts = {};
     this._fields.map((field, index) => {
-      creaOpts[field.name] = this._cols[index];
+        throw new Error("STUB");
     });
     return new arrow.Table(creaOpts);
   }
@@ -175,8 +139,8 @@ export class ArrowDataContainer implements DataContainerInterface {
     if (isArrow) {
       this._cols = Array.from(
         {length: updateData.numCols},
-        (_, i) => updateData.getChildAt(i) as arrow.Vector
-      ).filter(col => col);
+        (_, i) => { throw new Error("STUB"); }
+      ).filter(col => { throw new Error("STUB"); });
     } else {
       this._cols = updateData;
     }
@@ -218,16 +182,15 @@ export class ArrowDataContainer implements DataContainerInterface {
 
   rowAsArray(rowIndex: number): any[] {
     // return this._colData.map(col => col[rowIndex]);
-    return this._cols.map(col => col.get(rowIndex));
+    return this._cols.map(col => { throw new Error("STUB"); });
   }
 
   rows(sharedRow: SharedRowOptions) {
-    const tSharedRow = DataRow.createSharedRow(sharedRow);
-    return rowsIterator(this, tSharedRow);
+      throw new Error("STUB");
   }
 
   column(columnIndex: number) {
-    return columnIterator(this, columnIndex);
+      throw new Error("STUB");
   }
 
   getColumn(columnIndex: number): arrow.Vector {

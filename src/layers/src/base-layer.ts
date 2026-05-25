@@ -162,8 +162,8 @@ const dataFilterExtension = new DataFilterExtension({
 });
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const defaultDataAccessor = dc => d => d;
-const identity = d => d;
+const defaultDataAccessor = dc => { throw new Error("STUB"); };
+const identity = d => { throw new Error("STUB"); };
 // Can't use fiedValueAccesor because need the raw data to render tooltip
 // SHAN: Revisit here
 export const defaultGetFieldValue = (field, d) => field.valueAccessor(d);
@@ -215,151 +215,75 @@ class Layer implements KeplerLayer {
   };
 
   constructor(props: BaseLayerConstructorProps) {
-    this.id = props.id || generateHashId(LAYER_ID_LENGTH);
-    // meta
-    this.meta = {};
-
-    // visConfigSettings
-    this.visConfigSettings = {};
-
-    this.config = this.getDefaultLayerConfig(props);
-
-    // set columnMode from supported columns
-    if (!this.config.columnMode) {
-      const {supportedColumnModes} = this;
-      if (supportedColumnModes?.length) {
-        this.config.columnMode = supportedColumnModes[0]?.key;
-      }
-    }
-    // then set column, columnMode should already been set
-    this.config.columns = this.getLayerColumns(props.columns);
-
-    // false indicates that the layer caused an error, and was disabled
-    this.isValid = true;
-    this.errorMessage = null;
-    // item count
-    this.filteredItemCount = {};
+      throw new Error("STUB");
   }
 
   get layerIcon(): React.ElementType {
-    return DefaultLayerIcon;
+      throw new Error("STUB");
   }
 
   get overlayType(): keyof typeof OVERLAY_TYPE_CONST {
-    return OVERLAY_TYPE_CONST.deckgl;
+      throw new Error("STUB");
   }
 
   get type(): string | null {
-    return null;
+      throw new Error("STUB");
   }
 
   get name(): string | null {
-    return this.type;
+      throw new Error("STUB");
   }
 
   get isAggregated() {
-    return false;
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns(): string[] {
-    const {supportedColumnModes} = this;
-    if (supportedColumnModes) {
-      return supportedColumnModes.reduce<string[]>(
-        (acc, obj) => (obj.requiredColumns ? acc.concat(obj.requiredColumns) : acc),
-        []
-      );
-    }
-    return [];
+      throw new Error("STUB");
   }
 
   get optionalColumns(): string[] {
-    const {supportedColumnModes} = this;
-    if (supportedColumnModes) {
-      return supportedColumnModes.reduce<string[]>(
-        (acc, obj) => (obj.optionalColumns ? acc.concat(obj.optionalColumns) : acc),
-        []
-      );
-    }
-    return [];
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return ['label', 'opacity', 'thickness', 'isVisible', 'hidden'];
+      throw new Error("STUB");
   }
 
   get visualChannels(): VisualChannels {
-    return {
-      color: {
-        property: 'color',
-        field: 'colorField',
-        scale: 'colorScale',
-        domain: 'colorDomain',
-        range: 'colorRange',
-        key: 'color',
-        channelScaleType: CHANNEL_SCALES.color,
-        nullValue: NO_VALUE_COLOR,
-        defaultValue: config => config.color
-      },
-      size: {
-        property: 'size',
-        field: 'sizeField',
-        scale: 'sizeScale',
-        domain: 'sizeDomain',
-        range: 'sizeRange',
-        key: 'size',
-        channelScaleType: CHANNEL_SCALES.size,
-        nullValue: 0,
-        defaultValue: 1
-      }
-    };
+      throw new Error("STUB");
   }
 
   get columnValidators(): {[key: string]: ColumnValidator} {
-    return {};
+      throw new Error("STUB");
   }
   /*
    * Column pairs maps layer column to a specific field pairs,
    * By default, it is set to null
    */
   get columnPairs(): ColumnPairs | null {
-    return null;
+      throw new Error("STUB");
   }
 
   /**
    * Column labels if its different than column key
    */
   get columnLabels(): ColumnLabels | null {
-    return null;
+      throw new Error("STUB");
   }
 
   /*
    * Default point column pairs, can be used for point based layers: point, icon etc.
    */
   get defaultPointColumnPairs(): ColumnPairs {
-    return {
-      lat: {pair: ['lng', 'altitude'], fieldPairKey: 'lat'},
-      lng: {pair: ['lat', 'altitude'], fieldPairKey: 'lng'},
-      altitude: {pair: ['lng', 'lat'], fieldPairKey: 'altitude'}
-    };
+      throw new Error("STUB");
   }
 
   /*
    * Default link column pairs, can be used for link based layers: arc, line etc
    */
   get defaultLinkColumnPairs(): ColumnPairs {
-    return {
-      lat: {pair: ['lng', 'alt'], fieldPairKey: 'lat'},
-      lng: {pair: ['lat', 'alt'], fieldPairKey: 'lng'},
-      alt: {pair: ['lng', 'lat'], fieldPairKey: 'altitude'},
-
-      lat0: {pair: 'lng0', fieldPairKey: 'lat'},
-      lng0: {pair: 'lat0', fieldPairKey: 'lng'},
-      alt0: {pair: ['lng0', 'lat0'], fieldPairKey: 'altitude'},
-
-      lat1: {pair: 'lng1', fieldPairKey: 'lat'},
-      lng1: {pair: 'lat1', fieldPairKey: 'lng'},
-      alt1: {pair: ['lng1', 'lat1'], fieldPairKey: 'altitude'}
-    };
+      throw new Error("STUB");
   }
 
   /**
@@ -375,18 +299,18 @@ class Layer implements KeplerLayer {
    * }
    */
   get layerInfoModal(): LayerInfoModal | Record<string, LayerInfoModal> | null {
-    return null;
+      throw new Error("STUB");
   }
 
   /**
    * Returns which column modes this layer supports
    */
   get supportedColumnModes(): SupportedColumnMode[] | null {
-    return null;
+      throw new Error("STUB");
   }
 
   get supportedDatasetTypes(): string[] | null {
-    return null;
+      throw new Error("STUB");
   }
 
   /*
@@ -412,17 +336,7 @@ class Layer implements KeplerLayer {
   static findDefaultColumnField(defaultFields, allFields) {
     // find all matched fields for each required col
     const requiredColumns = Object.keys(defaultFields).reduce((prev, key) => {
-      const requiredFields = allFields.filter(
-        f => f.name === defaultFields[key] || defaultFields[key].includes(f.name)
-      );
-
-      prev[key] = requiredFields.length
-        ? requiredFields.map(f => ({
-            value: f.name,
-            fieldIdx: f.fieldIdx
-          }))
-        : null;
-      return prev;
+        throw new Error("STUB");
     }, {});
 
     if (!Object.values(requiredColumns).every(Boolean)) {
@@ -438,16 +352,15 @@ class Layer implements KeplerLayer {
     // combinations, e. g. if column a has 2 matched, column b has 3 matched
     // 6 possible column pairs will be returned
     const allKeys = Object.keys(requiredColumns);
-    const pointers = allKeys.map((k, i) => (i === allKeys.length - 1 ? -1 : 0));
-    const countPerKey = allKeys.map(k => requiredColumns[k].length);
+    const pointers = allKeys.map((k, i) => { throw new Error("STUB"); });
+    const countPerKey = allKeys.map(k => { throw new Error("STUB"); });
     // TODO: Better typings
     const pairs: any[] = [];
 
     /* eslint-disable no-loop-func */
     while (incrementPointers(pointers, countPerKey, pointers.length - 1)) {
       const newPair = pointers.reduce((prev, cuur, i) => {
-        prev[allKeys[i]] = requiredColumns[allKeys[i]][cuur];
-        return prev;
+          throw new Error("STUB");
       }, {});
 
       pairs.push(newPair);
@@ -614,11 +527,7 @@ class Layer implements KeplerLayer {
    * @returns {number}
    */
   getElevationZoomFactor({zoom, zoomOffset = 0}: {zoom: number; zoomOffset?: number}): number {
-    // enableElevationZoomFactor is used to support existing maps
-    const {fixedHeight, enableElevationZoomFactor} = this.config.visConfig;
-    return fixedHeight || enableElevationZoomFactor === false
-      ? 1
-      : Math.pow(2, Math.max(8 - zoom + zoomOffset, 0));
+      throw new Error("STUB");
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -628,7 +537,7 @@ class Layer implements KeplerLayer {
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   renderLayer(...args: any[]): any[] {
-    return [];
+      throw new Error("STUB");
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -652,12 +561,7 @@ class Layer implements KeplerLayer {
   }
 
   getFilteredItemCount(): number | null {
-    // use first layer
-    if (Object.keys(this.filteredItemCount).length) {
-      const firstLayer = Object.keys(this.filteredItemCount)[0];
-      return this.filteredItemCount[firstLayer];
-    }
-    return null;
+      throw new Error("STUB");
   }
   /**
    * When change layer type, try to copy over layer configs as much as possible
@@ -675,20 +579,14 @@ class Layer implements KeplerLayer {
     // don't deep merge visualChannel field
     // don't deep merge color range, reversed: is not a key by default
     const shallowCopy = ['colorRange', 'strokeColorRange'].concat(
-      Object.values(this.visualChannels).map(v => v.field)
+      Object.values(this.visualChannels).map(v => { throw new Error("STUB"); })
     );
 
     // don't copy over domain and animation
-    const notToCopy = ['animation'].concat(Object.values(this.visualChannels).map(v => v.domain));
+    const notToCopy = ['animation'].concat(Object.values(this.visualChannels).map(v => { throw new Error("STUB"); }));
     // if range is for the same property group copy it, otherwise, not to copy
     Object.values(this.visualChannels).forEach(v => {
-      if (
-        configToCopy.visConfig[v.range] &&
-        this.visConfigSettings[v.range] &&
-        visConfigSettings[v.range].group !== this.visConfigSettings[v.range].group
-      ) {
-        notToCopy.push(v.range);
-      }
+        throw new Error("STUB");
     });
 
     // don't copy over visualChannel range
@@ -740,7 +638,7 @@ class Layer implements KeplerLayer {
     this.updateLayerConfig(copied);
     // validate visualChannel field type and scale types
     Object.keys(this.visualChannels).forEach(channel => {
-      this.validateVisualChannel(channel);
+        throw new Error("STUB");
     });
   }
 
@@ -761,24 +659,7 @@ class Layer implements KeplerLayer {
   ) {
     const copied: {columnMode?: string; columns?: LayerColumns} = {};
     Object.keys(currentConfig).forEach(key => {
-      if (
-        isPlainObject(currentConfig[key]) &&
-        isPlainObject(configToCopy[key]) &&
-        !shallowCopy.includes(key) &&
-        !notToCopy.includes(key)
-      ) {
-        // recursively assign object value
-        copied[key] = this.copyLayerConfig(currentConfig[key], configToCopy[key], {
-          shallowCopy,
-          notToCopy
-        });
-      } else if (notNullorUndefined(configToCopy[key]) && !notToCopy.includes(key)) {
-        // copy
-        copied[key] = configToCopy[key];
-      } else {
-        // keep existing
-        copied[key] = currentConfig[key];
-      }
+        throw new Error("STUB");
     });
 
     return copied;
@@ -787,48 +668,17 @@ class Layer implements KeplerLayer {
   registerVisConfig(layerVisConfigs: {
     [key: string]: keyof LayerVisConfigSettings | ValueOf<LayerVisConfigSettings>;
   }) {
-    Object.keys(layerVisConfigs).forEach(item => {
-      const configItem = layerVisConfigs[item];
-      if (typeof configItem === 'string' && LAYER_VIS_CONFIGS[configItem]) {
-        // if assigned one of default LAYER_CONFIGS
-        this.config.visConfig[item] = LAYER_VIS_CONFIGS[configItem].defaultValue;
-        this.visConfigSettings[item] = LAYER_VIS_CONFIGS[configItem];
-      } else if (
-        typeof configItem === 'object' &&
-        ['type', 'defaultValue'].every(p => Object.prototype.hasOwnProperty.call(configItem, p))
-      ) {
-        // if provided customized visConfig, and has type && defaultValue
-        // TODO: further check if customized visConfig is valid
-        this.config.visConfig[item] = configItem.defaultValue;
-        this.visConfigSettings[item] = configItem;
-      }
-    });
+      throw new Error("STUB");
   }
 
   getLayerColumns(propsColumns = {}) {
     const columnValidators = this.columnValidators || {};
     const required = this.requiredLayerColumns.reduce(
-      (accu, key) => ({
-        ...accu,
-        [key]: columnValidators[key]
-          ? {
-              value: propsColumns[key]?.value ?? null,
-              fieldIdx: propsColumns[key]?.fieldIdx ?? -1,
-              validator: columnValidators[key]
-            }
-          : {value: propsColumns[key]?.value ?? null, fieldIdx: propsColumns[key]?.fieldIdx ?? -1}
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {}
     );
     const optional = this.optionalColumns.reduce(
-      (accu, key) => ({
-        ...accu,
-        [key]: {
-          value: propsColumns[key]?.value ?? null,
-          fieldIdx: propsColumns[key]?.fieldIdx ?? -1,
-          optional: true
-        }
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {}
     );
 
@@ -858,13 +708,7 @@ class Layer implements KeplerLayer {
     }
 
     const colorUIProp = Object.entries(newConfig).reduce((accu, [key, value]) => {
-      return {
-        ...accu,
-        [key]:
-          isPlainObject(accu[key]) && isPlainObject(value)
-            ? {...accu[key], ...(value as Record<string, unknown>)}
-            : value
-      };
+        throw new Error("STUB");
     }, previous[prop] || DEFAULT_COLOR_UI);
 
     const colorUI = {
@@ -916,7 +760,7 @@ class Layer implements KeplerLayer {
       // find visualChanel
       const visualChannels = this.visualChannels;
       const channelKey = Object.keys(visualChannels).find(
-        key => visualChannels[key].range === prop
+        key => { throw new Error("STUB"); }
       );
       if (!channelKey) {
         // should never happn
@@ -985,9 +829,7 @@ class Layer implements KeplerLayer {
       newConfig.colorRangeConfig &&
       ['reversed', 'steps', 'colorBlindSafe', 'type'].some(
         key =>
-          Object.prototype.hasOwnProperty.call(newConfig.colorRangeConfig, key) &&
-          newConfig.colorRangeConfig[key] !==
-            (previous[prop] || DEFAULT_COLOR_UI).colorRangeConfig[key]
+          { throw new Error("STUB"); }
       );
     if (!shouldUpdate) return;
 
@@ -1023,16 +865,16 @@ class Layer implements KeplerLayer {
     // if layer has different column mode, check if have all required columns of current column Mode
     if (columnMode) {
       const currentColumnModes = (this.supportedColumnModes || []).find(
-        colMode => colMode.key === columnMode
+        colMode => { throw new Error("STUB"); }
       );
       return Boolean(
         currentColumnModes !== undefined &&
-          currentColumnModes.requiredColumns?.every(colKey => this.hasColumnValue(columns[colKey]))
+          currentColumnModes.requiredColumns?.every(colKey => { throw new Error("STUB"); })
       );
     }
     return Boolean(
       columns &&
-        Object.values(columns).every((column?: LayerColumn) => this.hasRequiredColumn(column))
+        Object.values(columns).every((column?: LayerColumn) => { throw new Error("STUB"); })
     );
   }
 
@@ -1043,14 +885,7 @@ class Layer implements KeplerLayer {
    * @returns {boolean} yes or no
    */
   hasLayerData(layerData: {data: unknown[] | arrow.Table}) {
-    if (!layerData) {
-      return false;
-    }
-
-    return Boolean(
-      layerData.data &&
-        ((layerData.data as unknown[]).length || (layerData.data as arrow.Table).numRows)
-    );
+      throw new Error("STUB");
   }
 
   isValidToSave(): boolean {
@@ -1058,12 +893,7 @@ class Layer implements KeplerLayer {
   }
 
   shouldRenderLayer(data): boolean {
-    return (
-      Boolean(this.type) &&
-      this.hasAllColumns() &&
-      this.hasLayerData(data) &&
-      typeof this.renderLayer === 'function'
-    );
+      throw new Error("STUB");
   }
 
   getColorScale(
@@ -1078,7 +908,7 @@ class Layer implements KeplerLayer {
     if (hasColorMap(colorRange) && colorScale === SCALE_TYPES.custom) {
       const cMap = new Map();
       colorRange.colorMap?.forEach(([k, v]) => {
-        cMap.set(k, typeof v === 'string' ? hexToRgb(v) : v);
+          throw new Error("STUB");
       });
 
       const scaleType = colorScale === SCALE_TYPES.custom ? colorScale : SCALE_TYPES.ordinal;
@@ -1113,79 +943,7 @@ class Layer implements KeplerLayer {
     const attributeAccessors: {[key: string]: any} = {};
 
     Object.keys(this.visualChannels).forEach(channel => {
-      const {
-        field,
-        fixed,
-        scale,
-        domain,
-        range,
-        accessor,
-        defaultValue,
-        getAttributeValue,
-        nullValue,
-        channelScaleType
-      } = this.visualChannels[channel];
-
-      if (accessor) {
-        const shouldGetScale = this.config[field];
-
-        if (shouldGetScale) {
-          const isFixed = fixed && this.config.visConfig[fixed];
-
-          const scaleFunction =
-            channelScaleType === CHANNEL_SCALES.color
-              ? this.getColorScale(
-                  this.config[scale],
-                  this.config[domain],
-                  this.config.visConfig[range]
-                )
-              : this.getVisChannelScale(
-                  this.config[scale],
-                  this.config[domain],
-                  this.config.visConfig[range],
-                  isFixed
-                );
-
-          const getFieldValue = this.accessVSFieldValue(this.config[field], indexKey);
-
-          if (scaleFunction) {
-            attributeAccessors[accessor] = scaleFunction.byZoom
-              ? memoize(z => {
-                  const scaleFunc = scaleFunction(z);
-                  return d =>
-                    this.getEncodedChannelValue(
-                      scaleFunc,
-                      dataAccessor(dataContainer)(d),
-                      this.config[field],
-                      nullValue,
-                      getFieldValue
-                    );
-                })
-              : d =>
-                  this.getEncodedChannelValue(
-                    scaleFunction,
-                    dataAccessor(dataContainer)(d),
-                    this.config[field],
-                    nullValue,
-                    getFieldValue
-                  );
-
-            // set getFillColorByZoom to true
-            if (scaleFunction.byZoom) {
-              attributeAccessors[`${accessor}ByZoom`] = true;
-            }
-          }
-        } else if (typeof getAttributeValue === 'function') {
-          attributeAccessors[accessor] = getAttributeValue(this.config);
-        } else {
-          attributeAccessors[accessor] =
-            typeof defaultValue === 'function' ? defaultValue(this.config) : defaultValue;
-        }
-
-        if (!attributeAccessors[accessor]) {
-          Console.warn(`Failed to provide accessor function for ${accessor || channel}`);
-        }
-      }
+        throw new Error("STUB");
     });
 
     return attributeAccessors;
@@ -1202,10 +960,7 @@ class Layer implements KeplerLayer {
       const zSteps = domain.z;
 
       const getScale = function getScaleByZoom(z) {
-        const scaleDomain = getDomainStepsbyZoom(domain.quantiles, zSteps, z);
-        const thresholds = getThresholdsFromQuantiles(scaleDomain, range.length);
-
-        return getScaleFunction('threshold', range, thresholds, false);
+          throw new Error("STUB");
       };
 
       getScale.byZoom = true;
@@ -1221,9 +976,7 @@ class Layer implements KeplerLayer {
       // }
 
       const getScale = function getScaleByZoom(z) {
-        const scaleDomain = getDomainStepsbyZoom(domain.stops, zSteps, z);
-
-        return getScaleFunction(scale, range, scaleDomain, fixed);
+          throw new Error("STUB");
       };
 
       getScale.byZoom = true;
@@ -1306,10 +1059,7 @@ class Layer implements KeplerLayer {
       getData: {datasetId: id, dataContainer, columns, filteredIndex},
       getMeta: {datasetId: id, dataContainer, columns},
       ...(this.config.textLabel || []).reduce(
-        (accu, tl, i) => ({
-          ...accu,
-          [`getLabelCharacterSet-${i}`]: tl.field ? tl.field.name : null
-        }),
+        (accu, tl, i) => { throw new Error("STUB"); },
         {}
       )
     };
@@ -1359,15 +1109,7 @@ class Layer implements KeplerLayer {
       return this;
     }
     Object.values(this.visualChannels).forEach(channel => {
-      const {scale} = channel;
-      const scaleType = this.config[scale];
-      // ordinal domain is based on dataContainer, if only filter changed
-      // no need to update ordinal domain
-      if (!newFilter || scaleType !== SCALE_TYPES.ordinal) {
-        const {domain} = channel;
-        const updatedDomain = this.calculateLayerDomain(table, channel);
-        this.updateLayerConfig({[domain]: updatedDomain});
-      }
+        throw new Error("STUB");
     });
 
     return this;
@@ -1447,24 +1189,7 @@ class Layer implements KeplerLayer {
   }
 
   getVisualChannelUpdateTriggers(): UpdateTriggers {
-    const updateTriggers: UpdateTriggers = {};
-    Object.values(this.visualChannels).forEach(visualChannel => {
-      // field range scale domain
-      const {accessor, field, scale, domain, range, defaultValue, fixed} = visualChannel;
-
-      if (accessor) {
-        updateTriggers[accessor] = {
-          [field]: this.config[field],
-          [scale]: this.config[scale],
-          [domain]: this.config[domain],
-          [range]: this.config.visConfig[range],
-          defaultValue:
-            typeof defaultValue === 'function' ? defaultValue(this.config) : defaultValue,
-          ...(fixed ? {[fixed]: this.config.visConfig[fixed]} : {})
-        };
-      }
-    });
-    return updateTriggers;
+      throw new Error("STUB");
   }
 
   calculateLayerDomain(dataset, visualChannel) {
@@ -1481,7 +1206,7 @@ class Layer implements KeplerLayer {
   }
 
   hasHoveredObject(objectInfo) {
-    return this.isLayerHovered(objectInfo) && objectInfo.object ? objectInfo.object : null;
+      throw new Error("STUB");
   }
 
   isLayerHovered(objectInfo): boolean {
@@ -1489,7 +1214,7 @@ class Layer implements KeplerLayer {
   }
 
   getRadiusScaleByZoom(mapState: MapState, fixedRadius?: boolean) {
-    const radiusChannel = Object.values(this.visualChannels).find(vc => vc.property === 'radius');
+    const radiusChannel = Object.values(this.visualChannels).find(vc => { throw new Error("STUB"); });
 
     if (!radiusChannel) {
       return 1;
@@ -1503,19 +1228,11 @@ class Layer implements KeplerLayer {
   }
 
   shouldCalculateLayerData(props: string[]) {
-    return props.some(p => !this.noneLayerDataAffectingProps.includes(p));
+    return props.some(p => { throw new Error("STUB"); });
   }
 
   getBrushingExtensionProps(interactionConfig, brushingTarget?) {
-    const {brush} = interactionConfig;
-
-    return {
-      // brushing
-      autoHighlight: !brush.enabled,
-      brushingRadius: brush.config.size * 1000,
-      brushingTarget: brushingTarget || 'source',
-      brushingEnabled: brush.enabled
-    };
+      throw new Error("STUB");
   }
 
   getDefaultDeckLayerProps({
@@ -1531,34 +1248,11 @@ class Layer implements KeplerLayer {
     layerCallbacks: any;
     visible: boolean;
   }) {
-    return {
-      id: this.id,
-      idx,
-      coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
-      pickable: true,
-      wrapLongitude: true,
-      parameters: {depthTest: Boolean(mapState.dragRotate || this.config.visConfig.enable3d)},
-      hidden: this.config.hidden,
-      // visconfig
-      opacity: this.config.visConfig.opacity,
-      highlightColor: this.config.highlightColor,
-      // data filtering
-      extensions: [dataFilterExtension],
-      filterRange: gpuFilter ? gpuFilter.filterRange : undefined,
-      onFilteredItemsChange: gpuFilter ? layerCallbacks?.onFilteredItemsChange : undefined,
-
-      // layer should be visible and if splitMap, shown in to one of panel
-      visible: this.config.isVisible && visible
-    };
+      throw new Error("STUB");
   }
 
   getDefaultHoverLayerProps() {
-    return {
-      id: `${this.id}-hovered`,
-      pickable: false,
-      wrapLongitude: true,
-      coordinateSystem: COORDINATE_SYSTEM.LNGLAT
-    };
+      throw new Error("STUB");
   }
 
   renderTextLabelLayer(
@@ -1583,85 +1277,7 @@ class Layer implements KeplerLayer {
     },
     renderOpts
   ) {
-    const {data, mapState} = renderOpts;
-    const {textLabel} = this.config;
-
-    const TextLayerClass = isArrowTable(data.data) ? GeoArrowTextLayer : TextLayer;
-
-    return data.textLabels.reduce((accu, d, i) => {
-      if (d.getText) {
-        const background = textLabel[i].background || backgroundProps?.background;
-        const getText = animationConfig
-          ? f => d.getText(f, animationConfig)
-          : d.getText;
-
-        accu.push(
-          // @ts-expect-error
-          new TextLayerClass({
-            ...sharedProps,
-            id: `${this.id}-label-${textLabel[i].field?.name}`,
-            data: data.data,
-            visible: this.config.isVisible,
-            getText,
-            getPosition,
-            getFiltered,
-            characterSet: d.characterSet,
-            getPixelOffset: getPixelOffset(textLabel[i]),
-            getSize: PROJECTED_PIXEL_SIZE_MULTIPLIER,
-            sizeScale: textLabel[i].size,
-            fontWeight: textLabel[i].weight ?? DEFAULT_TEXT_LABEL.weight,
-            getTextAnchor: textLabel[i].anchor,
-            getAlignmentBaseline: textLabel[i].alignment,
-            getColor: textLabel[i].color,
-            outlineWidth: textLabel[i].outlineWidth * TEXT_OUTLINE_MULTIPLIER,
-            outlineColor: textLabel[i].outlineColor,
-            background,
-            ...(backgroundProps?.backgroundPadding
-              ? {backgroundPadding: backgroundProps.backgroundPadding}
-              : null),
-            getBackgroundColor:
-              backgroundProps?.getBackgroundColor ?? textLabel[i].backgroundColor,
-            fontSettings: {
-              sdf: textLabel[i].outlineWidth > 0
-            },
-            parameters: {
-              // text will always show on top of all layers
-              depthTest: false
-            },
-
-            getFilterValue: data.getFilterValue,
-            updateTriggers: {
-              ...updateTriggers,
-              getText: {
-                field: textLabel[i].field?.name,
-                ...(updateTriggers.getText || {})
-              },
-              getPixelOffset: {
-                ...updateTriggers.getRadius,
-                mapState,
-                anchor: textLabel[i].anchor,
-                alignment: textLabel[i].alignment
-              },
-              getTextAnchor: textLabel[i].anchor,
-              getAlignmentBaseline: textLabel[i].alignment,
-              getColor: textLabel[i].color
-            },
-            _subLayerProps: {
-              ...(background
-                ? {
-                    background: {
-                      parameters: {
-                        cull: false
-                      }
-                    }
-                  }
-                : null)
-            }
-          })
-        );
-      }
-      return accu;
-    }, []);
+      throw new Error("STUB");
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -1682,11 +1298,11 @@ class Layer implements KeplerLayer {
     _dataset?: KeplerTable
   ): (...args: any[]) => any {
     // implemented in subclasses
-    return () => null;
+    return () => { throw new Error("STUB"); };
   }
 
   getLegendVisualChannels(): {[key: string]: VisualChannel} {
-    return this.visualChannels;
+      throw new Error("STUB");
   }
 }
 

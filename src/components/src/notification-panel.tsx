@@ -34,25 +34,5 @@ interface NotificationPanelProps {
 export default function NotificationPanelFactory(
   NotificationItem: ReturnType<typeof NotificationItemFactory>
 ): React.FC<NotificationPanelProps> {
-  const NotificationPanel: React.FC<NotificationPanelProps> = ({
-    notifications,
-    removeNotification
-  }) => {
-    const globalNotifications = notifications.filter(
-      n => n.topic === DEFAULT_NOTIFICATION_TOPICS.global
-    );
-
-    return (
-      <NotificationPanelContent
-        className="notification-panel"
-        style={{display: globalNotifications.length ? 'block' : 'none'}}
-      >
-        {globalNotifications.map(n => (
-          <NotificationItem key={n.id} notification={n} removeNotification={removeNotification} />
-        ))}
-      </NotificationPanelContent>
-    );
-  };
-
-  return NotificationPanel;
+    throw new Error("STUB");
 }

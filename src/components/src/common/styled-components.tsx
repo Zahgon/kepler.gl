@@ -14,17 +14,12 @@ import {BaseComponentProps} from '../types';
 
 // This implements the default behavior from styled-components v5
 export function shouldForwardProp(propName, target) {
-  if (typeof target === 'string') {
-    // For HTML elements, forward the prop if it is a valid HTML attribute
-    return isPropValid(propName);
-  }
-  // For other elements, forward all props
-  return true;
+    throw new Error("STUB");
 }
 
 export const SelectText = styled.span`
-  color: ${props => props.theme.labelColor};
-  font-size: ${props => props.theme.selectFontSize};
+  color: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
 
   i {
@@ -34,7 +29,7 @@ export const SelectText = styled.span`
 `;
 
 export const SelectTextBold = styled(SelectText)`
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-weight: 500;
 `;
 
@@ -43,14 +38,14 @@ export const IconRoundSmall = styled.div`
   width: 18px;
   height: 18px;
   border-radius: 9px;
-  background-color: ${props => props.theme.secondaryBtnBgdHover};
-  color: ${props => props.theme.secondaryBtnColor};
+  background-color: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   align-items: center;
   justify-content: center;
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.secondaryBtnBgdHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -90,7 +85,7 @@ export const SBFlexboxNoMargin = styled.div`
 export const PanelLabel = styled.label.attrs({
   className: 'side-panel-panel__label'
 })`
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: inline-block;
   font-size: 11px;
   font-weight: 400;
@@ -109,10 +104,8 @@ export const PanelLabelBold = styled(PanelLabel)`
   font-weight: 500;
 `;
 
-export const PanelHeaderTitle = styled.span.attrs(props => ({
-  className: classnames('side-panel-panel__header__title', props.className)
-}))`
-  color: ${props => props.theme.textColor};
+export const PanelHeaderTitle = styled.span.attrs(props => { throw new Error("STUB"); })`
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 13px;
   letter-spacing: 0.43px;
   text-transform: capitalize;
@@ -121,21 +114,19 @@ export const PanelHeaderTitle = styled.span.attrs(props => ({
 export const PanelHeaderContent = styled.div`
   display: flex;
   align-items: center;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   padding-left: 12px;
 
   .icon {
-    color: ${props => props.theme.labelColor};
+    color: ${props => { throw new Error("STUB"); }};
     display: flex;
     align-items: center;
     margin-right: 12px;
   }
 `;
 
-export const PanelContent = styled.div.attrs(props => ({
-  className: classnames('side-panel-panel__content', props.className)
-}))`
-  background-color: ${props => props.theme.panelContentBackground};
+export const PanelContent = styled.div.attrs(props => { throw new Error("STUB"); })`
+  background-color: ${props => { throw new Error("STUB"); }};
   padding: 12px;
 `;
 
@@ -143,22 +134,20 @@ interface SidePanelSectionProps {
   disabled?: boolean;
 }
 
-export const SidePanelSection = styled.div.attrs(props => ({
-  className: classnames('side-panel-section', props.className)
-}))<SidePanelSectionProps>`
+export const SidePanelSection = styled.div.attrs(props => { throw new Error("STUB"); })<SidePanelSectionProps>`
   margin-bottom: 12px;
 
-  opacity: ${props => (props.disabled ? 0.4 : 1)};
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
+  opacity: ${props => { throw new Error("STUB"); }};
+  pointer-events: ${props => { throw new Error("STUB"); }};
 `;
 
 export const SidePanelDivider = styled.div.attrs({
   className: 'side-panel-divider'
 })`
-  border-bottom: ${props => props.theme.sidepanelDividerBorder} solid
-    ${props => props.theme.panelBorderColor};
-  margin-bottom: ${props => props.theme.sidepanelDividerMargin}px;
-  height: ${props => props.theme.sidepanelDividerHeight}px;
+  border-bottom: ${props => { throw new Error("STUB"); }} solid
+    ${props => { throw new Error("STUB"); }};
+  margin-bottom: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
 `;
 
 type TooltipAttrsProps = {interactive?: boolean} & TooltipProps & BaseComponentProps;
@@ -167,35 +156,35 @@ export const Tooltip: IStyledComponent<'web', TooltipAttrsProps> = styled(
   ReactTooltip
 )<TooltipProps>`
   &.__react_component_tooltip {
-    font-size: ${props => props.theme.tooltipFontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
     font-weight: 400;
     padding: 10px 18px;
-    box-shadow: ${props => props.theme.tooltipBoxShadow};
+    box-shadow: ${props => { throw new Error("STUB"); }};
 
     &.type-dark {
-      background-color: ${props => props.theme.tooltipBg};
-      color: ${props => props.theme.tooltipColor};
+      background-color: ${props => { throw new Error("STUB"); }};
+      color: ${props => { throw new Error("STUB"); }};
       &.place-bottom {
         &:after {
-          border-bottom-color: ${props => props.theme.tooltipBg};
+          border-bottom-color: ${props => { throw new Error("STUB"); }};
         }
       }
 
       &.place-top {
         &:after {
-          border-top-color: ${props => props.theme.tooltipBg};
+          border-top-color: ${props => { throw new Error("STUB"); }};
         }
       }
 
       &.place-right {
         &:after {
-          border-right-color: ${props => props.theme.tooltipBg};
+          border-right-color: ${props => { throw new Error("STUB"); }};
         }
       }
 
       &.place-left {
         &:after {
-          border-left-color: ${props => props.theme.tooltipBg};
+          border-left-color: ${props => { throw new Error("STUB"); }};
         }
       }
     }
@@ -220,98 +209,44 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 // this needs to be an actual button to be able to set disabled attribute correctly
-export const Button = styled.button.withConfig({shouldForwardProp}).attrs(props => ({
-  className: classnames('button', props.className)
-}))<ButtonProps>`
+export const Button = styled.button.withConfig({shouldForwardProp}).attrs(props => { throw new Error("STUB"); })<ButtonProps>`
   align-items: center;
   background-color: ${props =>
-    props.negative
-      ? props.theme.negativeBtnBgd
-      : props.secondary
-      ? props.theme.secondaryBtnBgd
-      : props.link
-      ? props.theme.linkBtnBgd
-      : props.floating
-      ? props.theme.floatingBtnBgd
-      : props.cta
-      ? props.theme.ctaBtnBgd
-      : props.theme.primaryBtnBgd};
-  border-radius: ${props => props.theme.primaryBtnRadius};
+    { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   color: ${props =>
-    props.negative
-      ? props.theme.negativeBtnColor
-      : props.secondary
-      ? props.theme.secondaryBtnColor
-      : props.link
-      ? props.theme.linkBtnColor
-      : props.floating
-      ? props.theme.floatingBtnColor
-      : props.cta
-      ? props.theme.ctaBtnColor
-      : props.theme.primaryBtnColor};
+    { throw new Error("STUB"); }};
   cursor: pointer;
   display: inline-flex;
   font-size: ${props =>
-    props.large
-      ? props.theme.primaryBtnFontSizeLarge
-      : props.small
-      ? props.theme.primaryBtnFontSizeSmall
-      : props.theme.primaryBtnFontSizeDefault};
+    { throw new Error("STUB"); }};
   font-weight: 500;
-  font-family: ${props => props.theme.btnFontFamily};
+  font-family: ${props => { throw new Error("STUB"); }};
   justify-content: center;
   letter-spacing: 0.3px;
   line-height: 14px;
   outline: 0;
-  padding: ${props => (props.large ? '14px 32px' : props.small ? '6px 9px' : '9px 12px')};
+  padding: ${props => { throw new Error("STUB"); }};
   text-align: center;
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   vertical-align: middle;
-  width: ${props => props.width || 'auto'};
-  opacity: ${props => (props.disabled ? 0.4 : 1)};
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
+  width: ${props => { throw new Error("STUB"); }};
+  opacity: ${props => { throw new Error("STUB"); }};
+  pointer-events: ${props => { throw new Error("STUB"); }};
   border: ${props =>
-    props.negative
-      ? props.theme.negativeBtnBorder
-      : props.secondary
-      ? props.theme.secondaryBtnBorder
-      : props.floating
-      ? props.theme.floatingBtnBorder
-      : props.link
-      ? props.theme.linkBtnBorder
-      : props.theme.primaryBtnBorder};
+    { throw new Error("STUB"); }};
   &:hover,
   &:focus,
   &:active,
   &.active {
     background-color: ${props =>
-      props.negative
-        ? props.theme.negativeBtnBgdHover
-        : props.secondary
-        ? props.theme.secondaryBtnBgdHover
-        : props.link
-        ? props.theme.linkBtnActBgdHover
-        : props.floating
-        ? props.theme.floatingBtnBgdHover
-        : props.cta
-        ? props.theme.ctaBtnBgdHover
-        : props.theme.primaryBtnBgdHover};
+      { throw new Error("STUB"); }};
     color: ${props =>
-      props.negative
-        ? props.theme.negativeBtnActColor
-        : props.secondary
-        ? props.theme.secondaryBtnActColor
-        : props.link
-        ? props.theme.linkBtnActColor
-        : props.floating
-        ? props.theme.floatingBtnActColor
-        : props.cta
-        ? props.theme.ctaBtnActColor
-        : props.theme.primaryBtnActColor};
+      { throw new Error("STUB"); }};
   }
 
   svg {
-    margin-right: ${props => (props.large ? '10px' : props.small ? '6px' : '8px')};
+    margin-right: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -320,23 +255,23 @@ interface InputProps {
 }
 
 export const Input = styled.input.withConfig({shouldForwardProp})<InputProps>`
-  ${props => (props.secondary ? props.theme.secondaryInput : props.theme.input)};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 export const InputLight = styled.input.withConfig({shouldForwardProp})`
-  ${props => props.theme.inputLT};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 export const TextArea = styled.textarea.withConfig({shouldForwardProp})<InputProps>`
-  ${props => (props.secondary ? props.theme.secondaryInput : props.theme.input)};
+  ${props => { throw new Error("STUB"); }};
 `;
 export const TextAreaLight = styled.textarea.withConfig({shouldForwardProp})`
-  ${props => props.theme.inputLT} height: auto;
+  ${props => { throw new Error("STUB"); }} height: auto;
   white-space: pre-wrap;
 `;
 
 export const InlineInput = styled(Input)`
-  ${props => props.theme.inlineInput};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 export interface StyledPanelHeaderProps {
@@ -348,18 +283,18 @@ export interface StyledPanelHeaderProps {
 
 export const StyledPanelHeader = styled.div.withConfig({shouldForwardProp})<StyledPanelHeaderProps>`
   background-color: ${props =>
-    props.$active ? props.theme.panelBackgroundHover : props.theme.panelBackground};
+    { throw new Error("STUB"); }};
   border-left: 3px solid
     rgb(
-      ${props => (props.labelRCGColorValues ? props.labelRCGColorValues.join(',') : 'transparent')}
+      ${props => { throw new Error("STUB"); }}
     );
   padding: 0 10px 0 0;
-  height: ${props => props.theme.panelHeaderHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: ${props => props.theme.panelHeaderBorderRadius};
-  transition: ${props => props.theme.transition};
+  border-radius: ${props => { throw new Error("STUB"); }};
+  transition: ${props => { throw new Error("STUB"); }};
 `;
 
 interface StyledPanelDropdownProps {
@@ -367,12 +302,12 @@ interface StyledPanelDropdownProps {
 }
 
 export const StyledPanelDropdown = styled.div<StyledPanelDropdownProps>`
-  ${props => props.theme.panelDropdownScrollBar}
+  ${props => { throw new Error("STUB"); }}
   background-color: ${props =>
-    props.type === 'light' ? props.theme.modalDropdownBackground : props.theme.panelBackground};
+    { throw new Error("STUB"); }};
   overflow-y: auto;
-  box-shadow: ${props => props.theme.panelBoxShadow};
-  border-radius: ${props => props.theme.panelBorderRadius};
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   max-height: 500px;
   position: relative;
   z-index: 999;
@@ -385,13 +320,13 @@ export const ButtonGroup = styled.div`
     margin-left: 2px;
   }
   .button:first-child {
-    border-bottom-left-radius: ${props => props.theme.primaryBtnRadius};
-    border-top-left-radius: ${props => props.theme.primaryBtnRadius};
+    border-bottom-left-radius: ${props => { throw new Error("STUB"); }};
+    border-top-left-radius: ${props => { throw new Error("STUB"); }};
     margin-left: 0;
   }
   .button:last-child {
-    border-bottom-right-radius: ${props => props.theme.primaryBtnRadius};
-    border-top-right-radius: ${props => props.theme.primaryBtnRadius};
+    border-bottom-right-radius: ${props => { throw new Error("STUB"); }};
+    border-top-right-radius: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -403,7 +338,7 @@ export const DatasetSquare = styled.div.withConfig({shouldForwardProp})<DatasetS
   display: inline-block;
   width: 10px;
   height: 10px;
-  background-color: rgb(${props => props.backgroundColor.join(',')});
+  background-color: rgb(${props => { throw new Error("STUB"); }});
   margin-right: 12px;
 `;
 
@@ -416,13 +351,11 @@ export const SelectionButton = styled.div.withConfig({shouldForwardProp})<Select
   border-radius: 2px;
   border: 1px solid
     ${props =>
-      props.selected
-        ? props.theme.selectionBtnBorderActColor
-        : props.theme.selectionBtnBorderColor};
+      { throw new Error("STUB"); }};
   color: ${props =>
-    props.selected ? props.theme.selectionBtnActColor : props.theme.selectionBtnColor};
+    { throw new Error("STUB"); }};
   background-color: ${props =>
-    props.selected ? props.theme.selectionBtnActBgd : props.theme.selectionBtnBgd};
+    { throw new Error("STUB"); }};
 
   cursor: pointer;
   font-weight: 500;
@@ -430,8 +363,8 @@ export const SelectionButton = styled.div.withConfig({shouldForwardProp})<Select
   padding: 6px 16px;
 
   &:hover {
-    color: ${props => props.theme.selectionBtnActColor};
-    border: 1px solid ${props => props.theme.selectionBtnBorderActColor};
+    color: ${props => { throw new Error("STUB"); }};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -441,8 +374,8 @@ export const StyledTable = styled.table`
 
   thead {
     tr th {
-      background: ${props => props.theme.panelBackgroundLT};
-      color: ${props => props.theme.titleColorLT};
+      background: ${props => { throw new Error("STUB"); }};
+      color: ${props => { throw new Error("STUB"); }};
       padding: 18px 12px;
       text-align: start;
     }
@@ -450,25 +383,25 @@ export const StyledTable = styled.table`
 
   tbody {
     tr td {
-      border-bottom: ${props => props.theme.panelBorderLT};
+      border-bottom: ${props => { throw new Error("STUB"); }};
       padding: 12px;
     }
   }
 `;
 
 export const StyledModalContent = styled.div`
-  background: ${props => props.theme.panelBackgroundLT};
-  color: ${props => props.theme.textColorLT};
+  background: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-direction: row;
   font-size: 10px;
-  padding: 24px ${props => props.theme.modalLateralPadding};
-  margin: 0 -${props => props.theme.modalLateralPadding};
+  padding: 24px ${props => { throw new Error("STUB"); }};
+  margin: 0 -${props => { throw new Error("STUB"); }};
   justify-content: space-between;
   ${media.portable`
     flex-direction: column;
-    padding: 16px ${props => props.theme.modalPortableLateralPadding};
-    margin: 0 -${props => props.theme.modalPortableLateralPadding};
+    padding: 16px ${props => { throw new Error("STUB"); }};
+    margin: 0 -${props => { throw new Error("STUB"); }};
   `};
 `;
 
@@ -492,16 +425,14 @@ export const StyledModalVerticalPanel = styled.div.attrs({
   }
 `;
 
-export const StyledModalSection = styled.div.attrs(({className}) => ({
-  className: classnames('modal-section', className)
-}))`
+export const StyledModalSection = styled.div.attrs(({className}) => { throw new Error("STUB"); })`
   margin-bottom: 32px;
 
   .modal-section-title {
     font-weight: 500;
   }
   .modal-section-subtitle {
-    color: ${props => props.theme.subtextColorLT};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   input {
@@ -525,7 +456,7 @@ export const StyledModalInputFootnote = styled.div.attrs({
 })<StyledModalInputFootnoteProps>`
   display: flex;
   justify-content: flex-end;
-  color: ${props => (props.error ? props.theme.errorColor : props.theme.subtextColorLT)};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 10px;
 `;
 /**
@@ -561,11 +492,9 @@ export type StyledAttributionProps = {
 
 export const StyledAttribution = styled.div
   .withConfig({
-    shouldForwardProp: prop => !['mapLibCssClass', 'mapLibAttributionCssClass'].includes(prop)
+    shouldForwardProp: prop => { throw new Error("STUB"); }
   })
-  .attrs<StyledAttributionProps>(props => ({
-    className: props.mapLibAttributionCssClass
-  }))<StyledAttributionProps>`
+  .attrs<StyledAttributionProps>(props => { throw new Error("STUB"); })<StyledAttributionProps>`
   bottom: 0;
   right: 0;
   position: absolute;
@@ -580,7 +509,7 @@ export const StyledAttribution = styled.div
     a,
     .pipe-separator {
       margin-right: 2px;
-      color: ${props => props.theme.labelColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     .pipe-separator {
@@ -593,9 +522,9 @@ export const StyledAttribution = styled.div
     font-size: 10px;
     justify-content: flex-end;
     align-items: center;
-    color: ${props => props.theme.labelColor};
+    color: ${props => { throw new Error("STUB"); }};
 
-    a.${props => props.mapLibCssClass}-ctrl-logo {
+    a.${props => { throw new Error("STUB"); }}-ctrl-logo {
       width: 72px;
       margin-left: 4px;
       background-size: contain;
@@ -626,24 +555,24 @@ export const StyledExportSection = styled.div<StyledExportSectionProps>`
   flex-direction: row;
   margin: 35px 0;
   width: 100%;
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
-  opacity: ${props => (props.disabled ? 0.3 : 1)};
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
+  opacity: ${props => { throw new Error("STUB"); }};
+  pointer-events: ${props => { throw new Error("STUB"); }};
 
   .description {
     width: 185px;
     .title {
       font-weight: 500;
-      font-family: ${props => props.theme.fontFamilyMedium ?? props.theme.fontFamily};
+      font-family: ${props => { throw new Error("STUB"); }};
     }
     .subtitle {
-      color: ${props => props.theme.subtextColorLT};
+      color: ${props => { throw new Error("STUB"); }};
       font-size: 11px;
     }
   }
   .warning {
-    color: ${props => props.theme.errorColor};
+    color: ${props => { throw new Error("STUB"); }};
     font-weight: 500;
   }
   .description.full {
@@ -698,12 +627,12 @@ export const StyledFilteredOption = styled(SelectionButton)`
   width: 140px;
 
   .filter-option-title {
-    color: ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
     font-size: 12px;
     font-weight: 500;
   }
   .filter-option-subtitle {
-    color: ${props => props.theme.subtextColorLT};
+    color: ${props => { throw new Error("STUB"); }};
     font-size: 11px;
   }
 `;
@@ -720,14 +649,14 @@ export const WidgetContainer = styled.div`
 `;
 
 export const BottomWidgetInner = styled.div`
-  background-color: ${props => props.theme.bottomWidgetBgd};
-  padding: ${props => `${props.theme.bottomInnerPdVert}px ${props.theme.bottomInnerPdSide}px`};
+  background-color: ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
   position: relative;
-  margin-top: ${props => props.theme.bottomPanelGap}px;
+  margin-top: ${props => { throw new Error("STUB"); }}px;
 
   ${media.portable`
-    border-top: 1px solid ${props => props.theme.panelBorderColor};
-    border-left: 1px solid ${props => props.theme.panelBorderColor};
+    border-top: 1px solid ${props => { throw new Error("STUB"); }};
+    border-left: 1px solid ${props => { throw new Error("STUB"); }};
     padding: 12px 12px;
     margin-top: 0;
   `}
@@ -739,30 +668,28 @@ interface MapControlButtonProps {
 
 export const MapControlButton = styled(Button)
   .withConfig({
-    shouldForwardProp: prop => !['active'].includes(prop)
+    shouldForwardProp: prop => { throw new Error("STUB"); }
   })
-  .attrs(props => ({
-    className: classnames('map-control-button', props.className)
-  }))<MapControlButtonProps>`
+  .attrs(props => { throw new Error("STUB"); })<MapControlButtonProps>`
   box-shadow: 0 6px 12px 0 rgba(0, 0, 0, 0.16);
   height: 32px;
   width: 32px;
   padding: 0;
-  border-radius: ${props => props.theme.floatingBtnRadius};
+  border-radius: ${props => { throw new Error("STUB"); }};
   background-color: ${props =>
-    props.active ? props.theme.floatingBtnBgdHover : props.theme.floatingBtnBgd};
+    { throw new Error("STUB"); }};
   color: ${props =>
-    props.active ? props.theme.floatingBtnActColor : props.theme.floatingBtnColor};
+    { throw new Error("STUB"); }};
   border: ${props =>
-    props.active ? props.theme.floatingBtnBorderHover : props.theme.floatingBtnBorder};
+    { throw new Error("STUB"); }};
 
   &:hover,
   &:focus,
   &:active,
   &.active {
-    background-color: ${props => props.theme.floatingBtnBgdHover};
-    color: ${props => props.theme.floatingBtnActColor};
-    border: ${props => props.theme.floatingBtnBorderHover};
+    background-color: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
+    border: ${props => { throw new Error("STUB"); }};
   }
   svg {
     margin-right: 0;
@@ -770,7 +697,7 @@ export const MapControlButton = styled(Button)
 `;
 
 export const StyledFilterContent = styled.div`
-  background-color: ${props => props.theme.panelContentBackground};
+  background-color: ${props => { throw new Error("STUB"); }};
   padding: 12px;
 `;
 
@@ -783,7 +710,7 @@ export const TruncatedTitleText = styled.div`
 export const CheckMark = styled.span.attrs({
   className: 'checkbox-inner'
 })`
-  background-color: ${props => props.theme.selectionBtnBorderActColor};
+  background-color: ${props => { throw new Error("STUB"); }};
   position: absolute;
   top: 0;
   right: 0;
@@ -812,10 +739,10 @@ export const StyledTimePicker = styled(TimePicker)`
   .react-time-picker {
     display: inline-flex;
     position: relative;
-    font-family: ${props => props.theme.fontFamily};
-    font-size: ${props => props.theme.inputFontSize};
-    background-color: ${props => props.theme.inputBgd};
-    color: ${props => props.theme.effectPanelTextMain};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
+    background-color: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-time-picker,
   .react-time-picker *,
@@ -829,13 +756,13 @@ export const StyledTimePicker = styled(TimePicker)`
     display: flex;
     flex-grow: 1;
     flex-shrink: 0;
-    background-color: ${props => props.theme.inputBgd};
+    background-color: ${props => { throw new Error("STUB"); }};
     border-radius: 4px;
     width: 110px;
     white-space: nowrap;
   }
   .react-time-picker__wrapper:hover {
-    background-color: ${props => props.theme.inputBgdHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
   .react-time-picker__inputGroup {
     min-width: calc((4px * 3) + 0.54em * 6 + 0.217em * 2);
@@ -854,9 +781,9 @@ export const StyledTimePicker = styled(TimePicker)`
   .react-time-picker__inputGroup__divider,
   .react-time-picker__inputGroup__leadingZero {
     display: inline-block;
-    color: ${props => props.theme.effectPanelTextMain};
-    font-family: ${props => props.theme.fontFamily};
-    font-size: ${props => props.theme.inputFontSize};
+    color: ${props => { throw new Error("STUB"); }};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
     font-weight: 400;
   }
   .react-time-picker__inputGroup__input {
@@ -866,9 +793,9 @@ export const StyledTimePicker = styled(TimePicker)`
     padding: 0 1px;
     border: 0;
     background: transparent;
-    color: ${props => props.theme.effectPanelTextMain};
-    font-family: ${props => props.theme.fontFamily};
-    font-size: ${props => props.theme.inputFontSize};
+    color: ${props => { throw new Error("STUB"); }};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
     box-sizing: content-box;
     -webkit-appearance: textfield;
     -moz-appearance: textfield;
@@ -895,11 +822,11 @@ export const StyledTimePicker = styled(TimePicker)`
     -webkit-appearance: menulist;
     -moz-appearance: menulist;
     appearance: menulist;
-    font-size: ${props => props.theme.inputFontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
   }
   .react-time-picker__button {
     border: 0;
-    background-color: ${props => props.theme.inputBgd};
+    background-color: ${props => { throw new Error("STUB"); }};
     padding: 4px 6px;
   }
   .react-time-picker__button:enabled {
@@ -918,8 +845,8 @@ export const StyledDatePicker = styled(DatePicker)`
   .react-date-picker {
     display: inline-flex;
     position: relative;
-    font-family: ${props => props.theme.fontFamily};
-    font-size: ${props => props.theme.inputFontSize};
+    font-family: ${props => { throw new Error("STUB"); }};
+    font-size: ${props => { throw new Error("STUB"); }};
   }
   .react-date-picker,
   .react-date-picker *,
@@ -942,22 +869,22 @@ export const StyledDatePicker = styled(DatePicker)`
     flex-grow: 1;
     padding: 4px 9px;
     box-sizing: content-box;
-    background-color: ${props => props.theme.inputBgd};
+    background-color: ${props => { throw new Error("STUB"); }};
     display: flex;
     justify-content: end;
     align-items: center;
     height: 22px;
-    border: 1px solid ${props => props.theme.inputBgd};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
     border-radius: 4px;
   }
 
   .react-date-picker__inputGroup:hover {
-    background-color: ${props => props.theme.inputBgdHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
   .react-date-picker__inputGroup__divider {
     padding: 1px 0;
     white-space: pre;
-    color: ${props => props.theme.effectPanelTextMain};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-date-picker__inputGroup__divider,
   .react-date-picker__inputGroup__leadingZero {
@@ -970,9 +897,9 @@ export const StyledDatePicker = styled(DatePicker)`
     padding: 0 1px;
     border: 0;
     background: none;
-    color: ${props => props.theme.effectPanelTextMain};
+    color: ${props => { throw new Error("STUB"); }};
     font: inherit;
-    font-size: ${props => props.theme.inputFontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
     box-sizing: content-box;
     -webkit-appearance: textfield;
     -moz-appearance: textfield;
@@ -989,7 +916,7 @@ export const StyledDatePicker = styled(DatePicker)`
     margin: 0;
   }
   .react-date-picker__inputGroup__input:invalid {
-    background: ${props => props.theme.inputBgd};
+    background: ${props => { throw new Error("STUB"); }};
   }
   .react-date-picker__inputGroup__input--hasLeadingZero {
     margin-left: -0.54em;
@@ -999,7 +926,7 @@ export const StyledDatePicker = styled(DatePicker)`
     width: 257px;
     max-width: 100vw;
     z-index: 11;
-    color: ${props => props.theme.effectPanelTextSecondary1};
+    color: ${props => { throw new Error("STUB"); }};
     inset: auto !important;
   }
   .react-date-picker__calendar--closed {
@@ -1014,10 +941,10 @@ export const StyledDatePicker = styled(DatePicker)`
   .react-calendar {
     width: 256px;
     max-width: 100%;
-    color: ${props => props.theme.effectPanelTextSecondary1};
-    background: ${props => props.theme.inputBgdHover};
+    color: ${props => { throw new Error("STUB"); }};
+    background: ${props => { throw new Error("STUB"); }};
     border-radius: 0px 4px 4px 4px;
-    font-family: ${props => props.theme.fontFamily};
+    font-family: ${props => { throw new Error("STUB"); }};
     line-height: 1.125em;
     padding: 16px;
   }
@@ -1035,7 +962,7 @@ export const StyledDatePicker = styled(DatePicker)`
     outline: none;
   }
   .react-calendar buttom:enabled {
-    color: ${props => props.theme.effectPanelTextMain};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar button:enabled:hover {
     cursor: pointer;
@@ -1051,7 +978,7 @@ export const StyledDatePicker = styled(DatePicker)`
   }
   .react-calendar__navigation button:enabled:hover,
   .react-calendar__navigation button:enabled:focus {
-    background-color: ${props => props.theme.inputBgdActive};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__month-view__weekdays {
     text-align: center;
@@ -1059,9 +986,9 @@ export const StyledDatePicker = styled(DatePicker)`
     font-weight: bold;
   }
   .react-calendar__month-view__weekdays__weekday {
-    color: ${props => props.theme.effectPanelTextSecondary2};
+    color: ${props => { throw new Error("STUB"); }};
     padding: 0.5em;
-    font-size: ${props => props.theme.inputFontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
     abbr {
       text-decoration: none;
     }
@@ -1073,15 +1000,15 @@ export const StyledDatePicker = styled(DatePicker)`
     font-weight: bold;
   }
   .react-calendar__month-view__days__day--weekend {
-    color: ${props => props.theme.effectPanelTextSecondary1};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__month-view__days__day--neighboringMonth {
-    color: ${props => props.theme.effectPanelTextSecondary3};
+    color: ${props => { throw new Error("STUB"); }};
     opacity: 0.4;
   }
   .react-calendar__navigation__label__labelText,
   .react-calendar__navigation__arrow {
-    color: ${props => props.theme.effectPanelTextMain};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__year-view .react-calendar__tile,
   .react-calendar__decade-view .react-calendar__tile,
@@ -1089,42 +1016,42 @@ export const StyledDatePicker = styled(DatePicker)`
     padding: 2em 0.5em;
   }
   .react-calendar__tile {
-    color: ${props => props.theme.effectPanelTextSecondary1};
+    color: ${props => { throw new Error("STUB"); }};
     max-width: 100%;
     padding: 6px 4px;
     background: none;
     text-align: center;
-    font-size: ${props => props.theme.inputFontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
     height: 30px;
   }
   .react-calendar__tile:enabled:hover,
   .react-calendar__tile:enabled:focus {
-    background-color: ${props => props.theme.primaryBtnBgd};
-    color: ${props => props.theme.primaryBtnActColor};
+    background-color: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__tile--now:enabled:hover,
   .react-calendar__tile--now:enabled:focus {
-    background: ${props => props.theme.primaryBtnBgd};
-    color: ${props => props.theme.effectPanelTextMain};
+    background: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__tile--hasActive {
-    background: ${props => props.theme.primaryBtnActBgd};
+    background: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__tile--hasActive:enabled:hover,
   .react-calendar__tile--hasActive:enabled:focus {
-    background: ${props => props.theme.primaryBtnActBgd};
-    color: ${props => props.theme.effectPanelTextMain};
+    background: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
   }
   .react-calendar__tile--active {
-    background: ${props => props.theme.primaryBtnActBgd};
-    color: ${props => props.theme.effectPanelTextMain};
+    background: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
     border-radius: 4px;
   }
   .react-calendar__tile--active:enabled:hover,
   .react-calendar__tile--active:enabled:focus {
-    background: ${props => props.theme.primaryBtnActBgd};
+    background: ${props => { throw new Error("STUB"); }};
   }
   .calendar__navigation__label__labelText {
-    сolor: ${props => props.theme.effectPanelTextMain};
+    сolor: ${props => { throw new Error("STUB"); }};
   }
 `;

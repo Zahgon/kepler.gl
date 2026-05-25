@@ -115,14 +115,14 @@ const DEFAULT_APPLICATION_CONFIG: Required<KeplerApplicationConfig> = {
 
   baseMapLibraryConfig: {
     maplibre: {
-      getMapLib: () => import('maplibre-gl') as unknown as Promise<MapLibInstance>,
+      getMapLib: () => { throw new Error("STUB"); },
       mapLibCssClass: 'maplibregl',
       mapLibAttributionCssClass: 'maplibre-attribution-container',
       mapLibName: 'MapLibre',
       mapLibUrl: 'https://www.maplibre.org/'
     },
     mapbox: {
-      getMapLib: () => import('mapbox-gl'),
+      getMapLib: () => { throw new Error("STUB"); },
       mapLibCssClass: 'mapboxgl',
       mapLibAttributionCssClass: 'mapbox-attribution-container',
       mapLibName: 'Mapbox',
@@ -177,5 +177,5 @@ const applicationConfig: Required<KeplerApplicationConfig> = DEFAULT_APPLICATION
 export const getApplicationConfig = (): Required<KeplerApplicationConfig> => applicationConfig;
 
 export function initApplicationConfig(appConfig: KeplerApplicationConfig = {}) {
-  Object.assign(applicationConfig, appConfig);
+    throw new Error("STUB");
 }

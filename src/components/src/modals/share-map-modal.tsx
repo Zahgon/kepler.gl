@@ -23,7 +23,7 @@ import {dataTestIds} from '@kepler.gl/constants';
 
 export const StyledInputLabel = styled.label`
   font-size: 12px;
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   letter-spacing: 0.2px;
 `;
 
@@ -51,21 +51,10 @@ interface SharingUrlProps {
 }
 
 export const SharingUrl: React.FC<SharingUrlProps> = ({url, message = ''}) => {
-  const [copied, setCopy] = useState(false);
-  return (
-    <StyleSharingUrl>
-      <StyledInputLabel>{message}</StyledInputLabel>
-      <div style={{display: 'flex'}}>
-        <InputLight type="text" value={url} readOnly />
-        <CopyToClipboard text={url} onCopy={() => setCopy(true)}>
-          <Button width="80px">{copied ? 'Copied!' : 'Copy'}</Button>
-        </CopyToClipboard>
-      </div>
-    </StyleSharingUrl>
-  );
+    throw new Error("STUB");
 };
 const nop = () => {
-  return;
+    throw new Error("STUB");
 };
 
 const StyledShareMapModal = styled(StyledModalContent)`
@@ -82,21 +71,7 @@ const StyledInnerDiv = styled.div`
 const UNDERLINE_TEXT_DECORATION_STYLE = {textDecoration: 'underline'};
 
 const ShareMapHeader = ({cloudProviders}) => {
-  const shareableCloudProviders = useMemo(
-    () => cloudProviders.filter(cp => cp.hasSharingUrl()),
-    [cloudProviders]
-  );
-
-  return (
-    <StyledExportSection>
-      <div className="description">
-        <div className="title">
-          <FormattedMessage id={'modal.shareMap.title'} />
-        </div>
-      </div>
-      <ProviderSelect cloudProviders={shareableCloudProviders} />
-    </StyledExportSection>
-  );
+    throw new Error("STUB");
 };
 
 interface ShareMapUrlModalFactoryProps {
@@ -109,94 +84,5 @@ interface ShareMapUrlModalFactoryProps {
 }
 
 export default function ShareMapUrlModalFactory() {
-  const ShareMapUrlModal: React.FC<ShareMapUrlModalFactoryProps> = ({
-    isProviderLoading = false,
-    onExport = nop,
-    providerError = null,
-    successInfo = {},
-    onUpdateImageSetting = nop,
-    cleanupExportImage
-  }) => {
-    const {provider, cloudProviders} = useCloudListProvider();
-    const {shareUrl, folderLink} = successInfo;
-
-    useEffect(() => {
-      if (provider) {
-        onExport(provider);
-      }
-    }, [onExport, provider]);
-
-    return (
-      <ThemeProvider theme={themeLT}>
-        <ImageModalContainer
-          provider={provider}
-          onUpdateImageSetting={onUpdateImageSetting}
-          cleanupExportImage={cleanupExportImage}
-        >
-          <StyledShareMapModal className="export-cloud-modal">
-            <ShareMapHeader cloudProviders={cloudProviders} />
-            {provider?.hasSharingUrl() ? (
-              <StyledInnerDiv data-testid={dataTestIds.providerShareMap}>
-                <StyledExportSection>
-                  <div className="description">
-                    <div className="title">
-                      <FormattedMessage id={'modal.shareMap.shareUriTitle'} />
-                    </div>
-                    <div className="subtitle">
-                      <FormattedMessage id={'modal.shareMap.shareUriSubtitle'} />
-                    </div>
-                  </div>
-                  <div className="selection">
-                    <div className="title warning">
-                      <FormattedMessage id={'modal.shareMap.shareDisclaimer'} />
-                    </div>
-                  </div>
-                </StyledExportSection>
-                <StyledExportSection disabled={isProviderLoading}>
-                  <div className="description">
-                    <div className="title">
-                      <FormattedMessage id={'modal.shareMap.cloudTitle'} />
-                    </div>
-                    <div className="subtitle">
-                      <FormattedMessage id={'modal.shareMap.cloudSubtitle'} />
-                    </div>
-                  </div>
-                </StyledExportSection>
-                {isProviderLoading || providerError ? (
-                  <StatusPanel
-                    isLoading={isProviderLoading}
-                    error={providerError}
-                    providerIcon={provider.icon}
-                  />
-                ) : null}
-                {shareUrl && (
-                  <StyledExportSection>
-                    <div className="description">
-                      <div className="title">Share Url</div>
-                    </div>
-                    <div className="selection">
-                      <SharingUrl key={0} url={shareUrl} />
-                      {provider && folderLink && (
-                        <a
-                          key={1}
-                          href={folderLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={UNDERLINE_TEXT_DECORATION_STYLE}
-                        >
-                          {provider.name}
-                        </a>
-                      )}
-                    </div>
-                  </StyledExportSection>
-                )}
-              </StyledInnerDiv>
-            ) : null}
-          </StyledShareMapModal>
-        </ImageModalContainer>
-      </ThemeProvider>
-    );
-  };
-
-  return ShareMapUrlModal;
+    throw new Error("STUB");
 }

@@ -12,7 +12,7 @@ import {ActionHandler, toggleSplitMapViewport} from '@kepler.gl/actions';
 import classNames from 'classnames';
 
 const StyledMapControlPanel = styled.div`
-  background-color: ${props => props.theme.mapPanelBackgroundColor};
+  background-color: ${props => { throw new Error("STUB"); }};
   flex-grow: 1;
   z-index: 1;
   p {
@@ -27,11 +27,11 @@ type StyledMapControlPanelContentProps = {
 const StyledMapControlPanelContent = styled.div.attrs({
   className: 'map-control__panel-content'
 })<StyledMapControlPanelContentProps>`
-  ${props => props.theme.sidePanelScrollBar};
+  ${props => { throw new Error("STUB"); }};
   max-height: 500px;
   min-height: 100px;
-  min-width: ${props => props.theme.mapControl.width}px;
-  overflow: ${props => (props.isExport ? 'hidden' : 'overlay')};
+  min-width: ${props => { throw new Error("STUB"); }}px;
+  overflow: ${props => { throw new Error("STUB"); }};
 `;
 
 type MapControlPanelHeaderProps = {
@@ -43,12 +43,12 @@ const StyledMapControlPanelHeader = styled.div.attrs({
 })<MapControlPanelHeaderProps>`
   display: flex;
   justify-content: space-between;
-  background-color: ${props => props.theme.mapPanelHeaderBackgroundColor};
+  background-color: ${props => { throw new Error("STUB"); }};
   height: 32px;
   padding: 6px 12px;
-  font-family: ${props => props.theme.fontFamily};
+  font-family: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
-  color: ${props => props.theme.titleTextColor};
+  color: ${props => { throw new Error("STUB"); }};
   position: relative;
   box-sizing: border-box;
   align-items: center;
@@ -80,23 +80,23 @@ interface StyledDisableableTextProps {
 }
 
 const StyledDisableableText = styled.span<StyledDisableableTextProps>`
-  opacity: ${props => (props.disabled ? 0.4 : 1)};
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
+  opacity: ${props => { throw new Error("STUB"); }};
+  pointer-events: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledDisableableSwitch = styled(Switch)`
-  opacity: ${props => (props.disabled ? 0.4 : 1)};
-  pointer-events: ${props => (props.disabled ? 'none' : 'all')};
+  opacity: ${props => { throw new Error("STUB"); }};
+  pointer-events: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledIcon = styled(IconRoundSmall)`
-  color: ${props => props.theme.activeColor};
+  color: ${props => { throw new Error("STUB"); }};
   background-color: transparent;
 
   &:hover {
     cursor: pointer;
     background-color: transparent;
-    color: ${props => props.theme.floatingBtnActColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -117,99 +117,7 @@ export type MapControlPanelProps = {
 };
 
 function MapControlPanelFactory() {
-  const MapControlPanel: React.FC<MapControlPanelProps> = React.memo(
-    ({
-      children,
-      header,
-      pinnable,
-      disableClose,
-      onPinClick,
-      onClick,
-      scale = 1,
-      isExport,
-      logoComponent,
-      mapState,
-      onToggleSplitMapViewport,
-      isViewportUnsyncAllowed,
-      className = 'map-control-panel'
-    }) => {
-      const {isViewportSynced, isZoomLocked} = mapState || {};
-      const onUnlockViewportChange = useCallback(() => {
-        onToggleSplitMapViewport?.({isViewportSynced: !isViewportSynced});
-      }, [isViewportSynced, onToggleSplitMapViewport]);
-
-      const onSyncZoomChange = useCallback(() => {
-        onToggleSplitMapViewport?.({isZoomLocked: !isZoomLocked});
-      }, [isZoomLocked, onToggleSplitMapViewport]);
-
-      return (
-        <StyledMapControlPanel
-          style={{
-            transform: `scale(${scale})`,
-            marginBottom: '8px !important'
-          }}
-          className={classNames('map-control-panel', className)}
-        >
-          {mapState?.isSplit && isViewportUnsyncAllowed ? (
-            <StyledMapControlPanelHeaderSplitViewportsTools>
-              <StyledSBCenterFlexbox style={{paddingBottom: '6px'}}>
-                <FormattedMessage id="Unlock Viewport" />
-                <StyledDisableableSwitch
-                  checked={!mapState?.isViewportSynced}
-                  id="unlock-viewport-toggle"
-                  onChange={onUnlockViewportChange}
-                />
-              </StyledSBCenterFlexbox>
-              <StyledSBCenterFlexbox>
-                <StyledDisableableText disabled={mapState?.isViewportSynced}>
-                  <FormattedMessage id="Sync Zoom" />
-                </StyledDisableableText>
-                <StyledDisableableSwitch
-                  checked={mapState?.isZoomLocked}
-                  id="sync-zoom-toggle"
-                  onChange={onSyncZoomChange}
-                  disabled={mapState?.isViewportSynced}
-                />
-              </StyledSBCenterFlexbox>
-            </StyledMapControlPanelHeaderSplitViewportsTools>
-          ) : null}
-
-          <StyledMapControlPanelHeader>
-            {
-              (isExport && logoComponent ? (
-                logoComponent
-              ) : header ? (
-                <span style={{verticalAlign: 'middle'}}>
-                  <FormattedMessage id={header} />
-                </span>
-              ) : null) as React.ReactNode
-            }
-            {isExport ? null : (
-              <>
-                {pinnable && (
-                  <StyledIcon className="pin-map-control-item" onClick={onPinClick}>
-                    <Pin height="16px" />
-                  </StyledIcon>
-                )}
-                {disableClose ? null : (
-                  <StyledIcon className="close-map-control-item" onClick={onClick}>
-                    <Close height="16px" />
-                  </StyledIcon>
-                )}
-              </>
-            )}
-          </StyledMapControlPanelHeader>
-          <StyledMapControlPanelContent isExport={isExport}>
-            {children}
-          </StyledMapControlPanelContent>
-        </StyledMapControlPanel>
-      );
-    }
-  );
-
-  MapControlPanel.displayName = 'MapControlPanel';
-
-  return MapControlPanel;
+    throw new Error("STUB");
 }
 
 export default MapControlPanelFactory;

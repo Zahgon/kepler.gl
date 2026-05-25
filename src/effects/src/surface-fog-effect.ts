@@ -13,17 +13,7 @@ class SurfaceFogEffect extends Effect {
   }
 
   _initializeEffect() {
-    const effectDesc = POSTPROCESSING_EFFECTS.surfaceFog;
-    if (!effectDesc) return;
-
-    const defaultParameters: Record<string, any> = {};
-    for (const param of effectDesc.parameters) {
-      defaultParameters[param.name] = param.defaultValue ?? param.min;
-    }
-    this.parameters = {...defaultParameters, ...this.parameters};
-
-    const {animateHeight: _a, heightEnd: _h, linearEasing: _l, ...deckParams} = this.parameters;
-    this.deckEffect = new DeckSurfaceFogEffect(deckParams as SurfaceFogProps);
+      throw new Error("STUB");
   }
 
   getDefaultProps(props: EffectPropsPartial = {}) {

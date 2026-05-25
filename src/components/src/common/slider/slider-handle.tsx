@@ -15,35 +15,29 @@ export type StyledSliderHandleProps = StyledSliderTooltipProps & {
 };
 
 const StyledSliderHandle: IStyledComponent<'web', StyledSliderHandleProps> = styled.span.attrs(
-  props => ({
-    className: classnames('kg-range-slider__handle', props.className)
-  })
+  props => { throw new Error("STUB"); }
 )<StyledSliderHandleProps>`
   position: absolute;
   z-index: 10;
-  ${props => (props.$vertical ? 'margin-left' : 'margin-top')}: -${props =>
-    (props.$sliderHandleWidth - props.theme.sliderBarHeight) / 2}px;
+  ${props => { throw new Error("STUB"); }}: -${props =>
+    { throw new Error("STUB"); }}px;
 
   height: ${props =>
-    Number.isFinite(props.$sliderHandleWidth)
-      ? props.$sliderHandleWidth
-      : props.theme.sliderHandleHeight}px;
+    { throw new Error("STUB"); }}px;
   width: ${props =>
-    Number.isFinite(props.$sliderHandleWidth)
-      ? props.$sliderHandleWidth
-      : props.theme.sliderHandleHeight}px;
-  box-shadow: ${props => props.theme.sliderHandleShadow};
-  background-color: ${props => props.theme.sliderHandleColor};
-  color: ${props => props.theme.sliderHandleTextColor};
+    { throw new Error("STUB"); }}px;
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
 
   border-width: 1px;
-  border-radius: ${props => props.theme.sliderBorderRadius};
+  border-radius: ${props => { throw new Error("STUB"); }};
   border-style: solid;
   border-color: ${props =>
-    props.$active ? props.theme.selectBorderColor : props.theme.sliderInactiveBorderColor};
+    { throw new Error("STUB"); }};
 
   &:hover {
-    background-color: ${props => props.theme.sliderHandleHoverColor};
+    background-color: ${props => { throw new Error("STUB"); }};
     cursor: pointer;
   }
 
@@ -52,7 +46,7 @@ const StyledSliderHandle: IStyledComponent<'web', StyledSliderHandleProps> = sty
   padding: 0 3px;
   letter-spacing: 1px;
   &:after {
-    content: '${props => props.theme.sliderHandleAfterContent}';
+    content: '${props => { throw new Error("STUB"); }}';
   }
 `;
 
@@ -70,12 +64,12 @@ const StyledSliderTooltip: IStyledComponent<
   pointer-events: none;
   transition: opacity 0.3s ease-out;
   z-index: 999;
-  margin-left: ${props => props.$sliderHandleWidth + 12}px;
+  margin-left: ${props => { throw new Error("STUB"); }}px;
   font-size: 9.5px;
   font-weight: 500;
   padding: 7px 10px;
-  background-color: ${props => props.theme.tooltipBg};
-  color: ${props => props.theme.tooltipColor};
+  background-color: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   margin-bottom: -6px;
   width: 50px;
 
@@ -100,7 +94,7 @@ const StyledSliderTooltip: IStyledComponent<
     left: -6px;
     top: 50%;
     margin-top: -4px;
-    border-right-color: ${props => props.theme.tooltipBg};
+    border-right-color: ${props => { throw new Error("STUB"); }};
     border-right-style: solid;
     border-right-width: 6px;
   }
@@ -115,15 +109,11 @@ type SliderTooltipProps = {
 
 const SliderTooltip = ({
   value,
-  format = val => val,
+  format = val => { throw new Error("STUB"); },
   style,
   sliderHandleWidth
 }: SliderTooltipProps) => {
-  return (
-    <StyledSliderTooltip $sliderHandleWidth={sliderHandleWidth} style={style}>
-      {format(value)}
-    </StyledSliderTooltip>
-  );
+    throw new Error("STUB");
 };
 
 type SliderHandleProps = {
@@ -144,7 +134,7 @@ export default class SliderHandle extends Component {
     display: true,
     vertical: false,
     valueListener: function valueListenerFn() {
-      return;
+        throw new Error("STUB");
     },
     showTooltip: false
   };
@@ -166,7 +156,7 @@ export default class SliderHandle extends Component {
   ref = createRef<HTMLSpanElement>();
 
   toggleMouseOver = () => {
-    this.setState({mouseOver: !this.state.mouseOver});
+      throw new Error("STUB");
   };
 
   render() {

@@ -41,12 +41,7 @@ const ColorBreaksPanelWrapper = styled.div``;
 
 type EditButtonProps = {onClickEdit: () => void};
 
-export const EditButton: React.FC<EditButtonProps> = ({onClickEdit}) => (
-  <Button className="editp__button" link onClick={onClickEdit}>
-    <Edit height="16px" />
-    Edit
-  </Button>
-);
+export const EditButton: React.FC<EditButtonProps> = ({onClickEdit}) => { throw new Error("STUB"); };
 
 export type ColorBreaksDisplayProps = {
   currentBreaks?: ColorBreak[] | ColorBreakOrdinal[] | null;
@@ -54,28 +49,7 @@ export type ColorBreaksDisplayProps = {
 };
 
 export const ColorBreaksDisplay: React.FC<ColorBreaksDisplayProps> = ({currentBreaks, onEdit}) => {
-  if (!notOrdinalColorBreaks(currentBreaks)) {
-    // don't display color breaks for ordinal breaks, user can change it in custom breaks
-    return null;
-  }
-  return (
-    <StyledColorBreaksDisplay>
-      {onEdit ? <EditButton onClickEdit={onEdit} /> : null}
-      {currentBreaks.map((item, index) => (
-        <ColorPaletteItem className="disabled" key={index}>
-          <div className="custom-palette-input__left">
-            <ColorSwatch color={item.data} />
-            <EditableColorRange
-              item={item}
-              isLast={index === currentBreaks.length - 1}
-              index={index}
-              editable={false}
-            />
-          </div>
-        </ColorPaletteItem>
-      ))}
-    </StyledColorBreaksDisplay>
-  );
+    throw new Error("STUB");
 };
 
 export type CategoricalColorDisplayProps = {
@@ -87,24 +61,7 @@ export const CategoricalColorDisplay: React.FC<CategoricalColorDisplayProps> = (
   colorMap,
   onEdit
 }: CategoricalColorDisplayProps) => {
-  return (
-    <StyledColorBreaksDisplay>
-      {onEdit ? <EditButton onClickEdit={onEdit} /> : null}
-      {colorMap?.map((cm, index) => (
-        <ColorPaletteItem className="disabled" key={index}>
-          <div className="custom-palette-input__left">
-            <ColorSwatch color={cm[1]} />
-            <CategoricalSelector
-              index={index}
-              selectedValues={toArray(cm[0])}
-              allValues={[]}
-              editable={false}
-            />
-          </div>
-        </ColorPaletteItem>
-      ))}
-    </StyledColorBreaksDisplay>
-  );
+    throw new Error("STUB");
 };
 
 export type ColorBreaksPanelProps = {
@@ -130,132 +87,7 @@ function ColorBreaksPanelFactory(
   CustomPalette: ReturnType<typeof CustomPaletteFactory>,
   ColumnStatsChart: ReturnType<typeof ColumnStatsChartFactory>
 ): React.FC<ColorBreaksPanelProps> {
-  // eslint-disable-next-line complexity
-  const ColorBreaksPanel: React.FC<ColorBreaksPanelProps> = ({
-    colorBreaks,
-    colorUIConfig,
-    dataset,
-    colorField,
-    isCustomBreaks,
-    allBins,
-    filteredBins,
-    isFiltered,
-    histogramDomain,
-    ordinalDomain,
-    setColorUI,
-    onScaleChange,
-    onApply,
-    onCancel
-  }) => {
-    const {customPalette, showSketcher, colorRangeConfig} = colorUIConfig;
-    const isEditingCustomBreaks = Boolean(colorRangeConfig.customBreaks);
-
-    const currentBreaks = useMemo(
-      () => (isEditingCustomBreaks ? colorMapToColorBreaks(customPalette.colorMap) : colorBreaks),
-      [customPalette.colorMap, isEditingCustomBreaks, colorBreaks]
-    );
-
-    // Update layers on editing custom breaks
-    useEffect(() => {
-      const {type} = customPalette || {};
-      if (
-        isEditingCustomBreaks &&
-        (type === SCALE_TYPES.customOrdinal || type === SCALE_TYPES.custom)
-      ) {
-        onScaleChange(type, customPalette);
-      }
-    }, [isEditingCustomBreaks, customPalette, onScaleChange]);
-
-    const onClickEditCustomBreaks = useCallback(() => {
-      setColorUI({
-        colorRangeConfig: {
-          customBreaks: true
-        }
-      });
-    }, [setColorUI]);
-
-    const onCilckCancel = useCallback(() => {
-      setColorUI({
-        showSketcher: false,
-        colorRangeConfig: {
-          customBreaks: false
-        }
-      });
-      onCancel();
-    }, [setColorUI, onCancel]);
-
-    const onColumnStatsChartChanged = useCallback(
-      newColorBreaks => {
-        const newColors = newColorBreaks.map(cb => cb.data);
-        const newColorMap = colorBreaksToColorMap(newColorBreaks);
-
-        const newCustomPalette = {
-          ...customPalette,
-          colorMap: newColorMap,
-          colors: newColors
-        };
-
-        // update custom pallette editor
-        if (!isEditingCustomBreaks) {
-          setColorUI({
-            colorRangeConfig: {
-              customBreaks: true
-            },
-            customPalette: newCustomPalette
-          });
-        } else {
-          setColorUI({customPalette: newCustomPalette});
-        }
-
-        // trigger the map to re-render using newCustomPalette
-        onScaleChange(SCALE_TYPES.custom, newCustomPalette);
-      },
-      [setColorUI, customPalette, isEditingCustomBreaks, onScaleChange]
-    );
-
-    return (
-      <ColorBreaksPanelWrapper>
-        {dataset && allBins.length > 1 && notOrdinalColorBreaks(colorBreaks) ? (
-          <ColumnStatsChart
-            colorField={colorField}
-            dataset={dataset}
-            colorBreaks={currentBreaks}
-            allBins={allBins}
-            filteredBins={filteredBins}
-            isFiltered={isFiltered}
-            histogramDomain={histogramDomain}
-            onChangedUpdater={onColumnStatsChartChanged}
-          />
-        ) : null}
-        <StyledColorBreaksPanel>
-          {isEditingCustomBreaks ? (
-            <CustomPalette
-              ordinalDomain={ordinalDomain}
-              customPalette={customPalette}
-              setColorPaletteUI={setColorUI}
-              showSketcher={showSketcher}
-              onApply={onApply}
-              onCancel={onCilckCancel}
-            />
-          ) : currentBreaks && allBins.length > 1 && notOrdinalColorBreaks(colorBreaks) ? (
-            <ColorBreaksDisplay
-              currentBreaks={currentBreaks}
-              onEdit={isCustomBreaks ? onClickEditCustomBreaks : null}
-            />
-          ) : (isCustomBreaks || customPalette.type === SCALE_TYPES.customOrdinal) &&
-            customPalette.colorMap &&
-            customPalette.name?.endsWith(colorField.name) ? (
-            <CategoricalColorDisplay
-              colorMap={customPalette.colorMap}
-              onEdit={isCustomBreaks ? onClickEditCustomBreaks : null}
-            />
-          ) : null}
-        </StyledColorBreaksPanel>
-      </ColorBreaksPanelWrapper>
-    );
-  };
-
-  return React.memo(ColorBreaksPanel);
+    throw new Error("STUB");
 }
 
 export default ColorBreaksPanelFactory;

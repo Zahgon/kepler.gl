@@ -30,49 +30,18 @@ export const SYNC_TIMELINE_ANIMATION_ITEMS: Record<
 > = {
   [SYNC_TIMELINE_MODES.start]: {
     id: SYNC_TIMELINE_MODES.start,
-    content: () => <span>Start</span>,
+    content: () => { throw new Error("STUB"); },
     tooltip: 'tooltip.syncTimelineStart'
   },
   [SYNC_TIMELINE_MODES.end]: {
     id: SYNC_TIMELINE_MODES.end,
-    content: () => <span>End</span>,
+    content: () => { throw new Error("STUB"); },
     tooltip: 'tooltip.syncTimelineEnd'
   }
 };
 
 function SyncTimelineControlFactory() {
-  const SyncTimelineControl = ({
-    syncTimelineAnimationItems = SYNC_TIMELINE_ANIMATION_ITEMS,
-    syncTimelineMode,
-    btnStyle,
-    setFilterSyncTimelineMode
-  }) => {
-    return (
-      <div>
-        {Object.values(syncTimelineAnimationItems)
-          .filter((item, _index) => item.id !== syncTimelineMode)
-          .map(item => (
-            <IconButton
-              key={item.id}
-              data-tip
-              data-for={`${item.id}-tooltip`}
-              className="playback-control-button"
-              onClick={() => setFilterSyncTimelineMode(item.id)}
-              {...btnStyle}
-            >
-              <item.content />
-              {item.tooltip ? (
-                <Tooltip id={`${item.id}-tooltip`} effect="solid" place="top">
-                  <FormattedMessage id={item.tooltip} />
-                </Tooltip>
-              ) : null}
-            </IconButton>
-          ))}
-      </div>
-    );
-  };
-
-  return SyncTimelineControl;
+    throw new Error("STUB");
 }
 
 export default SyncTimelineControlFactory;

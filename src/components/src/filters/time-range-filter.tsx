@@ -16,60 +16,13 @@ export function timeRangeSliderFieldsSelector(
   datasets: Datasets,
   layers: readonly Layer[]
 ) {
-  const hasUserFormat = typeof filter.timeFormat === 'string';
-  const timeFormat =
-    (hasUserFormat ? filter.timeFormat : filter.defaultTimeFormat) || DEFAULT_TIME_FORMAT;
-
-  return {
-    id: filter.id,
-    domain: filter.domain,
-    timeBins: filter.timeBins,
-    value: filter.value,
-    plotType: filter.plotType,
-    lineChart: filter.lineChart,
-    yAxis: filter.yAxis,
-    step: filter.step,
-    speed: filter.speed,
-    animationWindow: filter.animationWindow,
-    isAnimating: filter.isAnimating,
-    timezone: filter.timezone,
-    timeFormat,
-    filter,
-    datasets,
-    layers,
-    isMinified: filter.view === FILTER_VIEW_TYPES.minified,
-    isEnlarged: filter.view === FILTER_VIEW_TYPES.enlarged
-  };
+    throw new Error("STUB");
 }
 
 TimeRangeFilterFactory.deps = [TimeRangeSliderFactory];
 
 function TimeRangeFilterFactory(TimeRangeSlider: ReturnType<typeof TimeRangeSliderFactory>) {
-  const TimeRangeFilterComponent: React.FC<TimeRangeFilterProps> = ({
-    filter,
-    datasets,
-    layers,
-    setFilter,
-    setFilterPlot,
-    isAnimatable,
-    toggleAnimation,
-    exportAnimation,
-    hideTimeTitle,
-    timeline
-  }) => (
-    <TimeRangeSlider
-      {...timeRangeSliderFieldsSelector(filter, datasets, layers)}
-      onChange={setFilter}
-      setFilterPlot={setFilterPlot}
-      toggleAnimation={toggleAnimation}
-      exportAnimation={exportAnimation}
-      isAnimatable={isAnimatable}
-      hideTimeTitle={hideTimeTitle}
-      timeline={timeline}
-    />
-  );
-
-  return TimeRangeFilterComponent;
+    throw new Error("STUB");
 }
 
 export default TimeRangeFilterFactory;

@@ -15,20 +15,14 @@ import {DrawRectangleMode} from '@deck.gl-community/editable-layers';
  */
 export class DrawRectangleModeExtended extends DrawRectangleMode {
   handleClick(event, props) {
-    // Always handle clicks (no dragToDraw guard)
-    this.addClickSequence(event);
-    this.checkAndFinishPolygon(props);
+      throw new Error("STUB");
   }
 
   handleStartDragging(event, _props) {
-    // Always handle drag start (no dragToDraw guard)
-    this.addClickSequence(event);
-    event.cancelPan();
+      throw new Error("STUB");
   }
 
   handleStopDragging(event, props) {
-    // Always handle drag stop (no dragToDraw guard)
-    this.addClickSequence(event);
-    this.checkAndFinishPolygon(props);
+      throw new Error("STUB");
   }
 }

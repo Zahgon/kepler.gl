@@ -10,6 +10,6 @@ type FeatureFlags = {
 };
 
 // @ts-expect-error FeatureFlagsContext is typed as object
-const useFeatureFlags = () => useContext<FeatureFlags>(FeatureFlagsContext);
+const useFeatureFlags = () => { throw new Error("STUB"); };
 
 export default useFeatureFlags;

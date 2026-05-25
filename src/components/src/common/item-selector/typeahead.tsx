@@ -33,8 +33,8 @@ const TypeaheadWrapper: IStyledComponent<'web', TypeaheadWrapperProps> = styled.
   display: flex;
   flex-direction: column;
   background-color: ${props =>
-    props.light ? props.theme.dropdownListBgdLT : props.theme.dropdownListBgd};
-  box-shadow: ${props => props.theme.dropdownListShadow};
+    { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
 
   &:focus {
     outline: 0;
@@ -59,11 +59,11 @@ export type TypeaheadInputProps = BaseComponentProps & {
 const TypeaheadInput: IStyledComponent<'web', TypeaheadInputProps> = styled.input.withConfig({
   shouldForwardProp
 })<TypeaheadInputProps>`
-  ${props => (props.light ? props.theme.inputLT : props.theme.secondaryInput)}
+  ${props => { throw new Error("STUB"); }}
   &:hover {
     cursor: pointer;
     background-color: ${props =>
-      props.light ? props.theme.selectBackgroundLT : props.theme.secondaryInputBgd};
+      { throw new Error("STUB"); }};
   }
 `;
 
@@ -73,58 +73,23 @@ const InputIcon = styled.div.attrs({
   position: absolute;
   right: 15px;
   top: 14px;
-  color: ${props => props.theme.inputPlaceholderColor};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 function generateSearchFunction(props: TypeaheadProps) {
-  const {searchOptions, filterOption} = props;
-  if (typeof searchOptions === 'function') {
-    if (filterOption !== null) {
-      Console.warn('searchOptions prop is being used, filterOption prop will be ignored');
-    }
-    return searchOptions;
-  } else if (typeof filterOption === 'function') {
-    // use custom filter option
-    return (value, options) => options.filter(o => filterOption(value, o));
-  }
-
-  const mapper =
-    typeof filterOption === 'string'
-      ? Accessor.generateAccessor(filterOption)
-      : Accessor.IDENTITY_FN;
-
-  return (value, options) => {
-    return fuzzy.filter(value, options, {extract: mapper}).map(res => options[res.index]);
-  };
+    throw new Error("STUB");
 }
 
 function searchOptionsOnInput(inputValue, props) {
-  const searchOptions = generateSearchFunction(props);
-  return searchOptions(inputValue, props.options);
+    throw new Error("STUB");
 }
 
 function getOptionsForValue(value, props, state) {
-  const {options, showOptionsWhenEmpty} = props;
-
-  if (!props.searchable) {
-    // directly pass through options if can not be searched
-    return options;
-  }
-  if (shouldSkipSearch(value, state, showOptionsWhenEmpty)) {
-    return options;
-  }
-
-  const searchOptions = generateSearchFunction(props);
-  return searchOptions(value, options);
+    throw new Error("STUB");
 }
 
 function shouldSkipSearch(input, state, showOptionsWhenEmpty) {
-  const emptyValue = !input || input.trim().length === 0;
-
-  // this.state must be checked because it may not be defined yet if this function
-  // is called from within getInitialState
-  const isFocused = state && state.isFocused;
-  return !(showOptionsWhenEmpty && isFocused) && emptyValue;
+    throw new Error("STUB");
 }
 
 type Option = string | number | boolean | object | undefined;
@@ -186,7 +151,7 @@ interface TypeaheadState {
 }
 
 function noop() {
-  return;
+    throw new Error("STUB");
 }
 class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   static defaultProps = {
@@ -226,17 +191,7 @@ class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   };
 
   static getDerivedStateFromProps(props, state) {
-    if (props.options === state.prevOptions) {
-      return {};
-    }
-
-    //  invoked after a component is instantiated as well as before it is re-rendered
-    const searchResults = getOptionsForValue(state.entryValue, props, state);
-
-    return {
-      searchResults,
-      prevOptions: props.options
-    };
+      throw new Error("STUB");
   }
 
   constructor(props) {
@@ -262,14 +217,7 @@ class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   }
 
   componentDidMount() {
-    // call focus on entry or div to trigger key events listener
-    if (this.props.autoFocus) {
-      if (this.entry.current) {
-        this.entry.current.focus();
-      } else {
-        this.root.current?.focus();
-      }
-    }
+      throw new Error("STUB");
   }
 
   root = createRef<HTMLDivElement>();
@@ -282,15 +230,11 @@ class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   };
 
   _hasCustomValue = () => {
-    return (
-      Number(this.props.allowCustomValues) > 0 &&
-      Number(this.state.entryValue?.length) >= Number(this.props.allowCustomValues) &&
-      this.state.searchResults.indexOf(this.state.entryValue) < 0
-    );
+      throw new Error("STUB");
   };
 
   _getCustomValue = () => {
-    return this._hasCustomValue() ? this.state.entryValue : null;
+      throw new Error("STUB");
   };
 
   _renderIncrementalSearchResults() {
@@ -338,148 +282,56 @@ class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   }
 
   _onOptionSelected = (option, event) => {
-    if (this.props.searchable) {
-      // reset entry input
-      this.setState({
-        // reset search options when selection has been made
-        searchResults: this.props.options || [],
-        selection: '',
-        entryValue: ''
-      });
-    }
-
-    this.props.onOptionSelected?.(option, event);
+      throw new Error("STUB");
   };
 
   // use () => {} to avoid binding 'this'
   _onTextEntryUpdated = () => {
-    if (this.props.searchable) {
-      const value = this.entry.current?.value;
-
-      this.setState({
-        searchResults: searchOptionsOnInput(value, this.props),
-        selection: '',
-        entryValue: value
-      });
-    }
+      throw new Error("STUB");
   };
 
   _onEnter = event => {
-    const selection = this.getSelection();
-    if (!selection) {
-      this.props.onKeyDown?.(event);
-    }
-    this._onOptionSelected(selection, event);
+      throw new Error("STUB");
   };
 
   _onEscape = () => {
-    this.setState({
-      selectionIndex: null
-    });
+      throw new Error("STUB");
   };
 
   _onTab = event => {
-    const selection = this.getSelection();
-    let option = selection
-      ? selection
-      : this.state.searchResults.length > 0
-      ? this.state.searchResults[0]
-      : null;
-
-    if (option === null && this._hasCustomValue()) {
-      option = this._getCustomValue();
-    }
-
-    if (option !== null) {
-      return this._onOptionSelected(option, event);
-    }
+      throw new Error("STUB");
   };
 
   eventMap = () => {
-    const events = {};
-
-    events[KeyEvent.DOM_VK_UP] = this.navUp;
-    events[KeyEvent.DOM_VK_DOWN] = this.navDown;
-    events[KeyEvent.DOM_VK_RETURN] = events[KeyEvent.DOM_VK_ENTER] = this._onEnter;
-    events[KeyEvent.DOM_VK_ESCAPE] = this._onEscape;
-    events[KeyEvent.DOM_VK_TAB] = this._onTab;
-
-    return events;
+      throw new Error("STUB");
   };
 
   _nav = delta => {
-    if (!this._hasHint()) {
-      return;
-    }
-    let newIndex =
-      this.state.selectionIndex === null
-        ? delta === 1
-          ? 0
-          : delta
-        : this.state.selectionIndex + delta;
-    let length = this.props.maxVisible
-      ? this.state.searchResults.slice(0, this.props.maxVisible).length
-      : this.state.searchResults.length;
-    if (this._hasCustomValue()) {
-      length += 1;
-    }
-
-    if (newIndex < 0) {
-      newIndex += length;
-    } else if (newIndex >= length) {
-      newIndex -= length;
-    }
-
-    this.setState({selectionIndex: newIndex});
+      throw new Error("STUB");
   };
 
   navDown = () => {
-    this._nav(1);
+      throw new Error("STUB");
   };
 
   navUp = () => {
-    this._nav(-1);
+      throw new Error("STUB");
   };
 
   _onChange: React.ChangeEventHandler<HTMLInputElement> = event => {
-    if (this.props.onChange) {
-      this.props.onChange(event);
-    }
-
-    this._onTextEntryUpdated();
+      throw new Error("STUB");
   };
 
   _onKeyDown: React.KeyboardEventHandler<HTMLDivElement> = event => {
-    // If there are no visible elements, don't perform selector navigation.
-    // Just pass this up to the upstream onKeydown handler.
-    // Also skip if the user is pressing the shift key, since none of our handlers are looking for shift
-    if (!this._hasHint() || event.shiftKey) {
-      return this.props.onKeyDown?.(event);
-    }
-
-    const handler = this.eventMap()[event.keyCode];
-
-    if (handler) {
-      handler(event);
-    } else {
-      return this.props.onKeyDown?.(event);
-    }
-    // Don't propagate the keystroke back to the DOM/browser
-    event.preventDefault();
+      throw new Error("STUB");
   };
 
   _onFocus: React.FocusEventHandler<HTMLDivElement> = event => {
-    this.setState({isFocused: true});
-    if (this.props.onFocus) {
-      return this.props.onFocus(event);
-    }
+      throw new Error("STUB");
   };
 
   _onBlur: React.FocusEventHandler<HTMLInputElement> = event => {
-    this.setState({isFocused: false});
-    if (this.props.onBlur) {
-      return this.props.onBlur(event);
-    }
+      throw new Error("STUB");
   };
 
   _renderHiddenInput() {
@@ -491,7 +343,7 @@ class Typeahead extends Component<TypeaheadProps, TypeaheadState> {
   }
 
   _hasHint() {
-    return this.state.searchResults.length > 0 || this._hasCustomValue();
+      throw new Error("STUB");
   }
 
   _hasFixedOptions() {

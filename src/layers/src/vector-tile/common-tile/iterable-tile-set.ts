@@ -52,11 +52,7 @@ export default class IterableTileSet<T extends Iterable<any>> {
   private rowCounts: number[] = [];
 
   constructor(private readonly tiles: readonly T[], getRowCount: RowCountAccessor<T>) {
-    for (const tile of tiles) {
-      const count = getRowCount(tile);
-      this.rowCount += count;
-      this.rowCounts.push(count);
-    }
+      throw new Error("STUB");
   }
 
   /**

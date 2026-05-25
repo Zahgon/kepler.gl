@@ -62,49 +62,7 @@ const OverwriteMapModalFactory = () => {
     onCancel,
     onConfirm
   }) => {
-    const {provider} = useCloudListProvider();
-
-    const confirmButton = useMemo(
-      () => ({
-        ...CONFIRM_BUTTON,
-        disabled: !provider
-      }),
-      [provider]
-    );
-
-    return (
-      <ImageModalContainer
-        provider={provider}
-        onUpdateImageSetting={onUpdateImageSetting}
-        cleanupExportImage={cleanupExportImage}
-      >
-        <StyledOverwriteMapModal className="overwrite-map-modal">
-          {isProviderLoading ? (
-            <StyledMsg>
-              <StyledTitle>
-                <FormattedMessage id={'modal.overwriteMap.title'} />
-              </StyledTitle>
-              <UploadAnimation icon={provider && provider.icon} />
-            </StyledMsg>
-          ) : (
-            <>
-              <StyledIcon>
-                {provider && provider.icon ? <provider.icon height="64px" /> : null}
-              </StyledIcon>
-              <StyledMsg className="overwrite-map-msg">
-                <StyledTitle>{title} </StyledTitle>
-                <FormattedMessage id={'modal.overwriteMap.alreadyExists'} values={{mapSaved}} />
-              </StyledMsg>
-            </>
-          )}
-        </StyledOverwriteMapModal>
-        <ModalFooter
-          cancel={onCancel}
-          confirm={() => provider && onConfirm(provider)}
-          confirmButton={confirmButton}
-        />
-      </ImageModalContainer>
-    );
+      throw new Error("STUB");
   };
   return OverwriteMapModal;
 };

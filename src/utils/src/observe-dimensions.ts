@@ -21,9 +21,7 @@ function getObserverRegistry() {
   if (_observerRegistry === undefined) {
     const callbacks = new Map();
     const resizeObserver = new ResizeObserver((entries, observer) => {
-      for (const entry of entries) {
-        callbacks.get(entry.target)?.(entry, observer);
-      }
+        throw new Error("STUB");
     });
     _observerRegistry = {
       subscribe(target, callback) {
@@ -50,7 +48,7 @@ export function observeDimensions(
 ) {
   const registry = getObserverRegistry();
   const handler = throttleDelay > 0 ? throttle(handleResize, throttleDelay) : handleResize;
-  registry.subscribe(target, entry => handler(getSize(target, entry)));
+  registry.subscribe(target, entry => { throw new Error("STUB"); });
 }
 
 export function unobserveDimensions(target: Element) {
@@ -81,39 +79,7 @@ export function useDimensions<T extends Element>(
   nodeRef?: RefObject<T>,
   throttleDelay = DEFAULT_THROTTLE_DELAY
 ): [RefObject<T>, Dimensions | null] {
-  let ref = useRef<T>(null);
-  if (nodeRef) {
-    ref = nodeRef;
-  }
-  const [size, setSize] = useState(null);
-
-  useEffect(() => {
-    const {current} = ref || {};
-    if (!current) {
-      return;
-    }
-
-    let didUnobserve = false;
-    observeDimensions(
-      current,
-      entry => {
-        if (didUnobserve) return;
-        const newSize = getSize(current, entry);
-        if (newSize) {
-          // @ts-ignore
-          setSize(newSize);
-        }
-      },
-      throttleDelay
-    );
-    return () => {
-      didUnobserve = true;
-      unobserveDimensions(current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [throttleDelay, ref?.current]);
-
-  return [ref as RefObject<T>, size];
+    throw new Error("STUB");
 }
 
 export default useDimensions;

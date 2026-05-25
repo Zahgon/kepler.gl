@@ -11,32 +11,11 @@ import {MAP_LIB_OPTIONS, BaseMapLibraryType} from '@kepler.gl/constants';
  * @returns true if the style is using Mapbox tiles
  */
 export function isStyleUsingMapboxTiles(mapStyle) {
-  const sources = mapStyle.stylesheet?.sources || {};
-
-  return Object.keys(sources).some(sourceId => {
-    const {url, tiles} = sources[sourceId] || {};
-
-    if (url) {
-      return url.toLowerCase().startsWith('mapbox://');
-    }
-
-    if (tiles) {
-      return tiles.some(tileUrl => tileUrl.toLowerCase().startsWith('mapbox://'));
-    }
-
-    return false;
-  });
+    throw new Error("STUB");
 }
 
 export function isStyleUsingOpenStreetMapTiles(mapStyle: any) {
-  const sources = mapStyle?.stylesheet?.sources || {};
-  return Object.keys(sources).some(sourceId => {
-    const {attribution} = sources[sourceId] || {};
-    if (typeof attribution === 'string') {
-      return attribution.includes('openstreetmap.org');
-    }
-    return false;
-  });
+    throw new Error("STUB");
 }
 
 /**
@@ -46,20 +25,7 @@ export function isStyleUsingOpenStreetMapTiles(mapStyle: any) {
  * Uses map.getSource() to access the resolved source with TileJSON metadata.
  */
 export function mapHasOpenStreetMapAttribution(map: any): boolean {
-  try {
-    const style = map?.getStyle?.();
-    if (!style?.sources) return false;
-    return Object.keys(style.sources).some(sourceId => {
-      const source = map.getSource?.(sourceId);
-      const attribution = source?.attribution;
-      if (typeof attribution === 'string') {
-        return attribution.toLowerCase().includes('openstreetmap');
-      }
-      return false;
-    });
-  } catch {
-    return false;
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -71,14 +37,7 @@ export const transformRequest = (
   _mapboxKey: string
 ): ((url: string, resourceType: string) => {url: string}) => {
   return (url: string, _resourceType: string) => {
-    /*
-    if (isMapboxURL(url)) {
-      // ! TODO - use MapBox directly?
-      return transformMapboxUrl(url, resourceType, mapboxKey);
-    }
-    */
-
-    return {url};
+      throw new Error("STUB");
   };
 };
 

@@ -16,7 +16,7 @@ const TopSectionWrapper: IStyledComponent<'web', TopSectionWrapperProps> = style
   display: flex;
   justify-content: space-between;
   width: 100%;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   height: ${TOP_SECTION_HEIGHT};
 
   .animation-control__speed-control {
@@ -30,7 +30,7 @@ const TopSectionWrapper: IStyledComponent<'web', TopSectionWrapperProps> = style
 
 const StyledTitle = styled(CenterFlexbox)`
   flex-grow: 0;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   margin-right: 10px;
 
   .bottom-widget__icon {
@@ -49,63 +49,7 @@ const StyledCenterBox = styled(CenterFlexbox)`
 
 TimeWidgetTopFactory.deps = [];
 function TimeWidgetTopFactory() {
-  const TimeWidgetTop: React.FC<TimeWidgetTopProps> = ({
-    filter,
-    readOnly,
-    onClose,
-    isMinified,
-    onToggleMinify,
-    onToggleSettings
-  }) => {
-    const chartTitle = useMemo(() => {
-      const interval = filter.plotType?.interval;
-      let intervalLabel = 'Time';
-      if (interval) {
-        const parts = interval.split('-');
-        if (parts.length === 2) {
-          intervalLabel = `${parts[0]} ${parts[1]}`;
-        }
-      }
-      if (!filter.yAxis) {
-        return `Count of Rows per ${intervalLabel}`;
-      }
-      const aggregation = filter.plotType?.aggregation || AGGREGATION_TYPES.average;
-      const aggLabel =
-        TIME_AGGREGATION.find(a => a.id === aggregation)?.label || aggregation;
-      return `${aggLabel} ${filter.yAxis.name} per ${intervalLabel}`;
-    }, [filter.yAxis, filter.plotType?.aggregation, filter.plotType?.interval]);
-
-    return (
-      <TopSectionWrapper>
-        <StyledTitle className="bottom-widget__field">
-          <CenterFlexbox className="bottom-widget__icon">
-            <Clock height="15px" />
-          </CenterFlexbox>
-          <SelectTextBold>{chartTitle}</SelectTextBold>
-        </StyledTitle>
-        <StyledCenterBox>
-          {!isMinified ? (
-            <IconRoundSmall>
-              <Gear height="12px" onClick={onToggleSettings} />
-            </IconRoundSmall>
-          ) : null}
-          <IconRoundSmall>
-            {isMinified ? (
-              <ArrowUp height="12px" onClick={onToggleMinify} />
-            ) : (
-              <ArrowDown height="12px" onClick={onToggleMinify} />
-            )}
-          </IconRoundSmall>
-          {!readOnly ? (
-            <IconRoundSmall>
-              <Close height="12px" onClick={onClose} />
-            </IconRoundSmall>
-          ) : null}
-        </StyledCenterBox>
-      </TopSectionWrapper>
-    );
-  };
-  return TimeWidgetTop;
+    throw new Error("STUB");
 }
 
 export default TimeWidgetTopFactory;

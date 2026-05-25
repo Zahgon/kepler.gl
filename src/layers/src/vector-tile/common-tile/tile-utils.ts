@@ -33,20 +33,7 @@ export function getPropertyByZoom(
   config: ZoomStopsConfig | undefined,
   defaultValue: number
 ): (zoom: number) => number {
-  if (!config || !config.enabled || !Array.isArray(config.stops)) {
-    return () => defaultValue;
-  }
-  const {stops} = config;
-  const zSteps = stops.map(st => st[0]);
-
-  return zoom => {
-    const i = bisectLeft(zSteps, zoom);
-    if (i === 0) {
-      return stops[i][1];
-    }
-
-    return stops[i - 1][1];
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -56,8 +43,5 @@ export function getPropertyByZoom(
  * Operates in place.
  */
 export function pruneQuantiles(quantiles: number[]): void {
-  const firstNonZeroIdx = quantiles.findIndex(d => d !== null && d !== 0);
-  if (firstNonZeroIdx > 0) {
-    quantiles.splice(0, firstNonZeroIdx - 1);
-  }
+    throw new Error("STUB");
 }

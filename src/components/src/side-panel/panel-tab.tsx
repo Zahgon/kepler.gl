@@ -30,33 +30,22 @@ export const StyledPanelTab = styled.div.attrs({
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: ${props =>
-    props.$active ? props.theme.panelToggleBorderColor : 'transparent'};
-  color: ${props => (props.$active ? props.theme.subtextColorActive : props.theme.panelTabColor)};
+    { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   justify-content: center;
-  margin-right: ${props => props.theme.panelToggleMarginRight}px;
-  padding-bottom: ${props => props.theme.panelToggleBottomPadding}px;
-  width: ${props => props.theme.panelTabWidth};
+  margin-right: ${props => { throw new Error("STUB"); }}px;
+  padding-bottom: ${props => { throw new Error("STUB"); }}px;
+  width: ${props => { throw new Error("STUB"); }};
 
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 export function PanelTabFactory() {
-  const PanelTab: React.FC<PanelTabProps> = ({isActive, onClick, panel}) => (
-    <StyledPanelTab data-tip data-for={`${panel.id}-nav`} $active={isActive} onClick={onClick}>
-      <panel.iconComponent height="20px" />
-      <Tooltip id={`${panel.id}-nav`} effect="solid" delayShow={500} place="bottom">
-        <span>
-          <FormattedMessage id={panel.label || panel.id} />
-        </span>
-      </Tooltip>
-    </StyledPanelTab>
-  );
-
-  return PanelTab;
+    throw new Error("STUB");
 }
 
 export default PanelTabFactory;

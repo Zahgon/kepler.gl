@@ -7,118 +7,7 @@ import document from 'global/document';
 import {IMAGE_EXPORT_ERRORS} from '@kepler.gl/constants';
 
 export function processClone(original, clone) {
-  if (!(clone instanceof Window.Element)) {
-    return clone;
-  }
-
-  function copyProperties(sourceStyle, targetStyle) {
-    const propertyKeys = asArray(sourceStyle);
-    propertyKeys.forEach(name => {
-      targetStyle.setProperty(
-        name,
-        sourceStyle.getPropertyValue(name),
-        sourceStyle.getPropertyPriority(name)
-      );
-    });
-  }
-
-  function copyStyle(source, target) {
-    if (source.cssText) {
-      target.cssText = source.cssText;
-      // add additional copy of composite styles
-      if (source.font) {
-        target.font = source.font;
-      }
-    } else {
-      copyProperties(source, target);
-    }
-  }
-
-  function cloneStyle(og, cln) {
-    const originalStyle = Window.getComputedStyle(og);
-    copyStyle(originalStyle, cln.style);
-  }
-
-  function formatPseudoElementStyle(cln, elm, stl) {
-    const formatCssText = stl1 => {
-      const cnt = stl1.getPropertyValue('content');
-      return `${stl.cssText} content: ${cnt};`;
-    };
-
-    const formatProperty = name => {
-      return `${name}:${stl.getPropertyValue(name)}${
-        stl.getPropertyPriority(name) ? ' !important' : ''
-      }`;
-    };
-
-    const formatCssProperties = stl2 => {
-      return `${asArray(stl2).map(formatProperty).join('; ')};`;
-    };
-
-    const selector = `.${cln}:${elm}`;
-    const cssText = stl.cssText ? formatCssText(stl) : formatCssProperties(stl);
-
-    return document.createTextNode(`${selector}{${cssText}}`);
-  }
-
-  function clonePseudoElement(org, cln, element) {
-    const style = Window.getComputedStyle(org, element);
-    const content = style.getPropertyValue('content');
-
-    if (content === '' || content === 'none') {
-      return;
-    }
-
-    const className = uid();
-    cln.className = `${cln.className} ${className}`;
-    const styleElement = document.createElement('style');
-    styleElement.appendChild(formatPseudoElementStyle(className, element, style));
-    cln.appendChild(styleElement);
-  }
-
-  function clonePseudoElements([og, cln]) {
-    [':before', ':after'].forEach(element => clonePseudoElement(og, cln, element));
-  }
-
-  function copyUserInput([og, cln]) {
-    if (og instanceof Window.HTMLTextAreaElement) cln.innerHTML = og.value;
-    if (og instanceof Window.HTMLInputElement) cln.setAttribute('value', og.value);
-  }
-
-  function fixSvg(cln) {
-    if (!(cln instanceof Window.SVGElement)) return;
-    cln.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-
-    if (!(cln instanceof Window.SVGRectElement)) return;
-    ['width', 'height'].forEach(attribute => {
-      const value = cln.getAttribute(attribute);
-      if (!value) return;
-
-      cln.style.setProperty(attribute, value);
-    });
-  }
-
-  return (
-    Promise.resolve([original, clone])
-      .then(([og, cln]) => {
-        cloneStyle(og, cln);
-        return [og, cln];
-      })
-      .then(([og, cln]) => {
-        clonePseudoElements([og, cln]);
-        return [og, cln];
-      })
-      .then(([og, cln]) => {
-        copyUserInput([og, cln]);
-        return [og, cln];
-      })
-      .then(([og, cln]) => {
-        fixSvg(cln);
-        return [og, cln];
-      })
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      .then(([og, cln]) => cln)
-  );
+    throw new Error("STUB");
 }
 
 /** **
@@ -132,30 +21,15 @@ export function asArray(arrayLike) {
 }
 
 export function fourRandomChars() {
-  return `0000${((Math.random() * Math.pow(36, 4)) << 0).toString(36)}`.slice(-4);
+    throw new Error("STUB");
 }
 
 export function uid() {
-  let index = 0;
-
-  return `u${fourRandomChars()}${index++}`;
+    throw new Error("STUB");
 }
 
 export function makeImage(uri) {
-  return new Promise((resolve, reject) => {
-    const image = new Window.Image();
-    image.onload = () => {
-      resolve(image);
-    };
-    image.onerror = err => {
-      const message = IMAGE_EXPORT_ERRORS.dataUri;
-      Console.log(uri);
-      // error is an Event Object
-      // https://www.w3schools.com/jsref/obj_event.asp
-      reject({event: err, message});
-    };
-    image.src = uri;
-  });
+    throw new Error("STUB");
 }
 
 export function isDataUrl(url) {
@@ -206,13 +80,7 @@ export function escape(string) {
 }
 
 export function delay(ms) {
-  return arg => {
-    return new Promise(resolve => {
-      Window.setTimeout(() => {
-        resolve(arg);
-      }, ms);
-    });
-  };
+    throw new Error("STUB");
 }
 
 export function isSrcAsDataUrl(text) {
@@ -221,45 +89,27 @@ export function isSrcAsDataUrl(text) {
 }
 
 function cvToBlob(canvas) {
-  return new Promise(resolve => {
-    const binaryString = Window.atob(canvas.toDataURL().split(',')[1]);
-    const length = binaryString.length;
-    const binaryArray = new Uint8Array(length);
-
-    for (let i = 0; i < length; i++) binaryArray[i] = binaryString.charCodeAt(i);
-
-    resolve(new Window.Blob([binaryArray], {type: 'image/png'}));
-  });
+    throw new Error("STUB");
 }
 
 export function canvasToBlob(canvas) {
-  if (canvas.toBlob)
-    return new Promise(resolve => {
-      canvas.toBlob(resolve);
-    });
-
-  return cvToBlob(canvas);
+    throw new Error("STUB");
 }
 
 export function escapeXhtml(string) {
-  return string.replace(/#/g, '%23').replace(/\n/g, '%0A');
+    throw new Error("STUB");
 }
 
 export function getWidth(node) {
-  const leftBorder = px(node, 'border-left-width');
-  const rightBorder = px(node, 'border-right-width');
-  return node.scrollWidth + leftBorder + rightBorder;
+    throw new Error("STUB");
 }
 
 export function getHeight(node) {
-  const topBorder = px(node, 'border-top-width');
-  const bottomBorder = px(node, 'border-bottom-width');
-  return node.scrollHeight + topBorder + bottomBorder;
+    throw new Error("STUB");
 }
 
 function px(node, styleProperty) {
-  const value = Window.getComputedStyle(node).getPropertyValue(styleProperty);
-  return parseFloat(value.replace('px', ''));
+    throw new Error("STUB");
 }
 
 export function resolveUrl(url, baseUrl) {
@@ -282,56 +132,7 @@ export function getAndEncode(url, options) {
   }
 
   return new Promise(resolve => {
-    const request = new Window.XMLHttpRequest();
-
-    request.onreadystatechange = done;
-    request.ontimeout = timeout;
-    request.responseType = 'blob';
-    request.timeout = TIMEOUT;
-    request.open('GET', url, true);
-    request.send();
-
-    let placeholder;
-    if (options.imagePlaceholder) {
-      const split = options.imagePlaceholder.split(/,/);
-      if (split && split[1]) {
-        placeholder = split[1];
-      }
-    }
-
-    function done() {
-      if (request.readyState !== 4) return;
-
-      if (request.status !== 200) {
-        if (placeholder) {
-          resolve(placeholder);
-        } else {
-          fail(`cannot fetch resource: ${url}, status: ${request.status}`);
-        }
-
-        return;
-      }
-
-      const encoder = new Window.FileReader();
-      encoder.onloadend = () => {
-        const content = encoder.result.split(/,/)[1];
-        resolve(content);
-      };
-      encoder.readAsDataURL(request.response);
-    }
-
-    function timeout() {
-      if (placeholder) {
-        resolve(placeholder);
-      } else {
-        fail(`timeout of ${TIMEOUT}ms occurred while fetching resource: ${url}`);
-      }
-    }
-
-    function fail(message) {
-      Console.error(message);
-      resolve('');
-    }
+      throw new Error("STUB");
   });
 }
 
@@ -342,8 +143,7 @@ export function concatAndResolveUrl(base, url) {
 // Set relative URL in stylesheet to absolute url
 export function setStyleSheetBaseHref(text, base) {
   function addBaseHrefToUrl(match, p1) {
-    const url = /^http/i.test(p1) ? p1 : concatAndResolveUrl(base, p1);
-    return `url('${url}')`;
+      throw new Error("STUB");
   }
   return isSrcAsDataUrl(text)
     ? text

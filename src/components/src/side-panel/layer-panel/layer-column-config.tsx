@@ -42,9 +42,7 @@ function getValidFieldPairsSuggestionsForColumn(
   if (enhancedFieldPairs && columnPairs?.[columnKey]) {
     const columnPair = columnPairs[columnKey];
     const matchingFieldPairs = enhancedFieldPairs.filter(({pair}) => {
-      return toArray(columnPair.fieldPairKey).some(fieldPairKey =>
-        Object.prototype.hasOwnProperty.call(pair, fieldPairKey)
-      );
+        throw new Error("STUB");
     });
     return matchingFieldPairs.length > 0 ? matchingFieldPairs : null;
   }
@@ -65,59 +63,7 @@ function LayerColumnConfigFactory(ColumnSelector: ReturnType<typeof ColumnSelect
     assignColumnPairs,
     isActive
   }) => {
-    const enhancedFieldPairs: EnhancedFieldPair[] | null = useMemo(
-      () =>
-        columnPairs && fieldPairs
-          ? fieldPairs.map(fp => ({
-              name: fp.defaultName,
-              type: 'point',
-              pair: fp.pair
-            }))
-          : null,
-      [columnPairs, fieldPairs]
-    );
-
-    const onUpdateColumn = useCallback(
-      (key, value) => {
-        const assignedColumns =
-          value && value.pair && columnPairs
-            ? assignColumnPairs(key, value.pair)
-            : assignColumn(key, value);
-
-        updateLayerConfig({columns: assignedColumns});
-      },
-      [updateLayerConfig, columnPairs, assignColumnPairs, assignColumn]
-    );
-
-    if (!Object.keys(columns).length) {
-      // don't render if columns is empty
-      return <div />;
-    }
-
-    return (
-      <div>
-        <SidePanelSection>
-          <div className="layer-config__column">
-            {Object.keys(columns).map(key => (
-              <ColumnSelector
-                column={columns[key]}
-                columns={columns}
-                label={(columnLabels && columnLabels[key]) || key}
-                key={key}
-                allFields={fields}
-                fieldPairs={getValidFieldPairsSuggestionsForColumn(
-                  enhancedFieldPairs,
-                  columnPairs,
-                  key
-                )}
-                onSelect={val => onUpdateColumn(key, val)}
-                isActive={isActive}
-              />
-            ))}
-          </div>
-        </SidePanelSection>
-      </div>
-    );
+      throw new Error("STUB");
   };
 
   return LayerColumnConfig;

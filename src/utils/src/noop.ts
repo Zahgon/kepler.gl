@@ -2,5 +2,5 @@
 // Copyright contributors to the kepler.gl project
 
 export default function noop() {
-  return;
+    throw new Error("STUB");
 }

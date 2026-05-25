@@ -53,41 +53,7 @@ const ColumnPanelLabel = styled(PanelLabel).attrs<{children: ReactNode}>({
 `;
 
 function ColumnSelectorFactory(FieldSelector: ReturnType<typeof FieldSelectorFactory>) {
-  const ColumnSelector: React.FC<ColumnSelectorProps<any>> = ({
-    column,
-    columns,
-    label,
-    allFields,
-    onSelect,
-    fieldPairs,
-    isActive = true
-  }) => {
-    const isError = useMemo(
-      () => isActive && !validateColumn(column, columns, allFields),
-      [isActive, column, columns, allFields]
-    );
-    return (
-      <ColumnRow className="layer-config__column__selector">
-        <ColumnName className="layer-config__column__name">
-          <ColumnPanelLabel>
-            <FormattedMessage id={`columns.${label}`} />
-            {!column.optional ? `  *` : null}
-          </ColumnPanelLabel>
-        </ColumnName>
-        <ColumnSelect className="layer-config__column__select">
-          <FieldSelector
-            suggested={fieldPairs as any}
-            error={isError}
-            fields={allFields}
-            value={column.value}
-            erasable
-            onSelect={onSelect}
-          />
-        </ColumnSelect>
-      </ColumnRow>
-    );
-  };
-  return ColumnSelector;
+    throw new Error("STUB");
 }
 
 export default ColumnSelectorFactory;

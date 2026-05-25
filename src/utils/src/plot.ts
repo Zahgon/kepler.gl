@@ -61,12 +61,7 @@ export function histogramFromThreshold(
   }
 
   // @ts-ignore
-  const bins = getBins(values).map(bin => ({
-    count: bin.length,
-    indexes: bin,
-    x0: bin.x0,
-    x1: bin.x1
-  }));
+  const bins = getBins(values).map(bin => { throw new Error("STUB"); });
 
   // d3-histogram ignores threshold values outside the domain
   // The first bin.x0 is always equal to the minimum domain value, and the last bin.x1 is always equal to the maximum domain value.
@@ -75,7 +70,7 @@ export function histogramFromThreshold(
   // bins[bins.length - 1].x1 = thresholds[thresholds.length - 1];
 
   // @ts-ignore
-  return filterEmptyBins ? bins.filter(b => b.count > 0) : bins;
+  return filterEmptyBins ? bins.filter(b => { throw new Error("STUB"); }) : bins;
 }
 
 /**
@@ -89,24 +84,7 @@ export function histogramFromValues(
   numBins: number,
   valueAccessor?: (d: number) => number
 ) {
-  const getBins = d3Histogram().thresholds(numBins);
-
-  if (valueAccessor) {
-    getBins.value(valueAccessor);
-  }
-
-  // @ts-ignore d3-array types doesn't match
-  return getBins(values)
-    .map(bin => ({
-      count: bin.length,
-      indexes: bin,
-      x0: bin.x0,
-      x1: bin.x1
-    }))
-    .filter(b => {
-      const {x0, x1} = b;
-      return isNumber(x0) && isNumber(x1);
-    });
+    throw new Error("STUB");
 }
 
 export function histogramFromOrdinal(
@@ -114,23 +92,7 @@ export function histogramFromOrdinal(
   values: (Millisecond | null | number)[],
   valueAccessor?: (d: unknown) => string
 ): Bin[] {
-  // @ts-expect-error to typed to expect strings
-  const getBins = d3Histogram().thresholds(domain);
-  if (valueAccessor) {
-    // @ts-expect-error to typed to expect strings
-    getBins.value(valueAccessor);
-  }
-
-  // @ts-expect-error null values aren't expected
-  const bins = getBins(values);
-
-  // @ts-ignore d3-array types doesn't match
-  return bins.map(bin => ({
-    count: bin.length,
-    indexes: bin,
-    x0: bin.x0,
-    x1: bin.x0
-  }));
+    throw new Error("STUB");
 }
 
 /**
@@ -152,12 +114,7 @@ export function histogramFromDomain(
   }
 
   // @ts-ignore d3-array types doesn't match
-  return getBins(values).map(bin => ({
-    count: bin.length,
-    indexes: bin,
-    x0: bin.x0,
-    x1: bin.x1
-  }));
+  return getBins(values).map(bin => { throw new Error("STUB"); });
 }
 
 /**
@@ -173,22 +130,7 @@ export function getTimeBins(
   let bins = filter.timeBins || {};
 
   filter.dataId.forEach(dataId => {
-    // reuse bins if filterData did not change
-    if (bins[dataId] && bins[dataId][interval]) {
-      return;
-    }
-    const dataset = datasets[dataId];
-
-    // do not apply current filter
-    const indexes = runGpuFilterForPlot(dataset, filter);
-
-    bins = {
-      ...bins,
-      [dataId]: {
-        ...bins[dataId],
-        [interval]: binByTime(indexes, dataset, interval, filter)
-      }
-    };
+      throw new Error("STUB");
   });
 
   return bins;
@@ -218,7 +160,7 @@ export function getBinThresholds(interval: string, domain: number[]): number[] {
     // this should not happen
     return [t0, t0 + durationDay];
   }
-  const binThresholds = timeInterval.range(floor, ceiling + 1).map(t => moment.utc(t).valueOf());
+  const binThresholds = timeInterval.range(floor, ceiling + 1).map(t => { throw new Error("STUB"); });
   const lastStep = binThresholds[binThresholds.length - 1];
   if (lastStep === t1) {
     // when last step equal to domain max, add one more step
@@ -247,9 +189,9 @@ export function runGpuFilterForPlot<K extends KeplerTableModel<K, L>, L>(
   const getFilterValue = filterValueAccessor(dataset.dataContainer)();
 
   const allChannels = Object.keys(filterValueUpdateTriggers)
-    .map((_, i) => i)
-    .filter(i => Object.values(filterValueUpdateTriggers)[i]);
-  const skipAll = !allChannels.filter(i => !skipIndexes.includes(i)).length;
+    .map((_, i) => { throw new Error("STUB"); })
+    .filter(i => { throw new Error("STUB"); });
+  const skipAll = !allChannels.filter(i => { throw new Error("STUB"); }).length;
   if (skipAll) {
     return filteredIndex;
   }
@@ -272,14 +214,11 @@ function getSkipIndexes(dataset, filter) {
   const gpuFilters = Object.values(dataset.gpuFilter.filterValueUpdateTriggers) as ({
     name: string;
   } | null)[];
-  const valueIndex = filter.dataId.findIndex(id => id === dataset.id);
+  const valueIndex = filter.dataId.findIndex(id => { throw new Error("STUB"); });
   const filterColumn = filter.name[valueIndex];
 
   return gpuFilters.reduce((accu, item, idx) => {
-    if (item && filterColumn === item.name) {
-      accu.push(idx);
-    }
-    return accu;
+      throw new Error("STUB");
   }, [] as number[]);
 }
 
@@ -290,13 +229,11 @@ export function getFilterDataFunc(
   skips
 ) {
   return index =>
-    getFilterValue({index}).every(
-      (val, i) => skips.includes(i) || (val >= filterRange[i][0] && val <= filterRange[i][1])
-    );
+    { throw new Error("STUB"); };
 }
 
 export function validBin(b) {
-  return b.x0 !== undefined && b.x1 !== undefined;
+    throw new Error("STUB");
 }
 
 /**
@@ -334,11 +271,7 @@ export function isPercentField(field) {
 }
 
 export function updateAggregationByField(field: Field, aggregation: ValueOf<AggregationTypes>) {
-  // shouldn't apply sum to percent fiele type
-  // default aggregation is average
-  return field && isPercentField(field)
-    ? AGGREGATION_TYPES.average
-    : aggregation || AGGREGATION_TYPES.average;
+    throw new Error("STUB");
 }
 
 const getAgregationType = (field, aggregation) => {
@@ -350,16 +283,16 @@ const getAgregationType = (field, aggregation) => {
 
 const getAggregationAccessor = (field, dataContainer: DataContainerInterface, fields) => {
   if (isPercentField(field)) {
-    const numeratorIdx = fields.findIndex(f => f.name === field.metadata.numerator);
-    const denominatorIdx = fields.findIndex(f => f.name === field.metadata.denominator);
+    const numeratorIdx = fields.findIndex(f => { throw new Error("STUB"); });
+    const denominatorIdx = fields.findIndex(f => { throw new Error("STUB"); });
 
     return {
-      getNumerator: i => dataContainer.valueAt(i, numeratorIdx),
-      getDenominator: i => dataContainer.valueAt(i, denominatorIdx)
+      getNumerator: i => { throw new Error("STUB"); },
+      getDenominator: i => { throw new Error("STUB"); }
     };
   }
 
-  return i => field.valueAccessor({index: i});
+  return i => { throw new Error("STUB"); };
 };
 
 export const getValueAggrFunc = (
@@ -371,26 +304,17 @@ export const getValueAggrFunc = (
 
   // The passed-in field might not have all the fields set (e.g. valueAccessor)
   const datasetField = fields.find(
-    f => field && (f.name === field || f.name === (field as Field).name)
+    f => { throw new Error("STUB"); }
   );
 
   return datasetField && aggregation
     ? bin =>
-        aggregate(
-          bin.indexes,
-          getAgregationType(datasetField, aggregation),
-          // @ts-expect-error can return {getNumerator, getDenominator}
-          getAggregationAccessor(datasetField, dataContainer, fields)
-        )
-    : bin => bin.count;
+        { throw new Error("STUB"); }
+    : bin => { throw new Error("STUB"); };
 };
 
 export const getAggregationOptiosnBasedOnField = field => {
-  if (isPercentField(field)) {
-    // don't show sum
-    return TIME_AGGREGATION.filter(({id}) => id !== AGGREGATION_TYPES.sum);
-  }
-  return TIME_AGGREGATION;
+    throw new Error("STUB");
 };
 
 function getDelta(
@@ -442,17 +366,10 @@ export function getLineChart(datasets: Datasets, filter: Filter): LineChart {
 
   const init: LineDatum[] = [];
   const series = (bins || []).reduce((accu, bin) => {
-    const y = getYValue(bin);
-    const delta = getDelta(accu, y, interval);
-    accu.push({
-      x: bin.x0,
-      y,
-      ...delta
-    });
-    return accu;
+      throw new Error("STUB");
   }, init);
 
-  const yDomain = extent<{y: any}>(series, d => d.y);
+  const yDomain = extent<{y: any}>(series, d => { throw new Error("STUB"); });
   const xDomain = bins ? [bins[0].x0, bins[bins.length - 1].x1] : [];
 
   // treat missing data as another series
@@ -473,7 +390,7 @@ export function getLineChart(datasets: Datasets, filter: Filter): LineChart {
     yAxis: yAxis ? yAxis.name : null,
     allTime: {
       title: `All Time Average`,
-      value: aggregate(series, AGGREGATION_TYPES.average, d => d.y)
+      value: aggregate(series, AGGREGATION_TYPES.average, d => { throw new Error("STUB"); })
     },
     // @ts-expect-error bins is Bins[], not a Bins map. Refactor to use correct types.
     bins
@@ -499,7 +416,7 @@ export function splitSeries(series) {
     }
   }
 
-  const markers = lines.length > 1 ? series.filter(d => notNullorUndefined(d.y)) : [];
+  const markers = lines.length > 1 ? series.filter(d => { throw new Error("STUB"); }) : [];
 
   return {lines, markers};
 }
@@ -512,50 +429,7 @@ export function adjustValueToAnimationWindow<S extends MinVisStateForAnimationWi
   state: S,
   filter: TimeRangeFilter
 ) {
-  const {
-    plotType,
-    value: [value0, value1],
-    animationWindow
-  } = filter;
-
-  const interval = plotType.interval || getInitialInterval(filter, state.datasets);
-  const bins = getTimeBins(filter, state.datasets, interval);
-  const datasetBins = bins && Object.keys(bins).length && Object.values(bins)[0][interval];
-  const thresholds = (datasetBins || []).map(b => b.x0);
-
-  let val0 = value0;
-  let val1 = value1;
-  let idx;
-  if (animationWindow === ANIMATION_WINDOW.interval) {
-    val0 = snapToMarks(value1, thresholds);
-    idx = thresholds.indexOf(val0);
-    val1 = idx > -1 ? datasetBins[idx].x1 : NaN;
-  } else {
-    // fit current value to window
-    val0 = snapToMarks(value0, thresholds);
-    val1 = snapToMarks(value1, thresholds);
-
-    if (val0 === val1) {
-      idx = thresholds.indexOf(val0);
-      if (idx === thresholds.length - 1) {
-        val0 = thresholds[idx - 1];
-      } else {
-        val1 = thresholds[idx + 1];
-      }
-    }
-  }
-
-  const updatedFilter = {
-    ...filter,
-    plotType: {
-      ...filter.plotType,
-      interval
-    },
-    timeBins: bins,
-    value: [val0, val1]
-  };
-
-  return updatedFilter;
+    throw new Error("STUB");
 }
 
 /**
@@ -632,22 +506,7 @@ export function getRangeFilterBins(filter, datasets, numBins) {
   if (!filter.dataId) return null;
 
   return filter.dataId.reduce((acc, dataId, datasetIdx) => {
-    if (filter.bins?.[dataId]) {
-      // don't recalculate bins
-      acc[dataId] = filter.bins[dataId];
-      return acc;
-    }
-    const fieldName = filter.name[datasetIdx];
-    if (dataId && fieldName) {
-      const dataset = datasets[dataId];
-      const field = dataset?.getColumnField(fieldName);
-      if (dataset && field) {
-        const indexes = runGpuFilterForPlot(dataset, filter);
-        const valueAccessor = index => field.valueAccessor({index});
-        acc[dataId] = histogramFromDomain(domain, indexes, numBins, valueAccessor);
-      }
-    }
-    return acc;
+      throw new Error("STUB");
   }, {});
 }
 
@@ -681,14 +540,7 @@ export function updateRangeFilterPlotType(
 }
 
 export function getChartTitle(yAxis: Field, plotType: PlotType): string {
-  const yAxisName = yAxis?.displayName;
-  const {aggregation} = plotType;
-
-  if (yAxisName) {
-    return capitalizeFirstLetter(`${aggregation} ${yAxisName} over Time`);
-  }
-
-  return `Count of Rows over Time`;
+    throw new Error("STUB");
 }
 
 export function getDefaultPlotType(filter, datasets) {

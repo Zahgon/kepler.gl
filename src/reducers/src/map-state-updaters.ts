@@ -108,57 +108,7 @@ export const updateMapUpdater = (
   state: MapState,
   action: MapStateActions.UpdateMapUpdaterAction
 ): MapState => {
-  const {viewport: inputViewport, mapIndex = 0} = action.payload;
-  const viewport = validateViewPort(inputViewport);
-
-  if (state.isViewportSynced) {
-    // The `updateViewport` function is typed as (Viewport, Viewport) -> Viewport but here the
-    // expected typing is (MapState, Viewport) -> MapState.
-    // this could be a potential bug as we treat Viewport and MapState as equal seemingly
-    // @ts-expect-error Type 'Viewport' is missing the following properties from type 'MapState': isSplit, isViewportSynced, isZoomLocked, splitMapViewports
-    return updateViewport(state, viewport);
-  }
-
-  let otherViewportMapIndex = -1;
-  const splitMapViewports = state.splitMapViewports.map((currentViewport, i) => {
-    if (i === mapIndex) {
-      // update the matching viewport with the newViewport info in the action payload
-      return updateViewport(currentViewport, viewport);
-    }
-
-    otherViewportMapIndex = i;
-    // make no changes to the other viewport (yet)
-    return currentViewport;
-  });
-
-  // make conditional updates to the other viewport not matching this payload's `mapIndex`
-  if (Number.isFinite(otherViewportMapIndex) && otherViewportMapIndex > -1) {
-    // width and height are a special case and are always updated
-    splitMapViewports[otherViewportMapIndex] = {
-      ...splitMapViewports[otherViewportMapIndex],
-      width: splitMapViewports[mapIndex].width,
-      height: splitMapViewports[mapIndex].height
-    };
-
-    if (state.isZoomLocked) {
-      // update the other viewport with the new zoom from the split viewport that was updated with this payload's `mapIndex`
-      splitMapViewports[otherViewportMapIndex] = {
-        ...splitMapViewports[otherViewportMapIndex],
-        zoom: splitMapViewports[mapIndex].zoom
-      };
-    }
-  }
-
-  return {
-    // update the top-level mapState viewport with the most recently interacted-with split viewport
-    // WHY? this avoids zoom and bounds "jumping" due to a "stale" top-level mapState viewport when:
-    //  1. toggling off the unsynced viewports mode to switch to the synced viewports mode
-    //  2. toggling on the zoom lock during an unsynced viewports mode
-    ...state,
-    ...splitMapViewports[mapIndex],
-    // update the mapState with the new array of split viewports
-    splitMapViewports
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -191,12 +141,7 @@ export const fitBoundsUpdater = (
   // if fitting to bounds while split and unsynced
   // copy the new latitude, longitude, and zoom values to each split viewport
   if (newState.splitMapViewports.length) {
-    newState.splitMapViewports = newState.splitMapViewports.map(currentViewport => ({
-      ...currentViewport,
-      latitude: newState.latitude,
-      longitude: newState.longitude,
-      zoom: newState.zoom
-    }));
+    newState.splitMapViewports = newState.splitMapViewports.map(currentViewport => { throw new Error("STUB"); });
   }
 
   return newState;
@@ -208,27 +153,7 @@ export const fitBoundsUpdater = (
  * @public
  */
 export const togglePerspectiveUpdater = (state: MapState): MapState => {
-  const newState = {
-    ...state,
-    ...{
-      pitch: state.dragRotate ? 0 : 50,
-      bearing: state.dragRotate ? 0 : 24
-    },
-    dragRotate: !state.dragRotate
-  };
-
-  // if toggling 3d and 2d while split and unsynced
-  // copy the new pitch, bearing, and dragRotate values to each split viewport
-  if (newState.splitMapViewports.length) {
-    newState.splitMapViewports = newState.splitMapViewports.map(currentViewport => ({
-      ...currentViewport,
-      pitch: newState.pitch,
-      bearing: newState.bearing,
-      dragRotate: newState.dragRotate
-    }));
-  }
-
-  return newState;
+    throw new Error("STUB");
 };
 
 /**
@@ -269,7 +194,7 @@ export const receiveMapConfigUpdater = (
     // note: deepmerge by default will merge arrays by concatenating them
     // but we need to overwrite destination arrays with source arrays, if present
     // https://github.com/TehShrike/deepmerge#arraymerge-example-overwrite-target-array
-    arrayMerge: (_destinationArray, sourceArray) => sourceArray
+    arrayMerge: (_destinationArray, sourceArray) => { throw new Error("STUB"); }
   });
 
   // if center map
@@ -295,19 +220,7 @@ export const receiveMapConfigUpdater = (
  * @memberof mapStateUpdaters
  * @public
  */
-export const toggleSplitMapUpdater = (state: MapState): MapState => ({
-  ...state,
-  ...getMapDimForSplitMap(!state.isSplit, state),
-  isSplit: !state.isSplit,
-  ...(!state.isSplit === false
-    ? {
-        // if toggling to no longer split (single mode) then reset a few properties
-        isViewportSynced: true,
-        isZoomLocked: false,
-        splitMapViewports: []
-      }
-    : {})
-});
+export const toggleSplitMapUpdater = (state: MapState): MapState => { throw new Error("STUB"); };
 
 /**
  * Toggle between locked and unlocked split viewports
@@ -318,62 +231,7 @@ export const toggleSplitMapViewportUpdater = (
   state: MapState,
   action: MapStateActions.ToggleSplitMapViewportUpdaterAction
 ) => {
-  // new map state immediately gets the new, optional payload values for isViewportSynced and/or isZoomLocked
-  const newMapState = {
-    ...state,
-    ...(action.payload || {})
-  };
-
-  if (newMapState.isViewportSynced) {
-    // switching from unsynced to synced viewports
-    newMapState.splitMapViewports = [];
-  } else {
-    // switching from synced to unsynced viewports
-    // or already in unsynced mode and toggling locked zoom
-
-    if (state.isZoomLocked && !newMapState.isZoomLocked) {
-      // switching off locked zoom while unsynced
-      // don't copy the mapStates to left and right viewports because there will be zoom "jumping"
-      return newMapState;
-    }
-
-    if (!state.isZoomLocked && newMapState.isZoomLocked) {
-      // switching on locked zoom while unsynced
-      // only copy zoom viewport property from the most recently interacted-with viewport to the other
-      // TODO: do we want to check for a match a different way, such as a combo of `latitude` and `longitude`?
-      const lastUpdatedViewportIndex = newMapState.splitMapViewports.findIndex(
-        v => newMapState.zoom === v.zoom
-      );
-
-      const splitMapViewports = newMapState.splitMapViewports.map((currentViewport, i) => {
-        if (i === lastUpdatedViewportIndex) {
-          // no zoom to modify here
-          return currentViewport;
-        }
-        // the other viewport gets the most recently interacted-with viewport's zoom
-        // WHY? the viewport the user was last interacting with will set zoom across the board for smooth UX
-        return {
-          ...currentViewport,
-          zoom: newMapState.splitMapViewports[lastUpdatedViewportIndex].zoom
-        };
-      });
-
-      newMapState.splitMapViewports = splitMapViewports;
-
-      return newMapState;
-    }
-
-    // if current viewport is synced, and we are unsyncing it
-    // or already in unsynced mode and NOT toggling locked zoom
-    // make a fresh copy of the current viewport object, assign it to splitMapViewports[]
-    // pickViewportPropsFromMapState is called twice to avoid memory allocation conflicts
-    const leftViewport = pickViewportPropsFromMapState(newMapState);
-    const rightViewport = pickViewportPropsFromMapState(newMapState);
-    newMapState.splitMapViewports = [leftViewport, rightViewport];
-  }
-
-  // return new state
-  return newMapState;
+    throw new Error("STUB");
 };
 
 // Helpers
@@ -418,7 +276,7 @@ function updateViewportBasedOnBounds(state: MapState, newMapState: MapState) {
 
   // If maxBounds has changed reset the viewport to snap to bounds
   const hasMaxBoundsChanged =
-    !state.maxBounds || !state.maxBounds.every((val, idx) => val === newStateMaxBounds[idx]);
+    !state.maxBounds || !state.maxBounds.every((val, idx) => { throw new Error("STUB"); });
   if (hasMaxBoundsChanged) {
     // Check if the newMapState viewport is within maxBounds
     if (!booleanWithin(viewportBoundsPolygon, maxBoundsPolygon)) {
@@ -476,7 +334,7 @@ export function pickViewportPropsFromMapState(state: MapState): Viewport {
 /** Select items from object whose value is not undefined */
 const definedProps = obj =>
   Object.entries(obj).reduce(
-    (accu, [k, v]) => ({...accu, ...(v !== undefined ? {[k]: v} : {})}),
+    (accu, [k, v]) => { throw new Error("STUB"); },
     {}
   );
 

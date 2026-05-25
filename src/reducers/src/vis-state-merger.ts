@@ -57,41 +57,7 @@ export function mergeFilters<S extends VisState>(
   filtersToMerge: NonNullable<ParsedConfig['visState']>['filters'],
   fromConfig?: boolean
 ): S {
-  const preserveFilterOrder = fromConfig
-    ? filtersToMerge?.map(l => l.id)
-    : state.preserveFilterOrder;
-
-  if (!Array.isArray(filtersToMerge) || !filtersToMerge.length) {
-    return state;
-  }
-
-  const {validated, failed, updatedDatasets} = validateFiltersUpdateDatasets(state, filtersToMerge);
-  let updatedFilters = insertItemBasedOnPreservedOrder(
-    state.filters,
-    validated,
-    preserveFilterOrder
-  );
-
-  // merge filter with existing
-  updatedFilters = resetFilterGpuMode(updatedFilters);
-  updatedFilters = assignGpuChannels(updatedFilters);
-  // filter data
-  const datasetsToFilter = uniq(flattenDeep(validated.map(f => f.dataId)));
-
-  const filtered = applyFiltersToDatasets(
-    datasetsToFilter,
-    updatedDatasets,
-    updatedFilters,
-    state.layers
-  );
-
-  return {
-    ...state,
-    filters: updatedFilters,
-    datasets: filtered,
-    preserveFilterOrder,
-    filterToBeMerged: [...state.filterToBeMerged, ...failed]
-  };
+    throw new Error("STUB");
 }
 
 // replace dataId in saved Filter
@@ -100,31 +66,7 @@ export function replaceFilterDatasetIds(
   dataId: string,
   dataIdToUse: string
 ) {
-  const replaced: Filter[] = [];
-  savedFilter.forEach(filter => {
-    if (filter.dataId.includes(dataId)) {
-      const newDataId = filter.dataId.map(d => (d === dataId ? dataIdToUse : d));
-      let plotType;
-      // TODO: more generic approach to save plotType.colorsByDataId
-      if (filter.plotType?.colorsByDataId?.[dataId]) {
-        // replace colorByDataId in filter.plotType
-        const {[dataId]: color, ...rest} = filter.plotType?.colorsByDataId || {};
-        plotType = {
-          ...filter.plotType,
-          colorsByDataId: {
-            ...rest,
-            [dataIdToUse]: color
-          }
-        };
-      }
-      replaced.push({
-        ...filter,
-        dataId: newDataId,
-        ...(plotType ? {plotType} : {})
-      });
-    }
-  });
-  return replaced.length ? replaced : null;
+    throw new Error("STUB");
 }
 
 export function isSavedLayerConfigV1(layerConfig: any): boolean {
@@ -153,29 +95,7 @@ function insertItemBasedOnPreservedOrder(
   preservedOrder: any[] = [],
   defaultStart?: boolean
 ) {
-  let newItems = [...currentItems];
-
-  for (const item of items) {
-    const expectedIdx = preservedOrder.indexOf(item.id);
-    // insertAt the end by default
-    let insertAt = defaultStart ? 0 : newItems.length;
-    if (expectedIdx > 0) {
-      // look for layer to insert after
-      let i = expectedIdx + 1;
-      let preceedIdx = -1;
-      while (i-- > 0 && preceedIdx < 0) {
-        // keep looking for preceed layer that is already loaded
-        const preceedItemId = preservedOrder[i - 1];
-        preceedIdx = newItems.findIndex(d => d.id === preceedItemId);
-      }
-      if (preceedIdx > -1) {
-        // if found
-        insertAt = preceedIdx + 1;
-      }
-    }
-    newItems = arrayInsert(newItems, insertAt, item);
-  }
-  return newItems;
+    throw new Error("STUB");
 }
 
 export function createLayerFromConfig(state: VisState, layerConfig: any): Layer | null {
@@ -212,8 +132,7 @@ export function serializeFilter(
   newFilter: Filter,
   schema: KeplerGLSchemaClass
 ): ParsedFilter | undefined {
-  const serializedVisState = serializeVisState({filters: [newFilter]}, schema);
-  return serializedVisState?.filters?.[0];
+    throw new Error("STUB");
 }
 
 /**
@@ -237,11 +156,7 @@ export function serializeEffect(
   newEffect: EffectType,
   schema: KeplerGLSchemaClass
 ): ParsedEffect | undefined {
-  const serializedVisState = serializeVisState(
-    {effects: [newEffect], effectOrder: [newEffect.id]},
-    schema
-  );
-  return serializedVisState?.effects?.[0];
+    throw new Error("STUB");
 }
 
 /**
@@ -266,44 +181,7 @@ export function mergeLayers<S extends VisState>(
   layersToMerge: NonNullable<ParsedConfig['visState']>['layers'] = [],
   fromConfig?: boolean
 ): S {
-  const preserveLayerOrder = fromConfig
-    ? getLayerOrderFromLayers(layersToMerge)
-    : state.preserveLayerOrder;
-  if (!Array.isArray(layersToMerge) || !layersToMerge.length) {
-    return state;
-  }
-  // don't merge layer if dataset is being merged
-  const unmerged: ParsedLayer[] = [];
-  const toMerge: ParsedLayer[] = [];
-  layersToMerge.forEach((l: ParsedLayer) => {
-    if (l?.config?.dataId && state.isMergingDatasets[l.config.dataId]) {
-      unmerged.push(l);
-    } else {
-      toMerge.push(l);
-    }
-  });
-
-  const {validated: mergedLayer, failed} = validateLayersByDatasets(
-    state.datasets,
-    state.layerClasses,
-    toMerge
-  );
-  unmerged.push(...failed);
-  // put new layers in front of current layers
-  const {newLayerOrder, newLayers} = insertLayerAtRightOrder(
-    state.layers,
-    mergedLayer,
-    state.layerOrder,
-    preserveLayerOrder
-  );
-
-  return {
-    ...state,
-    layers: newLayers,
-    layerOrder: newLayerOrder,
-    preserveLayerOrder,
-    layerToBeMerged: [...state.layerToBeMerged, ...unmerged]
-  };
+    throw new Error("STUB");
 }
 
 export function insertLayerAtRightOrder(
@@ -312,29 +190,7 @@ export function insertLayerAtRightOrder(
   currentOrder,
   preservedOrder: string[] = []
 ) {
-  if (!layersToInsert?.length) {
-    return {newLayers: currentLayers, newLayerOrder: currentOrder};
-  }
-  // perservedOrder ['a', 'b', 'c'];
-  // layerOrder ['a', 'b', 'c']
-  const currentLayerQueue = currentOrder
-    .map(id => findById(id)(currentLayers))
-    .filter(layer => Boolean(layer));
-  const newLayers = currentLayers.concat(layersToInsert);
-  const newLayerOrderQueue = insertItemBasedOnPreservedOrder(
-    currentLayerQueue,
-    layersToInsert,
-    preservedOrder,
-    true
-  );
-
-  // reconstruct layerOrder after insert
-  const newLayerOrder = getLayerOrderFromLayers(newLayerOrderQueue);
-
-  return {
-    newLayerOrder,
-    newLayers
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -345,169 +201,22 @@ export function mergeInteractions<S extends VisState>(
   state: S,
   interactionToBeMerged: Partial<SavedInteractionConfig> | undefined
 ): S {
-  const merged: NestedPartial<SavedInteractionConfig> = {};
-  const unmerged: Partial<SavedInteractionConfig> = {};
-
-  if (interactionToBeMerged) {
-    (Object.keys(interactionToBeMerged) as Array<keyof SavedInteractionConfig>).forEach(key => {
-      if (!state.interactionConfig[key]) {
-        return;
-      }
-
-      const currentConfig =
-        key === 'tooltip' || key === 'brush' || key === 'geocoder'
-          ? state.interactionConfig[key].config
-          : null;
-
-      const {enabled, ...configSaved} = interactionToBeMerged[key] || {};
-
-      let configToMerge = configSaved;
-
-      if (key === 'tooltip') {
-        const {mergedTooltip, unmergedTooltip} = mergeInteractionTooltipConfig(
-          state,
-          configSaved as SavedInteractionConfig['tooltip']
-        );
-
-        // merge new dataset tooltips with original dataset tooltips
-        configToMerge = {
-          fieldsToShow: {
-            ...(currentConfig as TooltipInfo['config']).fieldsToShow,
-            ...mergedTooltip
-          }
-        };
-
-        if (Object.keys(unmergedTooltip).length) {
-          // @ts-expect-error
-          unmerged.tooltip = {fieldsToShow: unmergedTooltip, enabled: Boolean(enabled)};
-        }
-      }
-
-      merged[key] = {
-        ...state.interactionConfig[key],
-        enabled: Boolean(enabled),
-        ...(currentConfig
-          ? {
-              config: pick(
-                {
-                  ...currentConfig,
-                  ...configToMerge
-                },
-                Object.keys(currentConfig)
-              )
-            }
-          : {})
-      };
-    });
-  }
-
-  const nextState = {
-    ...state,
-    interactionConfig: {
-      ...state.interactionConfig,
-      ...merged
-    },
-    interactionToBeMerged: savedUnmergedInteraction(state, unmerged)
-  };
-  return nextState;
+    throw new Error("STUB");
 }
 
 function combineInteractionConfigs(configs: SavedInteractionConfig[]): SavedInteractionConfig {
-  const combined = {...configs[0]};
-  // handle each property key of an `InteractionConfig`, e.g. tooltip, geocoder, brush, coordinate
-  // by combining values for each among all passed in configs
-
-  for (const key in combined) {
-    const toBeCombinedProps = configs.map(c => c[key]);
-
-    // all of these have an enabled boolean
-    combined[key] = {
-      // are any of the configs' enabled values true?
-      enabled: toBeCombinedProps.some(p => p?.enabled)
-    };
-
-    if (key === 'tooltip') {
-      // are any of the configs' compareMode values true?
-      combined[key].compareMode = toBeCombinedProps.some(p => p?.compareMode);
-
-      // return the compare type mode, it will be either absolute or relative
-      combined[key].compareType = getValueWithHighestOccurrence(
-        toBeCombinedProps.map(p => p.compareType)
-      );
-
-      // combine fieldsToShow among all dataset ids
-      combined[key].fieldsToShow = toBeCombinedProps
-        .map(p => p.fieldsToShow)
-        .reduce((acc, nextFieldsToShow) => {
-          for (const nextDataIdKey in nextFieldsToShow) {
-            const nextTooltipFields = nextFieldsToShow[nextDataIdKey];
-            if (!acc[nextDataIdKey]) {
-              // if the dataset id is not present in the accumulator
-              // then add it with its tooltip fields
-              acc[nextDataIdKey] = nextTooltipFields;
-            } else {
-              // otherwise the dataset id is already present in the accumulator
-              // so only add the next tooltip fields for this dataset's array if they are not already present,
-              // using the tooltipField.name property for uniqueness
-              nextTooltipFields.forEach(nextTF => {
-                if (!acc[nextDataIdKey].find(({name}) => nextTF.name === name)) {
-                  acc[nextDataIdKey].push(nextTF);
-                }
-              });
-            }
-          }
-          return acc;
-        }, {});
-    }
-
-    if (key === 'brush') {
-      // keep the biggest brush size
-      combined[key].size =
-        aggregate(toBeCombinedProps, AGGREGATION_TYPES.maximum, p => p.size) ?? null;
-    }
-
-    if (key === 'geocoder') {
-      combined[key].limitSearch = toBeCombinedProps.some(p => p?.limitSearch);
-    }
-  }
-
-  return combined;
+    throw new Error("STUB");
 }
 
 function savedUnmergedInteraction<S extends VisState>(
   state: S,
   unmerged: Partial<SavedInteractionConfig>
 ) {
-  if (!unmerged?.tooltip?.fieldsToShow) {
-    return state.interactionToBeMerged;
-  }
-  return {
-    tooltip: {
-      ...state.interactionToBeMerged.tooltip,
-      ...(typeof unmerged?.tooltip?.enabled === 'boolean'
-        ? {enabled: unmerged.tooltip.enabled}
-        : {}),
-      fieldsToShow: {
-        ...state.interactionToBeMerged?.tooltip?.fieldsToShow,
-        ...unmerged?.tooltip?.fieldsToShow
-      }
-    }
-  };
+    throw new Error("STUB");
 }
 
 function replaceInteractionDatasetIds(interactionConfig, dataId: string, dataIdToReplace: string) {
-  if (interactionConfig?.tooltip?.fieldsToShow[dataId]) {
-    return {
-      ...interactionConfig,
-      tooltip: {
-        ...interactionConfig.tooltip,
-        fieldsToShow: {
-          [dataIdToReplace]: interactionConfig?.tooltip?.fieldsToShow[dataId]
-        }
-      }
-    };
-  }
-  return null;
+    throw new Error("STUB");
 }
 
 /**
@@ -521,37 +230,7 @@ export function mergeSplitMaps<S extends VisState>(
   state: S,
   splitMaps: NonNullable<ParsedConfig['visState']>['splitMaps'] = []
 ): S {
-  const merged = [...state.splitMaps];
-  const unmerged = [];
-  splitMaps.forEach((sm, i) => {
-    const entries = Object.entries(sm.layers);
-    if (entries.length > 0) {
-      entries.forEach(([id, value]) => {
-        // check if layer exists
-        const pushTo = state.layers.find(l => l.id === id) ? merged : unmerged;
-
-        // create map panel if current map is not split
-        pushTo[i] = pushTo[i] || {
-          // keep id
-          ...sm,
-          layers: pushTo === merged ? getInitialMapLayersForSplitMap(state.layers) : []
-        };
-        pushTo[i].layers = {
-          ...pushTo[i].layers,
-          [id]: value
-        };
-      });
-    } else {
-      // We are merging if there are no layers in both split map
-      merged.push(sm);
-    }
-  });
-
-  return {
-    ...state,
-    splitMaps: merged,
-    splitMapsToBeMerged: [...state.splitMapsToBeMerged, ...unmerged]
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -562,69 +241,14 @@ export function mergeEffects<S extends VisState>(
   effects: NonNullable<ParsedConfig['visState']>['effects'],
   fromConfig?: boolean
 ): S {
-  const newEffects = [
-    ...state.effects,
-    ...(effects || [])
-      .map(effect => {
-        return fromConfig
-          ? createEffect(
-              deepmerge.all([
-                effect,
-                {
-                  // collapse all panels when loading effects
-                  isConfigActive: false
-                }
-              ])
-            )
-          : (effect as EffectType);
-      })
-      .filter(effect => {
-        return Boolean(effect && effect.isValidToSave());
-      })
-  ];
-  return {
-    ...state,
-    effects: newEffects,
-    effectOrder: newEffects.map(effect => effect.id)
-  };
+    throw new Error("STUB");
 }
 
 /**
  * Merge annotations with saved config
  */
 export function mergeAnnotations<S extends VisState>(state: S, annotations: any[]): S {
-  if (!annotations || !annotations.length) {
-    return state;
-  }
-  const existingIds = new Set(state.annotations.map(a => a.id));
-  const validAnnotations = annotations
-    .filter(
-      a =>
-        a &&
-        a.id &&
-        !existingIds.has(a.id) &&
-        isAnnotationKind(a.kind) &&
-        Array.isArray(a.anchorPoint) &&
-        a.anchorPoint.length === 2
-    )
-    .map(a => ({
-      isVisible: true,
-      autoSize: true,
-      autoSizeY: true,
-      label: '',
-      lineColor: INITIAL_ANNOTATION_LINE_COLOR,
-      lineWidth: INITIAL_ANNOTATION_LINE_WIDTH,
-      textWidth: 0,
-      textHeight: 0,
-      ...a
-    }));
-  if (!validAnnotations.length) {
-    return state;
-  }
-  return {
-    ...state,
-    annotations: [...state.annotations, ...validAnnotations]
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -639,33 +263,7 @@ export function mergeInteractionTooltipConfig(
   state: VisState,
   tooltipConfig: Pick<TooltipInfo['config'], 'fieldsToShow'> | null = null
 ) {
-  const unmergedTooltip: TooltipInfo['config']['fieldsToShow'] = {};
-  const mergedTooltip: TooltipInfo['config']['fieldsToShow'] = {};
-
-  if (
-    !tooltipConfig ||
-    !tooltipConfig.fieldsToShow ||
-    !Object.keys(tooltipConfig.fieldsToShow).length
-  ) {
-    return {mergedTooltip, unmergedTooltip};
-  }
-
-  for (const dataId in tooltipConfig.fieldsToShow) {
-    if (!state.datasets[dataId] || state.isMergingDatasets[dataId]) {
-      // is not yet loaded
-      unmergedTooltip[dataId] = tooltipConfig.fieldsToShow[dataId];
-    } else {
-      // if dataset is loaded
-      const allFields = state.datasets[dataId].fields.map(d => d.name);
-      const foundFieldsToShow = tooltipConfig.fieldsToShow[dataId].filter(field =>
-        allFields.includes(field.name)
-      );
-
-      mergedTooltip[dataId] = foundFieldsToShow;
-    }
-  }
-
-  return {mergedTooltip, unmergedTooltip};
+    throw new Error("STUB");
 }
 /**
  * Merge layerBlending with saved
@@ -675,14 +273,7 @@ export function mergeLayerBlending<S extends VisState>(
   state: S,
   layerBlending: NonNullable<ParsedConfig['visState']>['layerBlending']
 ): S {
-  if (layerBlending && LAYER_BLENDINGS[layerBlending]) {
-    return {
-      ...state,
-      layerBlending
-    };
-  }
-
-  return state;
+    throw new Error("STUB");
 }
 
 /**
@@ -690,8 +281,7 @@ export function mergeLayerBlending<S extends VisState>(
  * by returning the one with the highest occurrence
  */
 function combineLayerBlendingConfigs(configs: string[]): string | null {
-  // return the mode of the layer blending type
-  return getValueWithHighestOccurrence(configs);
+    throw new Error("STUB");
 }
 
 /**
@@ -701,14 +291,7 @@ export function mergeOverlayBlending<S extends VisState>(
   state: S,
   overlayBlending: NonNullable<ParsedConfig['visState']>['overlayBlending']
 ): S {
-  if (overlayBlending && OVERLAY_BLENDINGS[overlayBlending]) {
-    return {
-      ...state,
-      overlayBlending
-    };
-  }
-
-  return state;
+    throw new Error("STUB");
 }
 
 /**
@@ -716,8 +299,7 @@ export function mergeOverlayBlending<S extends VisState>(
  * by returning the one with the highest occurrence
  **/
 function combineOverlayBlendingConfigs(configs: string[]): string | null {
-  // return the mode of the overlay blending type
-  return getValueWithHighestOccurrence(configs);
+    throw new Error("STUB");
 }
 
 /**
@@ -727,26 +309,11 @@ export function mergeAnimationConfig<S extends VisState>(
   state: S,
   animation: NonNullable<ParsedConfig['visState']>['animationConfig']
 ): S {
-  if (animation && animation.currentTime) {
-    return {
-      ...state,
-      animationConfig: {
-        ...state.animationConfig,
-        ...animation,
-        domain: null
-      }
-    };
-  }
-
-  return state;
+    throw new Error("STUB");
 }
 
 function combineAnimationConfigs(configs: SavedAnimationConfig[]): SavedAnimationConfig {
-  // get the smallest values of currentTime and speed among all configs
-  return {
-    currentTime: aggregate(configs, AGGREGATION_TYPES.minimum, c => c.currentTime) ?? null,
-    speed: aggregate(configs, AGGREGATION_TYPES.minimum, c => c.speed) ?? null
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -775,7 +342,7 @@ export function validateSavedLayerColumns(
 
     const saved = savedCols[key];
     if (saved) {
-      const fieldIdx = fields.findIndex(({name}) => name === saved);
+      const fieldIdx = fields.findIndex(({name}) => { throw new Error("STUB"); });
 
       if (fieldIdx > -1) {
         // update found columns
@@ -787,18 +354,18 @@ export function validateSavedLayerColumns(
 
   // find actual column fieldIdx, in case it has changed
   const allColFound = Object.keys(columns).every(key =>
-    validateColumn(columns[key], columns, fields)
+    { throw new Error("STUB"); }
   );
 
   const rv = allColFound ? columns : null;
   if (options.throwOnError) {
-    const requiredColumns = Object.keys(emptyCols).filter(k => !emptyCols[k].optional);
-    const missingColumns = requiredColumns.filter(k => !columns?.[k].value);
+    const requiredColumns = Object.keys(emptyCols).filter(k => { throw new Error("STUB"); });
+    const missingColumns = requiredColumns.filter(k => { throw new Error("STUB"); });
     if (missingColumns.length) {
       throw new Error(`Layer has missing or invalid columns: ${missingColumns.join(', ')}`);
     }
     const configColumns = Object.keys(savedCols);
-    const invalidColumns = configColumns.filter(k => !columns?.[k]?.value);
+    const invalidColumns = configColumns.filter(k => { throw new Error("STUB"); });
     if (invalidColumns.length) {
       throw new Error(`Layer has invalid columns: ${invalidColumns.join(', ')}`);
     }
@@ -843,23 +410,7 @@ export function validateSavedTextLabel(
 
   // validate field
   return savedTextLabels.map(textLabel => {
-    const field = textLabel.field
-      ? fields.find(fd =>
-          Object.keys(textLabel.field).every(key => textLabel.field[key] === fd[key])
-        )
-      : null;
-
-    if (field === undefined && options.throwOnError) {
-      throw new Error(`Layer has invalid text label field: ${JSON.stringify(textLabel.field)}`);
-    }
-
-    return Object.keys(layerTextLabel).reduce(
-      (accu, key) => ({
-        ...accu,
-        [key]: key === 'field' ? field : textLabel[key] || layerTextLabel[key]
-      }),
-      {}
-    );
+      throw new Error("STUB");
   });
 }
 
@@ -874,30 +425,7 @@ export function validateSavedVisualChannels(
   options: {throwOnError?: boolean} = {}
 ): null | Layer {
   Object.values(newLayer.visualChannels).forEach(({field, scale, key}) => {
-    let foundField;
-    if (savedLayer.config) {
-      if (savedLayer.config[field]) {
-        foundField = fields.find(
-          fd => savedLayer.config && fd.name === savedLayer.config[field].name
-        );
-      }
-
-      const foundChannel = {
-        ...(foundField ? {[field]: foundField} : {}),
-        ...(savedLayer.config[scale] ? {[scale]: savedLayer.config[scale]} : {})
-      };
-      if (Object.keys(foundChannel).length) {
-        newLayer.updateLayerConfig(foundChannel);
-      }
-
-      newLayer.validateVisualChannel(key);
-      if (options.throwOnError) {
-        const fieldName = savedLayer.config?.[field]?.name;
-        if (fieldName && fieldName !== newLayer.config[field]?.name) {
-          throw new Error(`Layer has invalid visual channel field: ${field}`);
-        }
-      }
-    }
+      throw new Error("STUB");
   });
   return newLayer;
 }
@@ -917,26 +445,7 @@ export function validateLayersByDatasets(
   const failed: NonNullable<ParsedConfig['visState']>['layers'] = [];
 
   layers.forEach(layer => {
-    let validateLayer: Layer | null = null;
-
-    if (layer?.config?.dataId) {
-      if (datasets[layer.config.dataId]) {
-        // datasets are already loaded
-        validateLayer = validateLayerWithData(
-          datasets[layer.config.dataId],
-          layer,
-          layerClasses,
-          options
-        );
-      }
-    }
-
-    if (validateLayer) {
-      validated.push(validateLayer);
-    } else {
-      // datasets not yet loaded
-      failed.push(layer);
-    }
+      throw new Error("STUB");
   });
 
   return {validated, failed};
@@ -951,7 +460,7 @@ function _getColumnConfigForValidation(newLayer) {
   // if columnMode is defined, find column mode config
   const colModeConfig = newLayer.config.columnMode
     ? (newLayer.supportedColumnModes || []).find(
-        colMode => colMode.key === newLayer.config.columnMode
+        colMode => { throw new Error("STUB"); }
       )
     : null;
 
@@ -961,10 +470,7 @@ function _getColumnConfigForValidation(newLayer) {
       ...(colModeConfig.requiredColumns || []),
       ...(colModeConfig.optionalColumns || [])
     ].reduce(
-      (accu, key) => ({
-        ...accu,
-        [key]: columnConfig[key]
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {}
     );
   }
@@ -1070,36 +576,11 @@ export function validateLayerWithData(
 }
 
 export function mergeEditor<S extends VisState>(state: S, savedEditor: SavedEditor) {
-  if (!savedEditor) {
-    return state;
-  }
-  return {
-    ...state,
-    editor: {
-      ...state.editor,
-      features: [...state.editor.features, ...(savedEditor.features || [])],
-      // if savedEditor.visible is undefined keep state.editor.visible
-      visible: savedEditor.visible ?? state.editor.visible
-    }
-  };
+    throw new Error("STUB");
 }
 
 function combineEditorConfigs(configs: SavedEditor[]): SavedEditor {
-  return configs.reduce(
-    (acc, nextConfig) => {
-      return {
-        ...acc,
-        features: [...acc.features, ...(nextConfig.features || [])]
-      };
-    },
-    {
-      // start with:
-      // - empty array for features accumulation
-      // - and are any of the configs' visible values true?
-      features: [],
-      visible: configs.some(c => c?.visible)
-    }
-  );
+    throw new Error("STUB");
 }
 
 /**
@@ -1115,13 +596,10 @@ export function mergeDatasetsByOrder(state: VisState, newDataEntries: Datasets):
   if (Array.isArray(state.preserveDatasetOrder)) {
     // preserveDatasetOrder  might not include the  new datasets
     const newDatasetIds = Object.keys(merged).filter(
-      id => !state.preserveDatasetOrder?.includes(id)
+      id => { throw new Error("STUB"); }
     );
     return [...state.preserveDatasetOrder, ...newDatasetIds].reduce(
-      (accu, dataId) => ({
-        ...accu,
-        ...(merged[dataId] ? {[dataId]: merged[dataId]} : {})
-      }),
+      (accu, dataId) => { throw new Error("STUB"); },
       {}
     );
   }
@@ -1135,21 +613,7 @@ export function mergeDatasetsByOrder(state: VisState, newDataEntries: Datasets):
  * It ignores `undefined` or `null` values, but returns `null` if no mode could be calculated.
  */
 function getValueWithHighestOccurrence<T>(arr: T[]): T | null {
-  const tallys = new Map();
-  arr.forEach(value => {
-    if (notNullorUndefined(value)) {
-      if (!tallys.has(value)) {
-        tallys.set(value, 1);
-      } else {
-        tallys.set(value, tallys.get(value) + 1);
-      }
-    }
-  });
-  // return the value with the highest total occurrence count
-  if (tallys.size === 0) {
-    return null;
-  }
-  return [...tallys.entries()]?.reduce((acc, next) => (next[1] > acc[1] ? next : acc))[0];
+    throw new Error("STUB");
 }
 
 export const VIS_STATE_MERGERS: VisStateMergers<any> = [

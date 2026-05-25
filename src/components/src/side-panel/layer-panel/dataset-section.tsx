@@ -27,36 +27,23 @@ type DatasetSectionProps = {
 };
 
 const StyledDatasetTitle = styled.div<{$showDatasetList?: boolean}>`
-  line-height: ${props => props.theme.sidePanelTitleLineHeight};
+  line-height: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
   letter-spacing: 1.25px;
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: ${props => (props.$showDatasetList ? '16px' : '4px')};
+  margin-bottom: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledDatasetSection = styled.div`
-  border-bottom: 1px solid ${props => props.theme.sidePanelBorderColor};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
 `;
 
 export function AddDataButtonFactory() {
-  const AddDataButton: React.FC<AddDataButtonProps> = React.memo(({onClick, isInactive}) => (
-    <Button
-      className="add-data-button"
-      onClick={onClick}
-      inactive={!isInactive}
-      width="105px"
-      secondary
-    >
-      <Add height="12px" />
-      <FormattedMessage id={'layerManager.addData'} />
-    </Button>
-  ));
-  AddDataButton.displayName = 'AddDataButton';
-  return AddDataButton;
+    throw new Error("STUB");
 }
 
 DatasetSectionFactory.deps = [SourceDataCatalogFactory, AddDataButtonFactory];
@@ -65,38 +52,7 @@ function DatasetSectionFactory(
   SourceDataCatalog: ReturnType<typeof SourceDataCatalogFactory>,
   AddDataButton: ReturnType<typeof AddDataButtonFactory>
 ) {
-  const DatasetSection: React.FC<DatasetSectionProps> = props => {
-    const {
-      datasets,
-      showDatasetTable,
-      updateTableColor,
-      showDeleteDataset,
-      removeDataset,
-      showDatasetList,
-      showAddDataModal
-    } = props;
-    const datasetCount = Object.keys(datasets).length;
-
-    return (
-      <StyledDatasetSection>
-        <StyledDatasetTitle $showDatasetList={showDatasetList}>
-          <span>Datasets{datasetCount ? `(${datasetCount})` : ''}</span>
-          <AddDataButton onClick={showAddDataModal} isInactive={!datasetCount} />
-        </StyledDatasetTitle>
-        {showDatasetList && (
-          <SourceDataCatalog
-            datasets={datasets}
-            showDatasetTable={showDatasetTable}
-            updateTableColor={updateTableColor}
-            removeDataset={removeDataset}
-            showDeleteDataset={showDeleteDataset}
-          />
-        )}
-      </StyledDatasetSection>
-    );
-  };
-
-  return DatasetSection;
+    throw new Error("STUB");
 }
 
 export default DatasetSectionFactory;

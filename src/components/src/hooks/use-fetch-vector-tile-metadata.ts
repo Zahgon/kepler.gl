@@ -17,15 +17,7 @@ type FetchVectorTileMetadataProps = {
 };
 
 const DEFAULT_PROCESS_FUNCTION = (json: PMTilesMetadata | TileJSON): VectorTileMetadata => {
-  return {
-    metaJson: null,
-    bounds: null,
-    center: null,
-    maxZoom: null,
-    minZoom: null,
-    fields: [],
-    ...json
-  };
+    throw new Error("STUB");
 };
 
 type FetchVectorTileMetadataReturn = {
@@ -46,56 +38,7 @@ export default function useFetchVectorTileMetadata({
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const getAndProcessMetadata = async () => {
-      setError(null);
-      setData(null);
-      if (metadataUrl) {
-        setLoading(true);
-
-        try {
-          let metadata: PMTilesMetadata | TileJSON | null = null;
-          if (remoteTileFormat === RemoteTileFormat.MVT) {
-            metadata = await getMVTMetadata(metadataUrl);
-
-            // MVTSource returns messy partial metadata
-            // MVTSource.createDataSource('', {
-            //   mvt: {
-            //     metadataUrl: decodeURIComponent(url)
-            //   }
-            // })
-          } else {
-            const tileSource = PMTilesSource.createDataSource(metadataUrl, {});
-            metadata = await tileSource.metadata;
-          }
-
-          // Since we switched to Source.createDataSource detailed response errors aren't available here...
-          if (!metadata) {
-            throw new Error('Failed to fetch metadata');
-          }
-
-          const processedMetadata = process(metadata);
-          if (processedMetadata instanceof Error) {
-            setError(processedMetadata);
-          } else {
-            setError(null);
-
-            await getFieldsFromTile({
-              remoteTileFormat,
-              tilesetUrl,
-              metadataUrl,
-              metadata: processedMetadata
-            });
-
-            setData(processedMetadata);
-          }
-        } catch (metadataError) {
-          setError(metadataError as any);
-        }
-        setLoading(false);
-      }
-    };
-
-    getAndProcessMetadata();
+      throw new Error("STUB");
   }, [metadataUrl, tilesetUrl, remoteTileFormat, setError, setData, process]);
 
   return {data, loading, error};

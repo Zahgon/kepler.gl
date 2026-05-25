@@ -121,7 +121,7 @@ type AddLayerArgs = {
 };
 
 function isAddLayerArgs(args: any): args is AddLayerArgs {
-  return typeof args === 'object' && args !== null && 'datasetName' in args && 'layerType' in args;
+    throw new Error("STUB");
 }
 
 type AddLayerFunctionContext = {
@@ -129,7 +129,7 @@ type AddLayerFunctionContext = {
 };
 
 function isAddLayerFunctionContext(context: any): context is AddLayerFunctionContext {
-  return context && typeof context.getDatasets === 'function';
+    throw new Error("STUB");
 }
 
 type ExecuteAddLayerResult = {
@@ -147,171 +147,13 @@ type ExecuteAddLayerResult = {
 };
 
 async function executeAddLayer(args, options): Promise<ExecuteAddLayerResult> {
-  try {
-    if (!isAddLayerArgs(args)) {
-      throw new Error('Invalid addLayer arguments');
-    }
-
-    if (!isAddLayerFunctionContext(options.context)) {
-      throw new Error('Invalid addLayer context');
-    }
-
-    const {
-      datasetName,
-      layerName,
-      latitudeColumn,
-      longitudeColumn,
-      layerType,
-      colorBy,
-      colorType,
-      colorMap
-    } = args;
-
-    const datasets = options.context.getDatasets();
-
-    // check if dataset exists in kepler.gl
-    const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-    if (!datasetId) {
-      throw new Error(`Dataset ${datasetName} not found.`);
-    }
-
-    // check if field exists in the dataset
-    const dataset = datasets[datasetId];
-
-    // check if layerType is valid
-    let layer = guessDefaultLayer(dataset, layerType);
-
-    const layerId = layer?.id || `layer_${generateId()}`;
-
-    if (!layer) {
-      // for point layer, try to creat a point layer manually if LLM sugggests Lat/Lng fields
-      if (layerType === 'point' && latitudeColumn && longitudeColumn) {
-        layer = {
-          id: layerId,
-          type: 'point',
-          config: {
-            dataId: datasetId,
-            label: layerName || `${datasetName}-${layerType}`,
-            columns: {
-              lat: {value: latitudeColumn, fieldIdx: dataset.getColumnFieldIdx(latitudeColumn)},
-              lng: {value: longitudeColumn, fieldIdx: dataset.getColumnFieldIdx(longitudeColumn)}
-            }
-          },
-          visConfig: {
-            colorRange: {
-              name: 'Ice And Fire',
-              type: 'diverging',
-              category: 'Uber',
-              colors: ['#D50255', '#FEAD54', '#FEEDB1', '#E8FEB5', '#49E3CE', '#0198BD']
-            }
-          }
-        } as any;
-      }
-    }
-    if (!layer) {
-      throw new Error(`Invalid layer type: ${layerType}.`);
-    }
-
-    const columns = layer?.config?.columns || {};
-
-    // construct new layer config for addLayer() action
-    const newLayer = {
-      id: layerId,
-      type: layer.type,
-      config: {
-        ...layer.config,
-        dataId: datasetId,
-        label: layerName || `${datasetName}-${layerType}`,
-        columns: Object.keys(columns).reduce((acc, key) => {
-          const column = columns[key];
-          if (column) {
-            acc[key] = column.value;
-          }
-          return acc;
-        }, {})
-      }
-    };
-
-    if (colorBy) {
-      const colorField = dataset.fields.find(f => f.name === colorBy);
-      if (!colorField) {
-        throw new Error(`Field ${colorBy} not found.`);
-      }
-      // create kepler.gl's colorMap from uniqueValues and breaks
-      const colorScale = colorType === 'breaks' ? 'custom' : 'customOrdinal';
-      const colors = colorMap?.map(color => color.color);
-      const keplerColorMap = colorMap?.map(color => [color.value, color.color]);
-      const colorRange = {
-        name: 'color.customPalette',
-        type: 'custom',
-        category: 'Custom',
-        colors,
-        colorMap: keplerColorMap
-      };
-
-      newLayer.config['colorScale'] = colorScale;
-      newLayer.config['colorField'] = colorField;
-      newLayer.config['strokeColorScale'] = colorScale;
-      newLayer.config['strokeColorField'] = colorField;
-      newLayer.config.visConfig['colorRange'] = colorRange;
-      newLayer.config.visConfig['strokeColorRange'] = colorRange;
-      newLayer.config['visualChannels'] = {
-        colorField: {
-          name: colorBy,
-          type: colorField?.type
-        },
-        colorScale
-      };
-    }
-
-    return {
-      llmResult: {
-        success: true,
-        layer: JSON.stringify(newLayer),
-        details: `map layer ${layerId} will be added to the map.`
-      },
-      additionalData: {
-        layer: newLayer,
-        datasetId
-      }
-    };
-  } catch (error) {
-    return {
-      llmResult: {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-        instruction:
-          'Try to fix the error. If the error persists, pause the execution and ask the user to try with different prompt and context.'
-      }
-    };
-  }
+    throw new Error("STUB");
 }
 
 export function guessDefaultLayer(dataset: KeplerTable, layerType: string) {
-  // special case for hexagon layer, which could be implemented as findDefaultLayerProps() in hexagon-layer.tsx
-  if (layerType === 'hexagon') {
-    if (dataset.fieldPairs && dataset.fieldPairs.length > 0) {
-      const props = dataset.fieldPairs.map(fieldPair => ({
-        isVisible: true,
-        label: 'Hexbin',
-        columns: fieldPair.pair
-      }));
-      const layer = new LayerClasses.hexagon(props[0]);
-      return layer;
-    }
-  }
-  const defaultLayers = findDefaultLayer(dataset, LayerClasses);
-  const layer = defaultLayers.find(l => l.type === layerType);
-  return layer || defaultLayers.length > 0 ? defaultLayers[0] : null;
+    throw new Error("STUB");
 }
 
 export function AddLayerToolComponent({layer, datasetId}) {
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(addLayerAction(layer, datasetId));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return null;
+    throw new Error("STUB");
 }

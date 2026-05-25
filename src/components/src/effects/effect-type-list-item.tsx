@@ -36,18 +36,18 @@ const StyledListItem = styled.div`
   transition: background-color 0.4s;
 
   &:hover {
-    background-color: ${props => props.theme.effectTypeIconBgHoverColor};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 
   .effect-type-selector__item__icon {
     display: flex;
-    height: ${props => props.theme.effectTypeIconSizeL}px;
-    width: ${props => props.theme.effectTypeIconSizeL}px;
+    height: ${props => { throw new Error("STUB"); }}px;
+    width: ${props => { throw new Error("STUB"); }}px;
     border-radius: 2px;
 
     .effect-preview {
-      height: ${props => props.theme.effectTypeIconSizeL}px;
-      width: ${props => props.theme.effectTypeIconSizeL}px;
+      height: ${props => { throw new Error("STUB"); }}px;
+      width: ${props => { throw new Error("STUB"); }}px;
     }
   }
 
@@ -55,8 +55,8 @@ const StyledListItem = styled.div`
     text-transform: capitalize;
     font-size: 10px;
     text-align: center;
-    color: ${props => props.theme.effectPanelTextMain};
-    max-width: ${props => props.theme.effectTypeIconSizeL}px;
+    color: ${props => { throw new Error("STUB"); }};
+    max-width: ${props => { throw new Error("STUB"); }}px;
     line-height: 14px;
     padding-top: 2px;
   }
@@ -74,7 +74,7 @@ const StyledPlaceholderButton = styled.div`
   margin-left: 3px;
   margin-right: 3px;
   letter-spacing: 0.3px;
-  font-family: ${props => props.theme.effectPanelAddEffectFontFamily};
+  font-family: ${props => { throw new Error("STUB"); }};
   font-weight: 500;
 `;
 
@@ -84,55 +84,11 @@ const StyledPlaceholderButton = styled.div`
  * @returns {string}
  */
 const getImageUrl = type => {
-  const kebab = type.replace(
-    /[A-Z]+(?![a-z])|[A-Z]/g,
-    ($, ofs) => (ofs ? '-' : '') + $.toLowerCase()
-  );
-  return `${getApplicationConfig().cdnUrl}/images/effects/${kebab}.png`;
+    throw new Error("STUB");
 };
 
 export function EffectTypeListItemFactory() {
-  const EffectTypeListItem: React.FC<EffectTypeListItemProps> = ({value, isTile, className}) => {
-    const intl = useIntl();
-
-    if (value?.type === DUMMY_ITEM_ID) {
-      return (
-        <StyledPlaceholderButton>
-          <StyledAddButton />
-          <FormattedMessage id={'effectManager.addEffect'} />
-        </StyledPlaceholderButton>
-      );
-    }
-
-    const tooltipId = `effect-type-${value.type}`;
-    const description = value.description
-      ? intl.formatMessage({id: value.description, defaultMessage: ''})
-      : '';
-
-    return (
-      <StyledListItem
-        className={classNames('effect-type-selector__item__inner', className, {
-          list: !isTile
-        })}
-        data-tip={description || undefined}
-        data-for={description ? tooltipId : undefined}
-      >
-        <div className="effect-type-selector__item__icon">
-          <img className="effect-preview" src={getImageUrl(value.type)} />
-        </div>
-        <div className="effect-type-selector__item__label">
-          <FormattedMessage id={`effect.type.${value.type}`} defaultMessage={value.name} />
-        </div>
-        {description ? (
-          <MultilineTooltip id={tooltipId} effect="solid" place="bottom" delayShow={300}>
-            {description}
-          </MultilineTooltip>
-        ) : null}
-      </StyledListItem>
-    );
-  };
-
-  return withTheme(EffectTypeListItem);
+    throw new Error("STUB");
 }
 
 export default EffectTypeListItemFactory;

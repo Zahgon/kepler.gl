@@ -16,12 +16,7 @@ import {getFieldFormatLabels} from '@kepler.gl/utils';
 import {ColMeta} from '@kepler.gl/types';
 import {ArrowDown, ArrowUp, Clipboard, Pin, Cancel, Hash} from '../icons';
 
-const ListItem = ({value}) => (
-  <div>
-    <value.icon height="13px" />
-    {value.display}
-  </div>
-);
+const ListItem = ({value}) => { throw new Error("STUB"); };
 
 // make hash icon smaller
 const StyledOptionsDropdown = styled.div`
@@ -78,38 +73,7 @@ export type FormatterDropdownProps = {
 export const FormatterDropdown: React.FC<FormatterDropdownProps> = (
   props: FormatterDropdownProps
 ) => {
-  const {
-    left,
-    top,
-    isOpened,
-    displayFormat = 'None',
-    setDisplayFormat,
-    onClose,
-    formatLabels
-  } = props;
-  const selectionIndex = formatLabels.findIndex(label => label.format === displayFormat);
-
-  const onSelectDisplayFormat = useCallback(
-    result => {
-      setDisplayFormat?.(result);
-      onClose();
-    },
-    [setDisplayFormat, onClose]
-  );
-
-  return (
-    <Portaled left={left} top={top} isOpened={isOpened} onClose={onClose}>
-      <StyledPopover className="formatter-popover">
-        <DropdownList
-          options={formatLabels}
-          selectionIndex={selectionIndex}
-          displayOption={option => (option as TooltipFormat).label}
-          onOptionSelected={onSelectDisplayFormat}
-          light
-        />
-      </StyledPopover>
-    </Portaled>
-  );
+    throw new Error("STUB");
 };
 
 export interface OptionDropdownProps {
@@ -127,97 +91,7 @@ export interface OptionDropdownProps {
 }
 
 const OptionDropdown = (props: OptionDropdownProps) => {
-  const {
-    isOpened,
-    column,
-    colMeta,
-    toggleMoreOptions,
-    sortTableColumn,
-    pinTableColumn,
-    copyTableColumn,
-    setDisplayFormat
-  } = props;
-  const [showFormatter, setShowFormatter] = useState(false);
-  const onOptionSelected: (v: TableOption) => void = useCallback(
-    ({value}) => {
-      switch (value) {
-        case TABLE_OPTION.SORT_ASC:
-          sortTableColumn?.(SORT_ORDER.ASCENDING);
-          break;
-        case TABLE_OPTION.SORT_DES:
-          sortTableColumn?.(SORT_ORDER.DESCENDING);
-          break;
-        case TABLE_OPTION.UNSORT:
-          sortTableColumn?.(SORT_ORDER.UNSORT);
-          break;
-        case TABLE_OPTION.PIN:
-          pinTableColumn();
-          break;
-        case TABLE_OPTION.UNPIN:
-          pinTableColumn();
-          break;
-        case TABLE_OPTION.COPY:
-          copyTableColumn();
-          break;
-        case TABLE_OPTION.FORMAT_COLUMN:
-          setShowFormatter(true);
-          return;
-        default:
-          break;
-      }
-
-      toggleMoreOptions(column);
-    },
-    [column, sortTableColumn, pinTableColumn, copyTableColumn, toggleMoreOptions]
-  );
-
-  const TABLE_OPTION_LIST_ICONS = {
-    Pin,
-    ArrowDown,
-    ArrowUp,
-    Clipboard,
-    Cancel,
-    Hash
-  };
-
-  const formatLabels = getFieldFormatLabels(colMeta[column].type);
-  const options = TABLE_OPTION_LIST.filter(op => {
-    // cant use conditions because it creates a circular dependency
-    // TODO: move condition clause out of default-settings TABLE_OPTION_LIST
-    const validToFormat = op.value !== TABLE_OPTION.FORMAT_COLUMN || formatLabels.length;
-    return (!op.condition || op.condition(props)) && validToFormat;
-  }).map(op => ({
-    ...op,
-    icon: TABLE_OPTION_LIST_ICONS[op.icon]
-  }));
-
-  const onClose = useCallback(() => {
-    setShowFormatter(false);
-    toggleMoreOptions(column);
-  }, [column, toggleMoreOptions]);
-
-  return (
-    <Portaled right={120} top={20} isOpened={isOpened} onClose={onClose}>
-      <StyledOptionsDropdown className="more-options">
-        <DropdownList
-          displayOption={d => (d as TableOption).display}
-          options={options}
-          customListItemComponent={ListItem}
-          onOptionSelected={onOptionSelected}
-          light
-        />
-        <FormatterDropdown
-          left={120}
-          top={-10}
-          isOpened={Boolean(isOpened && showFormatter)}
-          formatLabels={formatLabels}
-          displayFormat={colMeta[column]?.displayFormat}
-          setDisplayFormat={setDisplayFormat}
-          onClose={onClose}
-        />
-      </StyledOptionsDropdown>
-    </Portaled>
-  );
+    throw new Error("STUB");
 };
 
 export default OptionDropdown;

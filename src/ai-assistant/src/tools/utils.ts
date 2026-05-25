@@ -17,17 +17,7 @@ import {processFileData} from '@kepler.gl/processors';
  * @returns The interpolated colors
  */
 export function interpolateColor(originalColors: string[], numberOfColors: number) {
-  if (originalColors.length === numberOfColors) {
-    return originalColors;
-  }
-  const interp = interpolate(originalColors);
-  const colors = Array.from({length: numberOfColors}, (_, j) => interp(j / (numberOfColors - 1)));
-  // convert colors from 'rgb(255, 255, 255)' to '#ffffff'
-  const hexColors = colors.map(color => {
-    const rgb = color.match(/\d+/g);
-    return `#${rgb?.map(c => parseInt(c).toString(16).padStart(2, '0')).join('')}`;
-  });
-  return hexColors;
+    throw new Error("STUB");
 }
 
 /**
@@ -43,50 +33,15 @@ export function getValuesFromDataset(
   datasetName: string,
   variableName: string
 ): unknown[] {
-  // find which dataset has the variableName
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-  if (!datasetId) {
-    throw new Error(`Dataset ${datasetName} not found`);
-  }
-  const dataset = datasets[datasetId];
-  if (dataset) {
-    // check if field exists
-    const field = dataset.fields.find(field => field.name === variableName);
-    if (!field) {
-      throw new Error(`Field ${variableName} not found in dataset ${datasetName}`);
-    }
-    // for vector-tile, getting values from layerData
-    if (dataset.type === 'vector-tile') {
-      // get field from dataset
-      const field = dataset.fields.find(field => field.name === variableName);
-      if (field) {
-        return getValuesFromVectorTileLayer(datasetId, layers, field);
-      }
-    }
-    return Array.from({length: dataset.length}, (_, i) => dataset.getValue(variableName, i));
-  }
-  return [];
+    throw new Error("STUB");
 }
 
 function isVectorTileLayer(layer: Layer): layer is VectorTileLayer {
-  return layer.type === LAYER_TYPES.vectorTile;
+    throw new Error("STUB");
 }
 
 export function getValuesFromVectorTileLayer(datasetId: string, layers: Layer[], field: Field) {
-  // get the index of the layer
-  const layerIndex = layers.findIndex(layer => layer.config.dataId === datasetId);
-  if (layerIndex === -1) return [];
-  const layer = layers[layerIndex];
-  if (!isVectorTileLayer(layer)) return [];
-  const accessor = layer.accessRowValue(field);
-  const values: unknown[] = [];
-  // @ts-expect-error TODO fix this later in the vector-tile layer
-  for (const row of layer.tileDataset.tileSet) {
-    const value = accessor(field, row);
-    if (value === null) break;
-    values.push(value);
-  }
-  return values;
+    throw new Error("STUB");
 }
 
 /**
@@ -105,18 +60,16 @@ export function highlightRows(
   layerSetIsValid: (layer: Layer, isValid: boolean) => void
 ) {
   // update the filteredIndex in the dataset
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
+  const datasetId = Object.keys(datasets).find(dataId => { throw new Error("STUB"); });
   if (!datasetId) return;
   const dataset = datasets[datasetId];
   if (dataset) {
     dataset.filteredIndex =
       selectedRowIndices.length === 0 ? dataset.allIndexes : selectedRowIndices;
     // get all layers that use this dataset
-    const selectLayers = layers.filter(layer => layer.config.dataId === dataset.id);
+    const selectLayers = layers.filter(layer => { throw new Error("STUB"); });
     selectLayers.forEach(layer => {
-      layer.formatLayerData(datasets);
-      // trigger a re-render using layerSetIsValid() to update the top layer
-      layerSetIsValid(layer, true);
+        throw new Error("STUB");
     });
   }
 }
@@ -128,34 +81,7 @@ export function highlightRows(
  * @returns The dataset context
  */
 export function getDatasetContext(datasets?: Datasets, layers?: Layer[]) {
-  if (!datasets || !layers) return '';
-  const context =
-    'Please remember the following datasets and layers for answering the user question:';
-  const dataMeta = Object.values(datasets).map((dataset: KeplerTable) => ({
-    datasetName: dataset.label,
-    datasetId: dataset.id,
-    fields: dataset.fields.map(field => ({[field.name]: field.type})),
-    layers: layers
-      .filter(layer => layer.config.dataId === dataset.id)
-      .map(layer => ({
-        id: layer.id,
-        label: layer.config.label,
-        type: layer.type,
-        geometryMode: layer.config.columnMode,
-        // get the valid geometry columns as string
-        geometryColumns: Object.fromEntries(
-          Object.entries(layer.config.columns)
-            .filter(([, value]) => value !== null)
-            .map(([key, value]) => [
-              key,
-              typeof value === 'object' && value !== null
-                ? Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null))
-                : value
-            ])
-        )
-      }))
-  }));
-  return `${context}\n${JSON.stringify(dataMeta)}`;
+    throw new Error("STUB");
 }
 
 /**
@@ -172,46 +98,7 @@ export function getGeometriesFromDataset(
   layerData: any[],
   datasetName: string
 ): SpatialJoinGeometries {
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-  if (!datasetId) {
-    return [];
-  }
-  const dataset = datasets[datasetId];
-
-  // if layer is vector-tile, get the geometries from the layer
-  if (dataset.type === 'vector-tile') {
-    // find the vector-tile layer
-    const selected = layers.filter(layer => layer.config.dataId === dataset.id);
-    const layer = selected.find(layer => layer.type === LAYER_TYPES.vectorTile);
-    if (!layer) return [];
-
-    const geometries: Feature[] = [];
-    // @ts-expect-error TODO fix this later in the vector-tile layer
-    for (const row of layer.tileDataset.tileSet) {
-      geometries.push(row);
-    }
-    return geometries;
-  }
-
-  // for non-vector-tile dataset, get the geometries from the possible layer
-  const selectedLayers = layers.filter(layer => layer.config.dataId === dataset.id);
-  if (selectedLayers.length === 0) return [];
-
-  // find geojson layer, then point layer, then other layers
-  const geojsonLayer = selectedLayers.find(layer => layer.type === LAYER_TYPES.geojson);
-  const pointLayer = selectedLayers.find(layer => layer.type === LAYER_TYPES.point);
-  const otherLayers = selectedLayers.filter(
-    layer => layer.type !== LAYER_TYPES.geojson && layer.type !== LAYER_TYPES.point
-  );
-
-  const validLayer = geojsonLayer || pointLayer || otherLayers[0];
-  if (validLayer) {
-    const layerIndex = layers.findIndex(layer => layer.id === validLayer.id);
-    const geometries = layerData[layerIndex];
-    return geometries.data;
-  }
-
-  return [];
+    throw new Error("STUB");
 }
 
 /**
@@ -228,83 +115,7 @@ export function saveAsDataset(
   newDatasetName: string,
   data: Record<string, unknown[]>
 ) {
-  // find datasetId from datasets
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-  if (!datasetId) return;
-
-  // check if newDatasetName already exists
-  if (Object.keys(datasets).includes(newDatasetName)) return;
-
-  // Save the data as a new dataset by joining it with the left dataset
-  const leftDataset = datasets[datasetId];
-  let numRows = leftDataset.length;
-  let geometries: Feature[];
-
-  if (leftDataset.type === 'vector-tile') {
-    // we need to get geometries from the vector-tile layer
-    geometries = getFeaturesFromVectorTile(leftDataset, layers) || [];
-    numRows = geometries.length;
-  }
-
-  const fields: ProtoDatasetField[] = [
-    // New fields from data
-    ...Object.keys(data).map((fieldName, index) => ({
-      name: fieldName,
-      id: `${fieldName}_${index}`,
-      displayName: fieldName,
-      type: determineFieldType(data[fieldName][0])
-    })),
-    // Existing fields from leftDataset
-    ...leftDataset.fields.map((field, index) => ({
-      name: field.name,
-      id: field.id || `${field.name}_${index}`,
-      displayName: field.displayName,
-      type: field.type
-    })),
-    // add geometry column for vector-tile
-    ...(leftDataset.type === 'vector-tile'
-      ? [
-          {
-            name: '_geojson',
-            id: '_geojson',
-            displayName: '_geojson',
-            type: 'geojson'
-          }
-        ]
-      : [])
-  ];
-
-  // Pre-calculate data values array
-  const dataValues = Object.values(data);
-
-  const rows = Array(numRows)
-    .fill(null)
-    .map((_, rowIdx) => [
-      // New data values
-      ...dataValues.map(col => col[rowIdx]),
-      // Existing dataset values
-      ...leftDataset.fields.map(field =>
-        leftDataset.type === 'vector-tile'
-          ? geometries[rowIdx].properties?.[field.name]
-          : leftDataset.getValue(field.name, rowIdx)
-      ),
-      // geometry column for vector-tile
-      ...(leftDataset.type === 'vector-tile' ? [geometries[rowIdx]] : [])
-    ]);
-
-  // create new dataset
-  const newDataset: ProtoDataset = {
-    info: {
-      id: newDatasetName,
-      label: newDatasetName
-    },
-    data: {
-      fields,
-      rows
-    }
-  };
-
-  return newDataset;
+    throw new Error("STUB");
 }
 
 /**
@@ -313,11 +124,7 @@ export function saveAsDataset(
  * @returns The field type
  */
 function determineFieldType(value: unknown): keyof typeof ALL_FIELD_TYPES {
-  return typeof value === 'number'
-    ? Number.isInteger(value)
-      ? ALL_FIELD_TYPES.integer
-      : ALL_FIELD_TYPES.real
-    : ALL_FIELD_TYPES.string;
+    throw new Error("STUB");
 }
 
 export function highlightRowsByColumnValues(
@@ -328,38 +135,11 @@ export function highlightRowsByColumnValues(
   selectedValues: unknown[],
   layerSetIsValid: (layer: Layer, isValid: boolean) => void
 ) {
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-  if (!datasetId) return;
-  const dataset = datasets[datasetId];
-  if (dataset) {
-    // get the values of the column
-    const values = Array.from({length: dataset.length}, (_, i) => dataset.getValue(columnName, i));
-    // create a dict using the values
-    const valueDict = values.reduce((acc, value, index) => {
-      acc[value] = index;
-      return acc;
-    }, {});
-    // need to fix the type error of value here
-    const selectedIndices = selectedValues.map(value => valueDict[value as any]);
-    // highlight the rows
-    highlightRows(datasets, layers, datasetName, selectedIndices, layerSetIsValid);
-  }
+    throw new Error("STUB");
 }
 
 function getFeaturesFromVectorTile(leftDataset: KeplerTable, layers: Layer[]) {
-  const layerIndex = layers.findIndex(layer => layer.config.dataId === leftDataset.id);
-  if (layerIndex === -1) return;
-
-  const layer = layers[layerIndex];
-  if (!isVectorTileLayer(layer)) return;
-
-  const features: Feature[] = [];
-  // @ts-expect-error TODO fix this later in the vector-tile layer
-  for (const row of layer.tileDataset.tileSet) {
-    features.push(row);
-  }
-
-  return features;
+    throw new Error("STUB");
 }
 
 export async function appendColumnsToDataset(
@@ -369,62 +149,5 @@ export async function appendColumnsToDataset(
   result: Record<string, number>[],
   newDatasetName: string
 ) {
-  // find datasetId from datasets
-  const datasetId = Object.keys(datasets).find(dataId => datasets[dataId].label === datasetName);
-  if (!datasetId) {
-    throw new Error(`Dataset ${datasetName} not found`);
-  }
-
-  const originalDataset = datasets[datasetId];
-
-  const fields = originalDataset.fields;
-
-  const numRows = originalDataset.length || result.length;
-
-  // create a rowObjects array to store the original dataset values + query result values
-  const rowObjects: Record<string, unknown>[] = [];
-
-  if (originalDataset.type === 'vector-tile') {
-    const columnData = {};
-    for (const field of fields) {
-      // get the values from the vector tile layer
-      columnData[field.name] = getValuesFromVectorTileLayer(datasetId, layers, field);
-    }
-    // convert columnData to rowObjects
-    for (let i = 0; i < numRows; i++) {
-      const rowObject: Record<string, unknown> = {};
-      for (const field of fields) {
-        rowObject[field.name] = columnData[field.name][i];
-      }
-      rowObjects.push(rowObject);
-    }
-  } else {
-    for (let i = 0; i < numRows; i++) {
-      const rowObject: Record<string, unknown> = {};
-      for (const field of fields) {
-        const value = originalDataset.getValue(field.name, i);
-        rowObject[field.name] = value;
-      }
-      rowObjects.push(rowObject);
-    }
-  }
-
-  // add the query result to the original dataset or update the field values from query result
-  for (let i = 0; i < numRows; i++) {
-    const queryRow = result[i];
-    const rowObject = rowObjects[i];
-    // iterate over the keys of queryRow
-    Object.keys(queryRow).forEach(key => {
-      const value = queryRow[key];
-      rowObject[key] = value;
-    });
-  }
-
-  // use processFileData to process the rowObject
-  const processedData = await processFileData({
-    content: {fileName: newDatasetName, data: rowObjects},
-    fileCache: []
-  });
-
-  return processedData;
+    throw new Error("STUB");
 }

@@ -195,32 +195,7 @@ export type VectorTileLayerVisConfigSettings = Merge<
 >;
 
 export function tileLayerBoundsLayer(id: string, props: {bounds?: number[]}): DeckLayer[] {
-  const {bounds} = props;
-  if (bounds?.length !== 4) return [];
-
-  const data = [
-    {
-      path: [
-        [bounds[0], bounds[1]],
-        [bounds[2], bounds[1]],
-        [bounds[2], bounds[3]],
-        [bounds[0], bounds[3]],
-        [bounds[0], bounds[1]]
-      ]
-    }
-  ];
-
-  const layer = new PathLayer({
-    id: `${id}-vector-tile-bounds`,
-    data,
-    getPath: d => d.path,
-    getColor: [128, 128, 128, 255],
-    getWidth: 1,
-    widthUnits: 'pixels',
-    pickable: false
-  });
-
-  return [layer];
+    throw new Error("STUB");
 }
 
 export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Feature[]> {
@@ -228,9 +203,7 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
   declare visConfigSettings: VectorTileLayerVisConfigSettings;
 
   constructor(props: ConstructorParameters<typeof AbstractTileLayer>[0]) {
-    super(props);
-    this.registerVisConfig(vectorTileVisConfigs);
-    this.tileDataset = this.initTileDataset();
+      throw new Error("STUB");
   }
 
   meta = {};
@@ -243,81 +216,27 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
   }
 
   initTileDataset(): TileDataset<VectorTile, Feature[]> {
-    return new TileDataset({
-      getTileId: (tile: VectorTile): string => tile.id,
-      getIterable: (tile: VectorTile): Feature[] => {
-        if (tile.content) {
-          return tile.content.shape === 'geojson-table' ? tile.content.features : tile.content;
-        }
-        return [];
-      },
-      getRowCount: (features: Feature[]): number => features.length,
-      getRowValue: this.accessRowValue
-    });
+      throw new Error("STUB");
   }
 
   get type(): string {
-    return LAYER_TYPES.vectorTile;
+      throw new Error("STUB");
   }
 
   get name(): string {
-    return 'Vector Tile';
+      throw new Error("STUB");
   }
 
   get layerIcon(): KeplerLayer['layerIcon'] {
-    return VectorTileIcon;
+      throw new Error("STUB");
   }
 
   get supportedDatasetTypes(): DatasetType[] {
-    return [DatasetType.VECTOR_TILE];
+      throw new Error("STUB");
   }
 
   get visualChannels(): Record<string, VisualChannel> {
-    const visualChannels = super.visualChannels;
-    return {
-      ...visualChannels,
-      strokeColor: {
-        property: 'strokeColor',
-        field: 'strokeColorField',
-        scale: 'strokeColorScale',
-        domain: 'strokeColorDomain',
-        range: 'strokeColorRange',
-        key: 'strokeColor',
-        channelScaleType: CHANNEL_SCALES.color,
-        accessor: 'getLineColor',
-        condition: config => config.visConfig.stroked,
-        nullValue: visualChannels.color.nullValue,
-        getAttributeValue: config => config.visConfig.strokeColor || config.color
-      },
-      size: {
-        property: 'stroke',
-        field: 'sizeField',
-        scale: 'sizeScale',
-        domain: 'sizeDomain',
-        range: 'sizeRange',
-        key: 'size',
-        channelScaleType: CHANNEL_SCALES.size,
-        nullValue: 0,
-        accessor: 'getLineWidth',
-        condition: config => config.visConfig.stroked,
-        getAttributeValue: config => config.visConfig.strokeWidth || DEFAULT_STROKE_WIDTH
-      },
-      radius: {
-        property: 'radius',
-        field: 'radiusField',
-        scale: 'radiusScale',
-        domain: 'radiusDomain',
-        range: 'radiusRange',
-        key: 'radius',
-        channelScaleType: CHANNEL_SCALES.size,
-        nullValue: 0,
-        getAttributeValue: config => {
-          return config.visConfig.radius || config.radius;
-        },
-        accessor: 'getPointRadius',
-        defaultValue: config => config.radius
-      }
-    };
+      throw new Error("STUB");
   }
 
   getDefaultLayerConfig(
@@ -350,7 +269,7 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
     dataContainer: DataContainerInterface,
     fields: KeplerField[]
   ): (Record<string, unknown> | null)[] {
-    return fields.map(f => object.properties?.[f.name] ?? null);
+    return fields.map(f => { throw new Error("STUB"); });
   }
 
   calculateLayerDomain(
@@ -411,7 +330,7 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
         this.config.colorScale === SCALE_TYPES.quantile
       )
     ) {
-      options = options.filter(scale => scale !== SCALE_TYPES.quantile);
+      options = options.filter(scale => { throw new Error("STUB"); });
     }
 
     return options;
@@ -426,22 +345,14 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
       const fieldName = indexKey && field?.indexBy?.mappedValue[indexKey];
       if (fieldName) {
         return (f, datum) => {
-          if (datum.properties) {
-            return datum.properties[fieldName];
-          }
-          // TODO debug this with indexed tiled dataset
-          return datum[fieldName];
+            throw new Error("STUB");
         };
       }
     }
 
     // default
     return (f, datum) => {
-      if (f && datum.properties) {
-        return datum.properties[f.name];
-      }
-      // support picking & highlighting
-      return f ? datum[f.fieldIdx] : null;
+        throw new Error("STUB");
     };
   }
 
@@ -477,13 +388,7 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
       const remoteTileFormat = datasetMetadata?.remoteTileFormat;
       if (remoteTileFormat === RemoteTileFormat.MVT) {
         const transformFetch = async (input: RequestInfo | URL, init?: RequestInit | undefined) => {
-          const requestData: RequestParameters = {
-            url: input as string,
-            searchParams: new URLSearchParams(),
-            options: init ?? {}
-          };
-
-          return fetch(requestData.url, requestData.options);
+            throw new Error("STUB");
         };
 
         tilesetDataUrl = datasetMetadata?.tilesetDataUrl;
@@ -512,215 +417,16 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
   }
 
   hasHoveredObject(objectInfo) {
-    if (super.hasHoveredObject(objectInfo)) {
-      const features = objectInfo?.tile?.content?.features;
-      return features[objectInfo.index];
-    }
-    return null;
+      throw new Error("STUB");
   }
 
   renderSubLayers(props: Record<string, any>): DeckLayer | DeckLayer[] {
-    let {data} = props;
-
-    data = data?.shape === 'geojson-table' ? data.features : data;
-    if (!data?.length) {
-      return [];
-    }
-
-    const tile: Tile2DHeader = props.tile;
-    const zoom = tile.index.z;
-
-    return new GeoJsonLayer({
-      ...props,
-      data,
-      getFillColor: props.getFillColorByZoom ? props.getFillColor(zoom) : props.getFillColor,
-      getElevation: props.getElevationByZoom ? props.getElevation(zoom) : props.getElevation,
-      // radius for points
-      pointRadiusScale: props.pointRadiusScale, // props.getPointRadiusScaleByZoom(zoom),
-      pointRadiusUnits: props.pointRadiusUnits,
-      getPointRadius: props.getPointRadius,
-      // For some reason tile Layer reset autoHighlight to false
-      pickable: true,
-      autoHighlight: true,
-      stroked: props.stroked,
-      // wrapLongitude: true causes missing side polygon when extrude is enabled
-      wrapLongitude: false
-    });
+      throw new Error("STUB");
   }
 
   // generate a deck layer
   renderLayer(opts: VectorTileLayerRenderOptions): DeckLayer[] {
-    const {mapState, data, animationConfig, gpuFilter, objectHovered, layerCallbacks} = opts;
-    const {animation, visConfig} = this.config;
-
-    this.setLayerDomain = layerCallbacks.onSetLayerDomain;
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const eleZoomFactor = this.getElevationZoomFactor(mapState);
-
-    const transitions = this.config.visConfig.transition
-      ? {
-          getFillColor: {
-            duration: animationConfig.duration
-          },
-          getElevation: {
-            duration: animationConfig.duration
-          }
-        }
-      : undefined;
-
-    const colorField = this.config.colorField as KeplerField;
-    const heightField = this.config.heightField as KeplerField;
-    const strokeColorField = this.config.strokeColorField as KeplerField;
-    const sizeField = this.config.sizeField as KeplerField;
-    const radiusField = this.config.radiusField as KeplerField;
-
-    if (data.tileSource) {
-      const hoveredObject = this.hasHoveredObject(objectHovered);
-
-      // Resolve unique id property: use configured uniqueIdField if set, otherwise infer
-      let uniqueIdProperty: string | undefined;
-      let highlightedFeatureId: string | number | undefined;
-      if (hoveredObject && hoveredObject.properties) {
-        uniqueIdProperty =
-          this.config.uniqueIdField ??
-          UUID_CANDIDATES.find(k => hoveredObject.properties && k in hoveredObject.properties);
-        highlightedFeatureId = uniqueIdProperty
-          ? hoveredObject.properties[uniqueIdProperty]
-          : (hoveredObject as any).id;
-      }
-
-      // Build per-tile clipped overlay to draw only the outer stroke of highlighted feature per tile
-      const perTileOverlays = this._getPerTileOverlays(hoveredObject, {
-        defaultLayerProps,
-        visConfig,
-        uniqueIdProperty
-      });
-
-      const layers = [
-        new CustomMVTLayer({
-          ...defaultLayerProps,
-          ...data,
-          onViewportLoad: this.onViewportLoad,
-          data: data.tilesetDataUrl,
-          getTileData: data.tileSource?.getTileData,
-          tileSource: data.tileSource,
-          getFilterValue: this.getGpuFilterValueAccessor(opts),
-          filterRange: gpuFilter.filterRange,
-          lineWidthUnits: 'pixels',
-
-          binary: false,
-          elevationScale: visConfig.elevationScale * eleZoomFactor,
-          extruded: visConfig.enable3d,
-          stroked: visConfig.stroked,
-
-          // TODO: this is hard coded, design a UI to allow user assigned unique property id
-          uniqueIdProperty,
-          highlightedFeatureId,
-          renderSubLayers: this.renderSubLayers,
-          // when radiusUnits is meter
-          getPointRadiusScaleByZoom: getPropertyByZoom(visConfig.radiusByZoom, visConfig.radius),
-          pointRadiusUnits: visConfig.radiusUnits ? 'pixels' : 'meters',
-          pointRadiusScale: radiusField ? visConfig.radius : 1,
-
-          pointRadiusMinPixels: 1,
-          autoHighlight: true,
-          highlightColor: DEFAULT_HIGHLIGHT_FILL_COLOR,
-          pickable: true,
-          transitions,
-          updateTriggers: {
-            getFilterValue: {
-              ...gpuFilter.filterValueUpdateTriggers,
-              currentTime: animation.enabled ? animationConfig.currentTime : null
-            },
-            getFillColor: {
-              color: this.config.color,
-              colorField: this.config.colorField,
-              colorScale: this.config.colorScale,
-              colorDomain: this.config.colorDomain,
-              colorRange: visConfig.colorRange,
-              currentTime: isIndexedField(colorField) ? animationConfig.currentTime : null
-            },
-            getElevation: {
-              heightField: this.config.heightField,
-              heightScaleType: this.config.heightScale,
-              heightRange: visConfig.heightRange,
-              currentTime: isIndexedField(heightField) ? animationConfig.currentTime : null
-            },
-            getLineColor: {
-              strokeColor: visConfig.strokeColor,
-              strokeColorField: this.config.strokeColorField,
-              // @ts-expect-error prop not in LayerConfig
-              strokeColorScale: this.config.strokeColorScale,
-              // @ts-expect-error prop not in LayerConfig
-              strokeColorDomain: this.config.strokeColorDomain,
-              // FIXME: Strip out empty arrays from individual color map steps, and replace with `null`, otherwise the layer may show the incorrect color.
-              // So far it seems that it uses the previous color chosen in the palette rather than the currently chosen color for the specific custom ordinal value when there are "sparse" color maps.
-              // In other words, a color map with "holes" of colors with unassigned field values, which may have been assigned in the past.
-              // For example "abc" was green, stored as `["abc"]`. Then "abc" was reassigned to the red color map step, stored as `["abc"]`. Now the green color map step's stored value is `[]`, and the layer will incorrectly still render "abc" in green.
-              // Quick patch example:
-              // strokeColorRange: visConfig?.strokeColorRange?.colorMap?.map(cm =>
-              //   cm[0]?.length === 0 ? [null, cm[1]] : cm
-              // ),
-              // Note: for regular scales the colorMap in the above patch is undefined and breaks strokeColorRange update trigger.
-              strokeColorRange: visConfig.strokeColorRange,
-              currentTime: isIndexedField(strokeColorField) ? animationConfig.currentTime : null
-            },
-            getLineWidth: {
-              sizeRange: visConfig.sizeRange,
-              strokeWidth: visConfig.strokeWidth,
-              sizeField: this.config.sizeField,
-              sizeScale: this.config.sizeScale,
-              sizeDomain: this.config.sizeDomain,
-              currentTime: isIndexedField(sizeField) ? animationConfig.currentTime : null
-            },
-            getPointRadius: {
-              radius: visConfig.radius,
-              radiusField: this.config.radiusField,
-              radiusScale: this.config.radiusScale,
-              radiusDomain: this.config.radiusDomain,
-              radiusRange: this.config.radiusRange,
-              currentTime: isIndexedField(radiusField) ? animationConfig.currentTime : null
-            }
-          },
-          _subLayerProps: {
-            'polygons-stroke': {opacity: visConfig.strokeOpacity},
-            'polygons-fill': {
-              parameters: {
-                cullMode: CULL_MODE.BACK
-              }
-            }
-          },
-          loadOptions: {
-            mvt: getLoaderOptions().mvt
-          }
-        }),
-        // render hover layer for features with no unique id property and no highlighted feature id
-        ...(hoveredObject && !uniqueIdProperty && !highlightedFeatureId
-          ? [
-              new GeoJsonLayer({
-                // @ts-expect-error props not typed?
-                ...objectHovered.sourceLayer?.props,
-                ...(this.getDefaultHoverLayerProps() as any),
-                visible: true,
-                wrapLongitude: false,
-                data: [hoveredObject],
-                getLineColor: DEFAULT_HIGHLIGHT_STROKE_COLOR,
-                getFillColor: DEFAULT_HIGHLIGHT_FILL_COLOR,
-                getLineWidth: visConfig.strokeWidth + 1,
-                lineWidthUnits: 'pixels',
-                stroked: true,
-                filled: true
-              })
-            ]
-          : []),
-        ...perTileOverlays
-        // ...tileLayerBoundsLayer(defaultLayerProps.id, data),
-      ];
-
-      return layers;
-    }
-    return [];
+      throw new Error("STUB");
   }
 
   /**
@@ -731,59 +437,6 @@ export default class VectorTileLayer extends AbstractTileLayer<VectorTile, Featu
     hoveredObject: Feature,
     options: {defaultLayerProps: any; visConfig: any; uniqueIdProperty?: string}
   ): DeckLayer[] {
-    let perTileOverlays: DeckLayer[] = [];
-    if (hoveredObject) {
-      try {
-        const tiles = this.tileDataset?.getTiles?.() || [];
-        // Derive hovered id from hoveredObject
-        const hoveredId = options.uniqueIdProperty
-          ? String(hoveredObject?.properties?.[options.uniqueIdProperty])
-          : String((hoveredObject as any)?.id);
-
-        // Group matched fragments by tile id
-        const byTile: Record<string, Feature[]> = {};
-        for (const tile of tiles) {
-          const content = (tile as any)?.content;
-          const features = content?.shape === 'geojson-table' ? content.features : content;
-          if (!Array.isArray(features)) continue;
-          const tileId = (tile as any).id;
-          for (const f of features) {
-            const fid = options.uniqueIdProperty
-              ? f.properties?.[options.uniqueIdProperty]
-              : (f as any).id;
-            if (fid !== undefined && String(fid) === hoveredId) {
-              (byTile[tileId] = byTile[tileId] || []).push(f as Feature);
-            }
-          }
-        }
-
-        perTileOverlays = Object.entries(byTile).map(([tileId, feats]) => {
-          const tile = tiles.find((t: any) => String(t.id) === String(tileId));
-          const bounds = tile?.boundingBox
-            ? [...tile.boundingBox[0], ...tile.boundingBox[1]]
-            : undefined;
-          return new GeoJsonLayer({
-            ...(this.getDefaultHoverLayerProps() as any),
-            id: `${options.defaultLayerProps.id}-hover-outline-${tileId}`,
-            visible: true,
-            wrapLongitude: false,
-            data: feats,
-            getLineColor: DEFAULT_HIGHLIGHT_STROKE_COLOR,
-            getFillColor: [0, 0, 0, 0],
-            getLineWidth: options.visConfig.strokeWidth + 1,
-            lineWidthUnits: 'pixels',
-            lineJointRounded: true,
-            lineCapRounded: true,
-            stroked: true,
-            filled: false,
-            clipBounds: bounds,
-            extensions: bounds ? [new ClipExtension()] : []
-          });
-        });
-      } catch {
-        perTileOverlays = [];
-      }
-    }
-    return perTileOverlays;
+      throw new Error("STUB");
   }
 }

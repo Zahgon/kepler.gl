@@ -120,94 +120,14 @@ export class GeoArrowArcLayer<ExtraProps extends object = object> extends Compos
       sourceLayer: {props: GeoArrowExtraPickingProps};
     }
   ): GeoArrowPickingInfo {
-    return getPickingInfo(params, this.props.data);
+      throw new Error("STUB");
   }
 
   renderLayers(): Layer<object> | LayersList | null {
-    return this._renderLayersPoint();
+      throw new Error("STUB");
   }
 
   _renderLayersPoint(): Layer<object> | LayersList | null {
-    const {
-      data: table,
-      getSourcePosition: sourcePosition,
-      getTargetPosition: targetPosition
-    } = this.props;
-
-    if (this.props._validate) {
-      validateAccessors(this.props, table);
-
-      // Note: below we iterate over table batches anyways, so this layer won't
-      // work as-is if data/table is null
-      assert(ga.vector.isPointVector(sourcePosition));
-      assert(ga.vector.isPointVector(targetPosition));
-    }
-
-    // Exclude manually-set accessors
-    const [accessors, otherProps] = extractAccessorsFromProps(this.props, [
-      'getSourcePosition',
-      'getTargetPosition'
-    ]);
-    const tableOffsets = computeChunkOffsets(table.data);
-
-    const layers: ArcLayer<any>[] = [];
-    for (let recordBatchIdx = 0; recordBatchIdx < table.batches.length; recordBatchIdx++) {
-      const sourceData = sourcePosition.data[recordBatchIdx];
-      const sourceValues = child.getPointChild(sourceData).values;
-      const targetData = targetPosition.data[recordBatchIdx];
-      const targetValues = child.getPointChild(targetData).values;
-
-      // @ts-expect-error how to properly retrieve batch offset?
-      const batchOffset = sourcePosition._offsets[recordBatchIdx];
-
-      const props: ArcLayerProps<any> & ExtensionProps = {
-        // Note: because this is a composite layer and not doing the rendering
-        // itself, we still have to pass in our defaultProps
-        ...ourDefaultProps,
-        ...otherProps,
-
-        // used for picking purposes
-        recordBatchIdx,
-        tableOffsets,
-
-        id: `${this.props.id}-geoarrow-arc-${recordBatchIdx}`,
-        data: {
-          // @ts-expect-error passed through to enable use by function accessors
-          data: table.batches[recordBatchIdx],
-          length: sourceData.length,
-          attributes: {
-            getSourcePosition: {
-              value: sourceValues,
-              size: sourceData.type.listSize
-            },
-            getTargetPosition: {
-              value: targetValues,
-              size: targetData.type.listSize
-            }
-          }
-        }
-      };
-
-      for (const [propName, propInput] of Object.entries(accessors)) {
-        assignAccessor({
-          props,
-          propName,
-          propInput,
-          chunkIdx: recordBatchIdx,
-          batchOffset
-        });
-      }
-
-      const SubLayerClass = this.getSubLayerClass('geo-arrow-arc-layer', ArcLayer);
-      const layer = new SubLayerClass({
-        ...this.getSubLayerProps(props),
-        // preserve binded accessors, as they are overwriten back by pass-through accessors from extensions
-        getFiltered: props.getFiltered,
-        getFilterValue: props.getFilterValue
-      });
-      layers.push(layer);
-    }
-
-    return layers;
+      throw new Error("STUB");
   }
 }

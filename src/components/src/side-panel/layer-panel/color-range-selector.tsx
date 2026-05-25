@@ -86,7 +86,7 @@ const CONFIG_SETTINGS = {
   steps: {
     type: 'select',
     options: ALL_STEPS,
-    disabled: colorRange => hasColorMap(colorRange),
+    disabled: colorRange => { throw new Error("STUB"); },
     reason: 'color.disableStepReason'
   },
   reversed: {
@@ -104,120 +104,16 @@ const CONFIG_SETTINGS = {
   }
 };
 const displayOption = d => capitalizeFirstLetter(d);
-const getOptionValue = d => d;
+const getOptionValue = d => { throw new Error("STUB"); };
 const noop = () => {
-  // do nothing
+    throw new Error("STUB");
 };
 
 ColorRangeSelectorFactory.deps = [CustomPaletteFactory];
 function ColorRangeSelectorFactory(
   CustomPalette: ReturnType<typeof CustomPaletteFactory>
 ): React.FC<ColorRangeSelectorProps> {
-  const ColorRangeSelector: React.FC<ColorRangeSelectorProps> = ({
-    colorPalettes = KEPLER_COLOR_PALETTES,
-    colorPaletteUI,
-    setColorPaletteUI = noop,
-    onSelectColorRange = noop,
-    selectedColorRange
-  }) => {
-    const {customPalette, showSketcher, colorRangeConfig} = colorPaletteUI;
-    const {type, steps, colorBlindSafe, reversed} = colorRangeConfig;
-
-    const filteredColorPalettes = useMemo(() => {
-      return (
-        colorPalettes?.filter(
-          palette =>
-            paletteIsType(palette, type) &&
-            paletteIsSteps(palette, steps) &&
-            paletteIsColorBlindSafe(palette, colorBlindSafe)
-        ) ?? []
-      );
-    }, [colorPalettes, colorBlindSafe, steps, type]);
-
-    const _updateConfig = useCallback(
-      ({key, value}) => {
-        setColorPaletteUI({colorRangeConfig: {[key]: value}});
-      },
-      [setColorPaletteUI]
-    );
-
-    const _onCustomPaletteCancel = useCallback(() => {
-      setColorPaletteUI({
-        showSketcher: false,
-        colorRangeConfig: {custom: false}
-      });
-    }, [setColorPaletteUI]);
-
-    const _onApply = useCallback(
-      e => onSelectColorRange(customPalette, e),
-      [customPalette, onSelectColorRange]
-    );
-
-    const _onSelectPalette = useCallback(
-      (colorPalette, e) => {
-        const newColorRange = updateColorRangeBySelectedPalette(selectedColorRange, colorPalette, {
-          steps,
-          reversed
-        });
-
-        onSelectColorRange(newColorRange, e);
-      },
-      [selectedColorRange, reversed, steps, onSelectColorRange]
-    );
-    return (
-      <StyledColorRangeSelector>
-        <StyledColorConfig>
-          {(colorRangeConfig.custom ? ['custom'] : Object.keys(colorRangeConfig)).map(key =>
-            CONFIG_SETTINGS[key] ? (
-              <PaletteConfig
-                key={key}
-                prop={key}
-                label={CONFIG_SETTINGS[key].label || key}
-                config={CONFIG_SETTINGS[key]}
-                value={colorRangeConfig[key]}
-                onChange={_updateConfig}
-                disabled={
-                  CONFIG_SETTINGS[key].disabled
-                    ? CONFIG_SETTINGS[key].disabled(selectedColorRange)
-                    : false
-                }
-                reason={CONFIG_SETTINGS[key].reason}
-              />
-            ) : null
-          )}
-        </StyledColorConfig>
-        {colorRangeConfig.custom ? (
-          <>
-            <StyledColorPalette>
-              <ColorPalettePanel colors={customPalette.colors} />
-            </StyledColorPalette>
-            <CustomPalette
-              customPalette={customPalette}
-              showSketcher={showSketcher}
-              onApply={_onApply}
-              setColorPaletteUI={setColorPaletteUI}
-              onCancel={_onCustomPaletteCancel}
-            />
-          </>
-        ) : (
-          <div className="color-palette__group">
-            {filteredColorPalettes.map((colorPalette, i) => (
-              <ColorPaletteItem
-                key={`${colorPalette.name}-${i}`}
-                colorPalette={colorPalette}
-                selectedColorRange={selectedColorRange}
-                onSelect={_onSelectPalette}
-                reversed={reversed}
-                steps={steps}
-              />
-            ))}
-          </div>
-        )}
-      </StyledColorRangeSelector>
-    );
-  };
-
-  return ColorRangeSelector;
+    throw new Error("STUB");
 }
 
 export const PaletteConfig: React.FC<PaletteConfigProps> = ({
@@ -229,63 +125,14 @@ export const PaletteConfig: React.FC<PaletteConfigProps> = ({
   disabled,
   reason
 }) => {
-  const updateSelect = useCallback(val => onChange({key: prop, value: val}), [onChange, prop]);
-  const updateSwitch = useCallback(
-    () => onChange({key: prop, value: !value}),
-    [onChange, prop, value]
-  );
-
-  return (
-    <StyledPaletteConfig className="color-palette__config" onClick={e => e.stopPropagation()}>
-      <div className="color-palette__config__label">
-        <PanelLabel>
-          <FormattedMessage id={`color.${label}`} />
-        </PanelLabel>
-      </div>
-      <div
-        className="color-palette__config__select"
-        data-tip
-        data-for={`color-range-config-${prop}`}
-      >
-        {type === 'select' && (
-          <ItemSelector
-            selectedItems={value}
-            options={options}
-            multiSelect={false}
-            searchable={false}
-            onChange={updateSelect}
-            disabled={disabled}
-            inputTheme="secondary"
-            displayOption={displayOption}
-            getOptionValue={getOptionValue}
-          />
-        )}
-        {type === 'switch' && (
-          <Switch
-            checked={Boolean(value)}
-            id={`${label}-toggle`}
-            onChange={updateSwitch}
-            disabled={disabled}
-            secondary
-          />
-        )}
-        {disabled && reason ? (
-          <Tooltip id={`color-range-config-${prop}`} place="right">
-            <div style={{maxWidth: '214px'}}>
-              <FormattedMessage id={reason} />
-            </div>
-          </Tooltip>
-        ) : null}
-      </div>
-    </StyledPaletteConfig>
-  );
+    throw new Error("STUB");
 };
 const StyledColorRange = styled.div.attrs({
   className: 'color-palette-outer'
 })`
   padding: 0 8px;
   &:hover {
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
     cursor: pointer;
   }
 `;
@@ -306,17 +153,7 @@ export const ColorPaletteItem: React.FC<ColorPaletteItemProps> = ({
   onSelect,
   reversed
 }) => {
-  const colors = useMemo(() => colorPalette.colors(steps), [colorPalette, steps]);
-  const onClick = useCallback(e => onSelect(colorPalette, e), [colorPalette, onSelect]);
-  return (
-    <StyledColorRange onClick={onClick}>
-      <ColorPalettePanel
-        colors={colors}
-        isReversed={reversed}
-        isSelected={colorPalette.name === selectedColorRange.name}
-      />
-    </StyledColorRange>
-  );
+    throw new Error("STUB");
 };
 
 export default ColorRangeSelectorFactory;

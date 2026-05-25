@@ -18,16 +18,7 @@ vec4 linear_rescale_fn(vec4 arr, float scaler, float offset) {
 function getUniforms(
   opts: {linearRescaleScaler?: number; linearRescaleOffset?: number} = {}
 ): GetUniformsOutput {
-  const {linearRescaleScaler, linearRescaleOffset} = opts;
-
-  if (!Number.isFinite(linearRescaleScaler) && !Number.isFinite(linearRescaleOffset)) {
-    return null;
-  }
-
-  return {
-    scaler: Number.isFinite(linearRescaleScaler) ? linearRescaleScaler : 1,
-    offset: Number.isFinite(linearRescaleOffset) ? linearRescaleOffset : 0
-  };
+    throw new Error("STUB");
 }
 
 export const linearRescale: ShaderModule = {

@@ -7,35 +7,13 @@ import {MemoizedFunction} from 'lodash';
 import {BBox, Position} from 'geojson';
 
 export function getGeoJSON(data, getPosition, filterData) {
-  const raw = typeof filterData === 'function' ? data.filter(filterData) : data;
-
-  return raw
-    .map(d => ({
-      type: 'Point',
-      properties: {
-        data: d,
-        points: [d],
-        point_count: 1,
-        point_count_abbreviated: '1'
-      },
-      geometry: {
-        coordinates: getPosition(d)
-      }
-    }))
-    .filter(d => d.geometry.coordinates.every(Number.isFinite));
+    throw new Error("STUB");
 }
 
-const clusterResolver = ({clusterRadius}: {clusterRadius: number}) => `${clusterRadius}`;
+const clusterResolver = ({clusterRadius}: {clusterRadius: number}) => { throw new Error("STUB"); };
 
 const getClusterer = ({clusterRadius, geoJSON}: {clusterRadius: number; geoJSON}) =>
-  new Supercluster({
-    maxZoom: 20,
-    radius: clusterRadius,
-    reduce: (accumulated, props) => {
-      accumulated.points = [...accumulated.points, ...props.points];
-    },
-    map: props => ({points: [props.data]})
-  }).load(geoJSON);
+  { throw new Error("STUB"); };
 
 export default class ClusterBuilder {
   clusterer: (({clusterRadius, geoJSON}: {clusterRadius: number; geoJSON}) => Supercluster) &
@@ -60,19 +38,10 @@ export default class ClusterBuilder {
     position: Position;
     index: number;
   }[] {
-    const clusterer = this.clusterer({clusterRadius, geoJSON});
-
-    // map clusters to formatted bins to be passed to deck.gl bin-sorter
-    const clusters = clusterer.getClusters(bbox, zoom).map((c, i) => ({
-      points: c.properties.points,
-      position: c.geometry.coordinates,
-      index: i
-    }));
-
-    return clusters;
+      throw new Error("STUB");
   }
 
   clearClustererCache() {
-    this.clusterer.cache.clear?.();
+      throw new Error("STUB");
   }
 }

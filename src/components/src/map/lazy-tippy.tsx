@@ -14,28 +14,7 @@ const isTestEnv = isTest();
  */
 // eslint-disable-next-line react/display-name
 const LazyTippy = forwardRef((props: TippyProps, ref) => {
-  // Mount in test env for easier testing
-  const [mounted, setMounted] = useState(isTestEnv);
-
-  const lazyPlugin = {
-    fn: () => ({
-      onMount: () => setMounted(true),
-      onHidden: () => setMounted(false)
-    })
-  };
-
-  const computedProps = {...props};
-
-  computedProps.plugins = [lazyPlugin, ...(props.plugins || [])];
-
-  if (props.render) {
-    const render = props.render;
-    computedProps.render = (...args) => (mounted ? render(...args) : '');
-  } else {
-    computedProps.content = mounted ? props.content : '';
-  }
-
-  return <Tippy {...computedProps} ref={ref as Ref<Element>} />;
+    throw new Error("STUB");
 });
 
 export default LazyTippy;

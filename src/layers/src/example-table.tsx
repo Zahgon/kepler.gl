@@ -9,8 +9,8 @@ export const StyledTable = styled.table`
 
   thead {
     tr th {
-      background: ${props => props.theme.panelBackgroundLT};
-      color: ${props => props.theme.titleColorLT};
+      background: ${props => { throw new Error("STUB"); }};
+      color: ${props => { throw new Error("STUB"); }};
       padding: 18px 12px;
       text-align: start;
     }
@@ -18,7 +18,7 @@ export const StyledTable = styled.table`
 
   tbody {
     tr td {
-      border-bottom: ${props => props.theme.panelBorderLT};
+      border-bottom: ${props => { throw new Error("STUB"); }};
       padding: 12px;
     }
   }

@@ -41,43 +41,15 @@ export default class ScaleEnhancedGridLayer extends GridLayer<any> {
   // scales but d3.scaleQuantile needs the *full sorted array* of bin values to
   // compute correct break points — without it the legend labels are wrong
   _onAggregationUpdate({channel}: {channel: number}) {
-    enrichedAggregationUpdate(this, GridLayer, channel);
+      throw new Error("STUB");
   }
 
   renderLayers() {
-    return enrichedRenderLayers(this, GridLayer);
+      throw new Error("STUB");
   }
 
   getPickingInfo(params: GetPickingInfoParams): PickingInfo {
-    const info = super.getPickingInfo(params) as GridLayerPickingInfo<Record<string, unknown>>;
-    if (info.object) {
-      const {cellOriginCommon, cellSizeCommon, aggregatorViewport} = this
-        .state as unknown as GridInternalState;
-      const coverage = this.props.coverage ?? 1;
-      if (!cellOriginCommon || !cellSizeCommon || !aggregatorViewport) {
-        console.error(
-          'ScaleEnhancedGridLayer: expected internal state properties ' +
-            '(cellOriginCommon, cellSizeCommon, aggregatorViewport) are missing. ' +
-            'Hover outline will not be shown. This may indicate a deck.gl version change.'
-        );
-        return info;
-      }
-      const {col, row} = info.object as GridPickingObject;
-      if (typeof col !== 'number' || typeof row !== 'number') return info;
-      const cx = (col + 0.5) * cellSizeCommon[0] + cellOriginCommon[0];
-      const cy = (row + 0.5) * cellSizeCommon[1] + cellOriginCommon[1];
-      const hw = 0.5 * coverage * cellSizeCommon[0];
-      const hh = 0.5 * coverage * cellSizeCommon[1];
-
-      (info.object as GridPickingObject).cellOutline = [
-        aggregatorViewport.unprojectFlat([cx - hw, cy - hh]),
-        aggregatorViewport.unprojectFlat([cx + hw, cy - hh]),
-        aggregatorViewport.unprojectFlat([cx + hw, cy + hh]),
-        aggregatorViewport.unprojectFlat([cx - hw, cy + hh]),
-        aggregatorViewport.unprojectFlat([cx - hw, cy - hh])
-      ];
-    }
-    return info;
+      throw new Error("STUB");
   }
 }
 

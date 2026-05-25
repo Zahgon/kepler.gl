@@ -29,23 +29,10 @@ export default class FilterArrowExtension extends LayerExtension {
   static extensionName = 'FilterArrowExtension';
 
   getShaders() {
-    return {
-      modules: [shaderModule],
-      defines: {}
-    };
+      throw new Error("STUB");
   }
 
   initializeState(this: Layer<FilterArrowExtensionProps>) {
-    const attributeManager = this.getAttributeManager();
-    if (attributeManager) {
-      attributeManager.add({
-        filtered: {
-          size: 1,
-          type: 'float32',
-          stepMode: 'dynamic',
-          accessor: 'getFiltered'
-        }
-      });
-    }
+      throw new Error("STUB");
   }
 }

@@ -16,15 +16,15 @@ interface StyledInfoHelperProps {
 const StyledInfoHelper = styled.div<StyledInfoHelperProps>`
   align-items: center;
   margin-left: 10px;
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: inline-flex;
   .info-helper__content {
-    width: ${props => (props.width ? `${props.width}px` : 'auto')};
-    max-width: ${props => (props.width ? 'auto' : '100px')};
+    width: ${props => { throw new Error("STUB"); }};
+    max-width: ${props => { throw new Error("STUB"); }};
   }
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -38,34 +38,7 @@ interface InfoHelperProps {
 
 function InfoHelperFactory() {
   const InfoHelper = ({description, property, containerClass, width, id}: InfoHelperProps) => {
-    // TODO: move intl out
-    const intl = useIntl();
-
-    return (
-      <StyledInfoHelper
-        className={`info-helper ${containerClass || ''}`}
-        width={width}
-        data-tip
-        data-for={id}
-      >
-        <Docs height="16px" />
-        <Tooltip id={id} effect="solid">
-          <div className="info-helper__content">
-            {description && (
-              <FormattedMessage
-                id={description}
-                defaultValue={description}
-                values={{
-                  property: intl.formatMessage({
-                    id: property ? `property.${camelize(property)}` : 'misc.empty'
-                  })
-                }}
-              />
-            )}
-          </div>
-        </Tooltip>
-      </StyledInfoHelper>
-    );
+      throw new Error("STUB");
   };
   return InfoHelper;
 }

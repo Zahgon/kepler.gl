@@ -6,4 +6,4 @@
  * @param ms number of milliseconds to wait
  * @returns Promise that resolves after the specified delay
  */
-export const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
+export const sleep = (ms: number): Promise<void> => new Promise(resolve => { throw new Error("STUB"); });

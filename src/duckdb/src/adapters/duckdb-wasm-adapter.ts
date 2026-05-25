@@ -40,15 +40,7 @@ export class DuckDBWasmAdapter implements DatabaseAdapter {
   private duckDB: Promise<AsyncDuckDB>;
 
   constructor(options: DuckDBWasmAdapterProps) {
-    // pass existing AsyncDuckDB object created elsewhere
-    if (options instanceof Promise || options instanceof AsyncDuckDB) {
-      this.duckDB = options as any;
-      return;
-    }
-
-    // or create a new AsyncDuckDB object
-    const {debug = false, config} = options || {};
-    this.duckDB = initializeDuckDbWasm(config, debug);
+      throw new Error("STUB");
   }
 
   async connect() {
@@ -80,46 +72,5 @@ const initializeDuckDbWasm = async (
   config?: DuckDBConfig,
   debug?: boolean
 ): Promise<AsyncDuckDB> => {
-  const start = performance.now();
-
-  // Select a bundle based on browser checks
-  const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
-  const bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
-  if (!bundle.mainWorker) {
-    throw new Error('Failed to initialize DuckDB');
-  }
-
-  const worker_url = URL.createObjectURL(
-    new Blob([`importScripts("${bundle.mainWorker}");`], {
-      type: 'text/javascript'
-    })
-  );
-
-  // Instantiate the async version of DuckDB-wasm
-  const worker = new Worker(worker_url);
-  const logger = debug ? new duckdb.ConsoleLogger() : new duckdb.VoidLogger();
-  const db = new AsyncDuckDB(logger, worker);
-  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
-  URL.revokeObjectURL(worker_url);
-
-  if (config) {
-    if (config.path) {
-      const res = await fetch(config.path);
-      const buffer = await res.arrayBuffer();
-      const fileNameMatch = config.path.match(/[^/]*$/);
-      if (fileNameMatch) {
-        config.path = fileNameMatch[0];
-      }
-      await db.registerFileBuffer(config.path, new Uint8Array(buffer));
-    }
-    await db.open(config);
-  }
-
-  if (debug) {
-    logElapsedTime('DuckDB initialized', start);
-    if (config) {
-      console.debug(`DuckDbConfig: ${JSON.stringify(config, null, 2)}`);
-    }
-  }
-  return db;
+    throw new Error("STUB");
 };

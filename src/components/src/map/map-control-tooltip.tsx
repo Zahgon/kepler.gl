@@ -12,24 +12,7 @@ export type MapControlTooltipProps = {
 };
 
 function MapControlTooltipFactory() {
-  const MapControlTooltip: React.FC<MapControlTooltipProps> = React.memo(
-    ({id, message, children}) => (
-      <TippyTooltip
-        placement="left"
-        render={() => (
-          <div id={id}>
-            <FormattedMessage id={message} />
-          </div>
-        )}
-      >
-        {children}
-      </TippyTooltip>
-    )
-  );
-
-  MapControlTooltip.displayName = 'MapControlTooltip';
-
-  return MapControlTooltip;
+    throw new Error("STUB");
 }
 
 export default MapControlTooltipFactory;

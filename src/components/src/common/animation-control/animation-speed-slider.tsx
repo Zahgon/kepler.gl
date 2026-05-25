@@ -19,7 +19,7 @@ const SpeedSliderContainer = styled.div`
   right: calc(0% - 32px);
   width: 180px;
   padding: 2px 8px 2px 12px;
-  background-color: ${props => props.theme.bottomWidgetBgd};
+  background-color: ${props => { throw new Error("STUB"); }};
   box-shadow: -2px -2px 0 0 rgba(0, 0, 0, 0.1);
 
   .kg-range-slider__input {
@@ -39,46 +39,5 @@ interface AnimationSpeedSliderProps {
 export default function AnimationSpeedSliderFactory(
   RangeSlider: ReturnType<typeof RangeSliderFactory>
 ): React.FC<AnimationSpeedSliderProps> {
-  const AnimationSpeedSlider: React.FC<AnimationSpeedSliderProps> = ({
-    onHide,
-    speed,
-    updateAnimationSpeed
-  }: AnimationSpeedSliderProps) => {
-    // floating-ui boilerplate to establish close on outside click
-    const {refs, context} = useFloating({
-      open: true,
-      onOpenChange: v => {
-        if (!v) {
-          onHide();
-        }
-      }
-    });
-    const dismiss = useDismiss(context);
-    const {getFloatingProps} = useInteractions([dismiss]);
-
-    const onChange = useCallback(v => updateAnimationSpeed(v[1]), [updateAnimationSpeed]);
-
-    return (
-      <SpeedSliderContainer
-        className="animation-control__speed-slider"
-        ref={refs.setFloating}
-        {...getFloatingProps()}
-      >
-        <SliderWrapper>
-          <RangeSlider
-            range={SPEED_CONTROL_RANGE}
-            step={SPEED_CONTROL_STEP}
-            value0={0}
-            value1={speed}
-            onChange={onChange}
-            isRanged={false}
-            showInput
-            inputTheme="secondary"
-            inputSize="tiny"
-          />
-        </SliderWrapper>
-      </SpeedSliderContainer>
-    );
-  };
-  return AnimationSpeedSlider;
+    throw new Error("STUB");
 }

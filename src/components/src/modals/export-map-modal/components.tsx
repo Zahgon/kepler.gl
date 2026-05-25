@@ -6,20 +6,16 @@ import styled from 'styled-components';
 import {StyledExportSection} from '../../common/styled-components';
 
 export const StyledExportMapSection = styled(StyledExportSection)`
-  margin-top: ${props => props.theme.exportIntraSectionMargin}px;
+  margin-top: ${props => { throw new Error("STUB"); }}px;
 `;
 
 export const StyledWarning = styled.span`
-  color: ${props => props.theme.errorColor};
-  font-weight: ${props => props.theme.selectFontWeightBold};
+  color: ${props => { throw new Error("STUB"); }};
+  font-weight: ${props => { throw new Error("STUB"); }};
 `;
 
 export const StyledExportLink = styled.a`
   text-decoration-line: underline !important;
 `;
 
-export const ExportMapLink = ({children, ...props}) => (
-  <StyledExportLink target="_blank" rel="noopener noreferrer" {...props}>
-    {children}
-  </StyledExportLink>
-);
+export const ExportMapLink = ({children, ...props}) => { throw new Error("STUB"); };

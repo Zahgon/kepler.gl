@@ -36,22 +36,22 @@ const StyledMapPopover = styled.div`
   & > * + * {
     margin-top: 6px;
   }
-  ${props => props.theme.scrollBar};
-  font-family: ${props => props.theme.fontFamily};
+  ${props => { throw new Error("STUB"); }};
+  font-family: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
   font-weight: 500;
-  background-color: ${props => props.theme.panelBackground};
-  color: ${props => props.theme.textColor};
+  background-color: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   z-index: 98; /* should be below 99 which is side pane */
   overflow-x: auto;
-  box-shadow: ${props => props.theme.panelBoxShadow};
+  box-shadow: ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    background-color: ${props => `${props.theme.panelBackground}`};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 
   .primary-label {
-    color: ${props => props.theme.notificationColors.success};
+    color: ${props => { throw new Error("STUB"); }};
     font-size: 10px;
   }
 
@@ -87,13 +87,13 @@ const StyledMapPopover = styled.div`
 
   td {
     border-color: transparent;
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   td.row__value {
     text-align: right;
     font-weight: 500;
-    color: ${props => props.theme.textColorHl};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -116,61 +116,32 @@ const PopoverContent = styled.div`
 `;
 
 const StyledIcon = styled.div`
-  color: ${props => props.theme.activeColor};
+  color: ${props => { throw new Error("STUB"); }};
 
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.linkBtnColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const StyledSelectGeometry = styled.div`
   display: flex;
   align-items: center;
-  color: ${props => props.theme.textColorHl};
+  color: ${props => { throw new Error("STUB"); }};
   svg {
     margin-right: 6px;
   }
 
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.linkBtnColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 MapPopoverFactory.deps = [MapPopoverContentFactory];
 
 export function getSelectedFeature(layerHoverProp: LayerHoverProp | null): Feature | null {
-  const layer = layerHoverProp?.layer;
-  let fieldIdx;
-  let selectedFeature;
-  switch (layer?.type) {
-    case LAYER_TYPES.hexagonId:
-      fieldIdx = layer.config?.columns?.hex_id?.fieldIdx;
-      selectedFeature = idToPolygonGeo(
-        {id: getLayerHoverPropValue(layerHoverProp?.data, fieldIdx)},
-        {isClosed: true}
-      );
-      break;
-    case LAYER_TYPES.geojson:
-      fieldIdx = layer.config?.columns?.geojson?.fieldIdx;
-      selectedFeature = parseGeoJsonRawFeature(
-        getLayerHoverPropValue(layerHoverProp?.data, fieldIdx)
-      );
-      break;
-    default:
-      break;
-  }
-
-  if (selectedFeature) {
-    return {
-      ...selectedFeature,
-      // unique id should be assigned to features in the editor
-      id: generateHashId(8)
-    };
-  } else {
-    return null;
-  }
+    throw new Error("STUB");
 }
 
 export type MapPopoverProps = {
@@ -198,100 +169,5 @@ type IntlProps = {
 export default function MapPopoverFactory(
   MapPopoverContent: ReturnType<typeof MapPopoverContentFactory>
 ) {
-  const MapPopover: React.FC<MapPopoverProps & IntlProps> = ({
-    x,
-    y,
-    frozen,
-    coordinate,
-    layerHoverProp,
-    isBase,
-    zoom,
-    container,
-    onClose,
-    onSetFeatures,
-    setSelectedFeature,
-    featureCollection
-  }) => {
-    const [horizontalPlacement, setHorizontalPlacement] = useState('start');
-    const moveLeft = () => setHorizontalPlacement('end');
-    const moveRight = () => setHorizontalPlacement('start');
-    const rootContext = useContext(RootContext);
-    const {refs, context, floatingStyles} = useFloating({
-      placement: `${horizontalPlacement == 'end' ? 'left' : 'right'}-start`,
-      middleware: [offset({mainAxis: 20, alignmentAxis: 20}), flip()]
-    });
-    const onSetSelectedFeature = useCallback(() => {
-      const clickContext = {
-        mapIndex: 0,
-        rightClick: true,
-        position: {x, y}
-      };
-      const selectedFeature = getSelectedFeature(layerHoverProp);
-      if (selectedFeature) {
-        setSelectedFeature(selectedFeature, clickContext);
-        const updatedFeatures = featureCollection
-          ? [...featureCollection.features, selectedFeature]
-          : [selectedFeature];
-        onSetFeatures(updatedFeatures);
-      }
-      onClose();
-    }, [onClose, onSetFeatures, x, y, setSelectedFeature, layerHoverProp, featureCollection]);
-
-    const containerBounds = container?.getBoundingClientRect();
-    const clientPoint = useClientPoint(context, {
-      x: (containerBounds?.left || 0) + x,
-      y: (containerBounds?.top || 0) + y
-    });
-    const {getFloatingProps} = useInteractions([clientPoint]);
-
-    return (
-      <FloatingPortal root={rootContext?.current}>
-        <StyledMapPopover
-          className="map-popover"
-          ref={refs.setFloating}
-          style={floatingStyles}
-          {...getFloatingProps()}
-        >
-          {frozen ? (
-            <PinnedButtons>
-              {horizontalPlacement === 'start' && (
-                <StyledIcon className="popover-arrow-left" onClick={moveLeft}>
-                  <ArrowLeft />
-                </StyledIcon>
-              )}
-              <StyledIcon className="popover-pin" onClick={onClose}>
-                <Pin height="16px" />
-              </StyledIcon>
-              {horizontalPlacement === 'end' && (
-                <StyledIcon className="popover-arrow-right" onClick={moveRight}>
-                  <ArrowRight />
-                </StyledIcon>
-              )}
-              {isBase && (
-                <div className="primary-label">
-                  <FormattedMessage id="mapPopover.primary" />
-                </div>
-              )}
-            </PinnedButtons>
-          ) : null}
-          <PopoverContent>
-            <MapPopoverContent
-              coordinate={coordinate}
-              zoom={zoom}
-              layerHoverProp={layerHoverProp}
-            />
-          </PopoverContent>
-          {layerHoverProp?.layer?.type &&
-          SELECTABLE_LAYERS.includes(layerHoverProp?.layer?.type) &&
-          frozen ? (
-            <StyledSelectGeometry className="select-geometry" onClick={onSetSelectedFeature}>
-              <CursorPoint />
-              Select Geometry
-            </StyledSelectGeometry>
-          ) : null}
-        </StyledMapPopover>
-      </FloatingPortal>
-    );
-  };
-  return injectIntl(MapPopover);
+    throw new Error("STUB");
 }

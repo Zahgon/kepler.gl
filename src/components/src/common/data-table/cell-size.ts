@@ -64,7 +64,7 @@ export function renderedSize({
   context.font = [fontSize, font].join('px ');
 
   let rowsToSample = [...Array(numRowsToCalculate)].map(() =>
-    Math.floor(Math.random() * (dataContainer.numRows() - 1))
+    { throw new Error("STUB"); }
   );
 
   // If we have less than 10 rows, lets measure all of them
@@ -73,13 +73,7 @@ export function renderedSize({
   }
   const rowWidth = Math.max(
     ...rowsToSample.map(rowIdx => {
-      const value = parseFieldValue(dataContainer.valueAt(rowIdx, colIdx), type);
-      // measuring large text cause slow performance
-      if (value.length > maxCellSize) {
-        return maxCellSize;
-      }
-      const textWidth = context.measureText(value).width;
-      return Math.ceil(textWidth) + cellPadding;
+        throw new Error("STUB");
     })
   );
   // header cell only has left padding
@@ -114,22 +108,14 @@ function getColumnOrder(pinnedColumns: string[] = [], unpinnedColumns: string[] 
 // If total min cell size is bigger than containerWidth adjust column
 function getMinCellSize(cellSizeCache: CellSizeCache) {
   return Object.keys(cellSizeCache).reduce(
-    (accu, col) => ({
-      ...accu,
-      // if row is larger than header, use row
-      [col]:
-        cellSizeCache[col].row > cellSizeCache[col].header
-          ? cellSizeCache[col].row
-          : // if row is smaller than header, use the smaller of MAX_EMPTY_COLUMN_SPACE + row width and header
-            Math.min(cellSizeCache[col].header, cellSizeCache[col].row + MAX_EMPTY_COLUMN_SPACE)
-    }),
+    (accu, col) => { throw new Error("STUB"); },
     {}
   );
 }
 
 function getSizeSum(sizeCache, key) {
   return Object.keys(sizeCache).reduce(
-    (acc, val) => acc + (key ? sizeCache[val][key] : sizeCache[val]),
+    (acc, val) => { throw new Error("STUB"); },
     0
   );
 }
@@ -154,20 +140,7 @@ function expandCellSize(
   let remaining = roomToFill;
 
   const expandedCellSize = columnOrder.reduce((accu, col) => {
-    let size = cellSizeCache[col].row;
-    if (cellSizeCache[col].row < cellSizeCache[col].header && remaining > 0) {
-      // if we are cutting off the header, expand to fit it
-      size =
-        cellSizeCache[col].header - cellSizeCache[col].row < remaining
-          ? cellSizeCache[col].header
-          : cellSizeCache[col].row + remaining;
-      remaining -= size - cellSizeCache[col].row;
-    }
-
-    return {
-      ...accu,
-      [col]: size
-    };
+      throw new Error("STUB");
   }, {});
 
   let ghost: number | null = null;

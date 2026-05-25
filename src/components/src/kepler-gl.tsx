@@ -78,10 +78,10 @@ import {Provider} from '@kepler.gl/cloud-providers';
 // Maybe we should think about exporting this or creating a variable
 // as part of the base.js theme
 const GlobalStyle = styled.div`
-  font-family: ${props => props.theme.fontFamily};
-  font-weight: ${props => props.theme.fontWeight};
-  font-size: ${props => props.theme.fontSize};
-  line-height: ${props => props.theme.lineHeight};
+  font-family: ${props => { throw new Error("STUB"); }};
+  font-weight: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  line-height: ${props => { throw new Error("STUB"); }};
 
   *,
   *:before,
@@ -102,7 +102,7 @@ const GlobalStyle = styled.div`
 
   a {
     text-decoration: none;
-    color: ${props => props.theme.labelColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   :focus {
@@ -123,13 +123,7 @@ type BottomWidgetOuterProps = {
 };
 
 const BottomWidgetOuter = styled.div<BottomWidgetOuterProps>(
-  ({absolute}) => `
-  ${absolute ? 'position: absolute; bottom: 0; right: 0;' : ''}
-  pointer-events: none; /* prevent padding from blocking input */
-  & > * {
-    /* all children should allow input */
-    pointer-events: all;
-  }`
+  ({absolute}) => { throw new Error("STUB"); }
 );
 
 export const isViewportDisjointed = props => {
@@ -145,20 +139,9 @@ type MapStateProps = {
 };
 
 export const mapStateSelector = createSelector(
-  [(props: MapStateProps) => props.mapState, (_: MapStateProps, index?: number) => index],
+  [(props: MapStateProps) => { throw new Error("STUB"); }, (_: MapStateProps, index?: number) => { throw new Error("STUB"); }],
   (mapState: MapState, index?: number): MapState => {
-    if (!Number.isFinite(index)) {
-      // either no index arg or an invalid index was provided
-      // it is expected to be either 0 or 1 when in split mode
-      // only use the mapState
-      return mapState;
-    }
-
-    return isViewportDisjointed({mapState})
-      ? // mix together the viewport properties intended for this disjointed <MapContainer> with the other necessary mapState properties
-        {...mapState, ...mapState.splitMapViewports[index || 0]}
-      : // otherwise only use the mapState
-        mapState;
+      throw new Error("STUB");
   }
 );
 
@@ -203,8 +186,7 @@ export const mapFieldsSelector = (props: KeplerGLProps, index = 0) => {
 };
 
 export function getVisibleDatasets(datasets) {
-  // We don't want Geocoder dataset to be present in SidePanel dataset list
-  return filterObjectByPredicate(datasets, key => key !== GEOCODER_DATASET_NAME);
+    throw new Error("STUB");
 }
 
 export const sidePanelSelector = (props: KeplerGLProps, availableProviders, filteredDatasets) => ({
@@ -312,40 +294,9 @@ export const geoCoderPanelSelector = (
  * Returns array of unique dataset attributions, each with title and url properties.
  */
 export const datasetAttributionSelector = createSelector(
-  [state => state.visState.datasets],
+  [state => { throw new Error("STUB"); }],
   datasets => {
-    const uniqueAttributions: DatasetAttribution[] = [];
-    Object.keys(datasets).forEach(key => {
-      const ds = datasets[key];
-      const attributions = ds?.metadata?.attributions;
-      if (Array.isArray(attributions)) {
-        attributions.forEach(attribution => {
-          if (typeof attribution === 'string') {
-            // attribution can be a raw string or a string with link tags
-            const links = attribution.match(/<a[^]+?a>/g);
-            if (links) {
-              try {
-                links?.forEach(link => {
-                  const href = link.match(/href="([^"]*)/)?.[1];
-                  const title = link.match(/title="([^"]*)/)?.[1];
-                  if (href && title) {
-                    uniqueAttributions.push({
-                      title: `${link.indexOf('&copy;') >= 0 ? '© ' : ''}${title}`,
-                      url: href
-                    });
-                  }
-                });
-              } catch (error) {
-                // just ignore for now
-              }
-            } else {
-              uniqueAttributions.push({title: attribution, url: null});
-            }
-          }
-        });
-      }
-    });
-    return uniqueAttributions;
+      throw new Error("STUB");
   }
 );
 
@@ -355,32 +306,13 @@ export const datasetAttributionSelector = createSelector(
  * can detect in-place mutations to layer.meta.
  */
 const layerAttributionKeySelector = (state: any): string => {
-  const layers: any[] = state.visState?.layers;
-  if (!layers) return '';
-  let key = '';
-  for (const layer of layers) {
-    if (layer.config?.isVisible && layer.meta?.attribution) {
-      const a = layer.meta.attribution;
-      key += `${a.title}\0${a.url}\0${a.logoUrl ?? ''}\0`;
-    }
-  }
-  return key;
+    throw new Error("STUB");
 };
 
 export const layerAttributionSelector = createSelector(
-  [(state: any) => state.visState?.layers, layerAttributionKeySelector],
+  [(state: any) => { throw new Error("STUB"); }, layerAttributionKeySelector],
   (layers: any[]): AttributionWithStyle[] => {
-    const attributions: AttributionWithStyle[] = [];
-    if (!layers) return attributions;
-    for (const layer of layers) {
-      if (layer.config?.isVisible && layer.meta?.attribution) {
-        const attr = layer.meta.attribution;
-        if (attr.title && !attributions.find(a => a.title === attr.title && a.url === attr.url)) {
-          attributions.push(attr);
-        }
-      }
-    }
-    return attributions;
+      throw new Error("STUB");
   }
 );
 
@@ -393,23 +325,7 @@ export const attributionSelector = createSelector(
     sources: DatasetAttribution[];
     logos: AttributionWithStyle[];
   } => {
-    const uniqueTextAttributions: DatasetAttribution[] = [...datasetAttributions];
-    const logos: AttributionWithStyle[] = [];
-
-    layerAttributions.forEach(layerAttribution => {
-      if (
-        !uniqueTextAttributions.find(
-          a => a.title === layerAttribution.title && a.url === layerAttribution.url
-        )
-      ) {
-        uniqueTextAttributions.push({title: layerAttribution.title, url: layerAttribution.url});
-      }
-      if (layerAttribution.logoUrl && !logos.find(a => a.logoUrl === layerAttribution.logoUrl)) {
-        logos.push(layerAttribution);
-      }
-    });
-
-    return {sources: uniqueTextAttributions, logos};
+      throw new Error("STUB");
   }
 );
 
@@ -503,242 +419,7 @@ function KeplerGlFactory(
   NotificationPanel: ReturnType<typeof NotificationPanelFactory>,
   DndContext: ReturnType<typeof DndContextFactory>
 ): React.ComponentType<KeplerGLBasicProps & {selector: (...args: any[]) => KeplerGlState}> {
-  /** @typedef {import('./kepler-gl').UnconnectedKeplerGlProps} KeplerGlProps */
-  /** @augments React.Component<KeplerGlProps> */
-  class KeplerGL extends Component<
-    KeplerGLProps & {selector: (...args: any[]) => KeplerGlState},
-    KeplerGLCompState
-  > {
-    static defaultProps = DEFAULT_KEPLER_GL_PROPS;
-
-    state: KeplerGLCompState = {
-      dimensions: null
-    };
-
-    componentDidMount() {
-      if (getApplicationConfig().baseMapLibraryConfig?.['mapbox']?.mapLibName === 'Mapbox') {
-        this._validateMapboxToken();
-      }
-      this._loadMapStyle();
-      if (typeof this.props.onKeplerGlInitialized === 'function') {
-        this.props.onKeplerGlInitialized();
-      }
-      if (this.root.current instanceof HTMLElement) {
-        observeDimensions(this.root.current, this._handleResize);
-      }
-    }
-
-    componentWillUnmount() {
-      if (this.root.current instanceof HTMLElement) {
-        unobserveDimensions(this.root.current);
-      }
-    }
-
-    _handleResize = dimensions => {
-      this.setState({dimensions});
-    };
-
-    static contextType = RootContext;
-
-    root = createRef<HTMLDivElement>();
-    bottomWidgetRef = createRef<HTMLDivElement>();
-
-    /* selectors */
-    themeSelector = props => props.theme;
-    availableThemeSelector = createSelector(this.themeSelector, theme =>
-      typeof theme === 'object'
-        ? {
-            ...basicTheme,
-            ...theme
-          }
-        : theme === THEME.light
-        ? themeLT
-        : theme === THEME.base
-        ? themeBS
-        : theme
-    );
-
-    datasetsSelector = props => props.visState.datasets;
-    filteredDatasetsSelector = createSelector(this.datasetsSelector, getVisibleDatasets);
-
-    availableProviders = createSelector(
-      (props: KeplerGLProps) => props.cloudProviders,
-      providers =>
-        Array.isArray(providers) && providers.length
-          ? {
-              hasStorage: providers.some(p => p.hasPrivateStorage()),
-              hasShare: providers.some(p => p.hasSharingUrl())
-            }
-          : {}
-    );
-
-    localeMessagesSelector = createSelector(
-      (props: KeplerGLProps) => props.localeMessages,
-      customMessages => (customMessages ? mergeMessages(messages, customMessages) : messages)
-    );
-
-    /* private methods */
-    _validateMapboxToken() {
-      const {mapboxApiAccessToken} = this.props;
-      if (!validateToken(mapboxApiAccessToken)) {
-        Console.warn(MISSING_MAPBOX_TOKEN);
-      }
-    }
-
-    _loadMapStyle = () => {
-      const defaultStyles = Object.values(this.props.mapStyle.mapStyles);
-      // add id to custom map styles if not given
-      const customStyles = (this.props.mapStyles || []).map(ms => ({
-        ...ms,
-        id: ms.id || generateHashId()
-      }));
-
-      const allStyles = [...customStyles, ...defaultStyles].reduce((accu, style) => {
-        accu[style.id] = style;
-        return accu;
-      }, {});
-
-      this.props.mapStyleActions.loadMapStyles(allStyles);
-    };
-
-    _deleteMapLabels = (containerId, layerId) => {
-      this.props.visStateActions.toggleLayerForMap(containerId, layerId);
-    };
-
-    // eslint-disable-next-line complexity
-    render() {
-      const {
-        id = 'map',
-        width = DEFAULT_KEPLER_GL_PROPS.width,
-        height = DEFAULT_KEPLER_GL_PROPS.height,
-        uiState,
-        visState,
-        // readOnly override
-        readOnly,
-
-        // features
-        featureFlags,
-
-        // cloud providers
-        cloudProviders = []
-      } = this.props;
-
-      const dimensions = this.state.dimensions || {width, height};
-      const {
-        splitMaps, // this will store support for split map view is necessary
-        interactionConfig
-      } = visState;
-
-      const isSplit = isSplitSelector(this.props);
-      const theme = this.availableThemeSelector(this.props);
-      const localeMessages = this.localeMessagesSelector(this.props);
-      const isExportingImage = uiState.exportImage.exporting;
-      const availableProviders = this.availableProviders(this.props);
-
-      const filteredDatasets = this.filteredDatasetsSelector(this.props);
-      const sideFields = sidePanelSelector(this.props, availableProviders, filteredDatasets);
-      const plotContainerFields = plotContainerSelector(this.props);
-      const bottomWidgetFields = bottomWidgetSelector(this.props, theme);
-      const modalContainerFields = modalContainerSelector(this.props, this.root.current);
-      const geoCoderPanelFields = geoCoderPanelSelector(this.props, dimensions);
-      const notificationPanelFields = notificationPanelSelector(this.props);
-
-      const mapContainers = !isSplit
-        ? [
-            <MapContainer
-              primary={true}
-              key={0}
-              index={0}
-              {...mapFieldsSelector(this.props)}
-              containerId={0}
-              deleteMapLabels={this._deleteMapLabels}
-            />
-          ]
-        : splitMaps.map((settings, index) => (
-            <MapContainer
-              key={index}
-              index={index}
-              primary={index === 1}
-              {...mapFieldsSelector(this.props, index)}
-              containerId={index}
-              deleteMapLabels={this._deleteMapLabels}
-            />
-          ));
-
-      return (
-        <RootContext.Provider value={this.root}>
-          <FeatureFlagsContextProvider featureFlags={featureFlags}>
-            <IntlProvider locale={uiState.locale} messages={localeMessages[uiState.locale]}>
-              <StyleSheetManager shouldForwardProp={shouldForwardProp}>
-                <ThemeProvider theme={theme}>
-                  <CloudListProvider providers={cloudProviders}>
-                    <GlobalStyle
-                      className="kepler-gl"
-                      id={`kepler-gl__${id}`}
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        position: 'relative',
-                        width: `${width}px`,
-                        height: `${height}px`
-                      }}
-                      ref={this.root}
-                    >
-                      <NotificationPanel {...notificationPanelFields} />
-                      <DndContext visState={visState}>
-                        {!uiState.readOnly && !readOnly && <SidePanel {...sideFields} />}
-                        <MapsLayout className="maps" mapState={this.props.mapState}>
-                          {mapContainers}
-                        </MapsLayout>
-                      </DndContext>
-                      {isExportingImage && <PlotContainer {...plotContainerFields} />}
-                      {/* 1 geocoder: single mode OR split mode and synced viewports */}
-                      {!isViewportDisjointed(this.props) && interactionConfig.geocoder.enabled && (
-                        <GeoCoderPanel
-                          {...geoCoderPanelFields}
-                          index={0}
-                          unsyncedViewports={false}
-                        />
-                      )}
-                      {/* 2 geocoders: split mode and unsynced viewports */}
-                      {isViewportDisjointed(this.props) &&
-                        interactionConfig.geocoder.enabled &&
-                        mapContainers.map((_mapContainer, index) => (
-                          <GeoCoderPanel
-                            key={index}
-                            {...geoCoderPanelFields}
-                            index={index}
-                            unsyncedViewports={true}
-                          />
-                        ))}
-                      <BottomWidgetOuter absolute={!hasPortableWidth(breakPointValues)}>
-                        <BottomWidget
-                          rootRef={this.bottomWidgetRef}
-                          {...bottomWidgetFields}
-                          containerW={dimensions.width}
-                          theme={theme}
-                        />
-                      </BottomWidgetOuter>
-                      <ModalContainer
-                        {...modalContainerFields}
-                        containerW={dimensions.width}
-                        containerH={dimensions.height}
-                      />
-                    </GlobalStyle>
-                  </CloudListProvider>
-                </ThemeProvider>
-              </StyleSheetManager>
-            </IntlProvider>
-          </FeatureFlagsContextProvider>
-        </RootContext.Provider>
-      );
-    }
-  }
-
-  return keplerGlConnect(
-    mapStateToProps,
-    makeMapDispatchToProps
-  )(withTheme(KeplerGL)) as ReturnType<typeof KeplerGlFactory>;
+    throw new Error("STUB");
 }
 
 export function mapStateToProps(state: KeplerGlState, props: KeplerGLProps) {
@@ -754,28 +435,13 @@ export function mapStateToProps(state: KeplerGlState, props: KeplerGLProps) {
 
 const defaultUserActions = {};
 
-const getDispatch = dispatch => dispatch;
-const getUserActions = (dispatch, props) => props.actions || defaultUserActions;
+const getDispatch = dispatch => { throw new Error("STUB"); };
+const getUserActions = (dispatch, props) => { throw new Error("STUB"); };
 
 /** @type {() => import('reselect').OutputParametricSelector<any, any, any, any>} */
 export function makeGetActionCreators() {
   return createSelector([getDispatch, getUserActions], (dispatch, userActions) => {
-    const [visStateActions, mapStateActions, mapStyleActions, uiStateActions, providerActions] = [
-      VisStateActions,
-      MapStateActions,
-      MapStyleActions,
-      UIStateActions,
-      ProviderActions
-    ].map(actions => bindActionCreators(mergeActions(actions, userActions), dispatch));
-
-    return {
-      visStateActions,
-      mapStateActions,
-      mapStyleActions,
-      uiStateActions,
-      providerActions,
-      dispatch
-    };
+      throw new Error("STUB");
   });
 }
 

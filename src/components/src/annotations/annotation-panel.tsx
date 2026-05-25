@@ -48,7 +48,7 @@ const StyledAnnotationPanelContainer = styled.div`
 
 const StyledAnnotationPanel = styled.div`
   top: 0;
-  background-color: ${props => props.theme.sidePanelBg};
+  background-color: ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -57,11 +57,9 @@ const StyledAnnotationPanel = styled.div`
 
 const StyledAnnotationPanelHeader = styled.div`
   padding: ${({theme}) =>
-    `${theme.effectPanelPaddingTop || 8}px ${theme.effectPanelPaddingSide || 16}px 4px ${
-      theme.effectPanelPaddingSide || 16
-    }px`};
-  border-bottom: 1px solid ${props => props.theme.borderColor};
-  min-width: ${({theme}) => theme.effectPanelWidth}px;
+    { throw new Error("STUB"); }};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
+  min-width: ${({theme}) => { throw new Error("STUB"); }}px;
 `;
 
 const StyledPanelHeaderRow = styled.div`
@@ -72,9 +70,9 @@ const StyledPanelHeaderRow = styled.div`
 `;
 
 const StyledPanelTitle = styled.div`
-  color: ${props => props.theme.titleTextColor};
-  font-size: ${props => props.theme.sidePanelTitleFontsize};
-  line-height: ${props => props.theme.sidePanelTitleLineHeight};
+  color: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  line-height: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
   letter-spacing: 1.25px;
 `;
@@ -82,19 +80,19 @@ const StyledPanelTitle = styled.div`
 const StyledAddButton = styled.div`
   display: flex;
   align-items: center;
-  height: ${props => props.theme.inputBoxHeight};
+  height: ${props => { throw new Error("STUB"); }};
   width: fit-content;
   padding: 4px 10px;
-  background-color: ${props => props.theme.secondaryBtnBgd};
-  border-radius: ${props => props.theme.primaryBtnRadius};
-  font-size: ${props => props.theme.primaryBtnFontSizeDefault};
-  color: ${props => props.theme.secondaryBtnActColor};
+  background-color: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
   font-weight: 500;
   letter-spacing: 0.3px;
   border: none;
   &:hover {
-    background-color: ${props => props.theme.secondaryBtnBgdHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -104,7 +102,7 @@ const StyledAddIcon = styled(Add)`
 `;
 
 const StyledAnnotationPanelContent = styled.div`
-  ${props => props.theme.sidePanelScrollBar};
+  ${props => { throw new Error("STUB"); }};
   padding: 10px 0;
   overflow-y: auto;
   display: flex;
@@ -119,16 +117,16 @@ const StyledAnnotationItemWrapper = styled.div`
 `;
 
 const StyledAnnotationItemHeader = styled(StyledPanelHeader)`
-  height: ${props => props.theme.effectPanelHeaderHeight}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   position: relative;
   align-items: stretch;
 
   &:hover {
     cursor: pointer;
-    background-color: ${props => props.theme.panelBackgroundHover};
+    background-color: ${props => { throw new Error("STUB"); }};
   }
 
-  border-left: 3px solid ${props => props.theme.panelBackgroundHover};
+  border-left: 3px solid ${props => { throw new Error("STUB"); }};
 `;
 
 const HeaderLabelSection = styled.div`
@@ -142,7 +140,7 @@ const HeaderLabelSection = styled.div`
 
 const StyledAnnotationLabel = styled.div`
   font-size: 12px;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -150,7 +148,7 @@ const StyledAnnotationLabel = styled.div`
 
 const StyledAnnotationKind = styled.div`
   font-size: 10px;
-  color: ${props => props.theme.subtextColor};
+  color: ${props => { throw new Error("STUB"); }};
   margin-top: 2px;
 `;
 
@@ -163,7 +161,7 @@ const HeaderActionSection = styled.div`
   &:hover {
     .annotation-panel__header__actions__hidden {
       opacity: 1;
-      background-color: ${props => props.theme.panelBackgroundHover};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
@@ -177,7 +175,7 @@ const StyledPanelHeaderHiddenActions = styled.div.attrs({
   align-items: center;
   transition: opacity 0.4s ease, background-color 0.4s ease;
   background-color: ${props =>
-    props.$isConfigActive ? props.theme.panelBackgroundHover : props.theme.panelBackground};
+    { throw new Error("STUB"); }};
 
   &:hover {
     opacity: 1;
@@ -189,19 +187,19 @@ const HeaderActionWrapper = styled.div<{$active?: boolean; $hoverColor?: string}
   display: flex;
   align-items: center;
   color: ${props =>
-    props.$active ? props.theme.panelHeaderIconActive : props.theme.panelHeaderIcon};
+    { throw new Error("STUB"); }};
   cursor: pointer;
 
   &:hover {
     color: ${props =>
-      props.$hoverColor ? props.theme[props.$hoverColor] : props.theme.panelHeaderIconHover};
+      { throw new Error("STUB"); }};
   }
 `;
 
 const StyledConfigSection = styled.div`
   position: relative;
-  margin: ${props => props.theme.effectConfiguratorMargin};
-  padding: ${props => props.theme.effectConfiguratorPadding};
+  margin: ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledConfigRow = styled.div`
@@ -212,15 +210,15 @@ const StyledConfigRow = styled.div`
 `;
 
 const StyledConfigLabel = styled.div`
-  font-size: ${props => props.theme.inputFontSize};
-  color: ${props => props.theme.effectPanelTextSecondary1};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   text-transform: capitalize;
 `;
 
 const StyledSelect = styled.select`
-  background: ${props => props.theme.inputBgd};
-  color: ${props => props.theme.inputColor};
-  border: 1px solid ${props => props.theme.inputBorderColor || 'transparent'};
+  background: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
   border-radius: 4px;
   padding: 4px 8px;
   font-size: 12px;
@@ -231,20 +229,20 @@ const StyledSelect = styled.select`
 const StyledColorButtonWrapper = styled.div`
   width: 100px;
   .button {
-    color: ${props => props.theme.effectPanelTextSecondary2};
+    color: ${props => { throw new Error("STUB"); }};
     display: flex;
     gap: 5px;
     border: none;
     transition: background 0.2s;
-    background-color: ${props => props.theme.inputBgd};
+    background-color: ${props => { throw new Error("STUB"); }};
     padding: 8px 5px 8px 10px;
     &:active {
-      color: ${props => props.theme.effectPanelTextMain};
-      background-color: ${props => props.theme.inputBgdHover};
+      color: ${props => { throw new Error("STUB"); }};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     &:hover {
-      color: ${props => props.theme.effectPanelTextMain};
-      background-color: ${props => props.theme.inputBgdHover};
+      color: ${props => { throw new Error("STUB"); }};
+      background-color: ${props => { throw new Error("STUB"); }};
     }
     & > svg {
       margin-right: 0;
@@ -253,10 +251,10 @@ const StyledColorButtonWrapper = styled.div`
 `;
 
 const StyledColorDropdown = styled.div`
-  ${props => props.theme.panelDropdownScrollBar}
-  background-color: ${props => props.theme.panelBackground};
-  box-shadow: ${props => props.theme.panelBoxShadow};
-  border-radius: ${props => props.theme.panelBorderRadius};
+  ${props => { throw new Error("STUB"); }}
+  background-color: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
+  border-radius: ${props => { throw new Error("STUB"); }};
   overflow-y: auto;
   max-height: 500px;
   position: relative;
@@ -268,32 +266,7 @@ const InlineColorPicker: React.FC<{
   color: [number, number, number];
   onSetColor: (value: [number, number, number]) => void;
 }> = ({color, onSetColor}) => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const hexColor = React.useMemo(() => rgbToHex(color), [color]);
-  const colorBlockStyle = React.useMemo(
-    () => ({width: 16, height: 16, backgroundColor: hexColor, borderRadius: 2}),
-    [hexColor]
-  );
-  const handleSelectColor = React.useCallback(
-    (v: any) => {
-      onSetColor(v);
-    },
-    [onSetColor]
-  );
-
-  return (
-    <StyledColorButtonWrapper>
-      <Button onClick={() => setIsOpen(!isOpen)}>
-        <div style={colorBlockStyle} />
-        <ArrowDownSmall />
-      </Button>
-      <Portaled top={0} left={0} isOpened={isOpen} onClose={() => setIsOpen(false)}>
-        <StyledColorDropdown>
-          <SingleColorPalette selectedColor={hexColor} onSelectColor={handleSelectColor} />
-        </StyledColorDropdown>
-      </Portaled>
-    </StyledColorButtonWrapper>
-  );
+    throw new Error("STUB");
 };
 
 // Types
@@ -316,253 +289,5 @@ export type AnnotationManagerProps = {
 AnnotationManagerFactory.deps = [];
 
 export default function AnnotationManagerFactory(): React.FC<any> {
-  const AnnotationManager: React.FC<AnnotationManagerProps> = ({
-    intl,
-    visState,
-    mapState,
-    visStateActions
-  }) => {
-    const {annotations, selectedAnnotationId} = visState;
-
-    const handleAddAnnotation = useCallback(() => {
-      visStateActions.addAnnotation({
-        anchorPoint: [mapState.longitude, mapState.latitude]
-      });
-    }, [visStateActions, mapState.longitude, mapState.latitude]);
-
-    const handleSelectAnnotation = useCallback(
-      (id: string) => {
-        visStateActions.setSelectedAnnotation(id === selectedAnnotationId ? null : id, false);
-      },
-      [visStateActions, selectedAnnotationId]
-    );
-
-    const handleRemoveAnnotation = useCallback(
-      (e: React.MouseEvent, id: string) => {
-        e.stopPropagation();
-        visStateActions.removeAnnotation(id);
-      },
-      [visStateActions]
-    );
-
-    const handleDuplicateAnnotation = useCallback(
-      (e: React.MouseEvent, id: string) => {
-        e.stopPropagation();
-        visStateActions.duplicateAnnotation(id);
-      },
-      [visStateActions]
-    );
-
-    const handleToggleVisibility = useCallback(
-      (e: React.MouseEvent, annotation: Annotation) => {
-        e.stopPropagation();
-        visStateActions.updateAnnotation(annotation.id, {isVisible: !annotation.isVisible});
-      },
-      [visStateActions]
-    );
-
-    const handleChangeKind = useCallback(
-      (id: string, kind: AnnotationKind) => {
-        visStateActions.updateAnnotation(id, {kind});
-      },
-      [visStateActions]
-    );
-
-    const handleChangeLineWidth = useCallback(
-      (id: string, lineWidth: number) => {
-        visStateActions.updateAnnotation(id, {lineWidth});
-      },
-      [visStateActions]
-    );
-
-    const handleChangeLineColor = useCallback(
-      (id: string, rgb: [number, number, number]) => {
-        const lineColor = rgbToHex(rgb);
-        visStateActions.updateAnnotation(id, {lineColor});
-      },
-      [visStateActions]
-    );
-
-    return (
-      <StyledAnnotationPanelContainer className="annotation-manager">
-        <StyledAnnotationPanel>
-          <StyledAnnotationPanelHeader>
-            <StyledPanelHeaderRow>
-              <StyledPanelTitle>
-                {intl.formatMessage({id: 'annotationManager.title', defaultMessage: 'Annotations'})}
-              </StyledPanelTitle>
-              <StyledAddButton onClick={handleAddAnnotation}>
-                <StyledAddIcon />
-                {intl.formatMessage({id: 'annotationManager.addAnnotation', defaultMessage: 'Add'})}
-              </StyledAddButton>
-            </StyledPanelHeaderRow>
-          </StyledAnnotationPanelHeader>
-          <StyledAnnotationPanelContent>
-            {annotations.map(annotation => {
-              const isSelected = annotation.id === selectedAnnotationId;
-              return (
-                <StyledAnnotationItemWrapper key={annotation.id}>
-                  <StyledAnnotationItemHeader
-                    $active={isSelected}
-                    onClick={() => handleSelectAnnotation(annotation.id)}
-                  >
-                    <HeaderLabelSection>
-                      <StyledAnnotationLabel>{annotation.label}</StyledAnnotationLabel>
-                      <StyledAnnotationKind>{annotation.kind}</StyledAnnotationKind>
-                    </HeaderLabelSection>
-
-                    <HeaderActionSection className="annotation-panel__header__actions">
-                      <StyledPanelHeaderHiddenActions $isConfigActive={isSelected}>
-                        <HeaderActionWrapper
-                          $hoverColor="negative"
-                          data-tip
-                          data-for={`remove-annotation_${annotation.id}`}
-                          onClick={e => handleRemoveAnnotation(e, annotation.id)}
-                        >
-                          <Trash height="16px" />
-                        </HeaderActionWrapper>
-                        <Tooltip
-                          id={`remove-annotation_${annotation.id}`}
-                          effect="solid"
-                          delayShow={500}
-                          type="error"
-                        >
-                          <span>
-                            <FormattedMessage id="tooltip.removeAnnotation" />
-                          </span>
-                        </Tooltip>
-
-                        <HeaderActionWrapper
-                          data-tip
-                          data-for={`duplicate-annotation_${annotation.id}`}
-                          onClick={e => handleDuplicateAnnotation(e, annotation.id)}
-                        >
-                          <Copy height="16px" />
-                        </HeaderActionWrapper>
-                        <Tooltip
-                          id={`duplicate-annotation_${annotation.id}`}
-                          effect="solid"
-                          delayShow={500}
-                        >
-                          <span>
-                            <FormattedMessage id="tooltip.duplicateAnnotation" />
-                          </span>
-                        </Tooltip>
-                      </StyledPanelHeaderHiddenActions>
-
-                      <HeaderActionWrapper
-                        data-tip
-                        data-for={`visibility-annotation_${annotation.id}`}
-                        onClick={e => handleToggleVisibility(e, annotation)}
-                      >
-                        {annotation.isVisible ? (
-                          <EyeSeen height="16px" />
-                        ) : (
-                          <EyeUnseen height="16px" />
-                        )}
-                      </HeaderActionWrapper>
-                      <Tooltip
-                        id={`visibility-annotation_${annotation.id}`}
-                        effect="solid"
-                        delayShow={500}
-                      >
-                        <span>
-                          <FormattedMessage
-                            id={
-                              annotation.isVisible
-                                ? 'tooltip.hideAnnotation'
-                                : 'tooltip.showAnnotation'
-                            }
-                          />
-                        </span>
-                      </Tooltip>
-
-                      <HeaderActionWrapper
-                        $active={isSelected}
-                        className={classnames('annotation__enable-config', {
-                          'is-open': isSelected
-                        })}
-                        data-tip
-                        data-for={`config-annotation_${annotation.id}`}
-                        onClick={() => handleSelectAnnotation(annotation.id)}
-                      >
-                        <ArrowDown height="16px" />
-                      </HeaderActionWrapper>
-                      <Tooltip
-                        id={`config-annotation_${annotation.id}`}
-                        effect="solid"
-                        delayShow={500}
-                      >
-                        <span>
-                          <FormattedMessage id="tooltip.annotationSettings" />
-                        </span>
-                      </Tooltip>
-                    </HeaderActionSection>
-                  </StyledAnnotationItemHeader>
-
-                  {isSelected ? (
-                    <StyledConfigSection>
-                      <StyledConfigRow>
-                        <StyledConfigLabel>
-                          {intl.formatMessage({id: 'annotationManager.type', defaultMessage: 'Type'})}
-                        </StyledConfigLabel>
-                        <StyledSelect
-                          value={annotation.kind}
-                          onChange={e =>
-                            handleChangeKind(annotation.id, e.target.value as AnnotationKind)
-                          }
-                        >
-                          {ANNOTATION_KINDS.map(k => (
-                            <option key={k.id} value={k.id}>
-                              {k.label}
-                            </option>
-                          ))}
-                        </StyledSelect>
-                      </StyledConfigRow>
-                      <StyledConfigRow>
-                        <StyledConfigLabel>
-                          {intl.formatMessage({id: 'annotationManager.lineWidth', defaultMessage: 'Line Width'})}
-                        </StyledConfigLabel>
-                        <StyledSelect
-                          value={annotation.lineWidth}
-                          onChange={e =>
-                            handleChangeLineWidth(annotation.id, Number(e.target.value))
-                          }
-                        >
-                          {ANNOTATION_LINE_WIDTH_OPTIONS.map(w => (
-                            <option key={w} value={w}>
-                              {w}px
-                            </option>
-                          ))}
-                        </StyledSelect>
-                      </StyledConfigRow>
-                      <StyledConfigRow>
-                        <StyledConfigLabel>
-                          {intl.formatMessage({id: 'annotationManager.color', defaultMessage: 'Color'})}
-                        </StyledConfigLabel>
-                        <InlineColorPicker
-                          color={hexToRgb(annotation.lineColor)}
-                          onSetColor={rgb => handleChangeLineColor(annotation.id, rgb)}
-                        />
-                      </StyledConfigRow>
-                    </StyledConfigSection>
-                  ) : null}
-                </StyledAnnotationItemWrapper>
-              );
-            })}
-          </StyledAnnotationPanelContent>
-        </StyledAnnotationPanel>
-      </StyledAnnotationPanelContainer>
-    );
-  };
-
-  return withState([visStateLens, mapStateLens], state => state, {
-    visStateActions: {
-      addAnnotation,
-      removeAnnotation,
-      updateAnnotation,
-      duplicateAnnotation,
-      setSelectedAnnotation
-    }
-  })(injectIntl(AnnotationManager)) as React.FC<any>;
+    throw new Error("STUB");
 }

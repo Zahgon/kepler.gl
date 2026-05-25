@@ -82,16 +82,7 @@ vec4 calculateSigmoidalContrast(vec4 arr, float contrast, float bias) {
 function getUniforms(
   opts: {sigmoidalContrast?: number; sigmoidalBias?: number} = {}
 ): GetUniformsOutput {
-  const {sigmoidalContrast, sigmoidalBias} = opts;
-
-  if (!(Number.isFinite(sigmoidalContrast) || Number.isFinite(sigmoidalBias))) {
-    return null;
-  }
-
-  return {
-    contrast: Number.isFinite(sigmoidalContrast) ? sigmoidalContrast : 0,
-    bias: Number.isFinite(sigmoidalBias) ? sigmoidalBias : 0.5
-  };
+    throw new Error("STUB");
 }
 
 export const sigmoidalContrast: ShaderModule = {

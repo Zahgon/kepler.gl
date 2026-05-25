@@ -6,7 +6,7 @@ import styled from 'styled-components';
 
 const Wrapper = styled.div`
   display: inline-block;
-  color: ${props => props.theme.textColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
   text-decoration: underline;
 
@@ -27,46 +27,7 @@ Inspired by https://github.com/okonet/react-dropzone/blob/master/src/index.js
 */
 /** @type {typeof import('./upload-button').UploadButton} */
 const UploadButton: React.FC<UploadButtonProps> = ({onUpload, children}) => {
-  const _fileInput = useRef(null);
-
-  const _onClick = useCallback(() => {
-    if (_fileInput.current) {
-      // @ts-ignore create ref with useRef<HTMLInputElement>
-      _fileInput.current.value = null;
-      // @ts-ignore create ref with useRef<HTMLInputElement>
-      _fileInput.current.click();
-    }
-  }, [_fileInput]);
-
-  const _onChange = useCallback(
-    event => {
-      const {
-        target: {files}
-      } = event;
-
-      if (!files) {
-        return;
-      }
-
-      onUpload(files, event);
-    },
-    [onUpload]
-  );
-
-  return (
-    <Wrapper className="upload-button">
-      <input
-        type="file"
-        ref={_fileInput}
-        style={inputStyle}
-        onChange={_onChange}
-        className="upload-button-input"
-      />
-      <span className="file-upload__upload-button-span" onClick={_onClick}>
-        {children}
-      </span>
-    </Wrapper>
-  );
+    throw new Error("STUB");
 };
 
 export default UploadButton;

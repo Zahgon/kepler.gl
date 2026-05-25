@@ -21,7 +21,7 @@ const FileNameTag = styled.div<FileNameTagProps>`
 
   .text {
     color: white;
-    font-size: ${props => props.fontSize};
+    font-size: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -33,7 +33,7 @@ const FileTypeIconWrapper = styled.div<FileTypeIconWrapperProps>`
   display: inline-block;
   position: relative;
   color: currentColor;
-  height: ${props => props.height};
+  height: ${props => { throw new Error("STUB"); }};
 `;
 
 interface FileTypeIconProps {
@@ -42,13 +42,6 @@ interface FileTypeIconProps {
   fontSize: string;
 }
 
-const FileTypeIcon = ({ext, height, fontSize}: FileTypeIconProps) => (
-  <FileTypeIconWrapper height={height}>
-    <File height={height} />
-    <FileNameTag fontSize={fontSize}>
-      <div className="text">{ext}</div>
-    </FileNameTag>
-  </FileTypeIconWrapper>
-);
+const FileTypeIcon = ({ext, height, fontSize}: FileTypeIconProps) => { throw new Error("STUB"); };
 
 export default FileTypeIcon;

@@ -13,11 +13,11 @@ interface LoaderInfo {
 }
 
 export const getFileFormatNames = createSelector(
-  (state: {loaders: LoaderInfo[]}) => state.loaders,
-  loaders => [...DEFAULT_FILE_FORMATS, ...loaders.map(loader => loader.name)]
+  (state: {loaders: LoaderInfo[]}) => { throw new Error("STUB"); },
+  loaders => { throw new Error("STUB"); }
 );
 
 export const getFileExtensions = createSelector(
-  (state: {loaders: LoaderInfo[]}) => state.loaders,
-  loaders => [...DEFAULT_FILE_EXTENSIONS, ...loaders.flatMap(loader => loader.extensions)]
+  (state: {loaders: LoaderInfo[]}) => { throw new Error("STUB"); },
+  loaders => { throw new Error("STUB"); }
 );

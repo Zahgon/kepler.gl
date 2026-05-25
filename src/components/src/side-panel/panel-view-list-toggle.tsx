@@ -37,31 +37,15 @@ const PanelViewListToggleWrapper = styled.div.attrs({
 export const StyledToggleOption = styled.div.attrs({
   className: 'layer-panel-toggle-option'
 })<{$active: boolean}>`
-  color: ${props => (props.$active ? props.theme.subtextColorActive : props.theme.panelTabColor)};
+  color: ${props => { throw new Error("STUB"); }};
   &:hover {
     cursor: pointer;
-    color: ${props => props.theme.subtextColorActive};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 function ToggleOptionFactory() {
-  const ToggleOption: React.FC<ToggleOptionProps> = ({isActive, onClick, option}) => (
-    <StyledToggleOption
-      data-tip
-      data-for={`${option.id}-toggle-option`}
-      $active={isActive}
-      onClick={onClick}
-    >
-      <option.iconComponent height="20px" />
-      <Tooltip id={`${option.id}-toggle-option`} effect="solid" delayShow={500} place="bottom">
-        <span>
-          <FormattedMessage id={option.label} />
-        </span>
-      </Tooltip>
-    </StyledToggleOption>
-  );
-
-  return ToggleOption;
+    throw new Error("STUB");
 }
 
 const TOGGLE_OPTIONS = [
@@ -80,31 +64,7 @@ const TOGGLE_OPTIONS = [
 PanelViewListToggleFactory.deps = [ToggleOptionFactory];
 
 function PanelViewListToggleFactory(ToggleOption: ReturnType<typeof ToggleOptionFactory>) {
-  const PanelViewListToggle: React.FC<PanelViewListToggleProps> = ({mode, togglePanelListView}) => {
-    const toggleListView = listView => togglePanelListView(listView);
-
-    const options = useMemo(
-      () => TOGGLE_OPTIONS.map(opt => ({...opt, isActive: mode === opt.id})),
-      [mode]
-    );
-
-    return (
-      <PanelViewListToggleContainer>
-        <PanelViewListToggleWrapper>
-          {options.map(opt => (
-            <ToggleOption
-              key={opt.id}
-              onClick={() => toggleListView(opt.id)}
-              option={opt}
-              isActive={opt.isActive}
-            />
-          ))}
-        </PanelViewListToggleWrapper>
-      </PanelViewListToggleContainer>
-    );
-  };
-
-  return PanelViewListToggle;
+    throw new Error("STUB");
 }
 
 export default PanelViewListToggleFactory;

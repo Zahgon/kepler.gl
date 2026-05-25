@@ -30,33 +30,26 @@ export function findGeometryColumnIndex(
   extensionName: string,
   geometryColumnName?: string | null
 ): number | null {
-  const index = schema.fields.findIndex(
-    field =>
-      field.name === geometryColumnName ||
-      field.metadata.get('ARROW:extension:name') === extensionName
-  );
-  return index !== -1 ? index : null;
+    throw new Error("STUB");
 }
 
 /**
  * Returns `true` if the input is a reference to a column in the table
  */
 export function isColumnReference(input: any): input is string {
-  return typeof input === 'string';
+    throw new Error("STUB");
 }
 
 function isDataInterleavedCoords(
   data: arrow.Data
 ): data is arrow.Data<arrow.FixedSizeList<arrow.Float64>> {
-  // TODO: also check 2 or 3d? Float64?
-  return isArrowFixedSizeList(data.type);
+    throw new Error("STUB");
 }
 
 function isDataSeparatedCoords(
   data: arrow.Data
 ): data is arrow.Data<arrow.Struct<{x: arrow.Float64; y: arrow.Float64}>> {
-  // TODO: also check child names? Float64?
-  return isArrowStruct(data.type);
+    throw new Error("STUB");
 }
 
 /**
@@ -71,36 +64,7 @@ export function convertStructToFixedSizeList(
     | arrow.Data<arrow.FixedSizeList<arrow.Float64>>
     | arrow.Data<arrow.Struct<{x: arrow.Float64; y: arrow.Float64}>>
 ): arrow.Data<arrow.FixedSizeList<arrow.Float64>> {
-  if (isDataInterleavedCoords(coords)) {
-    return coords;
-  } else if (isDataSeparatedCoords(coords)) {
-    // TODO: support 3d
-    const interleavedCoords = new Float64Array(coords.length * 2);
-    const [xChild, yChild] = coords.children;
-    for (let i = 0; i < coords.length; i++) {
-      interleavedCoords[i * 2] = xChild.values[i];
-      interleavedCoords[i * 2 + 1] = yChild.values[i];
-    }
-
-    const childDataType = new arrow.Float64();
-    const dataType = new arrow.FixedSizeList(2, new arrow.Field('coords', childDataType));
-
-    const interleavedCoordsData = arrow.makeData({
-      type: childDataType,
-      length: interleavedCoords.length
-    });
-
-    const data = arrow.makeData({
-      type: dataType,
-      length: coords.length,
-      nullCount: coords.nullCount,
-      nullBitmap: coords.nullBitmap,
-      child: interleavedCoordsData
-    });
-    return data;
-  }
-
-  assert(false);
+    throw new Error("STUB");
 }
 
 type AssignAccessorProps = {
@@ -134,22 +98,7 @@ function wrapAccessorFunction<In, Out>(
   userAccessorFunction: AccessorFunction<In, Out>,
   batchOffset: number
 ): Out {
-  const {index, data} = objectInfo;
-  let newIndex = index + batchOffset;
-  if (data.invertedGeomOffsets !== undefined) {
-    newIndex = data.invertedGeomOffsets[index];
-  }
-  const newObjectData = {
-    data: data.data,
-    length: data.length,
-    attributes: data.attributes
-  };
-  const newObjectInfo = {
-    index: newIndex,
-    data: newObjectData,
-    target: objectInfo.target
-  };
-  return userAccessorFunction(newObjectInfo);
+    throw new Error("STUB");
 }
 
 /**
@@ -160,55 +109,7 @@ function wrapAccessorFunction<In, Out>(
  *
  */
 export function assignAccessor(args: AssignAccessorProps) {
-  const {props, propName, propInput, chunkIdx, geomCoordOffsets, batchOffset = 0} = args;
-
-  if (propInput === undefined) {
-    return;
-  }
-
-  if (isArrowVector(propInput)) {
-    const columnData = propInput.data[chunkIdx];
-
-    if (arrow.DataType.isFixedSizeList(columnData)) {
-      assert(columnData.children.length === 1);
-      let values = columnData.children[0].values;
-
-      if (geomCoordOffsets) {
-        values = expandArrayToCoords(values, columnData.type.listSize, geomCoordOffsets);
-      }
-
-      props.data.attributes[propName] = {
-        value: values,
-        size: columnData.type.listSize,
-        // Set to `true` to signify that colors are already 0-255, and deck/luma
-        // does not need to rescale
-        // https://github.com/visgl/deck.gl/blob/401d624c0529faaa62125714c376b3ba3b8f379f/docs/api-reference/core/attribute-manager.md?plain=1#L66
-        normalized: true
-      };
-    } else if (arrow.DataType.isFloat(columnData)) {
-      let values = columnData.values;
-
-      if (geomCoordOffsets) {
-        values = expandArrayToCoords(values, 1, geomCoordOffsets);
-      }
-
-      props.data.attributes[propName] = {
-        value: values,
-        size: 1
-      };
-    }
-  } else if (typeof propInput === 'function') {
-    props[propName] = <In>(object: any, objectInfo: AccessorContext<In>) => {
-      // Special case that doesn't have the same parameters
-      if (propName === 'getPolygonOffset') {
-        return propInput(object, objectInfo);
-      }
-
-      return wrapAccessorFunction(objectInfo, propInput, batchOffset);
-    };
-  } else {
-    props[propName] = propInput;
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -227,31 +128,7 @@ export function expandArrayToCoords<T extends TypedArray>(
   geomOffsets: Int32Array,
   numPositions?: number
 ): T {
-  const lastIndex = numPositions || geomOffsets.length - 1;
-  const numCoords = geomOffsets[lastIndex];
-  // @ts-expect-error
-  const outputArray: T = new input.constructor(numCoords * size);
-
-  // geomIdx is an index into the geomOffsets array
-  // geomIdx is also the geometry/table index
-  for (let geomIdx = 0; geomIdx < lastIndex; geomIdx++) {
-    // geomOffsets maps from the geometry index to the coord index
-    // So here we get the range of coords that this geometry covers
-    const lastCoordIdx = geomOffsets[geomIdx];
-    const nextCoordIdx = geomOffsets[geomIdx + 1];
-
-    // Iterate over this range of coord indices
-    for (let coordIdx = lastCoordIdx; coordIdx < nextCoordIdx; coordIdx++) {
-      // Iterate over size
-      for (let i = 0; i < size; i++) {
-        // Copy from the geometry index in `input` to the coord index in
-        // `output`
-        outputArray[coordIdx * size + i] = input[geomIdx * size + i];
-      }
-    }
-  }
-
-  return outputArray;
+    throw new Error("STUB");
 }
 
 /**
@@ -261,94 +138,30 @@ export function getGeometryVector(
   table: arrow.Table,
   geoarrowTypeName: string
 ): arrow.Vector | null {
-  const geometryColumnIdx = findGeometryColumnIndex(table.schema, geoarrowTypeName);
-
-  if (geometryColumnIdx === null) {
-    return null;
-    // throw new Error(`No column found with extension type ${geoarrowTypeName}`);
-  }
-
-  return table.getChildAt(geometryColumnIdx);
+    throw new Error("STUB");
 }
 
 export function getListNestingLevels(data: arrow.Data): number {
-  let nestingLevels = 0;
-  if (arrow.DataType.isList(data.type)) {
-    nestingLevels += 1;
-    data = data.children[0];
-  }
-  return nestingLevels;
+    throw new Error("STUB");
 }
 
 export function getMultiLineStringResolvedOffsets(data: ga.data.MultiLineStringData): Int32Array {
-  const geomOffsets = data.valueOffsets;
-  const lineStringData = ga.child.getMultiLineStringChild(data);
-  const ringOffsets = lineStringData.valueOffsets;
-
-  const resolvedRingOffsets = new Int32Array(geomOffsets.length);
-  for (let i = 0; i < resolvedRingOffsets.length; ++i) {
-    // Perform the lookup into the ringIndices array using the geomOffsets
-    // array
-    resolvedRingOffsets[i] = ringOffsets[geomOffsets[i]];
-  }
-
-  return resolvedRingOffsets;
+    throw new Error("STUB");
 }
 
 export function getPolygonResolvedOffsets(data: ga.data.PolygonData): Int32Array {
-  const geomOffsets = data.valueOffsets;
-  const ringData = ga.child.getPolygonChild(data);
-  const ringOffsets = ringData.valueOffsets;
-
-  const resolvedRingOffsets = new Int32Array(geomOffsets.length);
-  for (let i = 0; i < resolvedRingOffsets.length; ++i) {
-    // Perform the lookup into the ringIndices array using the geomOffsets
-    // array
-    resolvedRingOffsets[i] = ringOffsets[geomOffsets[i]];
-  }
-
-  return resolvedRingOffsets;
+    throw new Error("STUB");
 }
 
 export function getMultiPolygonResolvedOffsets(data: ga.data.MultiPolygonData): Int32Array {
-  const polygonData = ga.child.getMultiPolygonChild(data);
-  const ringData = ga.child.getPolygonChild(polygonData);
-
-  const geomOffsets = data.valueOffsets;
-  const polygonOffsets = polygonData.valueOffsets;
-  const ringOffsets = ringData.valueOffsets;
-
-  const resolvedRingOffsets = new Int32Array(geomOffsets.length);
-  for (let i = 0; i < resolvedRingOffsets.length; ++i) {
-    resolvedRingOffsets[i] = ringOffsets[polygonOffsets[geomOffsets[i]]];
-  }
-
-  return resolvedRingOffsets;
+    throw new Error("STUB");
 }
 
 /**
  * Invert offsets so that lookup can go in the opposite direction
  */
 export function invertOffsets(offsets: Int32Array): Uint8Array | Uint16Array | Uint32Array {
-  const largestOffset = offsets[offsets.length - 1];
-
-  const arrayConstructor =
-    offsets.length < Math.pow(2, 8)
-      ? Uint8Array
-      : offsets.length < Math.pow(2, 16)
-      ? Uint16Array
-      : Uint32Array;
-
-  const invertedOffsets = new arrayConstructor(largestOffset);
-  for (let arrayIdx = 0; arrayIdx < offsets.length - 1; arrayIdx++) {
-    const thisOffset = offsets[arrayIdx];
-    const nextOffset = offsets[arrayIdx + 1];
-    for (let offset = thisOffset; offset < nextOffset; offset++) {
-      invertedOffsets[offset] = arrayIdx;
-    }
-  }
-
-  return invertedOffsets;
+    throw new Error("STUB");
 }
 
 // TODO: better typing
@@ -356,19 +169,5 @@ export function extractAccessorsFromProps(
   props: Record<string, any>,
   excludeKeys: string[]
 ): [Record<string, any>, Record<string, any>] {
-  const accessors: Record<string, any> = {};
-  const otherProps: Record<string, any> = {};
-  for (const [key, value] of Object.entries(props)) {
-    if (excludeKeys.includes(key)) {
-      continue;
-    }
-
-    if (key.startsWith('get')) {
-      accessors[key] = value;
-    } else {
-      otherProps[key] = value;
-    }
-  }
-
-  return [accessors, otherProps];
+    throw new Error("STUB");
 }

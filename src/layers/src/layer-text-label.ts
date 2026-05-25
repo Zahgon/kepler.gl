@@ -16,38 +16,11 @@ import {max} from 'd3-array';
 export const defaultPadding = 20;
 
 export function getTextOffsetByRadius(radiusScale, getRadius, mapState) {
-  return textLabel => {
-    const distanceScale = getDistanceScales(mapState);
-    const xMult = textLabel.anchor === 'middle' ? 0 : textLabel.anchor === 'start' ? 1 : -1;
-    const yMult = textLabel.alignment === 'center' ? 0 : textLabel.alignment === 'bottom' ? 1 : -1;
-
-    const sizeOffset =
-      textLabel.alignment === 'center'
-        ? 0
-        : textLabel.alignment === 'bottom'
-        ? textLabel.size
-        : textLabel.size;
-
-    const pixelRadius = radiusScale * distanceScale.pixelsPerMeter[0];
-    const padding = defaultPadding;
-
-    return typeof getRadius === 'function'
-      ? d => [
-          xMult * (getRadius(d) * pixelRadius + padding),
-          yMult * (getRadius(d) * pixelRadius + padding + sizeOffset)
-        ]
-      : [
-          xMult * (getRadius * pixelRadius + padding),
-          yMult * (getRadius * pixelRadius + padding + sizeOffset)
-        ];
-  };
+    throw new Error("STUB");
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const textLabelAccessor = textLabel => dc => d => {
-  const val = textLabel.field.valueAccessor(d);
-  return notNullorUndefined(val) ? String(val) : '';
-};
+export const textLabelAccessor = textLabel => { throw new Error("STUB"); };
 
 export const getSingleTextLabelValue = (
   {field, format}: {field: any; format?: string},
@@ -62,16 +35,7 @@ export const getMultiTextLabelValue = (
   textLabelField: {field: any; format?: string}[],
   datum: {index: number} | any[] | null
 ): string => {
-  const labelValuePairs = toArray(textLabelField).map(fieldNFormat => {
-    const fnf = Array.isArray(fieldNFormat.field) ? fieldNFormat.field[0] : fieldNFormat;
-    const strVal = getSingleTextLabelValue(fnf, datum);
-    return [fnf?.field.displayName, strVal] as [string, string];
-  });
-  const maxLabelLen = max(labelValuePairs, ([v]) => v.length) ?? 0;
-  const maxValLen = max(labelValuePairs, ([, v]) => v.length) ?? 0;
-  return labelValuePairs
-    .map(([label, val]) => `${label.padEnd(maxLabelLen)} ${val.padStart(maxValLen)}`)
-    .join('\n');
+    throw new Error("STUB");
 };
 
 export const formatTextLabelData = ({
@@ -92,72 +56,7 @@ export const formatTextLabelData = ({
   textLabelAccessor?: (tl: any) => (dc: DataContainerInterface) => (d: any) => string;
 }) => {
   return textLabel.map((tl, i) => {
-    if (!tl.field) {
-      // if no field selected,
-      return {
-        getText: null,
-        characterSet: []
-      };
-    }
-
-    const accessor = customTextLabelAccessor || textLabelAccessor;
-    const getTextAccessor: (d: {index: number}) => string = accessor(tl)(dataContainer);
-    let characterSet;
-    let getText: typeof getTextAccessor | arrow.Vector = getTextAccessor;
-
-    let rebuildArrowTextVector = true;
-    if (
-      !triggerChanged?.[`getLabelCharacterSet-${i}`] &&
-      oldLayerData &&
-      oldLayerData.textLabels &&
-      oldLayerData.textLabels[i]
-    ) {
-      characterSet = oldLayerData.textLabels[i].characterSet;
-      getText = oldLayerData.textLabels[i].getText;
-      rebuildArrowTextVector = false;
-    } else {
-      if (isArrowTable(data)) {
-        // we don't filter out arrow tables,
-        // so we use filteredIndex array instead
-        const allLabels: string[] = [];
-        if (tl.field) {
-          if (filteredIndex) {
-            filteredIndex.forEach((value, index) => {
-              if (value > 0) allLabels.push(getTextAccessor({index}));
-            });
-          } else {
-            for (let index = 0; index < dataContainer.numRows(); ++index) {
-              allLabels.push(getTextAccessor({index}));
-            }
-          }
-        }
-        characterSet = uniq(allLabels.join(''));
-      } else {
-        const allLabels = tl.field ? data.map(getTextAccessor) : [];
-        characterSet = uniq(allLabels.join(''));
-      }
-    }
-
-    // For Arrow Layers getText has to be an arrow vector.
-    // For now check here for ArrowTable, not ArrowDataContainer.
-    if (
-      rebuildArrowTextVector &&
-      isArrowTable(data) &&
-      dataContainer instanceof ArrowDataContainer
-    ) {
-      getText = dataContainer.getColumn(tl.field.fieldIdx);
-      try {
-        getText = getArrowTextVector(getText as arrow.Vector, getTextAccessor);
-      } catch (error) {
-        // empty text labels
-        getText = getArrowTextVector(getText, () => ' ');
-      }
-    }
-
-    return {
-      characterSet,
-      getText
-    };
+      throw new Error("STUB");
   });
 };
 
@@ -194,7 +93,7 @@ export const getArrowTextVector = (
     batchVectors.push(arrow.vectorFromArray(batchLabels, new arrow.Utf8()));
   }
 
-  const input = batchVectors.flatMap(x => x.data).flat(Number.POSITIVE_INFINITY);
+  const input = batchVectors.flatMap(x => { throw new Error("STUB"); }).flat(Number.POSITIVE_INFINITY);
 
   return new arrow.Vector(input);
 };

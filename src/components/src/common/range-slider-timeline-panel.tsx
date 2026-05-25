@@ -5,27 +5,7 @@ import React, {useMemo} from 'react';
 import RangeSliderTimelineFactory from './range-slider-timeline';
 
 function RangeSliderSubAnimationPanelFactory(RangeSliderTimeline) {
-  const RangeSliderSubAnimationPanel = ({subAnimations, scaledValue, style}) => {
-    const containerStyle = useMemo(
-      () => ({
-        display: 'flex',
-        justifyContent: 'spaceBetween',
-        flexWrap: 'wrap',
-        ...style
-      }),
-      [style]
-    );
-
-    return (
-      <div style={containerStyle}>
-        {subAnimations.map((subAnimation, index) => (
-          <RangeSliderTimeline key={index} subAnimation={subAnimation} scaledValue={scaledValue} />
-        ))}
-      </div>
-    );
-  };
-
-  return RangeSliderSubAnimationPanel;
+    throw new Error("STUB");
 }
 
 RangeSliderSubAnimationPanelFactory.deps = [RangeSliderTimelineFactory];

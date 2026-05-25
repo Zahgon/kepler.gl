@@ -11,14 +11,14 @@ export type ToolbarProps = {
 const Toolbar: IStyledComponent<'web', ToolbarProps> = styled.div<ToolbarProps>`
   display: flex;
   flex-direction: row;
-  background-color: ${props => props.theme.dropdownListBgd};
-  box-shadow: ${props => props.theme.dropdownListShadow};
+  background-color: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
   font-size: 12px;
-  transition: ${props => props.theme.transitionSlow};
-  margin-top: ${props => (props.$show ? '6px' : '20px')};
-  opacity: ${props => (props.$show ? 1 : 0)};
+  transition: ${props => { throw new Error("STUB"); }};
+  margin-top: ${props => { throw new Error("STUB"); }};
+  opacity: ${props => { throw new Error("STUB"); }};
   transform: translateX(calc(-50% + 20px));
-  pointer-events: ${props => (props.$show ? 'all' : 'none')};
+  pointer-events: ${props => { throw new Error("STUB"); }};
   z-index: 1000;
 
   .panel-header-dropdown__inner {

@@ -17,21 +17,21 @@ const TimeValueWrapper: IStyledComponent<
 > = styled.div<TimeValueWrapperProps>`
   display: flex;
   align-items: center;
-  font-size: ${props => props.theme.timeTitleFontSize};
-  justify-content: ${props => (props.$isEnlarged ? 'center' : 'space-between')};
+  font-size: ${props => { throw new Error("STUB"); }};
+  justify-content: ${props => { throw new Error("STUB"); }};
 
   .horizontal-bar {
     padding: 0 12px;
-    color: ${props => props.theme.textColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 
   .time-value {
     display: flex;
-    flex-direction: ${props => (props.$isEnlarged ? 'row' : 'column')};
+    flex-direction: ${props => { throw new Error("STUB"); }};
     align-items: flex-start;
-    max-width: ${props => (!props.$isEnlarged ? '40%' : 'auto')};
+    max-width: ${props => { throw new Error("STUB"); }};
     span {
-      color: ${props => props.theme.textColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 
@@ -41,12 +41,7 @@ const TimeValueWrapper: IStyledComponent<
   }
 `;
 
-const TimeValue = ({value}) => (
-  // render two lines if not enlarged
-  <div className="time-value">
-    <span>{value}</span>
-  </div>
-);
+const TimeValue = ({value}) => { throw new Error("STUB"); };
 
 interface TimeTitleProps {
   value: number[];
@@ -56,19 +51,7 @@ interface TimeTitleProps {
 }
 
 function TimeRangeSliderTimeTitleFactory() {
-  const TimeTitle = ({value, isEnlarged, timezone, timeFormat}: TimeTitleProps) => (
-    <TimeValueWrapper $isEnlarged={isEnlarged} className="time-range-slider__time-title">
-      <TimeValue key={0} value={datetimeFormatter(timezone)(timeFormat)(value[0])} />
-      {isEnlarged ? (
-        <div className="horizontal-bar">
-          <Minus height="12px" />
-        </div>
-      ) : null}
-      <TimeValue key={1} value={datetimeFormatter(timezone)(timeFormat)(value[1])} />
-    </TimeValueWrapper>
-  );
-
-  return TimeTitle;
+    throw new Error("STUB");
 }
 
 export default TimeRangeSliderTimeTitleFactory;

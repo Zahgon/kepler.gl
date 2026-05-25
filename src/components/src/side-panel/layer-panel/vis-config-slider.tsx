@@ -48,10 +48,10 @@ const CustomInputWrapper = styled.div`
 `;
 
 const CustomInputLabel = styled.label`
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-weight: 500;
   letter-spacing: 0.2px;
-  font-size: ${props => props.theme.layerConfigGroupLabelLabelFontSize};
+  font-size: ${props => { throw new Error("STUB"); }};
   padding-right: 15px;
 
   &:last-child {
@@ -62,91 +62,20 @@ const CustomInputLabel = styled.label`
 `;
 
 const RangeInput = styled.input`
-  ${props => props.theme.input};
-  font-size: ${props => props.theme.sliderInputFontSize};
-  width: ${props => props.theme.customRangeInputWidth}px;
+  ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  width: ${props => { throw new Error("STUB"); }}px;
   overflow: auto;
   height: 20px;
   margin-top: 5px;
 `;
 
 const LazyInput: React.FC<LazyInputProps> = ({value, onChange, name}) => {
-  const [stateValue, setValue] = useState(value);
-  const inputRef = useRef(null);
-  useEffect(() => {
-    setValue(value);
-  }, [value]);
-
-  const onKeyDown = useCallback(
-    e => {
-      switch (e.keyCode) {
-        case KeyEvent.DOM_VK_ENTER:
-        case KeyEvent.DOM_VK_RETURN:
-          onChange(name, stateValue);
-          if (inputRef !== null) {
-            // @ts-ignore
-            inputRef?.current.blur();
-          }
-          break;
-        default:
-          break;
-      }
-    },
-    [onChange, name, stateValue]
-  );
-
-  const _onChange = useCallback(e => setValue(e.target.value), [setValue]);
-  const onBlur = useCallback(() => onChange(name, stateValue), [onChange, name, stateValue]);
-
-  return (
-    <RangeInput
-      type="number"
-      ref={inputRef}
-      value={stateValue}
-      onChange={_onChange}
-      onBlur={onBlur}
-      onKeyDown={onKeyDown}
-      id={name}
-    />
-  );
+    throw new Error("STUB");
 };
 
 const CustomInput: React.FC<CustomInputProps> = ({isRanged, value, onChangeCustomInput}) => {
-  const onChangeInput = useCallback(
-    (name, v) => {
-      const prevValue = isRanged ? (name === 'value1' ? value[0] : value[1]) : value;
-      const valueAsNumber = Number(v);
-      const convertedValue =
-        typeof prevValue === 'number' ? (isNaN(valueAsNumber) ? prevValue : valueAsNumber) : v;
-      if (isRanged)
-        onChangeCustomInput(
-          name === 'value0' ? [convertedValue, value[1]] : [value[0], convertedValue]
-        );
-      else onChangeCustomInput(convertedValue);
-    },
-    [isRanged, value, onChangeCustomInput]
-  );
-
-  return (
-    <CustomInputWrapper>
-      {isRanged ? (
-        <InputWrapper>
-          <CustomInputLabel>
-            min
-            <LazyInput name="value0" value={value[0]} onChange={onChangeInput} />
-          </CustomInputLabel>
-          <CustomInputLabel>
-            max
-            <LazyInput name="value1" value={value[1]} onChange={onChangeInput} />
-          </CustomInputLabel>
-        </InputWrapper>
-      ) : (
-        <InputWrapper>
-          <LazyInput name="value" value={value} onChange={onChangeInput} />
-        </InputWrapper>
-      )}
-    </CustomInputWrapper>
-  );
+    throw new Error("STUB");
 };
 
 VisConfigSliderFactory.deps = [RangeSliderFactory];
@@ -164,62 +93,7 @@ export default function VisConfigSliderFactory(RangeSlider: ReturnType<typeof Ra
     onChange,
     inputTheme
   }) => {
-    const value = config.visConfig[property];
-    const [custom, setCustom] = useState(false || !isInRange(value, range));
-
-    const onChangeCheckbox = useCallback(() => {
-      if (custom) {
-        // we are swithcing from custom to not custom
-        // adjust value to range
-        const adjustedValue = isRanged
-          ? [clamp(range, value[0]), clamp(range, value[1])]
-          : clamp(range, value);
-        onChange({[property]: adjustedValue});
-      }
-      setCustom(!custom);
-    }, [onChange, property, isRanged, value, range, custom, setCustom]);
-
-    return (
-      <SidePanelSection disabled={Boolean(disabled)}>
-        {label ? (
-          <PanelLabel>
-            {typeof label === 'string' ? (
-              <FormattedMessage id={label} />
-            ) : typeof label === 'function' ? (
-              <FormattedMessage id={label(config)} />
-            ) : (
-              <FormattedMessage id={`property.${property}`} />
-            )}
-          </PanelLabel>
-        ) : null}
-
-        {allowCustomValue ? (
-          <InputWrapper>
-            <CustomInputLabel>custom input</CustomInputLabel>
-            <Checkbox id={`property.${property}`} checked={custom} onChange={onChangeCheckbox} />
-          </InputWrapper>
-        ) : null}
-
-        {!custom ? (
-          <RangeSlider
-            range={range}
-            value0={isRanged ? value[0] : range[0]}
-            value1={isRanged ? value[1] : value}
-            step={step}
-            isRanged={Boolean(isRanged)}
-            onChange={v => onChange({[property]: isRanged ? v : v[1]})}
-            inputTheme={inputTheme}
-            showInput
-          />
-        ) : (
-          <CustomInput
-            isRanged={isRanged}
-            value={value}
-            onChangeCustomInput={v => onChange({[property]: v})}
-          />
-        )}
-      </SidePanelSection>
-    );
+      throw new Error("STUB");
   };
 
   return VisConfigSlider;

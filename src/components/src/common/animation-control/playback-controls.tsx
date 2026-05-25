@@ -28,7 +28,7 @@ const StyledAnimationControls: IStyledComponent<
 > = styled.div<StyledAnimationControlsProps>`
   display: flex;
   position: relative;
-  width: ${props => props.width}px;
+  width: ${props => { throw new Error("STUB"); }}px;
   &.disabled {
     opacity: 0.4;
     pointer-events: none;
@@ -37,18 +37,18 @@ const StyledAnimationControls: IStyledComponent<
 
 const DEFAULT_ICONS = {
   /* eslint-disable react/display-name */
-  reset: () => <Reset height="16px" />,
-  play: () => <Play height="16px" />,
-  pause: () => <Pause height="16px" />,
-  export: () => <Save height="16px" />,
+  reset: () => { throw new Error("STUB"); },
+  play: () => { throw new Error("STUB"); },
+  pause: () => { throw new Error("STUB"); },
+  export: () => { throw new Error("STUB"); },
   /* eslint-enable react/display-name */
-  speed: () => <Speed height="16px" />,
+  speed: () => { throw new Error("STUB"); },
   animationFree: FreeWindow,
   animationIncremental: AnchorWindow
 };
 
 function nop() {
-  return;
+    throw new Error("STUB");
 }
 
 const DEFAULT_ANIMATE_ITEMS = {
@@ -102,89 +102,7 @@ function PlaybackControlsFactory(
   PlayControl,
   ExportVideoControl
 ) {
-  const PLAYBACK_CONTROLS_DEFAULT_ACTION_COMPONENTS = [
-    PlayControl,
-    SpeedControlFactory(AnimationSpeedSlider),
-    ResetControl,
-    WindowActionControl,
-    AnimationWindowControl,
-    ExportVideoControl
-  ];
-
-  // eslint-disable-next-line complexity
-  const PlaybackControls: React.FC<PlaybackControlsProps> = ({
-    filter,
-    isAnimatable = true,
-    isAnimating,
-    width,
-    speed,
-    animationWindow = ANIMATION_WINDOW.free,
-    setFilterAnimationWindow,
-    updateAnimationSpeed,
-    pauseAnimation = nop,
-    resetAnimation = nop,
-    startAnimation = nop,
-    exportAnimation,
-    playbackIcons = DEFAULT_ICONS,
-    animationItems = DEFAULT_ANIMATE_ITEMS,
-    buttonStyle = 'secondary',
-    buttonHeight = DEFAULT_BUTTON_HEIGHT,
-    playbackActionItems = PLAYBACK_CONTROLS_DEFAULT_ACTION_COMPONENTS
-  }) => {
-    const [isSpeedControlVisible, toggleSpeedControl] = useState(false);
-    const [showAnimationWindowControl, setShowAnimationWindowControl] = useState(false);
-
-    const toggleAnimationWindowControl = useCallback(() => {
-      setShowAnimationWindowControl(!showAnimationWindowControl);
-    }, [showAnimationWindowControl, setShowAnimationWindowControl]);
-    const btnStyle = buttonStyle ? {[buttonStyle]: true} : {};
-
-    const hideAndShowSpeedControl = useCallback(() => {
-      if (!isSpeedControlVisible) {
-        toggleSpeedControl(true);
-      } else {
-        // TODO: A HACK to allow input onblur get triggered before the input is unmounted
-        // A better solution should be invested, see https://github.com/facebook/react/issues/12363
-        window.setTimeout(() => toggleSpeedControl(false), 200);
-      }
-    }, [isSpeedControlVisible, toggleSpeedControl]);
-
-    return (
-      <StyledAnimationControls
-        className={classnames('playback-controls', {
-          disabled: !isAnimatable
-        })}
-        width={width}
-      >
-        {/** Window */}
-        {playbackActionItems.map((ActionComponent, index) => (
-          <ActionComponent
-            key={index}
-            toggleAnimationWindowControl={toggleAnimationWindowControl}
-            showAnimationWindowControl={showAnimationWindowControl}
-            btnStyle={btnStyle}
-            hideAndShowSpeedControl={hideAndShowSpeedControl}
-            animationItems={animationItems}
-            animationWindow={animationWindow}
-            buttonHeight={buttonHeight}
-            filter={filter}
-            setFilterAnimationWindow={setFilterAnimationWindow}
-            updateAnimationSpeed={updateAnimationSpeed}
-            isAnimating={isAnimating}
-            pauseAnimation={pauseAnimation}
-            resetAnimation={resetAnimation}
-            startAnimation={startAnimation}
-            exportAnimation={exportAnimation}
-            playbackIcons={playbackIcons}
-            isSpeedControlVisible={isSpeedControlVisible}
-            speed={speed}
-          />
-        ))}
-      </StyledAnimationControls>
-    );
-  };
-
-  return PlaybackControls;
+    throw new Error("STUB");
 }
 
 export default PlaybackControlsFactory;

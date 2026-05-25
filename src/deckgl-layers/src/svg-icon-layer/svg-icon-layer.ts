@@ -16,8 +16,8 @@ interface SvgIconData {
 }
 
 const defaultProps = {
-  getIconGeometry: () => DEFAULT_ICON_GEOMETRY,
-  getIcon: (d: {icon: string}) => d.icon
+  getIconGeometry: () => { throw new Error("STUB"); },
+  getIcon: (d: {icon: string}) => { throw new Error("STUB"); }
 };
 
 export interface SvgIconLayerProps extends CompositeLayerProps {
@@ -31,58 +31,23 @@ export interface SvgIconLayerProps extends CompositeLayerProps {
 export default class SvgIconLayer extends CompositeLayer<SvgIconLayerProps> {
   // Must be defined
   initializeState() {
-    this.state = {
-      data: {}
-    };
+      throw new Error("STUB");
   }
 
   updateState({changeFlags}) {
-    if (changeFlags.dataChanged) {
-      this._extractSublayers();
-    }
+      throw new Error("STUB");
   }
 
   _extractSublayers() {
-    const {data: rawData, getIconGeometry, getIcon} = this.props;
-    const data = rawData as {icon: string}[];
-
-    const iconLayers: Record<string, SvgIconData> = {};
-    for (let i = 0; i < data.length; i++) {
-      const iconId = getIcon(data[i]);
-      iconLayers[iconId] = iconLayers[iconId] || {
-        id: iconId,
-        geometry: getIconGeometry(iconId) || DEFAULT_ICON_GEOMETRY,
-        data: []
-      };
-      iconLayers[iconId].data.push(data[i]);
-    }
-    this.setState({
-      data: Object.values(iconLayers)
-    });
+      throw new Error("STUB");
   }
 
   _updateAutoHighlight(info) {
-    info?.sourceLayer?.updateAutoHighlight(info);
+      throw new Error("STUB");
   }
 
   renderLayers(): Layer[] | null {
-    const layerId = this.props.id;
-    const data = this.state.data as SvgIconData[];
-
-    const layers =
-      data &&
-      data.length &&
-      data.map(
-        ({id, data, geometry}) =>
-          new ScatterplotIconLayer({
-            ...this.props,
-            id: `${layerId}-${id}`,
-            data,
-            iconGeometry: geometry
-          })
-      );
-
-    return layers && layers.length > 0 ? layers : null;
+      throw new Error("STUB");
   }
 }
 

@@ -16,7 +16,7 @@ const animationName = keyframes`
 `;
 
 const Loader = styled.span`
-    border-left-color: ${props => props.color || props.theme.primaryBtnBgd};
+    border-left-color: ${props => { throw new Error("STUB"); }};
     border-radius: 50%;
     border-top-color: transparent;
     border-bottom-color: transparent;
@@ -36,7 +36,7 @@ const LoadingWrapper: IStyledComponent<
   LoadingWrapperProps
 > = styled.div<LoadingWrapperProps>`
   border-radius: 50%;
-  border: 3px solid ${props => props.borderColor || props.theme.borderColorLT};
+  border: 3px solid ${props => { throw new Error("STUB"); }};
   padding: 2px;
 `;
 
@@ -54,19 +54,6 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   borderColor = '',
   strokeWidth = 3,
   gap = 2
-}) => (
-  <LoadingWrapper
-    style={{width: `${size}px`, height: `${size}px`, padding: `${gap}px`, borderColor}}
-  >
-    <Loader
-      color={color}
-      style={{
-        width: `${size - strokeWidth * 2 - gap * 2}px`,
-        height: `${size - strokeWidth * 2 - gap * 2}px`,
-        borderWidth: strokeWidth
-      }}
-    />
-  </LoadingWrapper>
-);
+}) => { throw new Error("STUB"); };
 
 export default LoadingSpinner;

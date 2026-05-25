@@ -13,9 +13,9 @@ type StyledSidePanelTitleProps = {className: string};
 const StyledSidePanelTitle = styled.div.attrs<StyledSidePanelTitleProps>({
   className: 'panel-title'
 })`
-  color: ${props => props.theme.titleTextColor};
-  font-size: ${props => props.theme.sidePanelTitleFontsize};
-  line-height: ${props => props.theme.sidePanelTitleLineHeight};
+  color: ${props => { throw new Error("STUB"); }};
+  font-size: ${props => { throw new Error("STUB"); }};
+  line-height: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
   letter-spacing: 1.25px;
 `;
@@ -31,14 +31,7 @@ const PanelHeaderRow = styled.div.attrs({
 `;
 
 const SidePanelTitleFactory = (): React.FC<PanelTitleProps> => {
-  const SidePanelTitle = ({title, className, children}: PanelTitleProps) => (
-    <PanelHeaderRow>
-      <StyledSidePanelTitle className={className || 'side-panel-title'}>
-        {title}
-      </StyledSidePanelTitle>
-      {children}
-    </PanelHeaderRow>
-  );
+  const SidePanelTitle = ({title, className, children}: PanelTitleProps) => { throw new Error("STUB"); };
 
   return SidePanelTitle;
 };

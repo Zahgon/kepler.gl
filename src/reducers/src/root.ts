@@ -41,31 +41,14 @@ export function provideInitialState(initialState, extraReducers?) {
       payload: RegisterEntryUpdaterAction['payload'];
     }
   ): KeplerGlStateMap => {
-    // by default, always create a mint state even if the same id already exist
-    // if state.id exist and mint=false, keep the existing state
-    const previousState = state[id] && mint === false ? state[id] : undefined;
-
-    return {
-      // register entry to kepler.gl passing in mapbox config to mapStyle
-      ...state,
-      [id]: coreReducer(
-        previousState,
-        keplerGlInit({mapboxApiAccessToken, mapboxApiUrl, mapStylesReplaceDefault, initialUiState})
-      )
-    };
+      throw new Error("STUB");
   };
 
   const handleDeleteEntry = (
     state: KeplerGlStateMap,
     {payload: {id}}: {payload: {id: string}}
   ): KeplerGlStateMap =>
-    Object.keys(state).reduce(
-      (accu, curr) => ({
-        ...accu,
-        ...(curr === id ? {} : {[curr]: state[curr]})
-      }),
-      {}
-    );
+    { throw new Error("STUB"); };
 
   const handleRenameEntry = (
     state: KeplerGlStateMap,
@@ -75,32 +58,10 @@ export function provideInitialState(initialState, extraReducers?) {
       payload: RenameEntryUpdaterAction['payload'];
     }
   ): KeplerGlStateMap =>
-    Object.keys(state).reduce(
-      (accu, curr) => ({
-        ...accu,
-        ...{[curr === oldId ? newId : curr]: state[curr]}
-      }),
-      {}
-    );
+    { throw new Error("STUB"); };
 
   return (state = initialCoreState, action) => {
-    // update child states
-    Object.keys(state).forEach(id => {
-      const updateItemState = coreReducer(state[id], _actionFor(id, action));
-      state = _updateProperty(state, id, updateItemState);
-    });
-
-    // perform additional state reducing (e.g. switch action.type etc...)
-    const handlers = {
-      [ActionTypes.REGISTER_ENTRY]: handleRegisterEntry,
-      [ActionTypes.DELETE_ENTRY]: handleDeleteEntry,
-      [ActionTypes.RENAME_ENTRY]: handleRenameEntry
-    };
-
-    return handleActions<KeplerGlStateMap, CombineRegisterUpdateActions>(
-      handlers,
-      initialCoreState
-    )(state, action);
+      throw new Error("STUB");
   };
 }
 
@@ -111,12 +72,7 @@ function mergeInitialState(saved = {}, provided = {}, extraInitialStateKeys: str
 
   // shallow merge each reducer
   const newState = keys.reduce(
-    (accu, key) => ({
-      ...accu,
-      ...(saved[key] && provided[key]
-        ? {[key]: {...saved[key], ...provided[key]}}
-        : {[key]: saved[key] || provided[key] || {}})
-    }),
+    (accu, key) => { throw new Error("STUB"); },
     {}
   );
 
@@ -165,30 +121,7 @@ function decorate(target, savedInitialState = {}) {
    * }, {}));
    */
   target.plugin = function plugin(customReducer, options) {
-    if (typeof customReducer === 'object') {
-      // if only provided a reducerMap, wrap it in a reducer
-      customReducer = handleActions(customReducer, {});
-    }
-
-    // use 'function' keyword to enable 'this'
-    // TODO: temporarily making action type to any, will fix that by creating a shared action interface
-    return decorate((state = {}, action: any = {}) => {
-      let nextState = state;
-      if (action.type && !options?.override?.[action.type]) {
-        nextState = this(state, action);
-      }
-
-      // for each entry in the staten
-      Object.keys(nextState).forEach(id => {
-        // update child states
-        nextState = _updateProperty(
-          nextState,
-          id,
-          customReducer(nextState[id], _actionFor(id, action))
-        );
-      });
-      return nextState;
-    });
+      throw new Error("STUB");
   };
 
   /**
@@ -213,12 +146,7 @@ function decorate(target, savedInitialState = {}) {
    *  });
    */
   target.initialState = function initialState(iniSt, extraReducers = {}) {
-    // passing through extraInitialStateKeys and extraReducers allows external customization by adding additional subreducers and state beyond the default `visState`, `mapState`, `mapStyle`, and `uiState`
-    const extraInitialStateKeys = Object.keys(extraReducers);
-    const merged = mergeInitialState(targetInitialState, iniSt, extraInitialStateKeys);
-    const targetReducer = provideInitialState(merged, extraReducers);
-
-    return decorate(targetReducer, merged);
+      throw new Error("STUB");
   };
 
   return target;

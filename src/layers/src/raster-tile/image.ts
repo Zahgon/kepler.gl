@@ -117,11 +117,7 @@ export async function loadImages(
  */
 const memoizedLoadColormap: (colormapId: string) => Promise<ColormapImageData | null> | null =
   memoize((colormapId: string) => {
-    if (colormapId === CATEGORICAL_COLORMAP_ID) {
-      return null;
-    } else {
-      return loadColormap(colormapId);
-    }
+      throw new Error("STUB");
   });
 
 /**
@@ -315,47 +311,24 @@ async function getMultiAssetSTACRequest(
 
   if (useSTACSearching && stac.type !== 'Feature') {
     requestData = zip(loadAssetIds, requestMask).map(([assetId, mask]) => {
-      const params = getStacApiUrlParams({
-        stac,
-        stacSearchProvider,
-        startDate,
-        endDate,
-        mask,
-        loadAssetIds: [assetId],
-        _stacQuery
-      });
-      const urlInfo = getTitilerUrl({stac, useSTACSearching, x, y, z});
-      return {...urlInfo, params};
+        throw new Error("STUB");
     });
   } else if (stac.type === 'Feature') {
     requestData = zip3(loadAssetIds, loadBandIndexes, requestMask).map(
       ([assetId, bandIndex, mask]) => {
-        const params = getSingleCOGUrlParams({
-          stac,
-          loadAssetId: assetId,
-          loadBandIndexes: [bandIndex],
-          mask
-        });
-        const urlInfo = getTitilerUrl({stac, useSTACSearching, x, y, z});
-        return {...urlInfo, params};
-      }
+            throw new Error("STUB");
+        }
     );
   }
 
   if (isValidRequestData(requestData)) {
     const assets = await Promise.all(
       requestData.map(request =>
-        getAssetRequest({...request, options: request.options ?? {signal}})
+        { throw new Error("STUB"); }
       )
     );
     // Propagate per-layer retry override
-    return assets.map(asset => ({
-      ...asset,
-      rasterServerMaxRetries: options.stac.rasterServerMaxRetries,
-      rasterServerRetryDelay: options.stac.rasterServerRetryDelay,
-      rasterServerServerErrorsToRetry: options.stac.rasterServerServerErrorsToRetry,
-      rasterServerMaxPerServerRequests: options.stac.rasterServerMaxPerServerRequests
-    }));
+    return assets.map(asset => { throw new Error("STUB"); });
   }
 
   return null;
@@ -376,7 +349,7 @@ async function loadSingleAssetSTAC(request: AssetRequestData): Promise<ImageData
   const imageMask = (request.useMask && imageBands.pop()) || null;
   let mappedImageBands = imageBands;
   if (request.responseRequiredBandIndices) {
-    mappedImageBands = request.responseRequiredBandIndices.map(i => imageBands[i]);
+    mappedImageBands = request.responseRequiredBandIndices.map(i => { throw new Error("STUB"); });
   }
   return {imageBands: mappedImageBands, imageMask};
 }
@@ -385,10 +358,10 @@ async function loadSingleAssetSTAC(request: AssetRequestData): Promise<ImageData
  * Load image data when split among multiple STAC Assets
  */
 async function loadMultiAssetSTAC(requests: AssetRequestData[]): Promise<ImageData> {
-  const results = await Promise.all(requests.map(request => loadNpyArray(request, true)));
+  const results = await Promise.all(requests.map(request => { throw new Error("STUB"); }));
   // The first request includes a mask
   const imageMask = results[0]?.pop() || null;
-  const imageBands = results.flat().filter(band => band !== null) as ImageData['imageBands'];
+  const imageBands = results.flat().filter(band => { throw new Error("STUB"); }) as ImageData['imageBands'];
   return {imageBands, imageMask};
 }
 
@@ -396,14 +369,14 @@ async function loadMultiAssetSTAC(requests: AssetRequestData[]): Promise<ImageDa
  * Iterate over two arrays simultaneously, similar to Python's zip builtin
  */
 function zip<T1, T2>(a: T1[], b: T2[]): [T1, T2][] {
-  return a.map((k, i) => [k, b[i]]);
+  return a.map((k, i) => { throw new Error("STUB"); });
 }
 
 /**
  * Iterate over three arrays simultaneously, similar to Python's zip builtin
  */
 function zip3<T1, T2, T3>(a: T1[], b: T2[], c: T3[]): [T1, T2, T3][] {
-  return a.map((k, i) => [k, b[i], c[i]]);
+  return a.map((k, i) => { throw new Error("STUB"); });
 }
 
 /**
@@ -412,7 +385,7 @@ function zip3<T1, T2, T3>(a: T1[], b: T2[], c: T3[]): [T1, T2, T3][] {
 function isValidRequestData(
   arr: {url: unknown; params: unknown; options?: unknown}[]
 ): arr is {url: string; params: URLSearchParams; options: unknown}[] {
-  return arr.every(x => typeof x?.url === 'string' && x?.params !== null);
+  return arr.every(x => { throw new Error("STUB"); });
 }
 
 /**
@@ -462,34 +435,7 @@ export async function loadTerrain(props: {
   const mesh = await getRequestThrottle().throttleRequest(
     terrainUrlInfo.rasterServerUrl,
     async () => {
-      for (let attempt = 0; attempt < numAttempts; attempt++) {
-        try {
-          return (await load(terrainUrlInfo.url, QuantizedMeshLoader, {
-            fetch: {signal},
-            'quantized-mesh': {
-              ...loaderOptions['quantized-mesh'],
-              bounds: boundsForGeometry,
-              skirtHeight: meshMaxError * SKIRT_HEIGHT_MULTIPLIER
-            }
-          })) as Promise<TerrainData>;
-        } catch (error) {
-          // Retry if Service Temporarily Unavailable 503 error etc.
-          if (
-            attempt < numAttempts &&
-            error instanceof FetchError &&
-            (
-              props.rasterServerServerErrorsToRetry ??
-              getApplicationConfig().rasterServerServerErrorsToRetry
-            )?.includes(error.response?.status as number)
-          ) {
-            await sleep(
-              props.rasterServerRetryDelay ?? getApplicationConfig().rasterServerRetryDelay
-            );
-            continue;
-          }
-        }
-      }
-      return null;
+        throw new Error("STUB");
     },
     rasterServerMaxPerServerRequests
   );

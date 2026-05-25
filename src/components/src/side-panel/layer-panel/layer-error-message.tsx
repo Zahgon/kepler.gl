@@ -9,7 +9,7 @@ import {FormattedMessage} from '@kepler.gl/localization';
 const LayerErrorMessageContent = styled.div.attrs({
   className: 'layer-error-message-content'
 })`
-  background-color: ${props => props.theme.notificationColors.error || '#000'};
+  background-color: ${props => { throw new Error("STUB"); }};
   color: #fff;
   display: block;
   width: 100%;
@@ -23,11 +23,7 @@ type LayerErrorMessageProps = {
 };
 
 const LayerErrorMessage: React.FC<LayerErrorMessageProps> = ({errorMessage}) => {
-  return (
-    <LayerErrorMessageContent>
-      <FormattedMessage id={'layer.layerUpdateError'} values={{errorMessage}} />
-    </LayerErrorMessageContent>
-  );
+    throw new Error("STUB");
 };
 
 export default LayerErrorMessage;

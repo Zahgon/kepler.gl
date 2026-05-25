@@ -14,12 +14,6 @@ type EnhancedFormattedMessageProps = {
   children?: () => React.ReactElement;
 };
 
-const EnhancedFormattedMessage: React.FC<EnhancedFormattedMessageProps> = props => (
-  <FormattedMessage
-    // Us id as default Message to prevent error being thrown
-    defaultMessage={props.defaultMessage || props.id}
-    {...props}
-  />
-);
+const EnhancedFormattedMessage: React.FC<EnhancedFormattedMessageProps> = props => { throw new Error("STUB"); };
 
 export default EnhancedFormattedMessage;

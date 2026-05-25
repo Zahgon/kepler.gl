@@ -146,49 +146,12 @@ const brushingExtension = new BrushingExtension();
 const arrowCPUFilterExtension = new FilterArrowExtension();
 
 function isH3Field(columns, allFields, key) {
-  const field = allFields[columns[key].fieldIdx];
-  return field?.type === ALL_FIELD_TYPES.h3;
+    throw new Error("STUB");
 }
 
 export const arcPosAccessor =
   ({lat0, lng0, lat1, lng1, lat, lng, geoarrow0, geoarrow1}: ArcLayerColumnsConfig, columnMode) =>
-  (dc: DataContainerInterface) => {
-    switch (columnMode) {
-      case COLUMN_MODE_GEOARROW:
-        return d => {
-          const start = dc.valueAt(d.index, geoarrow0.fieldIdx);
-          const end = dc.valueAt(d.index, geoarrow1.fieldIdx);
-          return [start.get(0), start.get(1), 0, end.get(2), end.get(3), 0];
-        };
-      case COLUMN_MODE_NEIGHBORS:
-        return d => {
-          const startPos = maybeHexToGeo(dc, d, lat, lng);
-          // only return source point if columnMode is COLUMN_MODE_NEIGHBORS
-
-          return [
-            startPos ? startPos[0] : dc.valueAt(d.index, lng.fieldIdx),
-            startPos ? startPos[1] : dc.valueAt(d.index, lat.fieldIdx),
-            0
-          ];
-        };
-      default:
-        // COLUMN_MODE_POINTS
-        return d => {
-          // lat or lng column could be hex column
-          // we assume string value is hex and try to convert it to geo lat lng
-          const startPos = maybeHexToGeo(dc, d, lat0, lng0);
-          const endPos = maybeHexToGeo(dc, d, lat1, lng1);
-          return [
-            startPos ? startPos[0] : dc.valueAt(d.index, lng0.fieldIdx),
-            startPos ? startPos[1] : dc.valueAt(d.index, lat0.fieldIdx),
-            0,
-            endPos ? endPos[0] : dc.valueAt(d.index, lng1.fieldIdx),
-            endPos ? endPos[1] : dc.valueAt(d.index, lat1.fieldIdx),
-            0
-          ];
-        };
-    }
-  };
+  { throw new Error("STUB"); };
 export default class ArcLayer extends Layer {
   declare visConfigSettings: ArcLayerVisConfigSettings;
   declare config: ArcLayerConfig;
@@ -208,72 +171,39 @@ export default class ArcLayer extends Layer {
   filteredIndexTrigger: number[] = [];
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(arcVisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      arcPosAccessor(this.config.columns, this.config.columnMode)(dataContainer);
+      throw new Error("STUB");
   }
 
   get type() {
-    return 'arc';
+      throw new Error("STUB");
   }
 
   get isAggregated() {
-    return false;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return ArcLayerIcon;
+      throw new Error("STUB");
   }
 
   get columnLabels(): Record<string, string> {
-    return arcColumnLabels;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultLinkColumnPairs;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    return {
-      sourceColor: {
-        ...super.visualChannels.color,
-        property: 'color',
-        key: 'sourceColor',
-        accessor: 'getSourceColor',
-        defaultValue: config => config.color
-      },
-      targetColor: {
-        ...super.visualChannels.color,
-        property: 'targetColor',
-        key: 'targetColor',
-        accessor: 'getTargetColor',
-        defaultValue: config => config.visConfig.targetColor || config.color
-      },
-      size: {
-        ...super.visualChannels.size,
-        accessor: 'getWidth',
-        property: 'stroke'
-      }
-    };
+      throw new Error("STUB");
   }
 
   get columnValidators() {
-    // if one of the lat or lng column is string type, we allow it
-    // will try to pass it as hex
-    return {
-      lat0: (column, columns, allFields) => isH3Field(columns, allFields, 'lng0'),
-      lng0: (column, columns, allFields) => isH3Field(columns, allFields, 'lat0'),
-      lat1: (column, columns, allFields) => isH3Field(columns, allFields, 'lng1'),
-      lng1: (column, columns, allFields) => isH3Field(columns, allFields, 'lat1'),
-      lat: (column, columns, allFields) => isH3Field(columns, allFields, 'lng'),
-      lng: (column, columns, allFields) => isH3Field(columns, allFields, 'lat')
-    };
+      throw new Error("STUB");
   }
 
   hasAllColumns() {
@@ -347,10 +277,10 @@ export default class ArcLayer extends Layer {
       // generate columns compatible with geoarrow point extension
       // TODO remove excessive intermediate allocations
       this.geoArrowVector0 = createGeoArrowPointVector(dataContainer, d => {
-        return getPosition(d).slice(0, 3);
+          throw new Error("STUB");
       });
       this.geoArrowVector1 = createGeoArrowPointVector(dataContainer, d => {
-        return getPosition(d).slice(3, 6);
+          throw new Error("STUB");
       });
     }
 
@@ -399,15 +329,7 @@ export default class ArcLayer extends Layer {
           : [];
         if (Array.isArray(neighborIdx)) {
           neighborIdx.forEach(idx => {
-            // TODO prevent row materialization here
-            const tPos = dataContainer.rowAsArray(idx) ? getPosition({index: idx}) : null;
-            if (tPos && tPos.every(Number.isFinite)) {
-              data.push({
-                index,
-                sourcePosition: [pos[0], pos[1], pos[2]],
-                targetPosition: [tPos[0], tPos[1], tPos[2]]
-              });
-            }
+              throw new Error("STUB");
           });
         }
       }
@@ -450,8 +372,7 @@ export default class ArcLayer extends Layer {
     const {data} = this.updateData(datasets, oldLayerData);
     const accessors = this.getAttributeAccessors({dataContainer});
     const isFilteredAccessor = (data: {index: number}) => {
-      // for GeoArrow data is a buffer, so use objectInfo
-      return this.filteredIndex ? this.filteredIndex[data.index] : 1;
+        throw new Error("STUB");
     };
 
     return {
@@ -472,15 +393,13 @@ export default class ArcLayer extends Layer {
     const getPosition = this.getPositionAccessor(dataContainer);
 
     const sBounds = this.getPointsBounds(dataContainer, d => {
-      const pos = getPosition(d);
-      return [pos[0], pos[1]];
+        throw new Error("STUB");
     });
 
     let tBounds: number[] | null = [];
     if (this.config.columnMode === COLUMN_MODE_POINTS) {
       tBounds = this.getPointsBounds(dataContainer, d => {
-        const pos = getPosition(d);
-        return [pos[3], pos[4]];
+          throw new Error("STUB");
       });
     } else {
       // when columnMode is neighbors, it reference the same collection of points
@@ -501,85 +420,11 @@ export default class ArcLayer extends Layer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter, objectHovered, interactionConfig, dataset} = opts;
-    const updateTriggers = {
-      getPosition: this.config.columns,
-      getFilterValue: gpuFilter.filterValueUpdateTriggers,
-      getFiltered: this.filteredIndexTrigger,
-      ...this.getVisualChannelUpdateTriggers()
-    };
-    const widthScale = this.config.visConfig.thickness * PROJECTED_PIXEL_SIZE_MULTIPLIER;
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    const useArrowLayer = Boolean(this.geoArrowVector0);
-
-    let ArcLayerClass: typeof DeckArcLayer | typeof GeoArrowArcLayer = DeckArcLayer;
-    let experimentalPropOverrides: {
-      data?: arrow.Table;
-      getSourcePosition?: arrow.Vector;
-      getTargetPosition?: arrow.Vector;
-    } = {};
-
-    if (useArrowLayer) {
-      ArcLayerClass = GeoArrowArcLayer;
-      experimentalPropOverrides = {
-        data: dataset.dataContainer.getTable(),
-        getSourcePosition: this.geoArrowVector0,
-        getTargetPosition: this.geoArrowVector1
-      };
-    }
-
-    return [
-      // @ts-expect-error
-      new ArcLayerClass({
-        ...defaultLayerProps,
-        ...this.getBrushingExtensionProps(interactionConfig, 'source_target'),
-        ...data,
-        ...experimentalPropOverrides,
-        widthScale,
-        updateTriggers,
-        extensions: [
-          ...defaultLayerProps.extensions,
-          brushingExtension,
-          ...(useArrowLayer ? [arrowCPUFilterExtension] : [])
-        ]
-      }),
-      // hover layer
-      ...(hoveredObject
-        ? [
-            new DeckArcLayer({
-              ...this.getDefaultHoverLayerProps(),
-              visible: defaultLayerProps.visible,
-              data: [hoveredObject],
-              widthScale,
-              getSourceColor: this.config.highlightColor,
-              getTargetColor: this.config.highlightColor,
-              getWidth: data.getWidth
-            })
-          ]
-        : [])
-    ];
+      throw new Error("STUB");
   }
 
   hasHoveredObject(objectInfo: {index: number}) {
-    if (
-      this.geoArrowVector0 &&
-      isLayerHoveredFromArrow(objectInfo, this.id) &&
-      objectInfo.index >= 0 &&
-      this.dataContainer
-    ) {
-      // objectInfo.index can point to data of arcs created in neighbor mode, so get index to source data.
-      const hoveredObject = super.hasHoveredObject(objectInfo);
-      return hoveredObject
-        ? {
-            index: hoveredObject.index,
-            position: this.getPositionAccessor(this.dataContainer)({index: hoveredObject.index})
-          }
-        : null;
-    }
-
-    return super.hasHoveredObject(objectInfo);
+      throw new Error("STUB");
   }
 
   getHoverData(
@@ -599,12 +444,6 @@ export default class ArcLayer extends Layer {
   }
 
   getLegendVisualChannels() {
-    let channels: {[key: string]: VisualChannel} = this.visualChannels;
-    if (channels.sourceColor?.field && this.config[channels.sourceColor.field]) {
-      // Remove targetColor to avoid duplicate legend
-      channels = {...channels};
-      delete channels.targetColor;
-    }
-    return channels;
+      throw new Error("STUB");
   }
 }

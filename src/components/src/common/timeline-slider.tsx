@@ -13,7 +13,7 @@ import Slider from './slider/slider';
 import {BaseComponentProps} from '../types';
 
 function noop() {
-  return;
+    throw new Error("STUB");
 }
 
 const SLIDER_MARGIN_PALM = 6;
@@ -43,10 +43,8 @@ const StyledSlider = styled(Slider)`
   }
 `;
 
-const StyledDomain = styled.div.attrs(props => ({
-  className: classnames('animation-control__time-domain', props.className)
-}))`
-  color: ${props => props.theme.titleTextColor};
+const StyledDomain = styled.div.attrs(props => { throw new Error("STUB"); })`
+  color: ${props => { throw new Error("STUB"); }};
   font-weight: 400;
   font-size: 10px;
   flex-shrink: 0;
@@ -66,110 +64,7 @@ interface TimelineSliderProps {
 }
 
 function TimelineSliderFactory() {
-  const TimelineSlider: React.FC<TimelineSliderProps> = ({
-    timeline, // timeline can be a union of filter and animationConfig
-    // we can pass timeline to a hook and get back values and controllers
-    setTimelineValue,
-    enableBarDrag = true,
-    showDomainTimes = true,
-    height = PROGRESS_BAR_HEIGHT,
-    className = null,
-    style
-  }) => {
-    const onThrottleUpdate = useMemo(() => throttle(setTimelineValue, 20), [setTimelineValue]);
-
-    const {step, domain, value, timeFormat, defaultTimeFormat, timezone, animationWindow, marks} =
-      timeline;
-
-    const isRanged = useMemo(
-      () =>
-        Array.isArray(value) && value.length === 2 && animationWindow !== ANIMATION_WINDOW.interval,
-      [animationWindow, value]
-    );
-
-    const [value0, value1]: [number, number] = useMemo(
-      () => [isRanged ? value[0] : null, isRanged ? value[1] : value[0]],
-      [isRanged, value]
-    );
-
-    const [displayValue0, displayValue1]: [number, number] = useMemo(() => {
-      if (!domain) {
-        return [value0, value1];
-      }
-
-      return [isRanged ? clamp(domain, value0) : value0, clamp(domain, value1)];
-    }, [domain, isRanged, value0, value1]);
-
-    const [onSlider0Change, onSlider1Change] = useMemo(() => {
-      if (!domain) return [noop, noop];
-      return [
-        isRanged
-          ? (newValue: number) => onThrottleUpdate([clamp(domain, newValue), value1])
-          : noop,
-        isRanged
-          ? (newValue: number) => onThrottleUpdate([value0, clamp(domain, newValue)])
-          : (newValue: number) =>
-              onThrottleUpdate(
-                animationWindow === ANIMATION_WINDOW.interval
-                  ? // filter requires an array with 2 values
-                    [clamp(domain, newValue), clamp(domain, newValue)]
-                  : // animationConfig only requires one value
-                    [clamp(domain, newValue)]
-              )
-      ];
-    }, [animationWindow, domain, isRanged, value0, value1, onThrottleUpdate]);
-
-    const timelineSliderStyle = useMemo(() => ({height: `${height}px`}), [height]);
-
-    const [timeStart, timeEnd] = useMemo(() => {
-      if (!showDomainTimes) {
-        return [null, null];
-      }
-
-      const hasUserFormat = typeof timeFormat === 'string';
-      const currentFormat = (hasUserFormat ? timeFormat : defaultTimeFormat) || DEFAULT_TIME_FORMAT;
-      const dateFunc = datetimeFormatter(timezone)(currentFormat);
-
-      return [domain ? dateFunc(domain[0]) : '', domain ? dateFunc(domain[1]) : ''];
-    }, [domain, timezone, timeFormat, defaultTimeFormat, showDomainTimes]);
-
-    const requiresRangeSlider = isRanged && animationWindow !== ANIMATION_WINDOW.interval;
-
-    return (
-      <AnimationControlSlider
-        style={style}
-        className={classnames('animation-control__time-slider', className)}
-      >
-        {timeStart ? (
-          <StyledDomain className="domain-start">
-            <span>{timeStart}</span>
-          </StyledDomain>
-        ) : null}
-        <SliderWrapper className="animation-control__slider">
-          <StyledSlider
-            isRanged={requiresRangeSlider}
-            step={step || undefined}
-            minValue={domain ? domain[0] : 0}
-            maxValue={domain ? domain[1] : 1}
-            enableBarDrag={enableBarDrag}
-            style={timelineSliderStyle}
-            onSlider0Change={onSlider0Change}
-            onSlider1Change={onSlider1Change}
-            value0={displayValue0}
-            value1={displayValue1}
-            marks={marks}
-          />
-        </SliderWrapper>
-        {timeEnd ? (
-          <StyledDomain className="domain-end">
-            <span>{timeEnd}</span>
-          </StyledDomain>
-        ) : null}
-      </AnimationControlSlider>
-    );
-  };
-
-  return TimelineSlider;
+    throw new Error("STUB");
 }
 
 export default TimelineSliderFactory;

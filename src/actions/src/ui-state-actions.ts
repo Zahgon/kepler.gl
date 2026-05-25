@@ -18,7 +18,7 @@ export type ToggleSidePanelUpdaterAction = {
 export const toggleSidePanel: (
   id: ToggleSidePanelUpdaterAction['payload']
 ) => Merge<ToggleSidePanelUpdaterAction, {type: typeof ActionTypes.TOGGLE_SIDE_PANEL}> =
-  createAction(ActionTypes.TOGGLE_SIDE_PANEL, (id: string | null) => ({payload: id}));
+  createAction(ActionTypes.TOGGLE_SIDE_PANEL, (id: string | null) => { throw new Error("STUB"); });
 
 /** TOGGLE_MODAL */
 export type ToggleModalUpdaterAction = {
@@ -40,9 +40,7 @@ export const toggleModal: (
   id: ToggleModalUpdaterAction['payload']
 ) => Merge<ToggleModalUpdaterAction, {type: typeof ActionTypes.TOGGLE_MODAL}> = createAction(
   ActionTypes.TOGGLE_MODAL,
-  (id: ToggleModalUpdaterAction['payload']) => ({
-    payload: id
-  })
+  (id: ToggleModalUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** SHOW_EXPORT_DROPDOWN */
@@ -60,7 +58,7 @@ export const showExportDropdown: (
 ) => Merge<ShowExportDropdownUpdaterAction, {type: typeof ActionTypes.SHOW_EXPORT_DROPDOWN}> =
   createAction(
     ActionTypes.SHOW_EXPORT_DROPDOWN,
-    (id: ShowExportDropdownUpdaterAction['payload']) => ({payload: id})
+    (id: ShowExportDropdownUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /**
@@ -90,7 +88,7 @@ export const toggleSidePanelCloseButton: (
 ) => Merge<
   ToggleSidePanelCloseButtonUpdaterAction,
   {type: typeof ActionTypes.TOGGLE_SIDE_PANEL_CLOSE_BUTTON}
-> = createAction(ActionTypes.TOGGLE_SIDE_PANEL_CLOSE_BUTTON, show => ({payload: {show}}));
+> = createAction(ActionTypes.TOGGLE_SIDE_PANEL_CLOSE_BUTTON, show => { throw new Error("STUB"); });
 
 /** TOGGLE_MAP_CONTROL */
 export type ToggleMapControlUpdaterAction = {
@@ -114,12 +112,7 @@ export const toggleMapControl: (
     (
       panelId: ToggleMapControlUpdaterAction['payload']['panelId'],
       index: ToggleMapControlUpdaterAction['payload']['index']
-    ) => ({
-      payload: {
-        panelId,
-        index
-      }
-    })
+    ) => { throw new Error("STUB"); }
   );
 
 /** SET_MAP_CONTROL_VISIBILITY */
@@ -146,12 +139,7 @@ export const setMapControlVisibility: (
   (
     panelId: setMapControlVisibilityUpdaterAction['payload']['panelId'],
     show: setMapControlVisibilityUpdaterAction['payload']['show']
-  ) => ({
-    payload: {
-      panelId,
-      show
-    }
-  })
+  ) => { throw new Error("STUB"); }
 );
 
 /** SET_MAP_CONTROL_SETTINGS */
@@ -174,9 +162,7 @@ export const setMapControlSettings: (
 ) => Merge<
   setMapControlSettingsUpdaterAction,
   {type: typeof ActionTypes.SET_MAP_CONTROL_SETTINGS}
-> = createAction(ActionTypes.SET_MAP_CONTROL_SETTINGS, (panelId, settings) => ({
-  payload: {panelId, settings}
-}));
+> = createAction(ActionTypes.SET_MAP_CONTROL_SETTINGS, (panelId, settings) => { throw new Error("STUB"); });
 
 /** OPEN_DELETE_MODAL */
 export type OpenDeleteModalUpdaterAction = {
@@ -193,7 +179,7 @@ export const openDeleteModal: (
 ) => Merge<OpenDeleteModalUpdaterAction, {type: typeof ActionTypes.OPEN_DELETE_MODAL}> =
   createAction(
     ActionTypes.OPEN_DELETE_MODAL,
-    (datasetId: OpenDeleteModalUpdaterAction['payload']) => ({payload: datasetId})
+    (datasetId: OpenDeleteModalUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** ADD_NOTIFICATION */
@@ -214,7 +200,7 @@ export const addNotification: (notification: AddNotificationUpdaterAction['paylo
   }
 > = createAction(
   ActionTypes.ADD_NOTIFICATION,
-  (notification: AddNotificationUpdaterAction['payload']) => ({payload: notification})
+  (notification: AddNotificationUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** REMOVE_NOTIFICATION */
@@ -232,7 +218,7 @@ export const removeNotification: (
 ) => Merge<RemoveNotificationUpdaterAction, {type: typeof ActionTypes.REMOVE_NOTIFICATION}> =
   createAction(
     ActionTypes.REMOVE_NOTIFICATION,
-    (id: RemoveNotificationUpdaterAction['payload']) => ({payload: id})
+    (id: RemoveNotificationUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_EXPORT_IMAGE_SETTING */
@@ -252,7 +238,7 @@ export const setExportImageSetting: (
   {type: typeof ActionTypes.SET_EXPORT_IMAGE_SETTING}
 > = createAction(
   ActionTypes.SET_EXPORT_IMAGE_SETTING,
-  (newSetting: SetExportImageSettingUpdaterAction['payload']) => ({payload: newSetting})
+  (newSetting: SetExportImageSettingUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /**
@@ -266,7 +252,7 @@ export const startExportingImage: (options?: {
   legend?: string;
   center?: boolean;
 }) => Merge<SetExportImageSettingUpdaterAction, {type: typeof ActionTypes.START_EXPORTING_IMAGE}> =
-  createAction(ActionTypes.START_EXPORTING_IMAGE, (payload: any) => ({payload}));
+  createAction(ActionTypes.START_EXPORTING_IMAGE, (payload: any) => { throw new Error("STUB"); });
 
 /** SET_EXPORT_IMAGE_DATA_URI */
 export type SetExportImageDataUriUpdaterAction = {
@@ -285,7 +271,7 @@ export const setExportImageDataUri: (
   {type: typeof ActionTypes.SET_EXPORT_IMAGE_DATA_URI}
 > = createAction(
   ActionTypes.SET_EXPORT_IMAGE_DATA_URI,
-  (dataUri: SetExportImageDataUriUpdaterAction['payload']) => ({payload: dataUri})
+  (dataUri: SetExportImageDataUriUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** SET_EXPORT_IMAGE_ERROR */
@@ -302,7 +288,7 @@ export const setExportImageError: (
 ) => Merge<SetExportImageErrorUpdaterAction, {type: typeof ActionTypes.SET_EXPORT_IMAGE_ERROR}> =
   createAction(
     ActionTypes.SET_EXPORT_IMAGE_ERROR,
-    (error: SetExportImageErrorUpdaterAction['payload']) => ({payload: error})
+    (error: SetExportImageErrorUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /**
@@ -331,7 +317,7 @@ export const setExportVideoSetting: (
   {type: typeof ActionTypes.SET_EXPORT_VIDEO_SETTING}
 > = createAction(
   ActionTypes.SET_EXPORT_VIDEO_SETTING,
-  (newSetting: SetExportVideoSettingUpdaterAction['payload']) => ({payload: newSetting})
+  (newSetting: SetExportVideoSettingUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** SET_EXPORT_SELECTED_DATASET */
@@ -351,7 +337,7 @@ export const setExportSelectedDataset: (
   {type: typeof ActionTypes.SET_EXPORT_SELECTED_DATASET}
 > = createAction(
   ActionTypes.SET_EXPORT_SELECTED_DATASET,
-  (datasetId: SetExportSelectedDatasetUpdaterAction['payload']) => ({payload: datasetId})
+  (datasetId: SetExportSelectedDatasetUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** SET_EXPORT_DATA_TYPE */
@@ -369,7 +355,7 @@ export const setExportDataType: (
 ) => Merge<SetExportDataTypeUpdaterAction, {type: typeof ActionTypes.SET_EXPORT_DATA_TYPE}> =
   createAction(
     ActionTypes.SET_EXPORT_DATA_TYPE,
-    (dataType: SetExportDataTypeUpdaterAction['payload']) => ({payload: dataType})
+    (dataType: SetExportDataTypeUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_EXPORT_FILTERED */
@@ -387,7 +373,7 @@ export const setExportFiltered: (
 ) => Merge<SetExportFilteredUpdaterAction, {type: typeof ActionTypes.SET_EXPORT_FILTERED}> =
   createAction(
     ActionTypes.SET_EXPORT_FILTERED,
-    (payload: SetExportFilteredUpdaterAction['payload']) => ({payload})
+    (payload: SetExportFilteredUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /**
@@ -416,7 +402,7 @@ export const setUserMapboxAccessToken: (
   {type: typeof ActionTypes.SET_USER_MAPBOX_ACCESS_TOKEN}
 > = createAction(
   ActionTypes.SET_USER_MAPBOX_ACCESS_TOKEN,
-  (payload: SetUserMapboxAccessTokenUpdaterAction['payload']) => ({payload})
+  (payload: SetUserMapboxAccessTokenUpdaterAction['payload']) => { throw new Error("STUB"); }
 );
 
 /** SET_EXPORT_MAP_FORMAT */
@@ -434,7 +420,7 @@ export const setExportMapFormat: (
 ) => Merge<SetExportMapFormatUpdaterAction, {type: typeof ActionTypes.SET_EXPORT_MAP_FORMAT}> =
   createAction(
     ActionTypes.SET_EXPORT_MAP_FORMAT,
-    (payload: SetExportMapFormatUpdaterAction['payload']) => ({payload})
+    (payload: SetExportMapFormatUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_EXPORT_MAP_HTML_MODE */
@@ -451,7 +437,7 @@ export const setExportHTMLMapMode: (
 ) => Merge<SetExportHTMLMapModeUpdaterAction, {type: typeof ActionTypes.SET_EXPORT_MAP_HTML_MODE}> =
   createAction(
     ActionTypes.SET_EXPORT_MAP_HTML_MODE,
-    (payload: SetExportHTMLMapModeUpdaterAction['payload']) => ({payload})
+    (payload: SetExportHTMLMapModeUpdaterAction['payload']) => { throw new Error("STUB"); }
   );
 
 /** SET_LOCALE */
@@ -468,11 +454,7 @@ export const setLocale: (
   locale: SetLocaleUpdaterAction['payload']['locale']
 ) => Merge<SetLocaleUpdaterAction, {type: typeof ActionTypes.SET_LOCALE}> = createAction(
   ActionTypes.SET_LOCALE,
-  (locale: SetLocaleUpdaterAction['payload']['locale']) => ({
-    payload: {
-      locale
-    }
-  })
+  (locale: SetLocaleUpdaterAction['payload']['locale']) => { throw new Error("STUB"); }
 );
 
 /** TOGGLE_PANEL_LIST_VIEW */
@@ -496,7 +478,7 @@ export const togglePanelListView: (
 ) => Merge<TogglePanelListViewAction, {type: typeof ActionTypes.TOGGLE_PANEL_LIST_VIEW}> =
   createAction(
     ActionTypes.TOGGLE_PANEL_LIST_VIEW,
-    (payload: TogglePanelListViewAction['payload']) => ({payload})
+    (payload: TogglePanelListViewAction['payload']) => { throw new Error("STUB"); }
   );
 
 /**

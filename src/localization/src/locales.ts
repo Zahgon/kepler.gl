@@ -38,6 +38,6 @@ export type LocaleCodesType = {
 };
 
 export const LOCALE_CODES: LocaleCodesType = Object.keys(LOCALES).reduce(
-  (acc, key) => ({...acc, [key]: key}),
+  (acc, key) => { throw new Error("STUB"); },
   {}
 );

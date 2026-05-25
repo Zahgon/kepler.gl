@@ -9,10 +9,10 @@ import Console from 'global/console';
 export const MAPBOX_TILE_SIZE = 512;
 
 function isLat(num) {
-  return Number.isFinite(num) && num <= 90 && num >= -90;
+    throw new Error("STUB");
 }
 function isLng(num) {
-  return Number.isFinite(num) && num <= 180 && num >= -180;
+    throw new Error("STUB");
 }
 
 /**

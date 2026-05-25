@@ -414,14 +414,13 @@ export function buildCategoricalPalette({
     colorBlindSafe: colorBlindSafe ?? COLOR_BLIND_SAFE_MAP[name],
     maxStep: allColors.length,
     colors: numColors => {
-      // if numColors > maxSteps,  will return allColors
-      return allColors.slice(0, numColors).map(_colorToUppercase);
+        throw new Error("STUB");
     }
   };
 }
 
 function _colorToUppercase(c) {
-  return d3Color(c).formatHex().toUpperCase();
+    throw new Error("STUB");
 }
 /**
  * All sequantial palette is based on palette in d3-scale-chromatic
@@ -439,12 +438,10 @@ function buildSequentialPalette({name, type, category}) {
     category,
     colorBlindSafe: COLOR_BLIND_SAFE_MAP[name],
     colors: numColors => {
-      return range(0, numColors, 1)
-        .map(d => interpolator(d / (numColors - 1)))
-        .map(_colorToUppercase);
+        throw new Error("STUB");
     },
     linear: () => {
-      return interpolator;
+        throw new Error("STUB");
     }
   };
 }
@@ -477,8 +474,8 @@ function buildCustomPalette({
     type,
     category,
     colorBlindSafe,
-    colors: () => [],
-    linear: () => () => ''
+    colors: () => { throw new Error("STUB"); },
+    linear: () => { throw new Error("STUB"); }
   };
 
   if (!colors.length) {
@@ -512,26 +509,11 @@ function buildCustomPalette({
 
   // given number of colors return color steps
   palette.colors = numColors => {
-    if (diverging) {
-      const even = numColors % 2 === 0;
-
-      const numColorsLeft = Math.ceil(numColors / 2) + (even ? 1 : 0);
-      const numColorsRight = Math.ceil(numColors / 2) + (even ? 1 : 0);
-
-      const colorsLeft = scaleLeft ? scaleLeft.colors(numColorsLeft) : [];
-      const colorsRight = scaleRight ? scaleRight.colors(numColorsRight) : [];
-      const steps = (even ? colorsLeft.slice(0, colorsLeft.length - 1) : colorsLeft)
-        .concat(colorsRight.slice(1))
-        .map(_colorToUppercase);
-
-      return steps;
-    }
-
-    return scaleLeft ? scaleLeft.colors(numColors).map(_colorToUppercase) : [];
+      throw new Error("STUB");
   };
 
   palette.linear = () => {
-    return diverging ? scaleFull : scaleLeft;
+      throw new Error("STUB");
   };
 
   return palette;
@@ -542,19 +524,7 @@ function buildPaletteBySchemeGroups(
   category: ValueOf<typeof CATEGORIES>
 ): ColorPalette[] {
   return Object.entries(schemeGroups).reduce((accu, [type, palettes]) => {
-    return [
-      ...accu,
-      ...palettes.reduce((group, name) => {
-        const colorPalette =
-          type === PALETTE_TYPES.QUA
-            ? buildCategoricalPalette({name, category})
-            : // @ts-ignore jsdoc cant figure out type of 'type'
-              buildSequentialPalette({name, type, category});
-        // @ts-ignore type is not assignable to never[]
-        group.push(colorPalette);
-        return group;
-      }, [])
-    ];
+      throw new Error("STUB");
   }, []);
 }
 
@@ -584,7 +554,7 @@ const BRANDED_PALETTES: ColorPalette[] = [
   FSQCoolTone
 ]
   .map(recipe =>
-    recipe.type === PALETTE_TYPES.QUA ? buildCategoricalPalette(recipe) : buildCustomPalette(recipe)
+    { throw new Error("STUB"); }
   )
   .filter(Boolean) as ColorPalette[];
 

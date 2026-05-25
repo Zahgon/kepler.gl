@@ -70,7 +70,7 @@ export const fieldPropertiesV1 = {
 export class FieldSchema extends Schema {
   save(fields) {
     return {
-      [this.key]: fields.map(f => this.savePropertiesOrApplySchema(f)[this.key])
+      [this.key]: fields.map(f => { throw new Error("STUB"); })
     };
   }
   load(fields) {
@@ -126,12 +126,12 @@ const getAllDataForSaving = (dataContainer: DataContainerInterface): any[][] => 
         arrow.DataType.isTime(column.type)
       ) {
         allData.forEach(row => {
-          row[columnIndex] = new Date(row[columnIndex]).toISOString();
+            throw new Error("STUB");
         });
       } else if (field?.type === ALL_FIELD_TYPES.geoarrow) {
         const formatter = FIELD_DISPLAY_FORMAT[ALL_FIELD_TYPES.geoarrow];
         allData.forEach(row => {
-          row[columnIndex] = formatter(row[columnIndex], field);
+            throw new Error("STUB");
         });
       }
     }
@@ -147,16 +147,7 @@ const getAllDataForSaving = (dataContainer: DataContainerInterface): any[][] => 
  */
 const getFieldsForSaving = (fields: KeplerTable['fields']) => {
   return fields.map(field => {
-    if (field.type === ALL_FIELD_TYPES.geoarrow) {
-      // geoarrow binary data is transformed to hex wkb in getAllDataForSaving, so update the field accordingly
-      return {
-        name: field.name,
-        type: ALL_FIELD_TYPES.geojson,
-        format: '',
-        analyzerType: 'GEOMETRY'
-      };
-    }
-    return field;
+      throw new Error("STUB");
   });
 };
 
@@ -195,7 +186,7 @@ export class DatasetSchema extends Schema {
         !Object.prototype.hasOwnProperty.call(fields[0], 'analyzerType'));
 
     if (needCalculateMeta) {
-      const fieldOrder = fields.map(f => f.name);
+      const fieldOrder = fields.map(f => { throw new Error("STUB"); });
 
       const sampleData = getSampleForTypeAnalyze({
         fields: fieldOrder,
@@ -203,17 +194,10 @@ export class DatasetSchema extends Schema {
       });
       const meta = getFieldsFromData(sampleData, fieldOrder);
 
-      updatedFields = meta.map((f, i) => ({
-        ...pick(meta[i], ['name', 'type', 'format']),
-        analyzerType: meta[i].analyzerType
-      }));
+      updatedFields = meta.map((f, i) => { throw new Error("STUB"); });
 
       updatedFields.forEach((f, i) => {
-        if (fields[i].type !== f.type) {
-          // if newly detected field type is different from saved type
-          // we log it but won't update it, cause we don't want to break people's map
-          globalConsole.warn(`detect ${f.name} type is now ${f.type} instead of ${fields[i].type}`);
-        }
+          throw new Error("STUB");
       });
     }
 

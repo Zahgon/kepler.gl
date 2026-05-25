@@ -18,8 +18,8 @@ import {setUserMapboxAccessToken, setExportHTMLMapMode, ActionHandler} from '@ke
 
 const ExportMapStyledExportSection = styled(StyledExportSection)`
   .disclaimer {
-    font-size: ${props => props.theme.inputFontSize};
-    color: ${props => props.theme.inputColor};
+    font-size: ${props => { throw new Error("STUB"); }};
+    color: ${props => { throw new Error("STUB"); }};
     margin-top: 12px;
   }
 `;
@@ -30,11 +30,11 @@ interface StyledInputProps {
 
 const StyledInput = styled.input<StyledInputProps>`
   width: 100%;
-  padding: ${props => props.theme.inputPadding};
-  color: ${props => (props.error ? 'red' : props.theme.titleColorLT)};
-  height: ${props => props.theme.inputBoxHeight};
+  padding: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  height: ${props => { throw new Error("STUB"); }};
   outline: 0;
-  font-size: ${props => props.theme.inputFontSize};
+  font-size: ${props => { throw new Error("STUB"); }};
 
   &:active,
   &:focus,
@@ -67,91 +67,7 @@ type IntlProps = {
 };
 
 function ExportHtmlMapFactory(): React.ComponentType<ExportHtmlMapProps> {
-  /** @type {typeof import('./export-html-map').ExportHtmlMap} */
-  const ExportHtmlMap: React.FC<ExportHtmlMapProps & IntlProps> = ({
-    onChangeExportMapHTMLMode = () => {
-      return;
-    },
-    onEditUserMapboxAccessToken = () => {
-      return;
-    },
-    options = {},
-    intl
-  }) => (
-    <div>
-      <StyledExportMapSection>
-        <div className="description" />
-        <div className="selection">
-          <FormattedMessage id={'modal.exportMap.html.selection'} />
-        </div>
-      </StyledExportMapSection>
-      <ExportMapStyledExportSection className="export-map-modal__html-options">
-        <div className="description">
-          <div className="title">
-            <FormattedMessage id={'modal.exportMap.html.tokenTitle'} />
-          </div>
-          <div className="subtitle">
-            <FormattedMessage id={'modal.exportMap.html.tokenSubtitle'} />
-          </div>
-        </div>
-        <div className="selection">
-          <StyledInput
-            onChange={e => onEditUserMapboxAccessToken(e.target.value)}
-            type="text"
-            placeholder={intl.formatMessage({id: 'modal.exportMap.html.tokenPlaceholder'})}
-            value={options ? options.userMapboxToken : ''}
-          />
-          <div className="disclaimer">
-            <StyledWarning>
-              <FormattedMessage id={'modal.exportMap.html.tokenMisuseWarning'} />
-            </StyledWarning>
-            <StyledWarning>
-              <FormattedMessage id={'modal.exportMap.html.tokenSecurityWarning'} />
-            </StyledWarning>
-            <FormattedMessage id={'modal.exportMap.html.tokenDisclaimer'} />
-            <ExportMapLink href={EXPORT_HTML_MAP_DOC}>
-              <FormattedMessage id={'modal.exportMap.html.tokenUpdate'} />
-            </ExportMapLink>
-          </div>
-        </div>
-      </ExportMapStyledExportSection>
-      <ExportMapStyledExportSection>
-        <div className="description">
-          <div className="title">
-            <FormattedMessage id={'modal.exportMap.html.modeTitle'} />
-          </div>
-          <div className="subtitle">
-            <FormattedMessage id={'modal.exportMap.html.modeSubtitle1'} />
-            <a href={EXPORT_HTML_MAP_MODES_DOC}>
-              <FormattedMessage id={'modal.exportMap.html.modeSubtitle2'} />
-            </a>
-          </div>
-        </div>
-        <div className="selection">
-          {EXPORT_HTML_MAP_MODE_OPTIONS.map(mode => (
-            <BigStyledTile
-              key={mode.id}
-              selected={options.mode === mode.id}
-              onClick={() => mode.available && onChangeExportMapHTMLMode(mode.id)}
-            >
-              <img src={mode.url} alt="" />
-              <p>
-                <FormattedMessage
-                  id={'modal.exportMap.html.modeDescription'}
-                  values={{mode: intl.formatMessage({id: mode.label})}}
-                />
-              </p>
-              {options.mode === mode.id && <CheckMark />}
-            </BigStyledTile>
-          ))}
-        </div>
-      </ExportMapStyledExportSection>
-    </div>
-  );
-
-  ExportHtmlMap.displayName = 'ExportHtmlMap';
-
-  return injectIntl(ExportHtmlMap);
+    throw new Error("STUB");
 }
 
 export default ExportHtmlMapFactory;

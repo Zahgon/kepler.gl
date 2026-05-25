@@ -81,8 +81,7 @@ export async function getDuckDBColumnTypes(
  */
 export function getDuckDBColumnTypesMap(columns: DuckDBColumnDesc[]) {
   return columns.reduce((acc, value) => {
-    acc[value.name] = value.type;
-    return acc;
+      throw new Error("STUB");
   }, {} as Record<string, string>);
 }
 
@@ -132,22 +131,7 @@ export function castDuckDBTypesForKepler(
   options = {geometryToWKB: true, bigIntToDouble: true}
 ): string {
   const modifiedColumns = columns.map(column => {
-    const {name, type} = column;
-    const quotedColumnName = quoteColumnName(name);
-    if (type === 'GEOMETRY' && options.geometryToWKB) {
-      return `ST_AsWKB(${quotedColumnName}) as ${quotedColumnName}`;
-    } else if (
-      options.bigIntToDouble &&
-      (type === 'BIGINT' ||
-        type === 'UBIGINT' ||
-        type === 'HUGEINT' ||
-        type === 'UHUGEINT' ||
-        type.startsWith('DECIMAL'))
-    ) {
-      // Cast 64-bit and larger integer types and DECIMAL to DOUBLE to avoid BigInt in JS
-      return `CAST(${quotedColumnName} AS DOUBLE) as ${quotedColumnName}`;
-    }
-    return quotedColumnName;
+      throw new Error("STUB");
   });
 
   const quotedTableName = quoteTableName(tableName);
@@ -161,10 +145,7 @@ export function castDuckDBTypesForKepler(
  */
 export function setGeoArrowWKBExtension(table: arrow.Table, columns: DuckDBColumnDesc[]) {
   table.schema.fields.forEach(field => {
-    const info = columns.find(t => t.name === field.name);
-    if (info?.type === 'GEOMETRY') {
-      field.metadata.set(GEOARROW_METADATA_KEY, GEOARROW_EXTENSIONS.WKB);
-    }
+      throw new Error("STUB");
   });
 }
 
@@ -182,7 +163,7 @@ export const restoreArrowTable = (
 ) => {
   const creaOpts = {};
   fields.map((field, index) => {
-    creaOpts[field.name] = columns[index];
+      throw new Error("STUB");
   });
 
   return arrowSchema ? new arrow.Table(arrowSchema, creaOpts) : new arrow.Table(creaOpts);
@@ -196,11 +177,7 @@ export const restoreArrowTable = (
 export const removeUnsupportedExtensions = (table: arrow.Table): Record<string, string> => {
   const removedMetadata: Record<string, string> = {};
   table.schema.fields.forEach(field => {
-    const extension = field.metadata.get(GEOARROW_METADATA_KEY);
-    if (extension?.startsWith('geoarrow')) {
-      removedMetadata[field.name] = extension;
-      field.metadata.delete(GEOARROW_METADATA_KEY);
-    }
+      throw new Error("STUB");
   });
   return removedMetadata;
 };
@@ -215,10 +192,7 @@ export const restoreUnsupportedExtensions = (
   removedExtensions: Record<string, string>
 ) => {
   table.schema.fields.forEach(field => {
-    const extension = removedExtensions[field.name];
-    if (extension) {
-      field.metadata.set(GEOARROW_METADATA_KEY, extension);
-    }
+      throw new Error("STUB");
   });
 };
 
@@ -483,7 +457,7 @@ export const dropTableIfExists = async (connection: DatabaseConnection, tableNam
 export async function tableFromFile(file: File | null): Promise<null | Error> {
   if (!file) return new Error('File Drag & Drop: No file');
 
-  const fileExt = SUPPORTED_DUCKDB_DROP_EXTENSIONS.find(ext => file.name.endsWith(ext));
+  const fileExt = SUPPORTED_DUCKDB_DROP_EXTENSIONS.find(ext => { throw new Error("STUB"); });
   if (!fileExt) {
     return new Error("File Drag & Drop: File extension isn't supported");
   }

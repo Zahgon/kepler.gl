@@ -98,7 +98,7 @@ export function parseGeoJsonRawFeature(rawFeature: unknown): Feature | null {
       type: 'Feature',
       geometry: {
         // why do we need to flip it...
-        coordinates: rawFeature.map(pts => [pts[1], pts[0]]),
+        coordinates: rawFeature.map(pts => { throw new Error("STUB"); }),
         type: 'LineString'
       },
       properties
@@ -127,7 +127,7 @@ export function getGeojsonLayerMeta({
   const bounds = getGeojsonBounds(dataToFeature);
   // if any of the feature has properties.radius set to be true
   const fixedRadius = Boolean(
-    dataToFeature.find(d => d && 'properties' in d && d.properties?.radius)
+    dataToFeature.find(d => { throw new Error("STUB"); })
   );
 
   // keep a record of what type of geometry the collection has
@@ -212,13 +212,7 @@ export function getGeojsonPointDataMaps(
           ? feature.geometry.coordinates
           : // @ts-expect-error Property 'geometries' does not exist on type 'LineString'
             (feature.geometry.geometries || []).reduce((accu, f) => {
-              if (f.type === 'Point') {
-                accu.push(f.coordinates);
-              } else if (f.type === 'MultiPoint') {
-                accu.push(...f.coordinates);
-              }
-
-              return accu;
+                throw new Error("STUB");
             }, []);
     } else {
       dataToFeature[index] = null;
@@ -297,7 +291,7 @@ export function getGeojsonBounds(features: GeojsonDataMaps = []): BBox | null {
   const validGeometryCollection = geom =>
     geom.geometries && geom.geometries.length && geom.geometries.every(validSingleGeometry);
   const nonEmpty = samples.filter(
-    d => d && d.geometry && (validSingleGeometry(d.geometry) || validGeometryCollection(d.geometry))
+    d => { throw new Error("STUB"); }
   );
 
   try {
@@ -391,23 +385,7 @@ export function groupColumnsAsGeoJson(
 
   const result: Feature[] = Object.entries(groupedById).map(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    ([_, items]: [string, CoordsType[]], index) => ({
-      type: 'Feature' as const,
-      geometry: {
-        type: 'LineString' as const,
-        // Sort by columns if has sortByField
-        // TODO: items are expected in Position[] format?
-        coordinates: (sortByFieldIdx > -1
-          ? items.sort((a, b) => ascending(a[3] as any, b[3] as any))
-          : items) as Position[]
-      },
-      properties: {
-        index,
-        // values are used for valueAccessor in TripLayer.formatLayerData()
-        // Note: this can cause row materialization in case of non-row based containers
-        values: items.map(item => dataContainer.rowAsArray(item.datumIndex))
-      }
-    })
+    ([_, items]: [string, CoordsType[]], index) => { throw new Error("STUB"); }
   );
   return result;
 }
@@ -425,19 +403,16 @@ export function detectTableColumns(
     return null;
   }
   // find sort by field
-  const sortByFieldIdx = fields.findIndex(f => f.type === ALL_FIELD_TYPES.timestamp);
+  const sortByFieldIdx = fields.findIndex(f => { throw new Error("STUB"); });
   // find id column: support id, uuid, xxx_id and xxx_uuid columns
-  const idFieldIdx = fields.findIndex(f => f.name?.toLowerCase().match(/^(id|uuid|._id|._uuid)$/g));
+  const idFieldIdx = fields.findIndex(f => { throw new Error("STUB"); });
 
   if (sortByFieldIdx > -1 && idFieldIdx > -1) {
     const pointColumns = assignPointPairToLayerColumn(fieldPairs[0], true);
     return {
       columns: {
         ...Object.keys(layerColumns).reduce(
-          (accu, col) => ({
-            ...accu,
-            [col]: pointColumns[col] ?? layerColumns[col]
-          }),
+          (accu, col) => { throw new Error("STUB"); },
           {}
         ),
         geojson: {
@@ -482,7 +457,7 @@ export function applyFiltersToTableColumns(
     }
     // @ts-expect-error geometry.coordinates not available for GeometryCollection
     const filteredCoords = feature.geometry.coordinates.filter(c =>
-      filteredIndexSet.has(c.datumIndex)
+      { throw new Error("STUB"); }
     );
     if (filteredCoords.length > 0) {
       filteredFeatures.push({
@@ -496,7 +471,7 @@ export function applyFiltersToTableColumns(
           // @ts-expect-error BinaryFeatureCollection
           ...feature.properties,
           // @ts-expect-error BinaryFeatureCollection
-          values: feature.geometry.coordinates.map(c => dataContainer.rowAsArray(c.datumIndex))
+          values: feature.geometry.coordinates.map(c => { throw new Error("STUB"); })
         }
       });
     }

@@ -85,9 +85,7 @@ export function unique<T>(values: T[]) {
   const results: T[] = [];
   const uniqueSet = new Set(values);
   uniqueSet.forEach(v => {
-    if (notNullorUndefined(v)) {
-      results.push(v);
-    }
+      throw new Error("STUB");
   });
   return results;
 }
@@ -98,7 +96,7 @@ export function getLatLngBounds(
   limit: [number, number]
 ): [number, number] | null {
   const lats = points
-    .map(d => Number(Array.isArray(d)) && d[idx])
+    .map(d => { throw new Error("STUB"); })
     .filter(Number.isFinite)
     .sort(numberSort);
 
@@ -114,7 +112,7 @@ export function clamp([min, max]: [number, number], val = 0): number {
   return val <= min ? min : val >= max ? max : val;
 }
 
-export function getSampleData(data, sampleSize = 500, getValue = d => d) {
+export function getSampleData(data, sampleSize = 500, getValue = d => { throw new Error("STUB"); }) {
   const sampleStep = Math.max(Math.floor(data.length / sampleSize), 1);
   const output: any[] = [];
   for (let i = 0; i < data.length; i += sampleStep) {
@@ -158,11 +156,11 @@ export function hasOwnProperty<X extends object, Y extends PropertyKey>(
   obj: X,
   prop: Y
 ): obj is X & Record<Y, unknown> {
-  return Object.prototype.hasOwnProperty.call(obj, prop);
+    throw new Error("STUB");
 }
 
 export function numberSort(a: number, b: number): number {
-  return a - b;
+    throw new Error("STUB");
 }
 
 export function getSortingFunction(fieldType: string): typeof numberSort | undefined {
@@ -286,7 +284,7 @@ export function roundValToStep(minValue: number | undefined, step: number, val: 
  */
 export const defaultFormatter: FieldFormatter = v => (notNullorUndefined(v) ? String(v) : '');
 
-export const floatFormatter = v => (isNumber(v) ? String(roundToFour(v)) : '');
+export const floatFormatter = v => { throw new Error("STUB"); };
 
 /**
  * Transforms a WKB in Uint8Array form into a hex WKB string.
@@ -295,7 +293,7 @@ export const floatFormatter = v => (isNumber(v) ? String(roundToFour(v)) : '');
  */
 export function uint8ArrayToHex(data: Uint8Array): string {
   return Array.from(data)
-    .map(byte => (byte as any).toString(16).padStart(2, '0'))
+    .map(byte => { throw new Error("STUB"); })
     .join('');
 }
 
@@ -309,37 +307,14 @@ export const FIELD_DISPLAY_FORMAT: {
   [ALL_FIELD_TYPES.boolean]: defaultFormatter,
   [ALL_FIELD_TYPES.date]: defaultFormatter,
   [ALL_FIELD_TYPES.geojson]: d =>
-    typeof d === 'string'
-      ? d
-      : isPlainObject(d)
-      ? JSON.stringify(d)
-      : Array.isArray(d)
-      ? `[${String(d)}]`
-      : '',
+    { throw new Error("STUB"); },
   [ALL_FIELD_TYPES.geoarrow]: (data, field) => {
-    if (isArrowVector(data)) {
-      try {
-        const encoding = field?.metadata?.get('ARROW:extension:name');
-        if (encoding) {
-          const geometry = convertGeoArrowGeometryToGeoJSON(data, encoding);
-          return JSON.stringify(geometry);
-        }
-      } catch (error) {
-        // ignore for now
-      }
-    } else if (data instanceof Uint8Array) {
-      return uint8ArrayToHex(data);
-    }
-    return data;
+      throw new Error("STUB");
   },
   [ALL_FIELD_TYPES.object]: (value: any) => {
-    try {
-      return JSON.stringify(value);
-    } catch (e) {
-      return String(value);
-    }
+      throw new Error("STUB");
   },
-  [ALL_FIELD_TYPES.array]: d => JSON.stringify(d),
+  [ALL_FIELD_TYPES.array]: d => { throw new Error("STUB"); },
   [ALL_FIELD_TYPES.h3]: defaultFormatter
 };
 
@@ -372,7 +347,7 @@ export function getFormatter(
   if (!format) {
     return defaultFormatter;
   }
-  const tooltipFormat = Object.values(TOOLTIP_FORMATS).find(f => f[TOOLTIP_KEY] === format);
+  const tooltipFormat = Object.values(TOOLTIP_FORMATS).find(f => { throw new Error("STUB"); });
 
   if (tooltipFormat) {
     return applyDefaultFormat(tooltipFormat as TooltipFormat);
@@ -391,7 +366,7 @@ export function getColumnFormatter(
   if (!format && !displayFormat) {
     return FIELD_DISPLAY_FORMAT[field.type];
   }
-  const tooltipFormat = Object.values(TOOLTIP_FORMATS).find(f => f[TOOLTIP_KEY] === displayFormat);
+  const tooltipFormat = Object.values(TOOLTIP_FORMATS).find(f => { throw new Error("STUB"); });
 
   if (tooltipFormat) {
     return applyDefaultFormat(tooltipFormat);
@@ -405,7 +380,7 @@ export function getColumnFormatter(
 }
 
 export function applyValueMap(format) {
-  return v => format[v];
+  return v => { throw new Error("STUB"); };
 }
 
 export function applyDefaultFormat(tooltipFormat: TooltipFormat): (v: any) => string {
@@ -420,7 +395,7 @@ export function applyDefaultFormat(tooltipFormat: TooltipFormat): (v: any) => st
     case TOOLTIP_FORMAT_TYPES.DATE_TIME:
       return datetimeFormatter(null)(tooltipFormat.format);
     case TOOLTIP_FORMAT_TYPES.PERCENTAGE:
-      return v => `${d3Format(TOOLTIP_FORMATS.DECIMAL_DECIMAL_FIXED_2.format)(v)}%`;
+      return v => { throw new Error("STUB"); };
     case TOOLTIP_FORMAT_TYPES.BOOLEAN:
       return getBooleanFormatter(tooltipFormat.format);
     default:
@@ -431,9 +406,9 @@ export function applyDefaultFormat(tooltipFormat: TooltipFormat): (v: any) => st
 export function getBooleanFormatter(format: string): FieldFormatter {
   switch (format) {
     case '01':
-      return (v: boolean) => (v ? '1' : '0');
+      return (v: boolean) => { throw new Error("STUB"); };
     case 'yn':
-      return (v: boolean) => (v ? 'yes' : 'no');
+      return (v: boolean) => { throw new Error("STUB"); };
     default:
       return defaultFormatter;
   }
@@ -448,7 +423,7 @@ export function applyCustomFormat(format, field: {type?: string}): FieldFormatte
     case ALL_FIELD_TYPES.timestamp:
       return datetimeFormatter(null)(format);
     default:
-      return v => v;
+      return v => { throw new Error("STUB"); };
   }
 }
 
@@ -517,11 +492,7 @@ export function reverseFormatNumber(str: string): number {
   let returnValue: number | null = null;
   const strNum = str.trim().replace(/,/g, '');
   Object.entries(transformation).forEach(d => {
-    if (strNum.includes(d[0])) {
-      returnValue = parseFloat(strNum) * d[1];
-      return true;
-    }
-    return false;
+      throw new Error("STUB");
   });
 
   // if no transformer found, convert to nuber regardless
@@ -536,7 +507,7 @@ export function datetimeFormatter(
   timezone?: string | null
 ): (format?: string) => (ts: number) => string {
   return timezone
-    ? format => ts => moment.utc(ts).tz(timezone).format(format)
+    ? format => { throw new Error("STUB"); }
     : // return empty string instead of 'Invalid date' if ts is undefined/null
-      format => ts => ts ? moment.utc(ts).format(format) : '';
+      format => { throw new Error("STUB"); };
 }

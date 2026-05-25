@@ -60,7 +60,7 @@ const StyledEffectPanelContainer = styled.div`
 // top right position absolute
 const StyledEffectPanel = styled.div`
   top: 0;
-  background-color: ${props => props.theme.sidePanelBg};
+  background-color: ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -69,17 +69,17 @@ const StyledEffectPanel = styled.div`
 
 const StyledEffectPanelHeader = styled.div`
   padding: ${({theme}) =>
-    `${theme.effectPanelPaddingTop}px ${theme.effectPanelPaddingSide}px 4px ${theme.effectPanelPaddingSide}px`};
-  border-bottom: 1px solid ${props => props.theme.borderColor};
-  min-width: ${({theme}) => theme.effectPanelWidth}px;
+    { throw new Error("STUB"); }};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
+  min-width: ${({theme}) => { throw new Error("STUB"); }}px;
 `;
 
 type StyledEffectPanelContentProps = {
   $extended?: boolean;
 };
 const StyledEffectPanelContent = styled.div<StyledEffectPanelContentProps>`
-  ${props => props.theme.sidePanelScrollBar};
-  padding: ${props => (props.$extended ? '32px' : '10px 0px 10px 0px')};
+  ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
   overflow: overlay;
   display: flex;
   flex-direction: column;
@@ -92,85 +92,7 @@ function EffectManagerFactory(
   SidePanelTitle: ReturnType<typeof SidePanelTitleFactory>,
   EffectTypeSelector: ReturnType<typeof EffectTypeSelectorFactory>
 ): React.FC<EffectManagerProps> {
-  const EffectManager = (props: EffectManagerWithIntlProp & EffectManagerState) => {
-    const {intl, visStateActions, visState, children} = props;
-    const {effects, effectOrder} = visState;
-    const {addEffect: visStateAddEffect} = visStateActions;
-    const [typeSelectorOpened, setTypeSelectorOpened] = useState(false);
-
-    // Prevent shadow effect from being added multiple times
-    const effectOptions: EffectTypeSelectorProps['options'] = useMemo(() => {
-      const hasShadow = effects.some(effect => {
-        return effect.type === LIGHT_AND_SHADOW_EFFECT.type;
-      });
-      const hasDistanceFog = effects.some(effect => {
-        return effect.type === DISTANCE_FOG_TYPE;
-      });
-      const hasSurfaceFog = effects.some(effect => {
-        return effect.type === SURFACE_FOG_TYPE;
-      });
-      const hasAnyFog = hasDistanceFog || hasSurfaceFog;
-
-      return EFFECT_DESCRIPTIONS.map(desc => {
-        return {
-          ...desc,
-          disabled: Boolean(
-            (hasShadow && desc.type === LIGHT_AND_SHADOW_EFFECT.type) ||
-              (hasAnyFog && (desc.type === DISTANCE_FOG_TYPE || desc.type === SURFACE_FOG_TYPE))
-          )
-        };
-      });
-    }, [effects]);
-
-    const onAddEffect = useCallback(
-      type => {
-        visStateAddEffect({type});
-      },
-      [visStateAddEffect]
-    );
-
-    const onTypeSelectOpen = useCallback(() => {
-      setTypeSelectorOpened(true);
-    }, []);
-
-    const onTypeSelectClose = useCallback(() => {
-      setTypeSelectorOpened(false);
-    }, []);
-
-    return (
-      <StyledEffectPanelContainer className="effect-manager">
-        <StyledEffectPanel>
-          <StyledEffectPanelHeader className="effect-panel-header">
-            <SidePanelTitle
-              className="effect-manager-title"
-              title={intl.formatMessage({id: 'effectManager.effects'})}
-            >
-              <EffectTypeSelector
-                options={effectOptions}
-                onSelect={onAddEffect}
-                onOpen={onTypeSelectOpen}
-                onBlur={onTypeSelectClose}
-              />
-            </SidePanelTitle>
-          </StyledEffectPanelHeader>
-
-          <StyledEffectPanelContent $extended={typeSelectorOpened && effects.length === 0}>
-            <EffectList
-              effects={effects}
-              effectOrder={effectOrder}
-              visStateActions={visStateActions}
-              isSortable={true}
-            />
-          </StyledEffectPanelContent>
-        </StyledEffectPanel>
-        {children}
-      </StyledEffectPanelContainer>
-    );
-  };
-
-  return withState([visStateLens], state => state, {
-    visStateActions: {addEffect, updateEffect, removeEffect, reorderEffect}
-  })(injectIntl(EffectManager)) as React.FC<EffectManagerProps>;
+    throw new Error("STUB");
 }
 
 export default EffectManagerFactory;

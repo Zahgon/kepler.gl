@@ -36,20 +36,18 @@ type HeaderActionWrapperProps = {
 type HeaderActionWrapperCssProps = {$testId?: string} & HeaderActionWrapperProps &
   BaseComponentProps;
 
-const HeaderActionWrapper = styled.div.attrs<HeaderActionWrapperCssProps>(props => ({
-  $dataTestId: props.$testId
-}))<HeaderActionWrapperProps>`
-  margin-left: ${props => (props.$flush ? 0 : 8)}px;
+const HeaderActionWrapper = styled.div.attrs<HeaderActionWrapperCssProps>(props => { throw new Error("STUB"); })<HeaderActionWrapperProps>`
+  margin-left: ${props => { throw new Error("STUB"); }}px;
   display: flex;
   align-items: center;
   color: ${props =>
-    props.$active ? props.theme.panelHeaderIconActive : props.theme.panelHeaderIcon};
+    { throw new Error("STUB"); }};
 
   cursor: pointer;
 
   &:hover {
     color: ${props =>
-      props.$hoverColor ? props.theme[props.$hoverColor] : props.theme.panelHeaderIconHover};
+      { throw new Error("STUB"); }};
   }
 
   &.disabled {
@@ -62,51 +60,5 @@ const HeaderActionWrapper = styled.div.attrs<HeaderActionWrapperCssProps>(props 
 PanelHeaderActionFactory.deps = [];
 // Need to use react class to access props.component
 export default function PanelHeaderActionFactory(): React.FC<PanelHeaderActionProps> {
-  const PanelHeaderActionUnmemoized: React.FC<PanelHeaderActionProps> = ({
-    onClick,
-    tooltip,
-    id,
-    active = false,
-    flush,
-    hoverColor,
-    tooltipType,
-    disabled,
-    className,
-    IconComponent,
-    testId
-  }) => {
-    return (
-      <HeaderActionWrapper
-        className={classnames('panel--header__action', {
-          disabled,
-          ...(className ? {[className]: true} : {})
-        })}
-        $active={active}
-        $hoverColor={hoverColor}
-        $flush={flush}
-      >
-        {IconComponent ? (
-          <IconComponent
-            className="panel--header__action__component"
-            data-testid={testId}
-            data-tip
-            data-for={`${tooltip}_${id}`}
-            height="16px"
-            onClick={onClick}
-          />
-        ) : null}
-        {tooltip ? (
-          <Tooltip id={`${tooltip}_${id}`} effect="solid" delayShow={500} type={tooltipType}>
-            <span>
-              <FormattedMessage id={tooltip} />
-            </span>
-          </Tooltip>
-        ) : null}
-      </HeaderActionWrapper>
-    );
-  };
-
-  const PanelHeaderAction = React.memo(PanelHeaderActionUnmemoized);
-  PanelHeaderAction.displayName = 'PanelHeaderAction';
-  return PanelHeaderAction;
+    throw new Error("STUB");
 }

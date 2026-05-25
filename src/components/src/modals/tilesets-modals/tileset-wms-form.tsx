@@ -22,13 +22,13 @@ const TilesetInputContainer = styled.div`
 
 const TilesetInputDescription = styled.div`
   text-align: center;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
 const ExampleUrlsContainer = styled.div`
   text-align: left;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 `;
 
@@ -45,23 +45,23 @@ const ExampleTab = styled.div<{active: boolean}>`
   cursor: pointer;
   font-size: 11px;
   white-space: nowrap;
-  background: ${props => (props.active ? props.theme.AZURE400 : 'transparent')};
-  color: ${props => (props.active ? props.theme.WHITE : props.theme.AZURE200)};
-  border: 1px solid ${props => (props.active ? props.theme.AZURE400 : props.theme.AZURE400)};
+  background: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
 
   &:hover {
-    background: ${props => (props.active ? props.theme.AZURE400 : props.theme.AZURE500)};
+    background: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const ExampleUrl = styled.div`
   word-break: break-all;
   cursor: pointer;
-  color: ${props => props.theme.AZURE200};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
 
   &:hover {
-    color: ${props => props.theme.AZURE100};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -94,151 +94,7 @@ type WMSData = {
 };
 
 const TilesetWMSForm: React.FC<WMSTileFormProps> = ({setResponse}) => {
-  const [layerName, setLayerName] = useState<string>('');
-  const [wmsUrl, setWmsUrl] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<Error | null>(null);
-  const [wmsData, setWMSData] = useState<WMSData | null>(null);
-  const [exampleTab, setExampleTab] = useState(0);
-
-  const onLayerNameChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      setLayerName(event.target.value);
-    },
-    [setLayerName]
-  );
-
-  const onExampleClick = useCallback(
-    (url: string, name: string) => {
-      setWmsUrl(url);
-      setLayerName(name);
-    },
-    [setWmsUrl, setLayerName]
-  );
-
-  const onWmsUrlChange = useCallback(
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      const newWmsUrl = event.target.value;
-      setWmsUrl(newWmsUrl);
-
-      if (!validateUrl(newWmsUrl)) {
-        setWMSData(null);
-        return;
-      }
-
-      // Fetch WMS GetCapabilities
-      try {
-        setLoading(true);
-        setError(null);
-
-        const data = await getWMSCapabilities(newWmsUrl);
-
-        const datasetMetadata = wmsCapabilitiesToDatasetMetadata(data);
-
-        // Extract name or title from GetCapabilities response
-        const serviceTitle = data?.title || data?.name;
-        if (serviceTitle && !layerName) {
-          setLayerName(serviceTitle);
-        }
-
-        setWMSData({
-          metadata: data,
-          layers: datasetMetadata.layers,
-          version: datasetMetadata.version
-        });
-      } catch (err) {
-        setError(err instanceof Error ? err : new Error('Unknown error'));
-        setWMSData(null);
-      } finally {
-        setLoading(false);
-      }
-    },
-    [layerName]
-  );
-
-  useEffect(() => {
-    if (layerName && wmsUrl) {
-      const dataset = {
-        name: layerName,
-        type: DatasetType.WMS_TILE,
-        metadata: {
-          type: REMOTE_TILE,
-          remoteTileFormat: RemoteTileFormat.WMS,
-          tilesetDataUrl: wmsUrl,
-          tilesetMetadataUrl: `${wmsUrl}?service=WMS&request=GetCapabilities`,
-          layers: wmsData?.layers || [],
-          version: wmsData?.version || '1.3.0'
-        }
-      };
-      setResponse({
-        metadata: wmsData?.metadata ?? null,
-        dataset,
-        loading,
-        error
-      });
-    } else {
-      setResponse({
-        metadata: null,
-        dataset: null,
-        loading,
-        error
-      });
-    }
-  }, [setResponse, layerName, wmsUrl, wmsData, loading, error]);
-
-  return (
-    <TilesetInputContainer>
-      <div>
-        <label htmlFor="layer-name">Name</label>
-        <InputLight
-          id="layer-name"
-          placeholder="Name your WMS layer"
-          value={layerName}
-          onChange={onLayerNameChange}
-        />
-      </div>
-      <div>
-        <label htmlFor="wms-url">WMS URL</label>
-        <InputLight
-          id="wms-url"
-          placeholder="Enter WMS URL"
-          value={wmsUrl}
-          onChange={onWmsUrlChange}
-        />
-        <TilesetInputDescription>Provide a valid WMS service URL.</TilesetInputDescription>
-      </div>
-      {getApplicationConfig().showInlineTilesetExamples && (
-        <div>
-          <TilesetInputDescription>For example, try a public WMS URL:</TilesetInputDescription>
-          <ExampleUrlsContainer>
-            <ExampleTabs>
-              {WMS_EXAMPLES.map((ex, i) => (
-                <ExampleTab
-                  key={ex.label}
-                  active={exampleTab === i}
-                  onClick={() => {
-                    setExampleTab(i);
-                    onExampleClick(ex.url, ex.name);
-                  }}
-                >
-                  {ex.label}
-                </ExampleTab>
-              ))}
-            </ExampleTabs>
-            <ExampleUrl
-              onClick={() =>
-                onExampleClick(WMS_EXAMPLES[exampleTab].url, WMS_EXAMPLES[exampleTab].name)
-              }
-            >
-              {WMS_EXAMPLES[exampleTab].url}
-            </ExampleUrl>
-          </ExampleUrlsContainer>
-        </div>
-      )}
-    </TilesetInputContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default TilesetWMSForm;

@@ -67,7 +67,7 @@ export const INITIAL_PROVIDER_STATE: ProviderState = {
 
 function createActionTask(action, payload) {
   if (typeof action === 'function') {
-    return ACTION_TASK().map(() => action(payload));
+    return ACTION_TASK().map(() => { throw new Error("STUB"); });
   }
 
   return null;
@@ -103,8 +103,8 @@ function createGlobalNotificationTasks({
     topic: DEFAULT_NOTIFICATION_TOPICS.global,
     message
   };
-  const task = ACTION_TASK().map(() => addNotification(successNote));
-  return delayClose ? [task, DELAY_TASK(3000).map(() => removeNotification(id))] : [task];
+  const task = ACTION_TASK().map(() => { throw new Error("STUB"); });
+  return delayClose ? [task, DELAY_TASK(3000).map(() => { throw new Error("STUB"); })] : [task];
 }
 
 /**
@@ -116,59 +116,14 @@ export const exportFileToCloudUpdater = (
   state: ProviderState,
   action: ActionPayload<ExportFileToCloudPayload>
 ): ProviderState => {
-  const {mapData, provider, options = {}, onSuccess, onError, closeModal} = action.payload;
-
-  if (!_validateProvider(provider, 'uploadMap')) {
-    return state;
-  }
-
-  const newState = {
-    ...state,
-    isProviderLoading: true,
-    currentProvider: provider.name
-  };
-
-  // payload called by provider.uploadMap
-  const payload = {
-    mapData,
-    options
-  };
-  const uploadFileTask = EXPORT_FILE_TO_CLOUD_TASK({provider, payload}).bimap(
-    // success
-    response => exportFileSuccess({response, provider, options, onSuccess, closeModal}),
-    // error
-    error => exportFileError({error, provider, options, onError})
-  );
-
-  return withTask(newState, uploadFileTask);
+    throw new Error("STUB");
 };
 
 export const exportFileSuccessUpdater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.ExportFileSuccessPayload>
 ): ProviderState => {
-  const {response, provider, options = {}, onSuccess, closeModal} = action.payload;
-
-  const newState = {
-    ...state,
-    isProviderLoading: false,
-    // TODO: do we always have to store this?
-    successInfo: response,
-    ...(!options.isPublic
-      ? {
-          mapSaved: provider.name,
-          savedMapId: response?.info?.id ?? null
-        }
-      : {})
-  };
-
-  const tasks = [
-    createActionTask(onSuccess, {response, provider, options}),
-    closeModal &&
-      ACTION_TASK().map(() => postSaveLoadSuccess(`Map saved to ${state.currentProvider}!`))
-  ].filter(d => d);
-
-  return tasks.length ? withTask(newState, tasks) : newState;
+    throw new Error("STUB");
 };
 
 /**
@@ -178,15 +133,7 @@ export const postSaveLoadSuccessUpdater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.PostSaveLoadSuccessPayload>
 ): ProviderState => {
-  const message = action.payload || `Saved / Load to ${state.currentProvider} Success`;
-
-  const tasks = [
-    ACTION_TASK().map(() => toggleModal(null)),
-    ACTION_TASK().map(() => resetProviderStatus()),
-    ...createGlobalNotificationTasks({message})
-  ];
-
-  return withTask(state, tasks);
+    throw new Error("STUB");
 };
 
 export const exportFileErrorUpdater = (
@@ -202,7 +149,7 @@ export const exportFileErrorUpdater = (
 
   if (isFileConflict(error)) {
     newState.mapSaved = provider.name;
-    return withTask(newState, [ACTION_TASK().map(() => toggleModal(OVERWRITE_MAP_ID))]);
+    return withTask(newState, [ACTION_TASK().map(() => { throw new Error("STUB"); })]);
   }
 
   newState.providerError = getError(error);
@@ -215,32 +162,7 @@ export const loadCloudMapUpdater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.LoadCloudMapPayload>
 ): ProviderState => {
-  const {loadParams, provider, onSuccess, onError} = action.payload;
-  if (!loadParams) {
-    Console.warn('load map error: loadParams is undefined');
-    return state;
-  }
-  if (!_validateProvider(provider, 'downloadMap')) {
-    return state;
-  }
-
-  const newState = {
-    ...state,
-    isProviderLoading: true,
-    isCloudMapLoading: true
-  };
-
-  // payload called by provider.downloadMap
-  const uploadFileTask = LOAD_CLOUD_MAP_TASK({provider, payload: loadParams}).bimap(
-    // success
-    // @ts-expect-error
-    response => loadCloudMapSuccess({response, loadParams, provider, onSuccess, onError}),
-    // error
-    // @ts-expect-error
-    error => loadCloudMapError({error, provider, onError})
-  );
-
-  return withTask(newState, uploadFileTask);
+    throw new Error("STUB");
 };
 
 function isFileConflict(error) {
@@ -262,34 +184,7 @@ function checkLoadMapResponseError(response) {
 }
 
 function getDatasetHandler(format) {
-  const defaultHandler = DATASET_HANDLERS[DATASET_FORMATS.csv];
-  if (!format) {
-    Console.warn('format is not provided in load map response, will use csv by default');
-    return defaultHandler;
-  }
-
-  // use custom processors from table class
-  const TableClass = getApplicationConfig().table ?? KeplerTable;
-  if (typeof TableClass.getFileProcessor === 'function') {
-    const processorResult = TableClass.getFileProcessor(null, format);
-    if (!processorResult.processor) {
-      Console.warn(`No processor found for format ${format}, will use csv by default`);
-      return defaultHandler;
-    }
-    return processorResult.processor;
-  }
-
-  if (!DATASET_HANDLERS[format]) {
-    const supportedFormat = Object.keys(DATASET_FORMATS)
-      .map(k => `'${k}'`)
-      .join(', ');
-    Console.warn(
-      `unknown format ${format}. Please use one of ${supportedFormat}, will use csv by default`
-    );
-    return defaultHandler;
-  }
-
-  return DATASET_HANDLERS[format];
+    throw new Error("STUB");
 }
 
 /**
@@ -306,47 +201,7 @@ async function parseLoadMapResponseTask({
   loadParams: ProviderActions.LoadCloudMapSuccessPayload['loadParams'];
   provider: ProviderActions.LoadCloudMapSuccessPayload['provider'];
 }) {
-  const {map, format} = response;
-  const processorMethod = getDatasetHandler(format);
-
-  let parsedDatasets: AddDataToMapPayload['datasets'] = [];
-
-  if (
-    format === DATASET_FORMATS.keplergl &&
-    processorMethod !== DATASET_HANDLERS[DATASET_FORMATS.keplergl]
-  ) {
-    // plugin table provides processor for keplergl map, not single dataset with allData
-    const parsedMap = await processorMethod(map);
-    parsedDatasets = parsedMap.datasets;
-  } else {
-    const datasets = toArray(map.datasets);
-    parsedDatasets = await Promise.all(
-      datasets.map(async ds => {
-        if (format === DATASET_FORMATS.keplergl) {
-          // no need to obtain id, directly pass them in
-          return await processorMethod(ds);
-        }
-        const info = (ds && ds.info) || {id: generateHashId(6)};
-        const data = await processorMethod(ds.data || ds);
-        return {info, data};
-      })
-    );
-  }
-
-  const info = {
-    ...map.info,
-    provider: provider.name,
-    loadParams
-  };
-  return {
-    datasets: parsedDatasets,
-    info,
-    ...(map.config ? {config: map.config} : {}),
-    options: {
-      // do not center map when loading cloud map
-      centerMap: false
-    }
-  };
+    throw new Error("STUB");
 }
 
 const PARSE_LOAD_MAP_RESPONSE_TASK = Task.fromPromise(
@@ -361,82 +216,21 @@ export const loadCloudMapSuccessUpdater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.LoadCloudMapSuccessPayload>
 ): ProviderState => {
-  const {response, loadParams, provider, onError} = action.payload;
-
-  const formatError = checkLoadMapResponseError(response);
-  if (formatError) {
-    // if response format is not correct
-    return exportFileErrorUpdater(state, {
-      payload: {error: formatError, provider, onError}
-    });
-  }
-
-  // processorMethod can be async so create a task
-  const parseLoadMapResponseTask = PARSE_LOAD_MAP_RESPONSE_TASK({
-    response,
-    loadParams,
-    provider
-  }).bimap(
-    (datasetsPayload: AddDataToMapPayload) => {
-      return loadCloudMapSuccess2({...action.payload, datasetsPayload});
-    },
-    error =>
-      exportFileErrorUpdater(state, {
-        payload: {error, provider, onError}
-      })
-  );
-
-  return withTask(state, parseLoadMapResponseTask);
+    throw new Error("STUB");
 };
 
 export const loadCloudMapSuccess2Updater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.LoadCloudMapSuccess2Payload>
 ): ProviderState => {
-  const {datasetsPayload, response, loadParams, provider, onSuccess} = action.payload;
-
-  const newState = {
-    ...state,
-    mapSaved: provider.name,
-    currentProvider: provider.name,
-    isCloudMapLoading: false,
-    isProviderLoading: false
-  };
-
-  const tasks = [
-    ACTION_TASK().map(() => addDataToMap(datasetsPayload)),
-    createActionTask(onSuccess, {response, loadParams, provider}),
-    ACTION_TASK().map(() => postSaveLoadSuccess(`Map from ${provider.name} loaded`))
-  ].filter(d => d);
-
-  return tasks.length ? withTask(newState, tasks) : newState;
+    throw new Error("STUB");
 };
 
 export const loadCloudMapErrorUpdater = (
   state: ProviderState,
   action: ActionPayload<ProviderActions.LoadCloudMapErrorPayload>
 ): ProviderState => {
-  const message = getError(action.payload.error) || `Error loading saved map`;
-
-  Console.warn(message);
-
-  const newState = {
-    ...state,
-    isProviderLoading: false,
-    isCloudMapLoading: false,
-    providerError: null
-  };
-
-  return withTask(
-    newState,
-    createGlobalNotificationTasks({type: 'error', message, delayClose: false})
-  );
+    throw new Error("STUB");
 };
 
-export const resetProviderStatusUpdater = (state: ProviderState): ProviderState => ({
-  ...state,
-  isProviderLoading: false,
-  providerError: null,
-  isCloudMapLoading: false,
-  successInfo: {}
-});
+export const resetProviderStatusUpdater = (state: ProviderState): ProviderState => { throw new Error("STUB"); };

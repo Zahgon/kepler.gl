@@ -74,13 +74,7 @@ export type MapStyle = {
 
 export const getDefaultMapStyles = (cdnUrl: string) => {
   return DEFAULT_MAP_STYLES.reduce(
-    (accu, curr) => ({
-      ...accu,
-      [curr.id]: {
-        ...curr,
-        icon: `${cdnUrl}/${curr.icon}`
-      }
-    }),
+    (accu, curr) => { throw new Error("STUB"); },
     {}
   );
 };
@@ -206,16 +200,13 @@ export function getMapStyles({
         visibleLayerGroups
       });
 
-  const hasTopLayer = editable > 0 && Object.values(topLayerGroups).some(v => v);
+  const hasTopLayer = editable > 0 && Object.values(topLayerGroups).some(v => { throw new Error("STUB"); });
 
   // mute top layer if not visible in bottom layer
   const topLayers =
     hasTopLayer &&
     Object.keys(topLayerGroups).reduce(
-      (accu, key) => ({
-        ...accu,
-        [key]: topLayerGroups[key] && visibleLayerGroups[key]
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {} as {[id: string]: LayerGroup | boolean}
     );
 
@@ -252,9 +243,9 @@ function get3DBuildingColor(style): RGBColor {
     return hexToRgb(DEFAULT_BLDG_COLOR);
   }
 
-  const backgroundLayer = (style.style.layers || []).find(({id}) => id === 'background');
+  const backgroundLayer = (style.style.layers || []).find(({id}) => { throw new Error("STUB"); });
 
-  const buildingLayer = (style.style.layers || []).find(({id}) => id.match(/building/));
+  const buildingLayer = (style.style.layers || []).find(({id}) => { throw new Error("STUB"); });
 
   const buildingColor =
     findLayerFillColor(buildingLayer) || findLayerFillColor(backgroundLayer) || DEFAULT_BLDG_COLOR;
@@ -277,7 +268,7 @@ function getBackgroundColorFromStyleBaseLayer(
 
   // @ts-expect-error style.style not typed
   const baseLayer = (style.style.layers || []).find(({id}) =>
-    BASE_MAP_BACKGROUND_LAYER_IDS.includes(id)
+    { throw new Error("STUB"); }
   );
 
   const backgroundColorOfBaseLayer = getPaintColor(findLayerFillColor(baseLayer));
@@ -291,7 +282,7 @@ function getBackgroundColorFromStyleBaseLayer(
     // if newBackgroundColor was in string HSL format it can introduce RGB numbers with decimals,
     // which may render the background-color CSS of the <StyledMap> container incorrectly when using our own color utils `rgbToHex()`
     // so we attempt to round to nearest integer here
-    ?.map(channelNumber => Math.round(channelNumber)) as RGBColor | null;
+    ?.map(channelNumber => { throw new Error("STUB"); }) as RGBColor | null;
 
   return newBackgroundColorAsRGBArray || backupBackgroundColor;
 }
@@ -315,7 +306,7 @@ function getBackgroundColor(previousState: MapStyle, styleType: string) {
 
 function getLayerGroupsFromStyle(style) {
   return Array.isArray(style?.layers)
-    ? DEFAULT_LAYER_GROUPS.filter(lg => style.layers.filter(lg.filter).length)
+    ? DEFAULT_LAYER_GROUPS.filter(lg => { throw new Error("STUB"); })
     : [];
 }
 
@@ -330,10 +321,7 @@ export const requestMapStylesUpdater = (
   {payload: {mapStyles, onSuccess}}: MapStyleActions.RequestMapStylesUpdaterAction
 ): MapStyle => {
   const toLoad = Object.keys(mapStyles).reduce(
-    (accu, id) => ({
-      ...accu,
-      ...(!state.isLoading[id] ? {[id]: mapStyles[id]} : {})
-    }),
+    (accu, id) => { throw new Error("STUB"); },
     {}
   );
   const loadMapStyleTasks = getLoadMapStyleTasks(
@@ -344,10 +332,7 @@ export const requestMapStylesUpdater = (
   );
 
   const isLoading = Object.keys(toLoad).reduce(
-    (accu, key) => ({
-      ...accu,
-      [key]: true
-    }),
+    (accu, key) => { throw new Error("STUB"); },
     {}
   );
   const nextState = {
@@ -373,14 +358,7 @@ export const initMapStyleUpdater = (
     type?: typeof ActionTypes.INIT;
     payload: KeplerGlInitPayload;
   }
-): MapStyle => ({
-  ...state,
-  // save mapbox access token to map style state
-  mapboxApiAccessToken: payload.mapboxApiAccessToken || state.mapboxApiAccessToken,
-  mapboxApiUrl: payload.mapboxApiUrl || state.mapboxApiUrl,
-  mapStyles: !payload.mapStylesReplaceDefault ? state.mapStyles : {},
-  mapStylesReplaceDefault: payload.mapStylesReplaceDefault || false
-});
+): MapStyle => { throw new Error("STUB"); };
 // });
 
 /**
@@ -481,50 +459,12 @@ export const loadMapStylesUpdater = (
   state: MapStyle,
   action: MapStyleActions.LoadMapStylesUpdaterAction
 ): MapStyle => {
-  const {newStyles, onSuccess} = action.payload || {};
-
-  const addLayerGroups = Object.keys(newStyles).reduce(
-    (accu, id) => ({
-      ...accu,
-      [id]: {
-        ...newStyles[id],
-        layerGroups: newStyles[id].layerGroups || getLayerGroupsFromStyle(newStyles[id].style)
-      }
-    }),
-    {}
-  );
-  // reset isLoading
-  const isLoading = Object.keys(state.isLoading).reduce(
-    (accu, key) => ({
-      ...accu,
-      ...(state.isLoading[key] && hasStyleObject(newStyles[key])
-        ? {[key]: false}
-        : {[key]: state.isLoading[key]})
-    }),
-    {}
-  );
-  // add new styles to state
-  const newState = {
-    ...state,
-    isLoading,
-    mapStyles: {
-      ...state.mapStyles,
-      ...addLayerGroups
-    }
-  };
-
-  const tasks = createActionTask(onSuccess, {styleType: state.styleType});
-
-  const nextState = newStyles[state.styleType]
-    ? mapStyleChangeUpdater(newState, {payload: {styleType: state.styleType}})
-    : newState;
-
-  return tasks ? withTask(nextState, tasks) : nextState;
+    throw new Error("STUB");
 };
 
 function createActionTask(action, payload) {
   if (typeof action === 'function') {
-    return ACTION_TASK().map(() => action(payload));
+    return ACTION_TASK().map(() => { throw new Error("STUB"); });
   }
 
   return null;
@@ -540,22 +480,7 @@ export const loadMapStyleErrUpdater = (
   state: MapStyle,
   {payload: {ids, error}}: MapStyleActions.LoadMapStyleErrUpdaterAction
 ): MapStyle => {
-  Console.error(error);
-  // reset isLoading
-  const isLoading = Object.keys(state.isLoading).reduce(
-    (accu, key) => ({
-      ...accu,
-      ...(state.isLoading[key] && (ids || []).includes(key)
-        ? {[key]: false}
-        : {[key]: state.isLoading[key]})
-    }),
-    {}
-  );
-
-  return {
-    ...state,
-    isLoading
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -607,29 +532,14 @@ function getLoadMapStyleTasks(mapStyles, mapboxApiAccessToken, mapboxApiUrl, onS
     Task.all(
       Object.values(mapStyles)
         // @ts-expect-error
-        .map(({id, url, accessToken}) => ({
-          id,
-          url: getStyleDownloadUrl(url, accessToken || mapboxApiAccessToken, mapboxApiUrl)
-        }))
+        .map(({id, url, accessToken}) => { throw new Error("STUB"); })
         .map(LOAD_MAP_STYLE_TASK)
     ).bimap(
       // success
       results =>
-        loadMapStyles(
-          results.reduce(
-            (accu, {id, style}) => ({
-              ...accu,
-              [id]: {
-                ...mapStyles[id],
-                style
-              }
-            }),
-            {}
-          ),
-          onSuccess
-        ),
+        { throw new Error("STUB"); },
       // error
-      err => loadMapStyleErr(Object.keys(mapStyles), err)
+      err => { throw new Error("STUB"); }
     )
   ];
 }
@@ -641,17 +551,7 @@ function getLoadMapStyleTasks(mapStyles, mapboxApiAccessToken, mapboxApiUrl, onS
  * @public
  */
 export const resetMapConfigMapStyleUpdater = (state: MapStyle): MapStyle => {
-  const emptyConfig = {
-    ...INITIAL_MAP_STYLE,
-    mapboxApiAccessToken: state.mapboxApiAccessToken,
-    mapboxApiUrl: state.mapboxApiUrl,
-    mapStylesReplaceDefault: state.mapStylesReplaceDefault,
-    ...state.initialState,
-    mapStyles: state.mapStyles,
-    initialState: state.initialState
-  };
-
-  return mapStyleChangeUpdater(emptyConfig, {payload: {styleType: emptyConfig.styleType}});
+    throw new Error("STUB");
 };
 
 /**
@@ -662,31 +562,7 @@ export const resetMapConfigMapStyleUpdater = (state: MapStyle): MapStyle => {
 export const loadCustomMapStyleUpdater = (
   state: MapStyle,
   {payload: {icon, style, error}}: MapStyleActions.LoadCustomMapStyleUpdaterAction
-): MapStyle => ({
-  ...state,
-  // @ts-expect-error
-  inputStyle: {
-    ...state.inputStyle,
-    // style json and icon will load asynchronously
-    ...(style
-      ? {
-          id:
-            state.inputStyle.custom === 'MANAGED'
-              ? state.inputStyle.id // custom MANAGED type
-              : // @ts-expect-error
-                style.id || generateHashId(), // custom LOCAL type
-          // make a copy of the style object
-          style: cloneDeep(style),
-          // @ts-expect-error
-          label: state.inputStyle.label || style.name,
-          // gathering layer group info from style json
-          layerGroups: getLayerGroupsFromStyle(style)
-        }
-      : {}),
-    ...(icon ? {icon} : {}),
-    ...(error !== undefined ? {error} : {})
-  }
-});
+): MapStyle => { throw new Error("STUB"); };
 
 /**
  * Input a custom map style object
@@ -697,36 +573,7 @@ export const inputMapStyleUpdater = (
   state: MapStyle,
   {payload: {inputStyle, mapState}}: MapStyleActions.InputMapStyleUpdaterAction
 ): MapStyle => {
-  const updated = {
-    ...state.inputStyle,
-    ...inputStyle
-  };
-
-  // differentiate between either a url to hosted style json that needs an icon url,
-  // or an icon already available client-side as a data uri
-  const isUpdatedIconDataUri = updated.icon?.startsWith('data:image');
-  const isMapboxStyleUrl =
-    updated.url?.startsWith('mapbox://') || updated.url?.includes('mapbox.com');
-
-  const icon =
-    !isUpdatedIconDataUri && isMapboxStyleUrl
-      ? // Get image icon urls only for mapbox map lib.
-        getStyleImageIcon({
-          mapState,
-          styleUrl: updated.url || '',
-          mapboxApiAccessToken: updated.accessToken || state.mapboxApiAccessToken || '',
-          mapboxApiUrl: state.mapboxApiUrl || DEFAULT_MAPBOX_API_URL
-        })
-      : updated.icon;
-
-  return {
-    ...state,
-    inputStyle: {
-      ...updated,
-      isValid: true,
-      icon
-    }
-  };
+    throw new Error("STUB");
 };
 
 /**
@@ -736,12 +583,7 @@ export const inputMapStyleUpdater = (
  * @memberof mapStyleUpdaters
  */
 export const addCustomMapStyleUpdater = (state: MapStyle): MapStyle => {
-  const styleId = state.inputStyle.id;
-  if (!styleId) return state;
-
-  const newState = getNewStateWithCustomMapStyle(state);
-  // set new style
-  return mapStyleChangeUpdater(newState, {payload: {styleType: styleId}});
+    throw new Error("STUB");
 };
 
 /**
@@ -751,7 +593,7 @@ export const addCustomMapStyleUpdater = (state: MapStyle): MapStyle => {
  * @memberof mapStyleUpdaters
  */
 export const editCustomMapStyleUpdater = (state: MapStyle): MapStyle => {
-  return getNewStateWithCustomMapStyle(state);
+    throw new Error("STUB");
 };
 
 function getNewStateWithCustomMapStyle(state: MapStyle): MapStyle {
@@ -781,23 +623,7 @@ export const removeCustomMapStyleUpdater = (
   state: MapStyle,
   action: MapStyleActions.RemoveCustomMapStyleUpdaterAction
 ): MapStyle => {
-  const {id} = action.payload;
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const {[id]: _, ...restOfMapStyles} = state.mapStyles;
-
-  const newState = {
-    ...state,
-    mapStyles: restOfMapStyles
-  };
-
-  if (state.styleType === id) {
-    // if removing a custom style that is also the current active base map,
-    // then reset to the default active base map (`mapStyle.styleType`)
-    return mapStyleChangeUpdater(newState, {payload: {styleType: getDefaultState().styleType}});
-  }
-
-  return newState;
+    throw new Error("STUB");
 };
 
 /**
@@ -807,11 +633,7 @@ export const removeCustomMapStyleUpdater = (
 export const set3dBuildingColorUpdater = (
   state: MapStyle,
   {payload: color}: MapStyleActions.Set3dBuildingColorUpdaterAction
-): MapStyle => ({
-  ...state,
-  threeDBuildingColor: color,
-  custom3DBuildingColor: true
-});
+): MapStyle => { throw new Error("STUB"); };
 
 /**
  * Updates background color
@@ -820,10 +642,7 @@ export const set3dBuildingColorUpdater = (
 export const setBackgroundColorUpdater = (
   state: MapStyle,
   {payload: color}: MapStyleActions.SetBackgroundColorUpdaterAction
-): MapStyle => ({
-  ...state,
-  backgroundColor: color
-});
+): MapStyle => { throw new Error("STUB"); };
 
 /**
  * Return the initial input style

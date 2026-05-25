@@ -15,10 +15,7 @@ type RowDataContainerInput = {
  * @param sharedRow
  */
 function* rowsIterator(dataContainer: DataContainerInterface, sharedRow: SharedRowOptions) {
-  const numRows = dataContainer.numRows();
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    yield dataContainer.row(rowIndex, sharedRow);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -26,10 +23,7 @@ function* rowsIterator(dataContainer: DataContainerInterface, sharedRow: SharedR
  * @param columnIndex
  */
 function* columnIterator(dataContainer: DataContainerInterface, columnIndex: number) {
-  const numRows = dataContainer.numRows();
-  for (let rowIndex = 0; rowIndex < numRows; ++rowIndex) {
-    yield dataContainer.valueAt(rowIndex, columnIndex);
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -40,16 +34,7 @@ export class RowDataContainer implements DataContainerInterface {
   _numColumns: number;
 
   constructor(data: RowDataContainerInput) {
-    if (!data.rows) {
-      throw Error('RowDataContainer: no rows provided');
-    }
-
-    if (!Array.isArray(data.rows)) {
-      throw Error("RowDataContainer: rows object isn't an array");
-    }
-
-    this._rows = data.rows;
-    this._numColumns = data.rows[0]?.length || 0;
+      throw new Error("STUB");
   }
 
   numRows(): number {
@@ -82,12 +67,11 @@ export class RowDataContainer implements DataContainerInterface {
   }
 
   rows(sharedRow: SharedRowOptions) {
-    const tSharedRow = DataRow.createSharedRow(sharedRow);
-    return rowsIterator(this, tSharedRow);
+      throw new Error("STUB");
   }
 
   column(columnIndex: number) {
-    return columnIterator(this, columnIndex);
+      throw new Error("STUB");
   }
 
   flattenData(): any[][] {
@@ -95,7 +79,7 @@ export class RowDataContainer implements DataContainerInterface {
   }
 
   getPlainIndex(): number[] {
-    return this._rows.map((_, i) => i);
+    return this._rows.map((_, i) => { throw new Error("STUB"); });
   }
 
   map<T>(

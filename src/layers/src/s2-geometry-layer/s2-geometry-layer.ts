@@ -94,9 +94,7 @@ export const S2_TOKEN_FIELDS: {
 export const s2RequiredColumns: ['token'] = ['token'];
 export const S2TokenAccessor =
   ({token}: S2GeometryLayerColumnsConfig) =>
-  (dc: DataContainerInterface) =>
-  d =>
-    dc.valueAt(d.index, token.fieldIdx);
+  { throw new Error("STUB"); };
 
 export const defaultElevation = 500;
 export const defaultLineWidth = 1;
@@ -161,69 +159,27 @@ export default class S2GeometryLayer extends Layer {
   declare visConfigSettings: S2GeometryLayerVisConfigSettings;
   declare config: S2GeometryLayerConfig;
   constructor(props) {
-    super(props);
-    this.registerVisConfig(S2VisConfigs);
-    this.getPositionAccessor = (dataContainer: DataContainerInterface) =>
-      S2TokenAccessor(this.config.columns)(dataContainer);
+      throw new Error("STUB");
   }
 
   get type(): 's2' {
-    return 's2';
+      throw new Error("STUB");
   }
 
   get name(): 'S2' {
-    return 'S2';
+      throw new Error("STUB");
   }
 
   get requiredLayerColumns() {
-    return s2RequiredColumns;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return S2LayerIcon;
+      throw new Error("STUB");
   }
 
   get visualChannels() {
-    const visualChannels = super.visualChannels;
-    return {
-      color: {
-        ...visualChannels.color,
-        accessor: 'getFillColor'
-      },
-      size: {
-        ...visualChannels.size,
-        property: 'stroke',
-        accessor: 'getLineWidth',
-        condition: config => config.visConfig.stroked,
-        defaultValue: defaultLineWidth
-      },
-      strokeColor: {
-        property: 'strokeColor',
-        field: 'strokeColorField',
-        scale: 'strokeColorScale',
-        domain: 'strokeColorDomain',
-        range: 'strokeColorRange',
-        key: 'strokeColor',
-        channelScaleType: CHANNEL_SCALES.color,
-        accessor: 'getLineColor',
-        condition: config => config.visConfig.stroked,
-        nullValue: visualChannels.color.nullValue,
-        defaultValue: config => config.visConfig.strokeColor || config.color
-      },
-      height: {
-        property: 'height',
-        field: 'heightField',
-        scale: 'heightScale',
-        domain: 'heightDomain',
-        range: 'heightRange',
-        key: 'height',
-        channelScaleType: CHANNEL_SCALES.size,
-        accessor: 'getElevation',
-        condition: config => config.visConfig.enable3d,
-        nullValue: 0,
-        defaultValue: defaultElevation
-      }
-    };
+      throw new Error("STUB");
   }
 
   getDefaultLayerConfig(props: LayerBaseConfigPartial) {
@@ -254,11 +210,7 @@ export default class S2GeometryLayer extends Layer {
     }
 
     return {
-      props: foundColumns.map(columns => ({
-        isVisible: true,
-        label: 'S2',
-        columns
-      }))
+      props: foundColumns.map(columns => { throw new Error("STUB"); })
     };
   }
 
@@ -282,22 +234,14 @@ export default class S2GeometryLayer extends Layer {
     // add safe row flag
     const centroids = dataContainer.reduce(
       (acc, entry, index) => {
-        const s2Token = getS2Token({index});
-        if (validS2Token(s2Token)) {
-          acc.push(getS2Center(s2Token));
-        }
-
-        return acc;
-      },
+            throw new Error("STUB");
+        },
       [],
       true
     );
 
     const centroidsDataContainer = createDataContainer(centroids);
-    const bounds = this.getPointsBounds(centroidsDataContainer, (d, dc) => [
-      dc.valueAt(d.index, 0),
-      dc.valueAt(d.index, 1)
-    ]);
+    const bounds = this.getPointsBounds(centroidsDataContainer, (d, dc) => { throw new Error("STUB"); });
     this.dataToFeature = {centroids};
     this.updateMeta({bounds});
   }
@@ -321,50 +265,6 @@ export default class S2GeometryLayer extends Layer {
   }
 
   renderLayer(opts) {
-    const {data, gpuFilter, interactionConfig, mapState} = opts;
-
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-
-    const eleZoomFactor = this.getElevationZoomFactor(mapState);
-    const zoomFactor = this.getZoomFactor(mapState);
-    const {config} = this;
-    const {visConfig} = config;
-
-    const updateTriggers = {
-      ...this.getVisualChannelUpdateTriggers(),
-      getFilterValue: gpuFilter.filterValueUpdateTriggers
-    };
-
-    return [
-      new S2Layer({
-        ...defaultLayerProps,
-        ...interactionConfig,
-        ...data,
-        getS2Token: (d: any) => d.token,
-
-        autoHighlight: visConfig.enable3d,
-        highlightColor: HIGHLIGH_COLOR_3D,
-
-        // stroke
-        lineWidthScale: visConfig.thickness * zoomFactor * zoomFactorValue,
-        stroked: visConfig.stroked,
-        lineMiterLimit: 2,
-
-        // Filled color
-        filled: visConfig.filled,
-        opacity: visConfig.opacity,
-        wrapLongitude: false,
-
-        // Elevation
-        elevationScale: visConfig.elevationScale * eleZoomFactor,
-        extruded: visConfig.enable3d,
-
-        wireframe: visConfig.wireframe,
-
-        pickable: true,
-
-        updateTriggers
-      })
-    ];
+      throw new Error("STUB");
   }
 }

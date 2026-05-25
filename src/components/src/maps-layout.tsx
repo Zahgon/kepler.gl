@@ -24,16 +24,5 @@ interface MapsLayoutProps {
 }
 
 export default function MapsLayoutFactory(): React.ComponentType<MapsLayoutProps> {
-  class MapsLayout extends React.Component<MapsLayoutProps> {
-    render() {
-      return (
-        <Outer className={this.props.className}>
-          <MapViewStateContextProvider mapState={this.props.mapState}>
-            {this.props.children}
-          </MapViewStateContextProvider>
-        </Outer>
-      );
-    }
-  }
-  return MapsLayout;
+    throw new Error("STUB");
 }

@@ -37,31 +37,7 @@ function VisConfigSwitchFactory(InfoHelper: ReturnType<typeof InfoHelperFactory>
     label,
     description,
     disabled
-  }) => (
-    <SidePanelSection disabled={Boolean(disabled)}>
-      <StyledVisConfigSwitch className="vis-config-switch">
-        <div className="vis-config-switch__title">
-          {label ? (
-            <PanelLabel>
-              {(label && <FormattedMessage id={label} />) || capitalizeFirstLetter(property)}
-            </PanelLabel>
-          ) : null}
-          {description ? (
-            <div>
-              <InfoHelper description={description} id={`${id}-${property}-description`} />
-            </div>
-          ) : null}
-        </div>
-        <div className="vis-config-switch__switch">
-          <Switch
-            checked={config.visConfig[property]}
-            id={`${id}-${property}-switch`}
-            onChange={() => onChange({[property]: !config.visConfig[property]})}
-          />
-        </div>
-      </StyledVisConfigSwitch>
-    </SidePanelSection>
-  );
+  }) => { throw new Error("STUB"); };
 
   return VisConfigSwitch;
 }

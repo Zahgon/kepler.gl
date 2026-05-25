@@ -19,10 +19,5 @@ export function setupLLMTools({
   aiAssistant: AiAssistantState;
   dispatch: Dispatch;
 }) {
-  return {
-    ...getKeplerTools(visState, aiAssistant),
-    ...getEchartsTools(visState.datasets, visState.layers, dispatch),
-    ...getGeoTools(aiAssistant, visState.datasets, visState.layers, visState.layerData),
-    ...getQueryTool(visState.datasets, visState.layers)
-  };
+    throw new Error("STUB");
 }

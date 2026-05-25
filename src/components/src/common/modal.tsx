@@ -28,10 +28,10 @@ const ModalContentWrapper = styled.div<ModalContentWrapperProps>`
   margin: 0 auto;
   background-color: #ffffff;
   border-radius: 4px;
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   box-sizing: border-box;
   font-size: 12px;
-  color: ${props => props.theme.labelColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 
   ${media.portable`
     padding: 12px 36px 24px;
@@ -42,12 +42,12 @@ const ModalContentWrapper = styled.div<ModalContentWrapperProps>`
     max-width: 100vw;
   `}
 
-  ${props => props.cssStyle || ''};
+  ${props => { throw new Error("STUB"); }};
 `;
 
 const ModalContent = styled.div`
   position: relative;
-  z-index: ${props => props.theme.modalContentZ};
+  z-index: ${props => { throw new Error("STUB"); }};
 `;
 
 type ModalTitleProps = PropsWithChildren<{
@@ -56,11 +56,11 @@ type ModalTitleProps = PropsWithChildren<{
 }>;
 
 export const ModalTitle = styled.div<ModalTitleProps>`
-  font-size: ${props => props.theme.modalTitleFontSize};
-  color: ${props => props.theme.modalTitleColor};
+  font-size: ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   margin-bottom: 10px;
   position: relative;
-  z-index: ${props => props.theme.modalTitleZ};
+  z-index: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledModalFooter = styled.div`
@@ -78,14 +78,14 @@ const StyledModalFooter = styled.div`
   ${media.palm`
     padding-top: 16px;
   `};
-  z-index: ${props => props.theme.modalFooterZ};
+  z-index: ${props => { throw new Error("STUB"); }};
 `;
 
 const CloseButton = styled.div`
-  color: ${props => props.theme.titleColorLT};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
   justify-content: flex-end;
-  z-index: ${props => props.theme.modalButtonZ};
+  z-index: ${props => { throw new Error("STUB"); }};
   position: absolute;
   top: 24px;
   right: 24px;
@@ -149,23 +149,7 @@ export const ModalFooter: React.FC<ModalFooterProps> = ({
   cancelButton,
   confirmButton
 }) => {
-  const cancelButtonProps = processDisabledProperty({
-    ...defaultCancelButton,
-    ...cancelButton
-  });
-  const confirmButtonProps = processDisabledProperty({...defaultConfirmButton, ...confirmButton});
-  return (
-    <StyledModalFooter className="modal--footer">
-      <FooterActionWrapper>
-        <Button className="modal--footer--cancel-button" {...cancelButtonProps} onClick={cancel}>
-          <FormattedMessage id={cancelButtonProps.children ?? ''} />
-        </Button>
-        <Button className="modal--footer--confirm-button" {...confirmButtonProps} onClick={confirm}>
-          <FormattedMessage id={confirmButtonProps.children ?? ''} />
-        </Button>
-      </FooterActionWrapper>
-    </StyledModalFooter>
-  );
+    throw new Error("STUB");
 };
 
 export interface ModalDialogOwnProps {
@@ -194,10 +178,10 @@ export class ModalDialog extends Component<ModalDialogProps> {
     footer: false,
     close: true,
     onConfirm: () => {
-      return;
+        throw new Error("STUB");
     },
     onCancel: () => {
-      return;
+        throw new Error("STUB");
     },
     cancelButton: defaultCancelButton,
     confirmButton: defaultConfirmButton,
@@ -252,7 +236,7 @@ export class ModalDialog extends Component<ModalDialogProps> {
 const StyledModal = styled(ModalDialog)`
   top: 0;
   left: 0;
-  transition: ${props => props.theme.transition};
+  transition: ${props => { throw new Error("STUB"); }};
   padding-left: 40px;
   padding-right: 40px;
   outline: none;

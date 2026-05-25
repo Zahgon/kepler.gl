@@ -202,10 +202,7 @@ export class KeplerGLSchema {
 
     const {visState} = state;
 
-    const datasets = Object.values(visState.datasets as Datasets).map(ds => ({
-      version: this._version,
-      data: this._datasetSchema[this._version].save(ds)
-    }));
+    const datasets = Object.values(visState.datasets as Datasets).map(ds => { throw new Error("STUB"); });
 
     // keep a copy of formatted datasets to save
     this._datasetLastSaved = visState.datasets;
@@ -225,10 +222,7 @@ export class KeplerGLSchema {
         ? this._composedReducerSchema.save(state)
         : state;
     const config = Object.keys(this._reducerSchemas).reduce(
-      (accu, key) => ({
-        ...accu,
-        ...(toSave[key] ? this._reducerSchemas[key][this._version].save(toSave[key]) : {})
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {}
     );
 
@@ -246,12 +240,7 @@ export class KeplerGLSchema {
    */
   parseSavedData(datasets: any): ParsedDataset[] | null {
     return datasets.reduce((accu, ds) => {
-      const validVersion = this.validateVersion(ds.version);
-      if (!validVersion) {
-        return accu;
-      }
-      accu.push(this._datasetSchema[validVersion].load(ds.data));
-      return accu;
+        throw new Error("STUB");
     }, []);
   }
 
@@ -271,12 +260,7 @@ export class KeplerGLSchema {
         : config;
 
     return Object.keys(toLoad).reduce(
-      (accu, key) => ({
-        ...accu,
-        ...(key in this._reducerSchemas
-          ? this._reducerSchemas[key][validVersion].load(toLoad[key])
-          : {})
-      }),
+      (accu, key) => { throw new Error("STUB"); },
       {}
     );
   }

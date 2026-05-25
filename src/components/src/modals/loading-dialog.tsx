@@ -30,7 +30,7 @@ const StyledLoadingDialog = styled.div.attrs({
 
   .loading-message {
     margin-left: 32px;
-    color: ${props => props.theme.titleColorLT};
+    color: ${props => { throw new Error("STUB"); }};
     font-weight: 500;
     font-size: 14px;
   }
@@ -44,17 +44,6 @@ interface LoadingDialogProps {
 const LoadingDialog: React.FC<LoadingDialogProps> = ({
   size = 64,
   message = 'modal.loadingDialog.loading'
-}) => (
-  <StyledLoadingDialog>
-    <div className="loading-content">
-      <StyledSpinner>
-        <LoadingSpinner size={size} />
-      </StyledSpinner>
-      <div className="loading-message">
-        <FormattedMessage id={message} />
-      </div>
-    </div>
-  </StyledLoadingDialog>
-);
+}) => { throw new Error("STUB"); };
 
 export default LoadingDialog;

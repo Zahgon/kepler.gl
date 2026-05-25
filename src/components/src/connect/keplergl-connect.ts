@@ -6,9 +6,9 @@ import {connect as reduxConnect, GetProps, Matching} from 'react-redux';
 import withLocalSelector from './with-local-selector';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const defaultMapStateToProps = (state, _, __) => state;
+const defaultMapStateToProps = (state, _, __) => { throw new Error("STUB"); };
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const defaultMapDispatchToProps = () => (dispatch, _, __) => ({dispatch});
+const defaultMapDispatchToProps = () => { throw new Error("STUB"); };
 
 export const connect =
   <T extends JSXElementConstructor<Matching<any, GetProps<T>>>>(
@@ -18,19 +18,5 @@ export const connect =
     options?
   ) =>
   (BaseComponent: T) => {
-    const mapDispatchToProps = makeMapDispatchToProps();
-    const reduxMapState = (state, props) => mapStateToProps(props.selector(state), props, state);
-
-    const reduxMapDispatch = (dispatch, props) =>
-      mapDispatchToProps(props.dispatch, props, dispatch);
-
-    const ReduxComponent = reduxConnect(
-      reduxMapState,
-      reduxMapDispatch,
-      reduxMergeProps,
-      options
-    )(BaseComponent);
-
-    // save selector to context so it can be accessed by its children
-    return withLocalSelector(ReduxComponent);
+      throw new Error("STUB");
   };

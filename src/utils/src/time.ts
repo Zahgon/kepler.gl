@@ -63,31 +63,7 @@ export const SAMPLE_TIMELINE = {
 };
 
 export const getTimelineFromAnimationConfig = (animationConfig: AnimationConfig): Timeline => {
-  const {
-    currentTime,
-    domain,
-    speed,
-    isAnimating,
-    timeSteps,
-    defaultTimeFormat,
-    timeFormat,
-    timezone
-  } = animationConfig;
-
-  return {
-    // @ts-expect-error
-    value: toArray(currentTime),
-    enableInteraction: true,
-    domain,
-    speed,
-    isAnimating: isAnimating || false,
-    timeSteps,
-    defaultTimeFormat,
-    timeFormat,
-    timezone,
-    timeBins: null,
-    marks: null
-  };
+    throw new Error("STUB");
 };
 
 // check if the data inherent default time interval
@@ -104,7 +80,7 @@ export function getIntervalByTicks(ticks, start, stop) {
   // Otherwise, assume interval is already a time interval and use it.
   if (typeof ticks === 'number') {
     const target = Math.abs(stop - start) / ticks;
-    const i = bisector((d: TickInterval) => d.duration).right(tickIntervals, target);
+    const i = bisector((d: TickInterval) => { throw new Error("STUB"); }).right(tickIntervals, target);
     if (i === tickIntervals.length) {
       step = tickStep(start / durationYear, stop / durationYear, ticks);
       interval = 'year';
@@ -160,18 +136,13 @@ function detectInterval(values: number[] = [], domain, maxSteps = 10) {
 
   // get all intervals
   const intervals = samples.reduce((accu, d, i) => {
-    if (i > 0) {
-      const duration = moment.duration(moment.utc(samples[i]).diff(moment.utc(samples[i - 1])));
-      const [dur, c] = getDurationUnit(duration);
-      accu.push(`${c}-${dur}`);
-    }
-    return accu;
+      throw new Error("STUB");
   }, []);
 
   // find the most occured interval
   const occur = getFrequency(intervals);
   const maxOccr = Object.keys(occur).reduce(
-    (prev, key) => (occur[prev] >= occur[key] ? prev : key),
+    (prev, key) => { throw new Error("STUB"); },
     Object.keys(occur)[0]
   );
 
@@ -262,15 +233,7 @@ export function getInitialInterval(
 ): string {
   const {domain} = filter;
   const mergeMappedValue = filter.dataId.reduce((accu, dataId) => {
-    const mappedValue = getFilterMappedValue(datasets[dataId], filter);
-    if (!mappedValue) {
-      return accu;
-    }
-
-    for (let i = 0; i < mappedValue.length; i++) {
-      accu.push(mappedValue[i]);
-    }
-    return accu;
+      throw new Error("STUB");
   }, [] as any[]);
 
   // check if data has predefined interval
@@ -293,23 +256,7 @@ export function getInitialInterval(
  * @param domain
  */
 export function filterIntervalOptions(options, domain) {
-  const maxBins = 1000;
-  const minBins = 2;
-  const timeSpan = domain[1] - domain[0];
-
-  return options.filter(op => {
-    const {id} = op;
-    if (!TICK_INTERVALS[id]) {
-      return false;
-    }
-
-    const interval = TICK_INTERVALS[id];
-
-    // rough count on bins
-    const count = timeSpan / (interval.step * interval.duration);
-
-    return count >= minBins && count <= maxBins;
-  });
+    throw new Error("STUB");
 }
 
 /**
@@ -318,35 +265,5 @@ export function filterIntervalOptions(options, domain) {
  * @returns Timeline
  */
 export const getTimelineFromFilter = (filter: TimeRangeFilter): Timeline => {
-  const {
-    value,
-    domain,
-    speed,
-    isAnimating,
-    step,
-    // @ts-expect-error
-    timeSteps,
-    defaultTimeFormat,
-    timeFormat,
-    timezone,
-    timeBins,
-    animationWindow,
-    plotType
-  } = filter;
-
-  return {
-    value,
-    enableInteraction: true,
-    domain,
-    speed,
-    isAnimating,
-    step,
-    timeSteps,
-    defaultTimeFormat,
-    timeFormat,
-    timezone,
-    timeBins,
-    animationWindow,
-    marks: getBinThresholds(plotType?.interval, domain)
-  };
+    throw new Error("STUB");
 };

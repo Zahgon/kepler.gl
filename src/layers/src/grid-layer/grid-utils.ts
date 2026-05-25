@@ -32,39 +32,5 @@ export function pointToPolygonGeo({
   mapState: MapState;
   coordinate?: number[];
 }) {
-  const position = object.position || coordinate;
-  const viewport = new WebMercatorViewport(mapState);
-
-  if (!position) {
-    return null;
-  }
-
-  return {
-    geometry: {
-      coordinates: [
-        viewport.addMetersToLngLat(position, [
-          cellSize * (0.5 - coverage / 2),
-          cellSize * (0.5 - coverage / 2)
-        ]),
-        viewport.addMetersToLngLat(position, [
-          cellSize * (0.5 + coverage / 2),
-          cellSize * (0.5 - coverage / 2)
-        ]),
-        viewport.addMetersToLngLat(position, [
-          cellSize * (0.5 + coverage / 2),
-          cellSize * (0.5 + coverage / 2)
-        ]),
-        viewport.addMetersToLngLat(position, [
-          cellSize * (0.5 - coverage / 2),
-          cellSize * (0.5 + coverage / 2)
-        ]),
-        viewport.addMetersToLngLat(position, [
-          cellSize * (0.5 - coverage / 2),
-          cellSize * (0.5 - coverage / 2)
-        ])
-      ],
-      type: 'LineString'
-    },
-    properties
-  };
+    throw new Error("STUB");
 }

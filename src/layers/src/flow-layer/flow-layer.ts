@@ -52,13 +52,13 @@ export type FlowLayerData = {
 };
 
 const flowmapDataAccessors = {
-  getLocationId: (loc: LocationDatum) => loc.id,
-  getLocationLon: (loc: LocationDatum) => loc.lon,
-  getLocationLat: (loc: LocationDatum) => loc.lat,
-  getLocationName: (loc: LocationDatum) => loc.name,
-  getFlowOriginId: (flow: FlowDatum) => flow.sourceId,
-  getFlowDestId: (flow: FlowDatum) => flow.targetId,
-  getFlowMagnitude: (flow: FlowDatum) => flow.count
+  getLocationId: (loc: LocationDatum) => { throw new Error("STUB"); },
+  getLocationLon: (loc: LocationDatum) => { throw new Error("STUB"); },
+  getLocationLat: (loc: LocationDatum) => { throw new Error("STUB"); },
+  getLocationName: (loc: LocationDatum) => { throw new Error("STUB"); },
+  getFlowOriginId: (flow: FlowDatum) => { throw new Error("STUB"); },
+  getFlowDestId: (flow: FlowDatum) => { throw new Error("STUB"); },
+  getFlowMagnitude: (flow: FlowDatum) => { throw new Error("STUB"); }
 };
 
 export enum FlowLayerColumnMode {
@@ -71,34 +71,7 @@ const flowPosAccessor =
     {lat0, lng0, lat1, lng1, sourceH3, targetH3}: Record<string, any>,
     columnMode?: FlowLayerColumnMode | null
   ) =>
-  (dataContainer: DataContainerInterface): ((d: {index: number}) => number[]) => {
-    if (columnMode === FlowLayerColumnMode.H3) {
-      return (d: {index: number}): number[] => {
-        const startPos = getPositionFromHexValue(dataContainer.valueAt(d.index, sourceH3.fieldIdx));
-        const endPos = getPositionFromHexValue(dataContainer.valueAt(d.index, targetH3.fieldIdx));
-        return [
-          startPos?.[0] ?? Number.NaN,
-          startPos?.[1] ?? Number.NaN,
-          0,
-          endPos?.[0] ?? Number.NaN,
-          endPos?.[1] ?? Number.NaN,
-          0
-        ];
-      };
-    }
-    return (d: {index: number}): number[] => {
-      const startPos = maybeHexToGeo(dataContainer, d, lat0, lng0);
-      const endPos = maybeHexToGeo(dataContainer, d, lat1, lng1);
-      return [
-        startPos ? startPos[0] : dataContainer.valueAt(d.index, lng0.fieldIdx),
-        startPos ? startPos[1] : dataContainer.valueAt(d.index, lat0.fieldIdx),
-        0,
-        endPos ? endPos[0] : dataContainer.valueAt(d.index, lng1.fieldIdx),
-        endPos ? endPos[1] : dataContainer.valueAt(d.index, lat1.fieldIdx),
-        0
-      ];
-    };
-  };
+  { throw new Error("STUB"); };
 
 const COLUMN_LABELS: ColumnLabels = {
   lat0: 'flow.source.lat',
@@ -217,35 +190,31 @@ export default class FlowLayer extends Layer {
   _dataVersion = 0;
 
   constructor(props: Props) {
-    super(props);
-    this.registerVisConfig(flowVisConfigs);
-    this._dataProvider = new LocalFlowmapDataProvider<LocationDatum, FlowDatum>(
-      flowmapDataAccessors
-    );
+      throw new Error("STUB");
   }
 
   get type(): string {
-    return 'flow';
+      throw new Error("STUB");
   }
 
   get isAggregated(): boolean {
-    return true;
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return FlowLayerIcon;
+      throw new Error("STUB");
   }
 
   get columnLabels(): ColumnLabels {
-    return COLUMN_LABELS;
+      throw new Error("STUB");
   }
 
   get columnPairs(): ColumnPairs {
-    return this.defaultLinkColumnPairs;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes(): SupportedColumnMode[] {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps(): FindDefaultLayerPropsReturnValue {
@@ -291,7 +260,7 @@ export default class FlowLayer extends Layer {
   }
 
   getDataProvider(): LocalFlowmapDataProvider<LocationDatum, FlowDatum> {
-    return this._dataProvider;
+      throw new Error("STUB");
   }
 
   getPositionAccessor = (dataContainer: DataContainerInterface): ((d: any) => number[]) =>
@@ -302,30 +271,23 @@ export default class FlowLayer extends Layer {
         : null
     )(dataContainer);
 
-  private getSourcePosition = (dataContainer: DataContainerInterface) => (d: any) =>
-    this.getPositionAccessor(dataContainer)(d).slice(0, 2);
+  private getSourcePosition = (dataContainer: DataContainerInterface) => { throw new Error("STUB"); };
 
-  private getTargetPosition = (dataContainer: DataContainerInterface) => (d: any) =>
-    this.getPositionAccessor(dataContainer)(d).slice(3, 5);
+  private getTargetPosition = (dataContainer: DataContainerInterface) => { throw new Error("STUB"); };
 
-  private static getLatLonKey = ([lon, lat]: number[]) => `${lat}:${lon}`;
+  private static getLatLonKey = ([lon, lat]: number[]) => { throw new Error("STUB"); };
 
   private getLocationFromPosition = (pos: number[]) =>
-    this._locationsByLatLon?.[FlowLayer.getLatLonKey(pos)];
+    { throw new Error("STUB"); };
 
-  private getMagnitude = (dataContainer: DataContainerInterface) => (rowIndex: number) => {
-    const fieldIdx = this.config.columns.count?.fieldIdx;
-    return fieldIdx != null && fieldIdx >= 0 ? dataContainer.valueAt(rowIndex, fieldIdx) : 1;
-  };
+  private getMagnitude = (dataContainer: DataContainerInterface) => { throw new Error("STUB"); };
 
   private getSourceName = (dataContainer: DataContainerInterface, d: {index: number}) => {
-    const {fieldIdx} = this.config.columns.sourceName ?? {};
-    return fieldIdx != null && fieldIdx >= 0 ? dataContainer.valueAt(d.index, fieldIdx) : null;
+      throw new Error("STUB");
   };
 
   private getTargetName = (dataContainer: DataContainerInterface, d: {index: number}) => {
-    const {fieldIdx} = this.config.columns.targetName ?? {};
-    return fieldIdx != null && fieldIdx >= 0 ? dataContainer.valueAt(d.index, fieldIdx) : null;
+      throw new Error("STUB");
   };
 
   updateLayerMeta(dataset: KeplerTable): void {
@@ -377,9 +339,9 @@ export default class FlowLayer extends Layer {
     const locations = Object.values(this._locationsByLatLon);
 
     const getFlowOriginId = (index: number) =>
-      this.getLocationFromPosition(getSource({index}))?.id || 0;
+      { throw new Error("STUB"); };
     const getFlowDestId = (index: number) =>
-      this.getLocationFromPosition(getTarget({index}))?.id || 0;
+      { throw new Error("STUB"); };
 
     const flowIndices = dataContainer.getPlainIndex();
     const getLocationWeight = makeLocationWeightGetter(flowIndices, {
@@ -442,7 +404,7 @@ export default class FlowLayer extends Layer {
     };
     const accessors = this.getAttributeAccessors({dataContainer});
     const {filterRange} = gpuFilter;
-    const hasFilter = Object.values(filterRange).some(arr => (arr as number[]).some(v => v !== 0));
+    const hasFilter = Object.values(filterRange).some(arr => { throw new Error("STUB"); });
     let resultingFlows = data || [];
     if (hasFilter) {
       const filterUpdateTriggers = {
@@ -455,7 +417,7 @@ export default class FlowLayer extends Layer {
         this._oldFilterUpdateTriggers === null ||
         diffUpdateTriggers(filterUpdateTriggers, this._oldFilterUpdateTriggers);
       if (filterChanged || dataChanged) {
-        const indexAccessor = (d: FlowDatum) => d.index;
+        const indexAccessor = (d: FlowDatum) => { throw new Error("STUB"); };
         const valueAccessor = (
           dc: DataContainerInterface,
           d: {index: number},
@@ -492,65 +454,7 @@ export default class FlowLayer extends Layer {
     idx: number;
     visible: boolean;
   }): any[] {
-    const {
-      layerCallbacks,
-      data: {layerData}
-    } = opts;
-
-    if (!layerData) {
-      return [];
-    }
-
-    const dataContentChanged =
-      !this._lastLayerData ||
-      layerData.locations !== this._lastLayerData.locations ||
-      layerData.flows !== this._lastLayerData.flows ||
-      layerData.clusterLevels !== this._lastLayerData.clusterLevels;
-    if (dataContentChanged) {
-      this._dataProvider.setFlowmapData(layerData);
-      this._lastLayerData = layerData;
-      this._dataVersion++;
-    }
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-
-    // FlowmapLayer doesn't support GPU filtering
-    const {
-      extensions: _extensions,
-      filterRange: _filterRange,
-      onFilteredItemsChange: _onFilteredItemsChange,
-      ...cleanProps
-    } = defaultLayerProps as any;
-
-    const {visConfig} = this.config;
-    const flowLinesRenderingMode = visConfig.flowLinesRenderingMode || 'straight';
-    return [
-      new FlowmapLayer<LocationDatum, FlowDatum>({
-        ...cleanProps,
-        dataProvider: this._dataProvider,
-        data: this._dataVersion as any,
-        ...flowmapDataAccessors,
-        pickable: true,
-        darkMode: visConfig.darkBaseMapEnabled,
-        colorScheme: visConfig.colorRange?.colors,
-        fadeAmount: visConfig.flowFadeAmount,
-        fadeEnabled: visConfig.flowFadeEnabled,
-        fadeOpacityEnabled: false,
-        opacity: visConfig.opacity,
-        locationTotalsEnabled: visConfig.flowLocationTotalsEnabled,
-        flowLinesRenderingMode,
-        flowLineThicknessScale: visConfig.flowLineThicknessScale,
-        flowLineCurviness: visConfig.flowLineCurviness,
-        clusteringEnabled: visConfig.flowClusteringEnabled,
-        maxTopFlowsDisplayNum: visConfig.maxTopFlowsDisplayNum,
-        clusteringAuto: true,
-        adaptiveScalesEnabled: visConfig.flowAdaptiveScalesEnabled,
-        onHover: layerCallbacks.onLayerHover,
-        parameters: {
-          ...(cleanProps.parameters || {}),
-          cull: false
-        }
-      })
-    ];
+      throw new Error("STUB");
   }
 
   getHoverData(object: Record<string, any>): {

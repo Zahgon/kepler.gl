@@ -117,10 +117,7 @@ function createCustomShadowModule(): ShaderModule | null {
     prevUniforms: Record<string, unknown>
   ) => Record<string, unknown>;
   mod.getUniforms = (opts: CustomShadowProps = {}, context = {}) => {
-    const u = originalGetUniforms(opts, context);
-    u.outputUniformShadow = opts.outputUniformShadow ? 1.0 : 0.0;
-    u.useSimplePhong = opts.useSimplePhong ? 1.0 : 0.0;
-    return u;
+      throw new Error("STUB");
   };
 
   return mod as unknown as ShaderModule;
@@ -133,7 +130,7 @@ const CustomShadowModule = createCustomShadowModule();
  * ScenegraphLayer sets `_lighting: 'pbr'`, SimpleMeshLayer sets `pbrMaterial`).
  */
 function isPbrLayer(layer: any): boolean {
-  return layer.props?._lighting === 'pbr' || layer.props?.pbrMaterial !== undefined;
+    throw new Error("STUB");
 }
 
 /**
@@ -151,7 +148,7 @@ class CustomDeckLightingEffect extends LightingEffect {
   isExportMode: boolean;
 
   private get _private(): LightingEffectPrivate {
-    return this as unknown as LightingEffectPrivate;
+      throw new Error("STUB");
   }
 
   constructor(props) {
@@ -161,32 +158,11 @@ class CustomDeckLightingEffect extends LightingEffect {
   }
 
   setup(context) {
-    this.context = context;
-    const {device, deck} = context;
-    if (this._private.shadow && !this._private.dummyShadowMap) {
-      this._private._createShadowPasses(device);
-      deck._addDefaultShaderModule(CustomShadowModule || shadow);
-      this._private.dummyShadowMap = device.createTexture({width: 1, height: 1});
-    }
+      throw new Error("STUB");
   }
 
   preRender(opts) {
-    if (!this._private.shadow) return;
-
-    // Filter editor layers out of the shadow pass so they don't cast shadows.
-    const originalLayers = opts.layers;
-    opts.layers = originalLayers.filter(l => !l.id.startsWith(EDITOR_LAYER_ID));
-
-    let unpatch: (() => void) | undefined;
-    if (this.isExportMode) {
-      unpatch = patchTileViewportIds(opts);
-    }
-
-    super.preRender(opts);
-
-    unpatch?.();
-
-    opts.layers = originalLayers;
+      throw new Error("STUB");
   }
 
   cleanup(context) {
@@ -202,64 +178,7 @@ class CustomDeckLightingEffect extends LightingEffect {
   }
 
   getShaderModuleProps(layer, otherShaderModuleProps) {
-    // Skip lighting/shadow for the editor layer and its sublayers.
-    if (layer.id.startsWith(EDITOR_LAYER_ID)) {
-      return {
-        shadow: {
-          shadowEnabled: false,
-          dummyShadowMap: this._private.dummyShadowMap
-        },
-        lighting: {enabled: false},
-        phongMaterial: null,
-        gouraudMaterial: null
-      } as unknown as ReturnType<LightingEffect['getShaderModuleProps']>;
-    }
-
-    // When the effect is disabled (ghost kept alive to preserve the shadow
-    // shader module), delegate to a default LightingEffect so phong/gouraud
-    // layers get the same shading they had before the effect was ever added.
-    if (!this._private.shadow) {
-      const defaults = DEFAULT_LIGHTING_EFFECT.getShaderModuleProps(layer, otherShaderModuleProps);
-      return {
-        ...defaults,
-        shadow: {
-          shadowEnabled: false,
-          dummyShadowMap: this._private.dummyShadowMap
-        },
-        pbrMaterial: {unlit: 1}
-      } as unknown as ReturnType<LightingEffect['getShaderModuleProps']>;
-    }
-
-    const props = super.getShaderModuleProps(layer, otherShaderModuleProps);
-
-    if (
-      props.shadow &&
-      !(props.shadow as CustomShadowProps).dummyShadowMap &&
-      this._private.dummyShadowMap
-    ) {
-      (props.shadow as CustomShadowProps).dummyShadowMap = this._private.dummyShadowMap;
-    }
-
-    if (props.shadow) {
-      (props.shadow as CustomShadowProps).outputUniformShadow = this.outputUniformShadow;
-    }
-
-    if (isPbrLayer(layer)) {
-      // PBR layers: disable PBR lighting (unlit=1 → outputs base texture color),
-      // keep directional lights in the lighting uniforms, and enable our simple
-      // phong replacement in the DECKGL_FILTER_COLOR hook. This gives us
-      // ambient + NdotL diffuse without PBR microfacet specular artifacts.
-      // Light direction is sky→surface (deck.gl convention), negated in GLSL.
-      (props as any).pbrMaterial = {unlit: 1};
-      if (props.shadow) {
-        (props.shadow as CustomShadowProps).useSimplePhong = true;
-      }
-      return props;
-    }
-
-    (props as any).pbrMaterial = {unlit: 0};
-
-    return props;
+      throw new Error("STUB");
   }
 }
 

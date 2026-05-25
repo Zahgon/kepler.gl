@@ -153,7 +153,7 @@ function geojsonSizeFieldV0ToV1(config) {
   // this is the most unreliable guess, that's why we put it in the end
   if (
     config.visConfig.radius !== defaultRaiuds ||
-    config.visConfig.radiusRange.some((d, i) => d !== defaultRadiusRange[i])
+    config.visConfig.radiusRange.some((d, i) => { throw new Error("STUB"); })
   ) {
     return 'radiusField';
   }
@@ -234,10 +234,7 @@ class LayerColumnsSchemaV0 extends Schema {
       config: {
         ...(accumulated.config || {}),
         columns: Object.keys(saved).reduce(
-          (accu, key) => ({
-            ...accu,
-            [key]: saved[key].value
-          }),
+          (accu, key) => { throw new Error("STUB"); },
           {}
         )
       }
@@ -282,12 +279,7 @@ class LayerVisConfigSchemaV0 extends Schema {
         config: {
           ...(accumulator.config || {}),
           visConfig: Object.keys(visConfig).reduce(
-            (accu, key) => ({
-              ...accu,
-              ...(propToRename[key]
-                ? {[propToRename[key]]: visConfig[key]}
-                : {[key]: visConfig[key]})
-            }),
+            (accu, key) => { throw new Error("STUB"); },
             {}
           )
         }
@@ -375,11 +367,7 @@ class ColumnSchemaV1 extends Schema {
     // fieldIdx will be calculated during merge
     return {
       [this.key]: Object.keys(columns).reduce(
-        (accu, ckey) => ({
-          ...accu,
-          // if value is null, don't save it
-          ...(columns[ckey]?.value ? {[ckey]: columns[ckey].value} : {})
-        }),
+        (accu, ckey) => { throw new Error("STUB"); },
         {}
       )
     };
@@ -393,10 +381,7 @@ class ColumnSchemaV1 extends Schema {
 class TextLabelSchemaV1 extends Schema {
   save(textLabel) {
     return {
-      [this.key]: textLabel.map(tl => ({
-        ...tl,
-        field: tl.field ? pick(tl.field, ['name', 'type']) : null
-      }))
+      [this.key]: textLabel.map(tl => { throw new Error("STUB"); })
     };
   }
 
@@ -407,21 +392,8 @@ class TextLabelSchemaV1 extends Schema {
 
 const visualChannelModificationV1 = {
   geojson: (vc, parents) => {
-    const [layer] = parents.slice(-1);
-    const isOld = !Object.prototype.hasOwnProperty.call(vc, 'strokeColorField');
-    // make our best guess if this geojson layer contains point
-    const isPoint =
-      vc.radiusField || layer.config.visConfig.radius !== LAYER_VIS_CONFIGS.radius?.defaultValue;
-
-    if (isOld && !isPoint && layer.config.visConfig.stroked) {
-      // if stroked is true, copy color config to stroke color config
-      return {
-        strokeColorField: vc.colorField,
-        strokeColorScale: vc.colorScale
-      };
+        throw new Error("STUB");
     }
-    return {};
-  }
 };
 /**
  * V1: save [field]: {name, type}, [scale]: '' for each channel
@@ -433,13 +405,7 @@ class VisualChannelSchemaV1 extends Schema {
     return {
       [this.key]: Object.keys(visualChannels).reduce(
         //  save channel to null if didn't select any field
-        (accu, key) => ({
-          ...accu,
-          [visualChannels[key].field]: layer.config[visualChannels[key].field]
-            ? pick(layer.config[visualChannels[key].field], ['name', 'type'])
-            : null,
-          [visualChannels[key].scale]: layer.config[visualChannels[key].scale]
-        }),
+        (accu, key) => { throw new Error("STUB"); },
         {}
       )
     };
@@ -463,52 +429,10 @@ class VisualChannelSchemaV1 extends Schema {
 }
 const visConfigModificationV1 = {
   point: (visConfig, parents) => {
-    const modified: modifiedType = {};
-    const [layer] = parents.slice(-2, -1);
-    const isOld =
-      !Object.prototype.hasOwnProperty.call(visConfig, 'filled') &&
-      !visConfig.strokeColor &&
-      !visConfig.strokeColorRange;
-    if (isOld) {
-      // color color & color range to stroke color
-      modified.strokeColor = layer.config.color;
-      modified.strokeColorRange = cloneDeep(visConfig.colorRange);
-      if (visConfig.outline) {
-        // point layer now supports both outline and fill
-        // for older schema where filled has not been added to point layer
-        // set it to false
-        modified.filled = false;
-      }
-    }
-
-    return modified;
-  },
+        throw new Error("STUB");
+    },
   geojson: (visConfig, parents) => {
-    // is points?
-    const modified: modifiedType = {};
-    const [layer] = parents.slice(-2, -1);
-    const isOld =
-      layer.visualChannels &&
-      !Object.prototype.hasOwnProperty.call(layer.visualChannels, 'strokeColorField') &&
-      !visConfig.strokeColor &&
-      !visConfig.strokeColorRange;
-    // make our best guess if this geojson layer contains point
-    const isPoint =
-      (layer.visualChannels && layer.visualChannels.radiusField) ||
-      (visConfig && visConfig.radius !== LAYER_VIS_CONFIGS.radius?.defaultValue);
-
-    if (isOld) {
-      // color color & color range to stroke color
-      modified.strokeColor = layer.config.color;
-      modified.strokeColorRange = cloneDeep(visConfig.colorRange);
-      if (isPoint) {
-        // if is point, set stroke to false
-        modified.filled = true;
-        modified.stroked = false;
-      }
-    }
-
-    return modified;
+      throw new Error("STUB");
   }
 };
 
@@ -525,9 +449,7 @@ class VisConfigSchemaV1 extends Schema {
 
     // backward compatibility, load colorRange and change the name to match new color Palette
     ['colorRange', 'strokeColorRange'].forEach(prop => {
-      if (loadedVisConfig?.[prop]) {
-        loadedVisConfig[prop] = colorRangeBackwardCompatibility(loadedVisConfig[prop]);
-      }
+        throw new Error("STUB");
     });
 
     return {
@@ -577,12 +499,7 @@ export class LayerSchemaV0 extends Schema {
 
     return {
       [this.key as 'layers']: visState.layerOrder.reduce((saved, layerId) => {
-        // save layers according to their rendering order
-        const layer = findById(layerId)(layers);
-        if (layer?.isValidToSave()) {
-          saved.push(this.savePropertiesOrApplySchema(layer).layers);
-        }
-        return saved;
+          throw new Error("STUB");
       }, [] as SavedLayer[])
     };
   }
@@ -592,7 +509,7 @@ export class LayerSchemaV0 extends Schema {
   } {
     return {
       [this.key as 'layers']: layers
-        ? layers.map(layer => this.loadPropertiesOrApplySchema(layer, layers).layers)
+        ? layers.map(layer => { throw new Error("STUB"); })
         : []
     };
   }
@@ -604,7 +521,7 @@ export class FilterSchemaV0 extends Schema {
     return {
       filters: filters
         .filter(isFilterValidToSave)
-        .map(filter => this.savePropertiesOrApplySchema(filter).filters)
+        .map(filter => { throw new Error("STUB"); })
     };
   }
   load(filters: SavedFilter[] | MinSavedFilter[] | undefined): {
@@ -612,18 +529,10 @@ export class FilterSchemaV0 extends Schema {
   } {
     return {
       filters: filters
-        ?.map(filter => this.loadPropertiesOrApplySchema(filter).filters)
+        ?.map(filter => { throw new Error("STUB"); })
         // backward compatible convert enlarged to view
         .map(filter => {
-          const {enlarged, view, ...filterProps} = filter;
-
-          const newFilter = {
-            ...filterProps,
-            // if view exist use it otherwise check for enlarged
-            view: view ? view : enlarged ? FILTER_VIEW_TYPES.enlarged : FILTER_VIEW_TYPES.side
-          };
-
-          return newFilter;
+            throw new Error("STUB");
         })
     };
   }
@@ -638,10 +547,7 @@ class InteractionSchemaV0 extends Schema {
     return Array.isArray(this.properties)
       ? {
           [this.key]: this.properties.reduce(
-            (accu, key) => ({
-              ...accu,
-              ...(interactionConfig[key].enabled ? {[key]: interactionConfig[key].config} : {})
-            }),
+            (accu, key) => { throw new Error("STUB"); },
             {}
           )
         }
@@ -654,15 +560,7 @@ class InteractionSchemaV0 extends Schema {
     return Array.isArray(this.properties)
       ? {
           [this.key]: this.properties.reduce(
-            (accu, key) => ({
-              ...accu,
-              ...{
-                [key]: {
-                  ...(interactionConfig[key] || {}),
-                  enabled: Boolean(interactionConfig[key])
-                }
-              }
-            }),
+            (accu, key) => { throw new Error("STUB"); },
             {}
           )
         }
@@ -684,13 +582,7 @@ export class InteractionSchemaV1 extends Schema {
     return Array.isArray(this.properties)
       ? {
           [this.key]: this.properties.reduce(
-            (accu, key) => ({
-              ...accu,
-              [key]: {
-                ...interactionConfig[key].config,
-                enabled: interactionConfig[key].enabled
-              }
-            }),
+            (accu, key) => { throw new Error("STUB"); },
             {}
           )
         }
@@ -701,25 +593,7 @@ export class InteractionSchemaV1 extends Schema {
   } {
     const modifiedConfig = cloneDeep(interactionConfig);
     Object.keys(interactionConfig).forEach(configType => {
-      if (configType === 'tooltip') {
-        const fieldsToShow = modifiedConfig[configType].fieldsToShow;
-        if (!notNullorUndefined(fieldsToShow)) {
-          return {[this.key]: modifiedConfig};
-        }
-        Object.keys(fieldsToShow).forEach(key => {
-          // @ts-expect-error name: fieldData should be string
-          fieldsToShow[key] = fieldsToShow[key].map(fieldData => {
-            if (!fieldData.name) {
-              return {
-                name: fieldData,
-                format: null
-              };
-            }
-            return fieldData;
-          });
-        });
-      }
-      return;
+        throw new Error("STUB");
     });
     return {[this.key as 'interactionConfig']: modifiedConfig};
   }
@@ -749,18 +623,7 @@ export class DimensionFieldSchema extends Schema {
 
 export class SplitMapsSchema extends Schema {
   convertLayerSettings(accu, [key, value]) {
-    if (typeof value === 'boolean') {
-      return {
-        ...accu,
-        [key]: value
-      };
-    } else if (value && typeof value === 'object' && value.isAvailable) {
-      return {
-        ...accu,
-        [key]: Boolean(value.isVisible)
-      };
-    }
-    return accu;
+      throw new Error("STUB");
   }
 
   load(splitMaps) {
@@ -771,10 +634,7 @@ export class SplitMapsSchema extends Schema {
     }
 
     return {
-      splitMaps: splitMaps.map(settings => ({
-        ...settings,
-        layers: Object.entries(settings.layers || {}).reduce(this.convertLayerSettings, {})
-      }))
+      splitMaps: splitMaps.map(settings => { throw new Error("STUB"); })
     };
   }
 }
@@ -806,15 +666,7 @@ export class EffectsSchema extends Schema {
 
     return {
       [this.key]: visState.effectOrder.reduce((saved, effectId) => {
-        // save effects according to their rendering order
-        /**
-         * @type {Effect | undefined}
-         */
-        const effect = findById(effectId)(effects as Effect[]);
-        if (effect?.isValidToSave()) {
-          saved.push(this.savePropertiesOrApplySchema(effect).effects);
-        }
-        return saved;
+          throw new Error("STUB");
       }, [])
     };
   }
@@ -822,15 +674,7 @@ export class EffectsSchema extends Schema {
   load(effects) {
     return {
       [this.key]: effects.map(effect => {
-        // handle older configs
-        const outEffect = effect.config
-          ? {
-              id: effect.id,
-              ...effect.config,
-              parameters: {...(effect.config.params || {})}
-            }
-          : effect;
-        return this.loadPropertiesOrApplySchema(outEffect, effects).effects;
+          throw new Error("STUB");
       })
     };
   }
@@ -862,7 +706,7 @@ export class AnnotationsSchema extends Schema {
   save(annotations) {
     return {
       [this.key]: annotations.map(
-        annotation => this.savePropertiesOrApplySchema(annotation).annotations
+        annotation => { throw new Error("STUB"); }
       )
     };
   }
@@ -870,7 +714,7 @@ export class AnnotationsSchema extends Schema {
   load(annotations) {
     return {
       [this.key]: annotations.map(
-        annotation => this.loadPropertiesOrApplySchema(annotation).annotations
+        annotation => { throw new Error("STUB"); }
       )
     };
   }
@@ -1001,8 +845,8 @@ export const visStateSchema: {
 } = {
   // @ts-expect-error
   [VERSIONS.v0]: {
-    save: toSave => visStateSchemaV0.save(toSave),
-    load: toLoad => visStateSchemaV1.load(visStateSchemaV0.load(toLoad)?.visState)
+    save: toSave => { throw new Error("STUB"); },
+    load: toLoad => { throw new Error("STUB"); }
   },
   [VERSIONS.v1]: visStateSchemaV1
 };

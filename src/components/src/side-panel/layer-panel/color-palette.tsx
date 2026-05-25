@@ -33,16 +33,14 @@ export type PaletteContainerProps = BaseComponentProps & {
 };
 
 const PaletteContainer: IStyledComponent<'web', PaletteContainerProps> = styled.div.attrs(
-  props => ({
-    className: classnames('color-range-palette', props.className)
-  })
+  props => { throw new Error("STUB"); }
 )<PaletteContainerProps>`
   display: flex;
   flex-grow: 1;
-  border-width: ${props => (props.$isColorChart ? '0px' : '1px')};
+  border-width: ${props => { throw new Error("STUB"); }};
   border-style: solid;
-  border-color: ${props => (props.$isSelected ? '#FFFFFF' : 'transparent')};
-  padding: ${props => (props.$isColorChart ? '0px' : '4px')};
+  border-color: ${props => { throw new Error("STUB"); }};
+  padding: ${props => { throw new Error("STUB"); }};
   border-radius: 4px;
 `;
 
@@ -60,30 +58,7 @@ const ColorPalette = ({
   isSelected = false,
   isReversed = false
 }: ColorPaletteProps) => {
-  const paletteWrapperStyle = useMemo(
-    () => ({height, transform: `scale(${isReversed ? -1 : 1}, 1)`}),
-    [height, isReversed]
-  );
-  return (
-    <PaletteContainer
-      className={className}
-      $isSelected={isSelected}
-      $isColorChart={Boolean(colorWidths)}
-    >
-      <PaletteWrapper style={paletteWrapperStyle}>
-        {colors.map((color: number | string, index: number) =>
-          colorWidths && colorWidths[index] ? (
-            <StyledColorBlock
-              key={`${color}-${index}`}
-              style={{backgroundColor: String(color), width: colorWidths[index]}}
-            />
-          ) : (
-            <StyledColorBlock key={`${color}-${index}`} style={{backgroundColor: String(color)}} />
-          )
-        )}
-      </PaletteWrapper>
-    </PaletteContainer>
-  );
+    throw new Error("STUB");
 };
 
 export default ColorPalette;

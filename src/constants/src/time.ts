@@ -152,9 +152,7 @@ export const WOW: {
 };
 
 export const INTERVAL_OPTIONS: IntervalOption[] = Object.keys(INTERVAL).map(id => {
-  const [step, interval] = id.split('-');
-  // capitalizeFirstLetter(interval)
-  return {id, label: `${step} ${interval}`};
+    throw new Error("STUB");
 });
 
 export const TICK_INTERVALS: TickIntervals = {

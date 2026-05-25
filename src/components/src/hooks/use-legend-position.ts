@@ -51,33 +51,7 @@ export function useCalcLegendPosition({
   sidePanelWidth
 }: UseCalcLegendPositionProps) {
   return useCallback((): MapLegendControlSettings['position'] => {
-    const root = legendContentRef.current?.closest('.kepler-gl');
-    const legendContent = legendContentRef.current;
-    if (!legendContent || !(root instanceof HTMLElement)) {
-      return DEFAULT_POSITION;
-    }
-    const legendRect = legendContent.getBoundingClientRect();
-    const mapRootBounds = root.getBoundingClientRect();
-    const leftSidebarOffset = isSidePanelShown ? sidePanelWidth : 0;
-
-    const leftOffset = Math.max(
-      MARGIN.left,
-      legendRect.left - mapRootBounds.left - leftSidebarOffset
-    );
-    const rightOffset = Math.max(MARGIN.right, mapRootBounds.right - legendRect.right);
-
-    const topOffset = Math.max(MARGIN.top, legendRect.top - mapRootBounds.top);
-    const bottomOffset = Math.max(MARGIN.bottom, mapRootBounds.bottom - legendRect.bottom);
-
-    return {
-      ...(leftOffset < rightOffset
-        ? {x: leftOffset + leftSidebarOffset, anchorX: 'left'}
-        : {x: rightOffset, anchorX: 'right'}),
-      ...(topOffset < bottomOffset
-        ? {y: topOffset, anchorY: 'top'}
-        : {y: bottomOffset, anchorY: 'bottom'})
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      throw new Error("STUB");
   }, [isSidePanelShown, sidePanelWidth]);
 }
 
@@ -96,15 +70,13 @@ export default function useLegendPosition({
 }: Params): ReturnType {
   const pos = settings?.position ?? DEFAULT_POSITION;
   const contentHeight = settings?.contentHeight ?? -1;
-  const positionStyles = useMemo(() => ({[pos.anchorX]: pos.x, [pos.anchorY]: pos.y}), [pos]);
+  const positionStyles = useMemo(() => { throw new Error("STUB"); }, [pos]);
   const startHeightRef = useRef(0);
   const sidePanelWidth = theme.sidePanel?.width || 0;
 
   // Calculate dynamic max content height based on map root dimensions
   const maxContentHeight = useMemo(() => {
-    if (!mapHeight) return undefined;
-    // Available height minus margins and header
-    return mapHeight - MARGIN.top - MARGIN.bottom - MAP_CONTROL_HEADER_FULL_HEIGHT;
+      throw new Error("STUB");
   }, [mapHeight]);
 
   const calcPosition = useCalcLegendPosition({
@@ -113,40 +85,17 @@ export default function useLegendPosition({
     sidePanelWidth
   });
   const updatePosition = useCallback(
-    () => onChangeSettings({position: calcPosition()}),
+    () => { throw new Error("STUB"); },
     [calcPosition, onChangeSettings]
   );
 
   const startResize = useCallback(() => {
-    const content = legendContentRef.current?.querySelector('.map-control__panel-content');
-    if (content instanceof HTMLElement) {
-      startHeightRef.current = content.offsetHeight;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      throw new Error("STUB");
   }, []);
   const resize = useCallback(
     deltaY => {
-      const root = legendContentRef.current?.closest('.kepler-gl');
-      const legendContent = legendContentRef.current;
-      if (root instanceof HTMLElement && legendContent) {
-        const mapRootBounds = root.getBoundingClientRect();
-        const legendRect = legendContent.getBoundingClientRect();
-        const remainingHeight =
-          mapRootBounds.bottom - (legendRect.top + MAP_CONTROL_HEADER_FULL_HEIGHT + MARGIN.bottom);
-        // Use maxContentHeight if available, otherwise fall back to viewport-based calculation
-        const maxHeight = maxContentHeight
-          ? Math.min(maxContentHeight, remainingHeight)
-          : remainingHeight;
-        const nextHeight = Math.min(
-          maxHeight,
-          Math.max(MIN_CONTENT_HEIGHT, startHeightRef.current + deltaY)
-        );
-        onChangeSettings({contentHeight: nextHeight});
-        if (contentHeight > 0 && pos.anchorY === 'bottom') {
-          onChangeSettings({position: {...pos, y: pos.y - (nextHeight - contentHeight)}});
-        }
-      }
-    },
+          throw new Error("STUB");
+      },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [contentHeight, pos, onChangeSettings, maxContentHeight]
   );
@@ -155,26 +104,12 @@ export default function useLegendPosition({
   const posRef = useRef(pos);
   posRef.current = pos;
   useEffect(() => {
-    const currentPos = posRef.current;
-    if (currentPos.anchorX === 'left') {
-      if (isSidePanelShown) {
-        if (currentPos.x <= sidePanelWidth + MARGIN.left) {
-          onChangeSettings({position: {...currentPos, x: sidePanelWidth + MARGIN.left}});
-        }
-      } else {
-        onChangeSettings({
-          position: {...currentPos, x: Math.max(MARGIN.left, currentPos.x - sidePanelWidth)}
-        });
-      }
-    }
+      throw new Error("STUB");
   }, [isSidePanelShown, onChangeSettings, sidePanelWidth]);
 
   // Clamp contentHeight when map resizes to ensure legend stays within available space
   useEffect(() => {
-    if (!mapWidth || !mapHeight || !legendContentRef.current) return;
-    if (maxContentHeight && contentHeight > 0 && contentHeight > maxContentHeight) {
-      onChangeSettings({contentHeight: maxContentHeight});
-    }
+      throw new Error("STUB");
   }, [mapWidth, mapHeight, contentHeight, onChangeSettings, maxContentHeight, legendContentRef]);
 
   return {positionStyles, updatePosition, contentHeight, maxContentHeight, startResize, resize};

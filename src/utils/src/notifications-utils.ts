@@ -55,15 +55,7 @@ export const errorNotification = options => ({
  * @param options
  * @returns {{topic, id, message, type: null}}
  */
-export const successNotification = options => ({
-  ...createNotification(options),
-  type: DEFAULT_NOTIFICATION_TYPES.success
-});
+export const successNotification = options => { throw new Error("STUB"); };
 
 export const exportImageError = options =>
-  errorNotification({
-    ...options,
-    id: 'EXPORT_IMAGE_ERROR_ID',
-    topic: DEFAULT_NOTIFICATION_TOPICS.global,
-    message: `Failed to export image, please take a screenshot of the javascript console, report the with [this link](${BUG_REPORT_LINK}) `
-  });
+  { throw new Error("STUB"); };

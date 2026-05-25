@@ -4,7 +4,7 @@
 import React, {createContext, RefObject, ReactNode, ReactElement} from 'react';
 import {Provider} from '@kepler.gl/cloud-providers';
 
-const identity = state => state;
+const identity = state => { throw new Error("STUB"); };
 // New Context API only supported after 16.3
 const KeplerGlContext = createContext({
   selector: identity,
@@ -29,11 +29,7 @@ export type CloudProviderContextType = {
 
 export const FeatureFlagsContextProvider = (
   props: FeatureFlagsContextProviderProps
-): ReactElement => (
-  <FeatureFlagsContext.Provider value={props.featureFlags || null}>
-    {props.children}
-  </FeatureFlagsContext.Provider>
-);
+): ReactElement => { throw new Error("STUB"); };
 
 /**
  * This provides keeps track of the ist cloud providers
@@ -42,7 +38,7 @@ export const FeatureFlagsContextProvider = (
 export const CloudProviderContext = createContext<CloudProviderContextType>({
   provider: null,
   setProvider: () => {
-    return;
+      throw new Error("STUB");
   },
   cloudProviders: []
 });

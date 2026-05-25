@@ -42,18 +42,14 @@ export type AggregationLayerData = {
 
 export const pointPosAccessor =
   ({lat, lng}: AggregationLayerColumns) =>
-  dc =>
-  d =>
-    [dc.valueAt(d.index, lng.fieldIdx), dc.valueAt(d.index, lat.fieldIdx)];
+  { throw new Error("STUB"); };
 
 export const pointPosResolver = ({lat, lng}: AggregationLayerColumns) =>
-  `${lat.fieldIdx}-${lng.fieldIdx}`;
+  { throw new Error("STUB"); };
 
 export const geojsonAccessor =
   ({geojson}: AggregationLayerColumns) =>
-  (dc: DataContainerInterface) =>
-  (d: {index: number}) =>
-    dc.valueAt(d.index, geojson.fieldIdx);
+  { throw new Error("STUB"); };
 
 export const COLUMN_MODE_POINTS = 'points';
 export const COLUMN_MODE_GEOJSON = 'geojson';
@@ -78,13 +74,7 @@ const SUPPORTED_COLUMN_MODES = [
 ];
 const DEFAULT_COLUMN_MODE = COLUMN_MODE_POINTS;
 
-export const getValueAggrFunc = getPointData => (field, aggregation) => points =>
-  field
-    ? aggregate(
-        points.map(p => field.valueAccessor(getPointData(p))),
-        aggregation
-      )
-    : points.length;
+export const getValueAggrFunc = getPointData => (field, aggregation) => { throw new Error("STUB"); };
 
 export const getFilterDataFunc =
   (
@@ -92,9 +82,7 @@ export const getFilterDataFunc =
     getFilterValue: (d: unknown) => (number | number[])[]
   ): ((d: unknown) => boolean) =>
   pt =>
-    getFilterValue(pt).every((val, i) => {
-      return typeof val === 'number' ? val >= filterRange[i][0] && val <= filterRange[i][1] : false;
-    });
+    { throw new Error("STUB"); };
 
 const NON_NUMERIC_FIELD_TYPES: Set<string> = new Set([
   ALL_FIELD_TYPES.string,
@@ -113,19 +101,11 @@ function wrapOrdinalAccessor(
 ): (points: unknown[]) => number {
   const valueToIndex = new Map<string, number>();
   return (points: unknown[]) => {
-    const value = accessor(points);
-    if (value == null) return NaN;
-    const key = String(value);
-    let idx = valueToIndex.get(key);
-    if (idx === undefined) {
-      idx = valueToIndex.size;
-      valueToIndex.set(key, idx);
-    }
-    return idx;
+      throw new Error("STUB");
   };
 }
 
-const getLayerColorRange = (colorRange: ColorRange) => colorRange.colors.map(hexToRgb);
+const getLayerColorRange = (colorRange: ColorRange) => { throw new Error("STUB"); };
 
 export const aggregateRequiredColumns: ['lat', 'lng'] = ['lat', 'lng'];
 
@@ -199,50 +179,33 @@ export default class AggregationLayer extends Layer {
     super(props);
 
     this.getPositionAccessor = dataContainer => {
-      if (this.config.columnMode === COLUMN_MODE_GEOJSON) {
-        return geojsonAccessor(this.config.columns)(dataContainer as DataContainerInterface);
-      }
-      return pointPosAccessor(this.config.columns)(dataContainer);
+        throw new Error("STUB");
     };
     this.getColorRange = memoize(getLayerColorRange);
 
     // Access data of a point from aggregated bins
     // In deck.gl 9, aggregation layers pass original data items directly to getColorValue/getElevationValue
-    this.getPointData = pt => pt;
+    this.getPointData = pt => { throw new Error("STUB"); };
 
-    this.gpuFilterGetIndex = pt => this.getPointData(pt).index;
+    this.gpuFilterGetIndex = pt => { throw new Error("STUB"); };
     this.gpuFilterGetData = (dataContainer, data, fieldIndex) =>
-      dataContainer.valueAt(data.index, fieldIndex);
+      { throw new Error("STUB"); };
   }
 
   get isAggregated(): true {
-    return true;
+      throw new Error("STUB");
   }
 
   get supportedColumnModes() {
-    return SUPPORTED_COLUMN_MODES;
+      throw new Error("STUB");
   }
 
   get columnPairs() {
-    return this.defaultPointColumnPairs;
+      throw new Error("STUB");
   }
 
   get noneLayerDataAffectingProps() {
-    return [
-      ...super.noneLayerDataAffectingProps,
-      'enable3d',
-      'colorRange',
-      'colorDomain',
-      'sizeRange',
-      'sizeScale',
-      'sizeDomain',
-      'percentile',
-      'coverage',
-      'elevationPercentile',
-      'elevationScale',
-      'enableElevationZoomFactor',
-      'fixedHeight'
-    ];
+      throw new Error("STUB");
   }
 
   static findDefaultLayerProps(dataset: KeplerTable): FindDefaultLayerPropsReturnValue {
@@ -251,11 +214,9 @@ export default class AggregationLayer extends Layer {
     const geojsonColumns = dataset.fields
       .filter(
         f =>
-          (f.type === 'geojson' || f.type === 'geoarrow') &&
-          f.analyzerType &&
-          SUPPORTED_ANALYZER_TYPES[f.analyzerType]
+          { throw new Error("STUB"); }
       )
-      .map(f => f.name);
+      .map(f => { throw new Error("STUB"); });
 
     const defaultColumns = {
       geojson: [...(GEOJSON_FIELDS.geojson || []), ...geojsonColumns]
@@ -265,11 +226,7 @@ export default class AggregationLayer extends Layer {
     if (foundColumns?.length) {
       const {label} = dataset;
       altProps.push(
-        ...foundColumns.map(columns => ({
-          label: (typeof label === 'string' && label.replace(/\.[^/.]+$/, '')) || 'aggregation',
-          columns,
-          columnMode: COLUMN_MODE_GEOJSON
-        }))
+        ...foundColumns.map(columns => { throw new Error("STUB"); })
       );
     }
 
@@ -297,31 +254,7 @@ export default class AggregationLayer extends Layer {
   }
 
   get visualChannels(): VisualChannels {
-    return {
-      color: {
-        aggregation: 'colorAggregation',
-        channelScaleType: CHANNEL_SCALES.colorAggr,
-        defaultMeasure: 'property.pointCount',
-        domain: 'colorDomain',
-        field: 'colorField',
-        key: 'color',
-        property: 'color',
-        range: 'colorRange',
-        scale: 'colorScale'
-      },
-      size: {
-        aggregation: 'sizeAggregation',
-        channelScaleType: CHANNEL_SCALES.sizeAggr,
-        condition: config => config.visConfig.enable3d,
-        defaultMeasure: 'property.pointCount',
-        domain: 'sizeDomain',
-        field: 'sizeField',
-        key: 'size',
-        property: 'height',
-        range: 'sizeRange',
-        scale: 'sizeScale'
-      }
-    };
+      throw new Error("STUB");
   }
 
   /**
@@ -353,13 +286,7 @@ export default class AggregationLayer extends Layer {
     const measure = this.config.visConfig.colorAggregation;
     // aggregate all fields for the hovered group
     const aggregatedData = fields.reduce((accu, field) => {
-      accu[field.name] = {
-        measure,
-        value: aggregate(object.points, measure, (d: {index: number}) => {
-          return dataContainer.valueAt(d.index, field.fieldIdx);
-        })
-      };
-      return accu;
+        throw new Error("STUB");
     }, {});
 
     // return aggregated object
@@ -367,8 +294,7 @@ export default class AggregationLayer extends Layer {
   }
 
   getFilteredItemCount() {
-    // gpu filter not supported
-    return null;
+      throw new Error("STUB");
   }
 
   /**
@@ -389,9 +315,9 @@ export default class AggregationLayer extends Layer {
       if (bins.length > 0) {
         if (scaleType === 'quantile') {
           const sorted = bins
-            .map(b => b.value)
+            .map(b => { throw new Error("STUB"); })
             .filter(Number.isFinite)
-            .sort((a, b) => a - b);
+            .sort((a, b) => { throw new Error("STUB"); });
           this.updateLayerConfig({[domainKey]: sorted});
         } else {
           let min = Infinity;
@@ -448,7 +374,7 @@ export default class AggregationLayer extends Layer {
       // from the no-field / "Count Points" state), switch to a meaningful default.
       // 'count' ignores the field values entirely, so keeping it would make the
       // field selection appear to have no effect.
-      const meaningful = aggregationOptions.find(opt => opt !== AGGREGATION_TYPES.count);
+      const meaningful = aggregationOptions.find(opt => { throw new Error("STUB"); });
       if (meaningful) {
         this.updateLayerVisConfig({[aggregation]: meaningful});
       }
@@ -618,11 +544,11 @@ export default class AggregationLayer extends Layer {
     const isGeojsonMode = this.config.columnMode === COLUMN_MODE_GEOJSON;
 
     const getPosition = isGeojsonMode
-      ? (d: {position: number[]}) => d.position
+      ? (d: {position: number[]}) => { throw new Error("STUB"); }
       : this.getPositionAccessor(dataContainer);
 
     const hasFilter = Object.values(gpuFilter.filterRange).some((arr: any) =>
-      arr.some(v => v !== 0)
+      { throw new Error("STUB"); }
     );
 
     const getFilterValue = gpuFilter.filterValueAccessor(dataContainer)(
@@ -666,11 +592,11 @@ export default class AggregationLayer extends Layer {
     // Wrap accessors to filter points within each bin before aggregating.
     const getFilteredColorValue =
       filterData && getColorValue
-        ? points => getColorValue(points.filter(filterData))
+        ? points => { throw new Error("STUB"); }
         : getColorValue;
     const getFilteredElevationValue =
       filterData && getElevationValue
-        ? points => getElevationValue(points.filter(filterData))
+        ? points => { throw new Error("STUB"); }
         : getElevationValue;
 
     const {data} = this.updateData(datasets, oldLayerData);
@@ -687,83 +613,10 @@ export default class AggregationLayer extends Layer {
   }
 
   getDefaultDeckLayerProps(opts): any {
-    const baseProp = super.getDefaultDeckLayerProps(opts);
-    return {
-      ...baseProp,
-      highlightColor: HIGHLIGH_COLOR_3D,
-      // gpu data filtering is not supported in aggregation layer
-      extensions: [],
-      autoHighlight: this.config.visConfig.enable3d
-    };
+      throw new Error("STUB");
   }
 
   getDefaultAggregationLayerProp(opts) {
-    const {gpuFilter, mapState, layerCallbacks = {}} = opts;
-    const {visConfig} = this.config;
-    const eleZoomFactor = this.getElevationZoomFactor(mapState);
-
-    const updateTriggers = {
-      getColorValue: {
-        colorField: this.config.colorField,
-        colorAggregation: this.config.visConfig.colorAggregation,
-        colorRange: visConfig.colorRange,
-        colorMap: visConfig.colorRange.colorMap,
-        filterRange: gpuFilter.filterRange,
-        ...gpuFilter.filterValueUpdateTriggers
-      },
-      getElevationValue: {
-        sizeField: this.config.sizeField,
-        sizeAggregation: this.config.visConfig.sizeAggregation,
-        filterRange: gpuFilter.filterRange,
-        ...gpuFilter.filterValueUpdateTriggers
-      }
-    };
-
-    // deck.gl's aggregation shader maps bin values to a color texture using a
-    // simple linear interpolation: (value - domain[0]) / (domain[1] - domain[0]).
-    // It only understands 'quantize', 'quantile', 'ordinal', and 'linear'.
-    // kepler.gl's 'custom' scale (d3.scaleThreshold with user-defined break
-    // points) cannot be represented in the shader directly.  Instead, our
-    // ScaleEnhanced*Layer._onAggregationUpdate reclassifies each bin's raw
-    // value into a break index [0 … N-1].  We then tell deck.gl to use
-    // 'quantize' over [0, N-1] so each index maps to the correct color pixel.
-    let colorScaleType = this.config.colorScale as string;
-    let customColorDomain: [number, number] | undefined;
-    const isCustomScale = colorScaleType === 'custom';
-    const colorMap = isCustomScale ? visConfig.colorRange.colorMap : undefined;
-    if (isCustomScale && colorMap) {
-      colorScaleType = 'quantize';
-      customColorDomain = [0, colorMap.length - 1];
-    }
-
-    return {
-      ...this.getDefaultDeckLayerProps(opts),
-      coverage: visConfig.coverage,
-
-      // color
-      colorRange: this.getColorRange(visConfig.colorRange),
-      colorMap,
-      colorScaleType,
-      ...(customColorDomain ? {colorDomain: customColorDomain} : {}),
-      upperPercentile: visConfig.percentile[1],
-      lowerPercentile: visConfig.percentile[0],
-      colorAggregation: visConfig.colorAggregation,
-
-      // elevation
-      extruded: visConfig.enable3d,
-      elevationScale: visConfig.elevationScale * eleZoomFactor,
-      elevationScaleType: this.config.sizeScale,
-      elevationRange: visConfig.sizeRange,
-      elevationFixed: visConfig.fixedHeight,
-
-      elevationLowerPercentile: visConfig.elevationPercentile[0],
-      elevationUpperPercentile: visConfig.elevationPercentile[1],
-
-      // updateTriggers
-      updateTriggers,
-
-      // callbacks
-      onSetColorDomain: layerCallbacks.onSetLayerDomain
-    };
+      throw new Error("STUB");
   }
 }

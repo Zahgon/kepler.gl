@@ -22,7 +22,7 @@ const ROW_H = 15;
 const GAP = 2;
 const RECT_W = 20;
 
-const stopClickPropagation = e => e.stopPropagation();
+const stopClickPropagation = e => { throw new Error("STUB"); };
 
 const inputCss = css`
   input {
@@ -30,8 +30,8 @@ const inputCss = css`
   }
 `;
 const StyledLegend = styled.div<{$disableEdit: boolean; isExpanded?: boolean}>`
-  ${props => props.theme.sidePanelScrollBar};
-  ${props => (props.isExpanded ? '' : `max-height: 156px;`)};
+  ${props => { throw new Error("STUB"); }};
+  ${props => { throw new Error("STUB"); }};
   overflow-y: auto;
   overflow-x: hidden;
   margin-bottom: ${GAP}px;
@@ -39,7 +39,7 @@ const StyledLegend = styled.div<{$disableEdit: boolean; isExpanded?: boolean}>`
   grid-row-gap: ${GAP}px;
   padding: 2px 0;
 
-  ${props => (props.$disableEdit ? inputCss : '')}
+  ${props => { throw new Error("STUB"); }}
 `;
 
 const StyledLegendRow = styled.div`
@@ -50,23 +50,14 @@ const StyledLegendRow = styled.div`
 `;
 
 export function ResetColorLabelFactory() {
-  return styled(Reset)`
-    color: ${props => props.theme.labelColorLT};
-    cursor: pointer;
-    flex-shrink: 0;
-    margin-left: ${GAP}px;
-
-    &:hover {
-      color: ${props => props.theme.panelHeaderIconHover};
-    }
-  `;
+    throw new Error("STUB");
 }
 
 const StyleInlineInput = styled(InlineInput)`
   font-size: 9.5px;
   line-height: ${ROW_H}px;
   height: ${ROW_H}px;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   width: unset;
   padding: 2px;
   flex: 1;
@@ -88,28 +79,7 @@ export type LegendRowEditorProps = {
   disabled?: boolean;
 };
 export function LegendRowEditorFactory() {
-  const LegendRowEditor: React.FC<LegendRowEditorProps> = ({
-    color,
-    label,
-    onEdit,
-    disabled = false
-  }) => {
-    const onChange = useCallback(event => onEdit(event.target.value), [onEdit]);
-    return (
-      <StyleInlineInput
-        type="text"
-        className="legend__label__title__editor"
-        value={label}
-        onClick={stopClickPropagation}
-        onChange={onChange}
-        disabled={disabled}
-        id={`${color}:input-legend-label`}
-      />
-    );
-  };
-
-  LegendRowEditor.displayName = 'LegendRowEditor';
-  return LegendRowEditor;
+    throw new Error("STUB");
 }
 
 const LegendRowStyle = {
@@ -118,20 +88,12 @@ const LegendRowStyle = {
 };
 
 export function LegendColorDisplayFactory() {
-  const LegendColorDisplay = ({color}) => {
-    const style = useMemo(
-      () => ({...LegendRowStyle, backgroundColor: color, marginRight: `${GAP}px`}),
-      [color]
-    );
-    return <div style={style} className="legend-row-color" />;
-  };
-
-  return LegendColorDisplay;
+    throw new Error("STUB");
 }
 
 const StyledLabel = styled.div`
   font-size: 10px;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   padding-left: 2px;
   flex: 1;
   min-width: 0;
@@ -156,59 +118,11 @@ export function LegendRowFactory(
   LegendRowEditor: ReturnType<typeof LegendRowEditorFactory>,
   ResetColorLabel: ReturnType<typeof ResetColorLabelFactory>
 ) {
-  const LegendRow: React.FC<LegendRowProps> = ({
-    label = '',
-    displayLabel,
-    color,
-    onUpdateLabel,
-    onResetLabel
-  }) => {
-    const onEdit = useCallback(
-      newLabel => onUpdateLabel && onUpdateLabel(color, newLabel),
-      [color, onUpdateLabel]
-    );
-    const onReset = useCallback(() => onResetLabel && onResetLabel(color), [color, onResetLabel]);
-    const value = displayLabel ? String(label ?? '') : '';
-    return (
-      <StyledLegendRow>
-        <LegendColorDisplay color={color} />
-        {onUpdateLabel ? (
-          <LegendRowEditor disabled={!onUpdateLabel} label={value} color={color} onEdit={onEdit} />
-        ) : (
-          <StyledLabel>{value}</StyledLabel>
-        )}
-        {onResetLabel ? <ResetColorLabel onClick={onReset} height="16px" /> : null}
-      </StyledLegendRow>
-    );
-  };
-  LegendRow.displayName = 'LegendRow';
-  return LegendRow;
+    throw new Error("STUB");
 }
 
 const overrideColorLegends = (colorLegends, overrides) => {
-  const {data, labels} = overrides;
-
-  const newColorLegends = [...colorLegends];
-
-  data.forEach((datum, index) => {
-    const currentIndex = colorLegends.findIndex(d => d.data === datum);
-    if (currentIndex !== -1) {
-      newColorLegends[currentIndex] = {
-        label: labels[index],
-        data: datum,
-        override: true
-      };
-      newColorLegends[currentIndex].label = labels[index];
-    } else {
-      newColorLegends.push({
-        data: datum,
-        label: labels[index],
-        override: true
-      });
-    }
-  });
-
-  return newColorLegends;
+    throw new Error("STUB");
 };
 
 type OverrideByCustomLegendOptions = {
@@ -228,15 +142,7 @@ type OverrideByCustomLegendOptions = {
  * @returns Original or overriden lenends.
  */
 function overrideByCustomLegend({colorLegends, currentLegends}: OverrideByCustomLegendOptions) {
-  if (colorLegends && isObject(colorLegends)) {
-    // override labels with color legends
-    const data = Object.keys(colorLegends);
-    const labels = Object.values(colorLegends);
-
-    return overrideColorLegends(currentLegends, {data, labels});
-  }
-
-  return currentLegends;
+    throw new Error("STUB");
 }
 
 export function useLayerColorLegends(
@@ -249,43 +155,7 @@ export function useLayerColorLegends(
   labelFormat: ColorLegendProps['labelFormat'],
   mapState: ColorLegendProps['mapState']
 ): Legend[] {
-  const scale = useMemo(
-    () => getLayerColorScale({range, domain, scaleType, isFixed, layer}),
-    [range, domain, scaleType, isFixed, layer]
-  );
-
-  const scaleByZoom = useMemo(
-    () => getVisualChannelScaleByZoom({scale, layer, mapState}),
-    [scale, layer, mapState]
-  );
-
-  const currentLegends = useMemo(() => {
-    if (scaleType === SCALE_TYPES.customOrdinal && range?.colorMap) {
-      const colorBreaks = colorMapToCategoricalColorBreaks(range.colorMap);
-      return colorBreaks?.map(cb => {
-        return {
-          data: cb.data,
-          label: Array.isArray(cb.label)
-            ? cb.label.length > 5
-              ? `${cb.label.length} selected`
-              : cb.label
-            : cb.label || ''
-        };
-      });
-    }
-    return getLegendOfScale({scale: scaleByZoom, scaleType, labelFormat, fieldType});
-  }, [range, scaleByZoom, scaleType, labelFormat, fieldType]);
-
-  const LegendsWithCustomLegends = useMemo(
-    () =>
-      overrideByCustomLegend({
-        colorLegends: range?.colorLegends,
-        currentLegends
-      }),
-    [range?.colorLegends, currentLegends]
-  );
-
-  return LegendsWithCustomLegends || [];
+    throw new Error("STUB");
 }
 
 export type ColorLegendProps = {
@@ -311,79 +181,7 @@ export type Legend = {
 
 ColorLegendFactory.deps = [LegendRowFactory];
 function ColorLegendFactory(LegendRow: ReturnType<typeof LegendRowFactory>) {
-  const ColorLegend: React.FC<ColorLegendProps> = ({
-    layer,
-    isFixed,
-    isExpanded,
-    domain,
-    range,
-    labelFormat,
-    scaleType,
-    fieldType,
-    mapState,
-    onUpdateColorLegend,
-    displayLabel = true,
-    disableEdit = false
-  }) => {
-    const {colorLegends} = range || {};
-
-    const legends = useLayerColorLegends(
-      layer,
-      scaleType,
-      domain,
-      range,
-      isFixed,
-      fieldType,
-      labelFormat,
-      mapState
-    );
-
-    const onUpdateLabel = useCallback(
-      (color, newValue) => {
-        if (onUpdateColorLegend) {
-          onUpdateColorLegend({
-            ...colorLegends,
-            [color]: newValue
-          });
-        }
-      },
-      [onUpdateColorLegend, colorLegends]
-    );
-
-    const onResetLabel = useCallback(
-      color => {
-        /* eslint-disable no-unused-vars */
-        // @ts-ignore
-        const {[color]: _, ...rest} = colorLegends;
-        if (onUpdateColorLegend && rest) {
-          onUpdateColorLegend(rest);
-        }
-        /* eslint-enable no-unused-vars */
-      },
-      [onUpdateColorLegend, colorLegends]
-    );
-
-    return (
-      <StyledLegend
-        className="styled-color-legend"
-        $disableEdit={disableEdit}
-        isExpanded={isExpanded}
-      >
-        {legends.map((legend, i) => (
-          <LegendRow
-            key={`${legend.data}-${i}`}
-            label={legend.label}
-            displayLabel={displayLabel}
-            color={legend.data}
-            onUpdateLabel={!disableEdit ? onUpdateLabel : undefined}
-            onResetLabel={legend.override && !disableEdit ? onResetLabel : undefined}
-          />
-        ))}
-      </StyledLegend>
-    );
-  };
-
-  return React.memo(ColorLegend);
+    throw new Error("STUB");
 }
 
 export default ColorLegendFactory;

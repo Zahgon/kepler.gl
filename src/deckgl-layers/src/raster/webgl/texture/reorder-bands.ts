@@ -19,15 +19,7 @@ vec4 reorder_image(vec4 image, mat4 ordering) {
 `;
 
 function getUniforms(opts: {ordering?: number[]} = {}): GetUniformsOutput {
-  const {ordering} = opts;
-
-  if (!ordering) {
-    return null;
-  }
-
-  return {
-    ordering: constructPermutationMatrix(ordering)
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -38,19 +30,7 @@ function getUniforms(opts: {ordering?: number[]} = {}): GetUniformsOutput {
  * @return a mat4 permutation matrix representing how to reorder bands
  */
 export function constructPermutationMatrix(vector: number[]): number[] {
-  const mat4 = Array(16).fill(0);
-  let row = 0;
-  for (const index of vector) {
-    mat4[row * 4 + index] = 1;
-    row += 1;
-  }
-
-  // If input vector wasn't of length 4, add identity in final places
-  for (let r = row; r < 4; r++) {
-    mat4[r * 4 + r] = 1;
-  }
-
-  return mat4;
+    throw new Error("STUB");
 }
 
 export const reorderBands: ShaderModule = {

@@ -52,12 +52,7 @@ export function applyLayerConfig(
   newLayerConfig: ParsedLayer,
   layerIndex?: number
 ): Merge<ApplyLayerConfigUpdaterAction, {type: typeof ActionTypes.APPLY_LAYER_CONFIG}> {
-  return {
-    type: ActionTypes.APPLY_LAYER_CONFIG,
-    oldLayerId,
-    newLayerConfig,
-    layerIndex
-  };
+    throw new Error("STUB");
 }
 
 export type LayerConfigChangeUpdaterAction = {
@@ -101,12 +96,7 @@ export function layerToggleVisibility(
   isVisible: boolean,
   splitMapId?: string
 ): Merge<LayerToggleVisibilityUpdaterAction, {type: typeof ActionTypes.LAYER_TOGGLE_VISIBILITY}> {
-  return {
-    type: ActionTypes.LAYER_TOGGLE_VISIBILITY,
-    layerId,
-    isVisible,
-    splitMapId
-  };
+    throw new Error("STUB");
 }
 
 export type LayerTextLabelChangeUpdaterAction = {
@@ -131,13 +121,7 @@ export function layerTextLabelChange(
   prop: string,
   value: any
 ): Merge<LayerTextLabelChangeUpdaterAction, {type: typeof ActionTypes.LAYER_TEXT_LABEL_CHANGE}> {
-  return {
-    type: ActionTypes.LAYER_TEXT_LABEL_CHANGE,
-    oldLayer,
-    idx,
-    prop,
-    value
-  };
+    throw new Error("STUB");
 }
 
 export type LayerSetIsValidUpdaterAction = {
@@ -179,11 +163,7 @@ export function layerTypeChange(
   oldLayer: Layer,
   newType: string
 ): Merge<LayerTypeChangeUpdaterAction, {type: typeof ActionTypes.LAYER_TYPE_CHANGE}> {
-  return {
-    type: ActionTypes.LAYER_TYPE_CHANGE,
-    oldLayer,
-    newType
-  };
+    throw new Error("STUB");
 }
 export type LayerVisualChannelConfigChangeUpdaterAction = {
   oldLayer: Layer;
@@ -209,13 +189,7 @@ export function layerVisualChannelConfigChange(
   LayerVisualChannelConfigChangeUpdaterAction,
   {type: typeof ActionTypes.LAYER_VISUAL_CHANNEL_CHANGE}
 > {
-  return {
-    type: ActionTypes.LAYER_VISUAL_CHANNEL_CHANGE,
-    oldLayer,
-    newConfig,
-    channel,
-    newVisConfig
-  };
+    throw new Error("STUB");
 }
 export type LayerVisConfigChangeUpdaterAction = {
   oldLayer: Layer;
@@ -233,11 +207,7 @@ export function layerVisConfigChange(
   oldLayer: Layer,
   newVisConfig: Partial<LayerVisConfig>
 ): Merge<LayerVisConfigChangeUpdaterAction, {type: typeof ActionTypes.LAYER_VIS_CONFIG_CHANGE}> {
-  return {
-    type: ActionTypes.LAYER_VIS_CONFIG_CHANGE,
-    oldLayer,
-    newVisConfig
-  };
+    throw new Error("STUB");
 }
 export type LayerColorUIChangeUpdaterAction = {
   oldLayer: Layer;
@@ -259,12 +229,7 @@ export function layerColorUIChange(
   prop: string,
   newConfig: NestedPartial<ColorUI>
 ): Merge<LayerColorUIChangeUpdaterAction, {type: typeof ActionTypes.LAYER_COLOR_UI_CHANGE}> {
-  return {
-    type: ActionTypes.LAYER_COLOR_UI_CHANGE,
-    oldLayer,
-    prop,
-    newConfig
-  };
+    throw new Error("STUB");
 }
 
 export type UpdateLayerBlendingUpdaterAction = {
@@ -322,10 +287,7 @@ export function interactionConfigChange(
   InteractionConfigChangeUpdaterAction,
   {type: typeof ActionTypes.INTERACTION_CONFIG_CHANGE}
 > {
-  return {
-    type: ActionTypes.INTERACTION_CONFIG_CHANGE,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type ApplyFilterConfigUpdaterAction = {
@@ -344,11 +306,7 @@ export function applyFilterConfig(
   filterId: string,
   newFilter: Filter
 ): Merge<ApplyFilterConfigUpdaterAction, {type: typeof ActionTypes.APPLY_FILTER_CONFIG}> {
-  return {
-    type: ActionTypes.APPLY_FILTER_CONFIG,
-    filterId,
-    newFilter
-  };
+    throw new Error("STUB");
 }
 
 export type SetFilterUpdaterAction = {
@@ -375,13 +333,7 @@ export function setFilter(
   value: any,
   valueIndex?: number
 ): Merge<SetFilterUpdaterAction, {type: typeof ActionTypes.SET_FILTER}> {
-  return {
-    type: ActionTypes.SET_FILTER,
-    idx,
-    prop,
-    value,
-    valueIndex
-  };
+    throw new Error("STUB");
 }
 
 export type SetFilterAnimationTimeUpdaterAction = {
@@ -434,11 +386,7 @@ export function setFilterAnimationWindow({
   SetFilterAnimationWindowUpdaterAction,
   {type: typeof ActionTypes.SET_FILTER_ANIMATION_WINDOW}
 > {
-  return {
-    type: ActionTypes.SET_FILTER_ANIMATION_WINDOW,
-    id,
-    animationWindow
-  };
+    throw new Error("STUB");
 }
 
 export type AddFilterUpdaterAction = {
@@ -457,11 +405,7 @@ export function addFilter(
   dataId: string | null,
   id?: string
 ): Merge<AddFilterUpdaterAction, {type: typeof ActionTypes.ADD_FILTER}> {
-  return {
-    type: ActionTypes.ADD_FILTER,
-    dataId,
-    id
-  };
+    throw new Error("STUB");
 }
 
 export type CreateOrUpdateFilterUpdaterAction = {
@@ -484,13 +428,7 @@ export function createOrUpdateFilter(
   field?: string | string[],
   value?: any
 ): Merge<CreateOrUpdateFilterUpdaterAction, {type: typeof ActionTypes.CREATE_OR_UPDATE_FILTER}> {
-  return {
-    type: ActionTypes.CREATE_OR_UPDATE_FILTER,
-    id,
-    dataId,
-    field,
-    value
-  };
+    throw new Error("STUB");
 }
 
 export type AddLayerUpdaterAction = {
@@ -553,10 +491,7 @@ export type RemoveFilterUpdaterAction = {
 export function removeFilter(
   idx: number
 ): Merge<RemoveFilterUpdaterAction, {type: typeof ActionTypes.REMOVE_FILTER}> {
-  return {
-    type: ActionTypes.REMOVE_FILTER,
-    idx
-  };
+    throw new Error("STUB");
 }
 
 export type RemoveLayerUpdaterAction = {
@@ -591,10 +526,7 @@ export type DuplicateLayerUpdaterAction = {
 export function duplicateLayer(
   id: string
 ): Merge<DuplicateLayerUpdaterAction, {type: typeof ActionTypes.DUPLICATE_LAYER}> {
-  return {
-    type: ActionTypes.DUPLICATE_LAYER,
-    id
-  };
+    throw new Error("STUB");
 }
 
 export type AddEffectUpdaterAction = {
@@ -611,10 +543,7 @@ export type AddEffectUpdaterAction = {
 export function addEffect(
   config: EffectPropsPartial
 ): Merge<AddEffectUpdaterAction, {type: typeof ActionTypes.ADD_EFFECT}> {
-  return {
-    type: ActionTypes.ADD_EFFECT,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type ReorderEffectUpdaterAction = {
@@ -651,10 +580,7 @@ export type RemoveEffectUpdaterAction = {
 export function removeEffect(
   id: string
 ): Merge<RemoveEffectUpdaterAction, {type: typeof ActionTypes.REMOVE_EFFECT}> {
-  return {
-    type: ActionTypes.REMOVE_EFFECT,
-    id
-  };
+    throw new Error("STUB");
 }
 
 export type UpdateEffectUpdaterAction = {
@@ -696,10 +622,7 @@ export type AddAnnotationUpdaterAction = {
 export function addAnnotation(
   config?: AnnotationPropsPartial
 ): Merge<AddAnnotationUpdaterAction, {type: typeof ActionTypes.ADD_ANNOTATION}> {
-  return {
-    type: ActionTypes.ADD_ANNOTATION,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type RemoveAnnotationUpdaterAction = {
@@ -716,10 +639,7 @@ export type RemoveAnnotationUpdaterAction = {
 export function removeAnnotation(
   id: string
 ): Merge<RemoveAnnotationUpdaterAction, {type: typeof ActionTypes.REMOVE_ANNOTATION}> {
-  return {
-    type: ActionTypes.REMOVE_ANNOTATION,
-    id
-  };
+    throw new Error("STUB");
 }
 
 export type UpdateAnnotationUpdaterAction = {
@@ -739,11 +659,7 @@ export function updateAnnotation(
   id: string,
   config: AnnotationPropsPartial
 ): Merge<UpdateAnnotationUpdaterAction, {type: typeof ActionTypes.UPDATE_ANNOTATION}> {
-  return {
-    type: ActionTypes.UPDATE_ANNOTATION,
-    id,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type DuplicateAnnotationUpdaterAction = {
@@ -760,10 +676,7 @@ export type DuplicateAnnotationUpdaterAction = {
 export function duplicateAnnotation(
   id: string
 ): Merge<DuplicateAnnotationUpdaterAction, {type: typeof ActionTypes.DUPLICATE_ANNOTATION}> {
-  return {
-    type: ActionTypes.DUPLICATE_ANNOTATION,
-    id
-  };
+    throw new Error("STUB");
 }
 
 export type SetSelectedAnnotationUpdaterAction = {
@@ -783,11 +696,7 @@ export function setSelectedAnnotation(
   id: string | null,
   isEditingText?: boolean
 ): Merge<SetSelectedAnnotationUpdaterAction, {type: typeof ActionTypes.SET_SELECTED_ANNOTATION}> {
-  return {
-    type: ActionTypes.SET_SELECTED_ANNOTATION,
-    id,
-    isEditingText
-  };
+    throw new Error("STUB");
 }
 
 export type RemoveDatasetUpdaterAction = {
@@ -844,11 +753,7 @@ export function updateTableColor(
   dataId: string,
   newColor: RGBColor
 ): Merge<UpdateDatasetColorUpdater, {type: typeof ActionTypes.UPDATE_TABLE_COLOR}> {
-  return {
-    type: ActionTypes.UPDATE_TABLE_COLOR,
-    dataId,
-    newColor
-  };
+    throw new Error("STUB");
 }
 
 export type SortTableColumnUpdaterAction = {
@@ -987,12 +892,7 @@ export function updateVisData(
   options: AddDataToMapPayload['options'],
   config?: ParsedConfig
 ): Merge<UpdateVisDataUpdaterAction, {type: typeof ActionTypes.UPDATE_VIS_DATA}> {
-  return {
-    type: ActionTypes.UPDATE_VIS_DATA,
-    datasets,
-    options,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type RenameDatasetUpdaterAction = {
@@ -1011,11 +911,7 @@ export function renameDataset(
   dataId: string,
   label: string
 ): Merge<RenameDatasetUpdaterAction, {type: typeof ActionTypes.RENAME_DATASET}> {
-  return {
-    type: ActionTypes.RENAME_DATASET,
-    dataId,
-    label
-  };
+    throw new Error("STUB");
 }
 
 export type UpdateDatasetPropsUpdaterAction = {
@@ -1040,11 +936,7 @@ export function updateDatasetProps(
     metadata?: Record<string, unknown>;
   }
 ): Merge<UpdateDatasetPropsUpdaterAction, {type: typeof ActionTypes.UPDATE_DATASET_PROPS}> {
-  return {
-    type: ActionTypes.UPDATE_DATASET_PROPS,
-    dataId,
-    props
-  };
+    throw new Error("STUB");
 }
 
 export type ToggleFilterAnimationUpdaterAction = {
@@ -1060,10 +952,7 @@ export type ToggleFilterAnimationUpdaterAction = {
 export function toggleFilterAnimation(
   idx: number
 ): Merge<ToggleFilterAnimationUpdaterAction, {type: typeof ActionTypes.TOGGLE_FILTER_ANIMATION}> {
-  return {
-    type: ActionTypes.TOGGLE_FILTER_ANIMATION,
-    idx
-  };
+    throw new Error("STUB");
 }
 
 export type UpdateFilterAnimationSpeedUpdaterAction = {
@@ -1085,11 +974,7 @@ export function updateFilterAnimationSpeed(
   UpdateFilterAnimationSpeedUpdaterAction,
   {type: typeof ActionTypes.UPDATE_FILTER_ANIMATION_SPEED}
 > {
-  return {
-    type: ActionTypes.UPDATE_FILTER_ANIMATION_SPEED,
-    idx,
-    speed
-  };
+    throw new Error("STUB");
 }
 
 export type SetAnimationConfigUpdaterAction = {
@@ -1103,10 +988,7 @@ export type SetAnimationConfigUpdaterAction = {
 export function setAnimationConfig(
   config: AnimationConfig | FilterAnimationConfig
 ): Merge<SetAnimationConfigUpdaterAction, {type: typeof ActionTypes.SET_ANIMATION_CONFIG}> {
-  return {
-    type: ActionTypes.SET_ANIMATION_CONFIG,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type SetLayerAnimationTimeUpdaterAction = {
@@ -1144,10 +1026,7 @@ export function updateLayerAnimationSpeed(
   UpdateLayerAnimationSpeedUpdaterAction,
   {type: typeof ActionTypes.UPDATE_LAYER_ANIMATION_SPEED}
 > {
-  return {
-    type: ActionTypes.UPDATE_LAYER_ANIMATION_SPEED,
-    speed
-  };
+    throw new Error("STUB");
 }
 export type ToggleLayerAnimationUpdaterAction = void;
 /**
@@ -1160,9 +1039,7 @@ export function toggleLayerAnimation(): Merge<
   ToggleLayerAnimationUpdaterAction,
   {type: typeof ActionTypes.TOGGLE_LAYER_ANIMATION}
 > {
-  return {
-    type: ActionTypes.TOGGLE_LAYER_ANIMATION
-  };
+    throw new Error("STUB");
 }
 
 export type ToggleLayerAnimationControlUpdaterAction = void;
@@ -1176,9 +1053,7 @@ export function toggleLayerAnimationControl(): Merge<
   ToggleLayerAnimationControlUpdaterAction,
   {type: typeof ActionTypes.TOGGLE_LAYER_ANIMATION_CONTROL}
 > {
-  return {
-    type: ActionTypes.TOGGLE_LAYER_ANIMATION_CONTROL
-  };
+    throw new Error("STUB");
 }
 
 export type SetFilterViewUpdaterAction = {
@@ -1197,11 +1072,7 @@ export function setFilterView(
   idx: number,
   view: Filter['view']
 ): Merge<SetFilterViewUpdaterAction, {type: typeof ActionTypes.SET_FILTER_VIEW}> {
-  return {
-    type: ActionTypes.SET_FILTER_VIEW,
-    idx,
-    view
-  };
+    throw new Error("STUB");
 }
 
 export type ToggleFilterFeatureUpdaterAction = {
@@ -1216,10 +1087,7 @@ export type ToggleFilterFeatureUpdaterAction = {
 export function toggleFilterFeature(
   idx: number
 ): Merge<ToggleFilterFeatureUpdaterAction, {type: typeof ActionTypes.TOGGLE_FILTER_FEATURE}> {
-  return {
-    type: ActionTypes.TOGGLE_FILTER_FEATURE,
-    idx
-  };
+    throw new Error("STUB");
 }
 
 export type OnLayerHoverUpdaterAction = {
@@ -1238,11 +1106,7 @@ export function onLayerHover(
   info: PickInfo | null,
   mapIndex?: number
 ): Merge<OnLayerHoverUpdaterAction, {type: typeof ActionTypes.LAYER_HOVER}> {
-  return {
-    type: ActionTypes.LAYER_HOVER,
-    info,
-    mapIndex
-  };
+    throw new Error("STUB");
 }
 
 export type OnLayerClickUpdaterAction = {
@@ -1272,9 +1136,7 @@ export type OnMapClickUpdaterAction = void;
  * @public
  */
 export function onMapClick(): Merge<OnMapClickUpdaterAction, {type: typeof ActionTypes.MAP_CLICK}> {
-  return {
-    type: ActionTypes.MAP_CLICK
-  };
+    throw new Error("STUB");
 }
 
 export type OnMouseMoveUpdaterAction = {
@@ -1345,12 +1207,7 @@ export function setFilterPlot(
   newProp: FilterPlotNewProp,
   valueIndex?: number
 ): Merge<SetFilterPlotUpdaterAction, {type: typeof ActionTypes.SET_FILTER_PLOT}> {
-  return {
-    type: ActionTypes.SET_FILTER_PLOT,
-    idx,
-    newProp,
-    valueIndex
-  };
+    throw new Error("STUB");
 }
 
 export type SetMapInfoUpdaterAction = {
@@ -1366,10 +1223,7 @@ export type SetMapInfoUpdaterAction = {
 export function setMapInfo(
   info: any
 ): Merge<SetMapInfoUpdaterAction, {type: typeof ActionTypes.SET_MAP_INFO}> {
-  return {
-    type: ActionTypes.SET_MAP_INFO,
-    info
-  };
+    throw new Error("STUB");
 }
 
 export type LoadFilesUpdaterAction = {
@@ -1387,11 +1241,7 @@ export function loadFiles(
   files: File[],
   onFinish?: (result: any) => any
 ): Merge<LoadFilesUpdaterAction, {type: typeof ActionTypes.LOAD_FILES}> {
-  return {
-    type: ActionTypes.LOAD_FILES,
-    files,
-    onFinish
-  };
+    throw new Error("STUB");
 }
 
 /**
@@ -1401,9 +1251,7 @@ export function loadFiles(
  * @public
  */
 export function loadNextFile(): {type: typeof ActionTypes.LOAD_NEXT_FILE} {
-  return {
-    type: ActionTypes.LOAD_NEXT_FILE
-  };
+    throw new Error("STUB");
 }
 
 export type loadFilesSuccessUpdaterAction = {
@@ -1441,11 +1289,7 @@ export function loadFileStepSuccess({
   fileName: string;
   fileCache: FileCacheItem[];
 }): Merge<LoadFileStepSuccessAction, {type: typeof ActionTypes.LOAD_FILE_STEP_SUCCESS}> {
-  return {
-    type: ActionTypes.LOAD_FILE_STEP_SUCCESS,
-    fileName,
-    fileCache
-  };
+    throw new Error("STUB");
 }
 
 export type LoadFilesErrUpdaterAction = {
@@ -1483,10 +1327,7 @@ export type SetFeaturesUpdaterAction = {
 export function setFeatures(
   features: Feature[]
 ): Merge<SetFeaturesUpdaterAction, {type: typeof ActionTypes.SET_FEATURES}> {
-  return {
-    type: ActionTypes.SET_FEATURES,
-    features
-  };
+    throw new Error("STUB");
 }
 
 export type SetPolygonFilterLayerUpdaterAction = {
@@ -1505,11 +1346,7 @@ export function setPolygonFilterLayer(
   layer: Layer,
   feature: Feature
 ): Merge<SetPolygonFilterLayerUpdaterAction, {type: typeof ActionTypes.SET_POLYGON_FILTER_LAYER}> {
-  return {
-    type: ActionTypes.SET_POLYGON_FILTER_LAYER,
-    layer,
-    feature
-  };
+    throw new Error("STUB");
 }
 
 export type SetPolygonFilterAllLayersUpdaterAction = {
@@ -1527,10 +1364,7 @@ export function setPolygonFilterAllLayers(
   SetPolygonFilterAllLayersUpdaterAction,
   {type: typeof ActionTypes.SET_POLYGON_FILTER_ALL_LAYERS}
 > {
-  return {
-    type: ActionTypes.SET_POLYGON_FILTER_ALL_LAYERS,
-    feature
-  };
+    throw new Error("STUB");
 }
 
 export type SetSelectedFeatureUpdaterAction = {
@@ -1569,10 +1403,7 @@ export type DeleteFeatureUpdaterAction = {
 export function deleteFeature(
   feature: Feature
 ): Merge<DeleteFeatureUpdaterAction, {type: typeof ActionTypes.DELETE_FEATURE}> {
-  return {
-    type: ActionTypes.DELETE_FEATURE,
-    feature
-  };
+    throw new Error("STUB");
 }
 
 export type SetEditorModeUpdaterAction = {
@@ -1592,10 +1423,7 @@ export type SetEditorModeUpdaterAction = {
 export function setEditorMode(
   mode: string
 ): Merge<SetEditorModeUpdaterAction, {type: typeof ActionTypes.SET_EDITOR_MODE}> {
-  return {
-    type: ActionTypes.SET_EDITOR_MODE,
-    mode
-  };
+    throw new Error("STUB");
 }
 
 export type ApplyCPUFilterUpdaterAction = {
@@ -1627,9 +1455,7 @@ export function toggleEditorVisibility(): Merge<
   ToggleEditorVisibilityUpdaterAction,
   {type: typeof ActionTypes.TOGGLE_EDITOR_VISIBILITY}
 > {
-  return {
-    type: ActionTypes.TOGGLE_EDITOR_VISIBILITY
-  };
+    throw new Error("STUB");
 }
 
 type FileContent = {
@@ -1701,10 +1527,7 @@ export function setLayerAnimationTimeConfig(
   SetLayerAnimationTimeConfigAction,
   {type: typeof ActionTypes.SET_LAYER_ANIMATION_TIME_CONFIG}
 > {
-  return {
-    type: ActionTypes.SET_LAYER_ANIMATION_TIME_CONFIG,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type SetFilterAnimationTimeConfigAction = {
@@ -1728,11 +1551,7 @@ export function setFilterAnimationTimeConfig(
   SetFilterAnimationTimeConfigAction,
   {type: typeof ActionTypes.SET_FILTER_ANIMATION_TIME_CONFIG}
 > {
-  return {
-    type: ActionTypes.SET_FILTER_ANIMATION_TIME_CONFIG,
-    idx,
-    config
-  };
+    throw new Error("STUB");
 }
 
 export type LayerFilteredItemsChangeAction = {
@@ -1754,11 +1573,7 @@ export function layerFilteredItemsChange(
   layer: LayerFilteredItemsChangeAction['layer'],
   event: LayerFilteredItemsChangeAction['event']
 ): Merge<LayerFilteredItemsChangeAction, {type: typeof ActionTypes.LAYER_FILTERED_ITEMS_CHANGE}> {
-  return {
-    type: ActionTypes.LAYER_FILTERED_ITEMS_CHANGE,
-    layer,
-    event
-  };
+    throw new Error("STUB");
 }
 
 export type WMSFeatureInfoAction = {
@@ -1780,12 +1595,7 @@ export function wmsFeatureInfo(
   featureInfo: WMSFeatureInfoAction['featureInfo'],
   coordinate?: WMSFeatureInfoAction['coordinate']
 ): Merge<WMSFeatureInfoAction, {type: typeof ActionTypes.WMS_FEATURE_INFO}> {
-  return {
-    type: ActionTypes.WMS_FEATURE_INFO,
-    layer,
-    featureInfo,
-    coordinate
-  };
+    throw new Error("STUB");
 }
 
 export type SyncTimeFilterWithLayerTimelineAction = {
@@ -1807,11 +1617,7 @@ export function syncTimeFilterWithLayerTimeline(
   SyncTimeFilterWithLayerTimelineAction,
   {type: typeof ActionTypes.SYNC_TIME_FILTER_WITH_LAYER_TIMELINE}
 > {
-  return {
-    type: ActionTypes.SYNC_TIME_FILTER_WITH_LAYER_TIMELINE,
-    idx,
-    enable
-  };
+    throw new Error("STUB");
 }
 
 export type setTimeFilterSyncTimelineModeAction = {
@@ -1833,11 +1639,7 @@ export function setTimeFilterSyncTimelineMode({
   setTimeFilterSyncTimelineModeAction,
   {type: typeof ActionTypes.SYNC_TIME_FILTER_TIMELINE_MODE}
 > {
-  return {
-    type: ActionTypes.SYNC_TIME_FILTER_TIMELINE_MODE,
-    id,
-    mode
-  };
+    throw new Error("STUB");
 }
 
 export type CreateNewDatasetSuccessPayload = {

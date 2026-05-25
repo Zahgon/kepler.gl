@@ -168,7 +168,7 @@ export async function* readBatch(
       ...(batch.schema
         ? {
             headers: batch.schema.fields
-              ? batch.schema.fields.map((f: {name: string}) => f.name)
+              ? batch.schema.fields.map((f: {name: string}) => { throw new Error("STUB"); })
               : Object.keys(batch.schema)
           }
         : {}),
@@ -274,28 +274,8 @@ export function filesToDataPayload(fileCache: FileCacheItem[]): AddDataToMapPayl
     keplerMaps: AddDataToMapPayload[];
   }>(
     (accu, file) => {
-      const {data, info} = file;
-      if (info?.format === DATASET_FORMATS.keplergl) {
-        // if file contains a single kepler map dataset & config
-        accu.keplerMaps.push({
-          ...data,
-          options: {
-            centerMap: !(data.config && data.config.mapState)
-          }
-        });
-      } else if (DATASET_FORMATS[info?.format]) {
-        // if file contains only data
-        const newDataset = {
-          data,
-          info: {
-            id: info?.id || generateHashId(4),
-            ...(info || {})
-          }
-        };
-        accu.datasets.push(newDataset);
-      }
-      return accu;
-    },
+          throw new Error("STUB");
+      },
     {datasets: [], keplerMaps: []}
   );
 

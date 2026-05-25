@@ -12,13 +12,13 @@ import {CopyToClipboard} from 'react-copy-to-clipboard';
 
 const StyledJsonExportSection = styled(StyledExportSection)`
   .note {
-    color: ${props => props.theme.errorColor};
+    color: ${props => { throw new Error("STUB"); }};
     font-size: 11px;
   }
 
   .viewer {
     position: relative;
-    border: 1px solid ${props => props.theme.selectBorderColorLT};
+    border: 1px solid ${props => { throw new Error("STUB"); }};
     background-color: white;
     border-radius: 2px;
     display: inline-block;
@@ -49,49 +49,13 @@ type ExportJsonPropTypes = {
 };
 
 const ExportJsonMapUnmemoized = ({config = {}}: ExportJsonPropTypes) => {
-  const [copied, setCopy] = useState(false);
-  return (
-    <div>
-      <StyledExportMapSection>
-        <div className="description" />
-        <div className="selection">
-          <FormattedMessage id={'modal.exportMap.json.selection'} />
-        </div>
-      </StyledExportMapSection>
-      <StyledJsonExportSection className="export-map-modal__json-options">
-        <div className="description">
-          <div className="title">
-            <FormattedMessage id={'modal.exportMap.json.configTitle'} />
-          </div>
-          <div className="subtitle">
-            <FormattedMessage id={'modal.exportMap.json.configDisclaimer'} />
-            <ExportMapLink href={ADD_DATA_TO_MAP_DOC}>addDataToMap</ExportMapLink>.
-          </div>
-        </div>
-        <div className="selection">
-          <div className="viewer">
-            <JSONPretty id="json-pretty" json={config} />
-            <CopyToClipboard text={JSON.stringify(config)} onCopy={() => setCopy(true)}>
-              <Button width="80px" className="copy-button">
-                {copied ? 'Copied!' : 'Copy'}
-              </Button>
-            </CopyToClipboard>
-          </div>
-          <div className="disclaimer">
-            <StyledWarning>
-              <FormattedMessage id={'modal.exportMap.json.disclaimer'} />
-            </StyledWarning>
-          </div>
-        </div>
-      </StyledJsonExportSection>
-    </div>
-  );
+    throw new Error("STUB");
 };
 
 ExportJsonMapUnmemoized.displayName = 'ExportJsonMap';
 
 const ExportJsonMap = React.memo(ExportJsonMapUnmemoized);
 
-const ExportJsonMapFactory = () => ExportJsonMap;
+const ExportJsonMapFactory = () => { throw new Error("STUB"); };
 
 export default ExportJsonMapFactory;

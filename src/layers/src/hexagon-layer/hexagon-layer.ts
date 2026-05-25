@@ -87,67 +87,22 @@ export default class HexagonLayer extends AggregationLayer {
   declare config: HexagonLayerConfig;
 
   constructor(props) {
-    super(props);
-
-    this.registerVisConfig(hexagonVisConfigs);
-    this.visConfigSettings.worldUnitSize.label = 'columns.hexagon.worldUnitSize';
+      throw new Error("STUB");
   }
 
   get type(): 'hexagon' {
-    return 'hexagon';
+      throw new Error("STUB");
   }
 
   get name(): 'Hexbin' {
-    return 'Hexbin';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return HexagonLayerIcon;
+      throw new Error("STUB");
   }
 
   renderLayer(opts) {
-    const {data, objectHovered, mapState} = opts;
-
-    const defaultAggregationLayerProps = this.getDefaultAggregationLayerProp(opts);
-    const zoomFactor = this.getZoomFactor(mapState);
-    const {visConfig} = this.config;
-    const radius = visConfig.worldUnitSize * 1000;
-    const hoveredObject = this.hasHoveredObject(objectHovered);
-
-    // Use cellOutline computed in common space by ScaleEnhancedHexagonLayer.getPickingInfo
-    // so the outline aligns with rendered cells at all latitudes.
-    const outlineCoords = hoveredObject?.cellOutline;
-
-    return [
-      new EnhancedHexagonLayer({
-        ...defaultAggregationLayerProps,
-        ...data,
-        wrapLongitude: false,
-        radius
-      }),
-
-      // render an outline of each hexagon if not extruded
-      ...(outlineCoords && !visConfig.enable3d
-        ? [
-            new GeoJsonLayer({
-              ...this.getDefaultHoverLayerProps(),
-              visible: defaultAggregationLayerProps.visible,
-              wrapLongitude: false,
-              data: [
-                {
-                  type: 'Feature' as const,
-                  properties: {},
-                  geometry: {
-                    coordinates: outlineCoords,
-                    type: 'LineString' as const
-                  }
-                }
-              ],
-              getLineColor: this.config.highlightColor,
-              lineWidthScale: 8 * zoomFactor
-            })
-          ]
-        : [])
-    ];
+      throw new Error("STUB");
   }
 }

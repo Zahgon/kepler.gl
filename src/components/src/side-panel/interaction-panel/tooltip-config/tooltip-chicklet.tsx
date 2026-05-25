@@ -68,11 +68,7 @@ const IconDiv: IStyledComponent<'web', IconDivProps> = styled.div.attrs({
   className: 'tooltip-chicklet__icon'
 })<IconDivProps>`
   color: ${props =>
-    props.$status === hashStyles.SHOW
-      ? props.theme.subtextColorActive
-      : props.$status === hashStyles.ACTIVE
-      ? props.theme.activeColor
-      : props.theme.textColor};
+    { throw new Error("STUB"); }};
 `;
 
 export type SortableStyledItemProps = BaseComponentProps & {
@@ -84,8 +80,8 @@ const SortableStyledItem: IStyledComponent<
   'web',
   SortableStyledItemProps
 > = styled.div<SortableStyledItemProps>`
-  transition: ${props => props.$transition};
-  transform: ${props => props.$transform};
+  transition: ${props => { throw new Error("STUB"); }};
+  transform: ${props => { throw new Error("STUB"); }};
   &.sorting {
     opacity: 0.3;
     pointer-events: none;
@@ -107,7 +103,7 @@ const StyledDragHandle = styled.div.attrs({
   margin-left: -5px;
   &:hover {
     cursor: move;
-    color: ${props => props.theme.tooltipVerticalLineColor};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
@@ -120,14 +116,7 @@ const StyledTag = styled.span`
 `;
 
 function getFormatTooltip(formatLabels: TimeLabelFormat[], format: string | null) {
-  if (!format) {
-    return null;
-  }
-  const formatLabel = formatLabels.find(fl => getFormatValue(fl) === format);
-  if (formatLabel) {
-    return formatLabel.label;
-  }
-  return typeof format === 'object' ? JSON.stringify(format, null, 2) : String(format);
+    throw new Error("STUB");
 }
 
 // TODO: a factory should take other factories as input
@@ -138,119 +127,7 @@ function TooltipChickletFactory(
   fields: TooltipFields[],
   onDisplayFormatChange
 ): React.FC<TooltipChickletProps> {
-  const TooltipChicklet: React.FC<TooltipChickletProps> = (props: TooltipChickletProps) => {
-    const {
-      disabled,
-      item,
-      displayOption,
-      remove,
-      attributes,
-      listeners,
-      setNodeRef,
-      transform,
-      transition,
-      isDragging
-    } = props;
-
-    const [show, setShow] = useState(false);
-    const ref = useOnClickOutside<HTMLDivElement>(() => setShow(false));
-    // const {show} = this.state;
-    const tooltipField = config.fieldsToShow[dataId].find(
-      fieldToShow => fieldToShow.name === item.name
-    );
-    if (!tooltipField) {
-      return null;
-    }
-    const field = fields.find(f => f.name === tooltipField.name);
-    if (!field) {
-      return null;
-    }
-    const formatLabels = getFormatLabels(fields, tooltipField.name);
-    const hasFormat = Boolean(field.displayFormat);
-    const selectionIndex = formatLabels.findIndex(fl => getFormatValue(fl) === field.displayFormat);
-    const hashStyle = show ? hashStyles.SHOW : hasFormat ? hashStyles.ACTIVE : null;
-
-    return (
-      <SortableStyledItem
-        ref={setNodeRef}
-        className={classnames('sortable-layer-items', {sorting: isDragging})}
-        $transform={CSS.Translate.toString(transform)}
-        $transition={transition || ''}
-        {...attributes}
-      >
-        <ChickletButton>
-          <StyledDragHandle {...listeners}>
-            <VertDots height="12px" />
-          </StyledDragHandle>
-          <StyledTag title={displayOption(item)}>{displayOption(item)}</StyledTag>
-          {formatLabels.length > 1 && (
-            <ChickletAddonWrapper>
-              <TippyTooltip
-                placement="top"
-                render={() => (
-                  <span>
-                    {hasFormat ? (
-                      getFormatTooltip(formatLabels, field.displayName)
-                    ) : (
-                      <FormattedMessage id={'fieldSelector.formatting'} />
-                    )}
-                  </span>
-                )}
-              >
-                <ChickletAddon>
-                  <IconDiv $status={hashStyle}>
-                    <Hash
-                      height="8px"
-                      onClick={e => {
-                        e.stopPropagation();
-                        setShow(Boolean(!show));
-                      }}
-                    />
-                  </IconDiv>
-                </ChickletAddon>
-              </TippyTooltip>
-              {show && (
-                <StyledPopover ref={ref}>
-                  <DropdownList
-                    options={formatLabels}
-                    selectionIndex={selectionIndex}
-                    displayOption={option => (option as TooltipFormat).label}
-                    onOptionSelected={(result, e) => {
-                      e.stopPropagation();
-                      setShow(false);
-
-                      const displayFormat = getFormatValue(result);
-                      const oldFieldsToShow = config.fieldsToShow[dataId];
-                      const fieldsToShow = oldFieldsToShow.map(fieldToShow => {
-                        return fieldToShow.name === tooltipField.name
-                          ? {
-                              name: tooltipField.name,
-                              format: displayFormat
-                            }
-                          : fieldToShow;
-                      });
-                      const newConfig = {
-                        ...config,
-                        fieldsToShow: {
-                          ...config.fieldsToShow,
-                          [dataId]: fieldsToShow
-                        }
-                      };
-                      onChange(newConfig);
-                      onDisplayFormatChange(dataId, field.name, displayFormat);
-                    }}
-                  />
-                </StyledPopover>
-              )}
-            </ChickletAddonWrapper>
-          )}
-          <Delete height="16px" onClick={disabled ? null : remove} />
-        </ChickletButton>
-      </SortableStyledItem>
-    );
-  };
-
-  return TooltipChicklet;
+    throw new Error("STUB");
 }
 
 export default TooltipChickletFactory;

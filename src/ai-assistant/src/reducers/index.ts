@@ -73,42 +73,24 @@ function updateAiAssistantConfigHandler(
   state: AiAssistantState,
   action: Action<AiAssistantConfig>
 ) {
-  return {
-    ...state,
-    config: {...state.config, ...action.payload}
-  };
+    throw new Error("STUB");
 }
 
 function updateAiAssistantMessagesHandler(state: AiAssistantState, action: Action<MessageModel[]>) {
-  return {
-    ...state,
-    messages: action.payload
-  };
+    throw new Error("STUB");
 }
 
 function setStartScreenCaptureHandler(state: AiAssistantState, action: Action<boolean>) {
-  return {
-    ...state,
-    screenshotToAsk: {startScreenCapture: action.payload, screenCaptured: ''}
-  };
+    throw new Error("STUB");
 }
 
 function setScreenCapturedHandler(state: AiAssistantState, action: Action<string>) {
-  return {
-    ...state,
-    screenshotToAsk: {...state.screenshotToAsk, screenCaptured: action.payload}
-  };
+    throw new Error("STUB");
 }
 
 function setMapBoundaryHandler(
   state: AiAssistantState,
   action: Action<{nw: [number, number]; se: [number, number]}>
 ) {
-  return {
-    ...state,
-    keplerGl: {
-      ...state.keplerGl,
-      mapBoundary: action.payload
-    }
-  };
+    throw new Error("STUB");
 }

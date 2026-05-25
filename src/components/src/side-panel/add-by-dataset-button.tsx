@@ -18,7 +18,7 @@ const DropdownContainer = styled.div.attrs({
   className: 'add-layer-menu-dropdown'
 })`
   .list-selector {
-    border-top: 1px solid ${props => props.theme.secondaryInputBorderColor};
+    border-top: 1px solid ${props => { throw new Error("STUB"); }};
     width: 100%;
     /* disable scrolling, currently set to 280px internally */
     max-height: unset;
@@ -52,7 +52,7 @@ const ListItemWrapper = styled.div.attrs({
   className: 'dropdown-menu-list-item-wrapper'
 })`
   display: flex;
-  color: ${props => props.theme.textColor};
+  color: ${props => { throw new Error("STUB"); }};
   font-size: 11px;
   letter-spacing: 0.2px;
   overflow: auto;
@@ -78,14 +78,7 @@ export type AddByDatasetButtonProps = {
   className?: string;
 };
 
-const ListItem = ({value}) => (
-  <ListItemWrapper>
-    <DatasetSquare className="dataset-color" backgroundColor={value.color} />
-    <div className="dataset-name" title={value.label}>
-      {value.label}
-    </div>
-  </ListItemWrapper>
-);
+const ListItem = ({value}) => { throw new Error("STUB"); };
 
 const AddByDatasetButton: React.FC<AddByDatasetButtonProps> = ({
   datasets,
@@ -94,94 +87,7 @@ const AddByDatasetButton: React.FC<AddByDatasetButtonProps> = ({
   className,
   inactive
 }) => {
-  const [tippyInstance, setTippyInstance] = useState();
-
-  const options = useMemo(() => {
-    return Object.values(datasets).map((ds: KeplerTable) => ({
-      label: ds.label,
-      value: ds.id,
-      color: ds.color
-    }));
-  }, [datasets]);
-
-  const onClickBtn = useCallback(() => {
-    if (options.length === 1) {
-      onAdd(options[0].value);
-    }
-
-    return;
-  }, [options, onAdd]);
-
-  const onOptionSelected = useCallback(
-    option => {
-      if (!option) {
-        return;
-      }
-      onAdd(option.value);
-      if (tippyInstance) {
-        // @ts-ignore
-        tippyInstance.hide();
-      }
-    },
-    [onAdd, tippyInstance]
-  );
-
-  const intl = useIntl();
-
-  const buttonRendered = (
-    <Button
-      tabIndex={-1}
-      className={className || 'add-by-dataset-button'}
-      onClick={onClickBtn}
-      disabled={!options.length || inactive}
-    >
-      <Add height="12px" />
-      <FormattedMessage id={buttonIntlId} />
-    </Button>
-  );
-
-  return options.length === 1 ? (
-    buttonRendered
-  ) : (
-    <RootContext.Consumer>
-      {context => (
-        <Tippy
-          trigger="click"
-          arrow={false}
-          interactive
-          placement="bottom"
-          appendTo={context?.current || 'parent'}
-          // @ts-ignore
-          onCreate={setTippyInstance}
-          duration={0}
-          content={
-            <DropdownMenu>
-              <DropdownContainer>
-                <Typeahead
-                  className={TYPEAHEAD_CLASS}
-                  customClasses={{
-                    results: 'list-selector',
-                    input: TYPEAHEAD_INPUT_CLASS,
-                    listItem: 'list__item'
-                  }}
-                  placeholder={intl ? intl.formatMessage({id: 'placeholder.search'}) : 'Search'}
-                  selectedItems={null}
-                  options={options}
-                  displayOption={Accessor.generateOptionToStringFor('label')}
-                  filterOption={'label'}
-                  searchable
-                  onOptionSelected={onOptionSelected}
-                  customListItemComponent={ListItem}
-                />
-              </DropdownContainer>
-            </DropdownMenu>
-          }
-        >
-          {buttonRendered}
-        </Tippy>
-      )}
-    </RootContext.Consumer>
-  );
+    throw new Error("STUB");
 };
 
 export default AddByDatasetButton;

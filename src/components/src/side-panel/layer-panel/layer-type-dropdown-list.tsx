@@ -28,18 +28,18 @@ type LayerTypeDropdownListProps = {
 };
 
 const DropdownListWrapper = styled.div`
-  ${props => props.theme.dropdownList};
-  background-color: ${props => props.theme.dropdownListBgd};
-  border-top: 1px solid ${props => props.theme.dropdownListBorderTop};
+  ${props => { throw new Error("STUB"); }};
+  background-color: ${props => { throw new Error("STUB"); }};
+  border-top: 1px solid ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  padding: ${props => props.theme.layerTypeIconPdL}px 0 0 ${props => props.theme.layerTypeIconPdL}px;
+  padding: ${props => { throw new Error("STUB"); }}px 0 0 ${props => { throw new Error("STUB"); }}px;
 `;
 
 const StyledDropdownListItem = styled.div`
-  padding-bottom: ${props => props.theme.layerTypeIconPdL}px;
-  padding-right: ${props => props.theme.layerTypeIconPdL}px;
+  padding-bottom: ${props => { throw new Error("STUB"); }}px;
+  padding-right: ${props => { throw new Error("STUB"); }}px;
 
   &.disabled {
     pointer-events: none;
@@ -56,54 +56,17 @@ const StyledDropdownListItem = styled.div`
   &.selected {
     cursor: pointer;
     .layer-type-selector__item__icon {
-      color: ${props => props.theme.activeColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
 
     .layer-type-selector__item__label {
-      color: ${props => props.theme.textColor};
+      color: ${props => { throw new Error("STUB"); }};
     }
   }
 `;
 
 export function LayerTypeDropdownListFactory() {
-  const LayerTypeDropdownList: React.FC<LayerTypeDropdownListProps> = ({
-    onOptionSelected,
-    options,
-    selectedItems,
-    selectionIndex,
-    customListItemComponent
-  }) => {
-    const onSelectOption = useCallback(
-      (e, value) => {
-        e.preventDefault();
-        onOptionSelected(value, e);
-      },
-      [onOptionSelected]
-    );
-
-    const ListItemComponent = customListItemComponent;
-
-    return (
-      <DropdownListWrapper className={classList.list}>
-        {options.map((value, i) => (
-          <StyledDropdownListItem
-            className={classNames('layer-type-selector__item', {
-              selected: selectedItems.find(it => it.id === value.id),
-              hover: selectionIndex === i,
-              disabled: value.disabled
-            })}
-            key={`${value.id}_${i}`}
-            onMouseDown={(e: MouseEvent) => onSelectOption(e, value)}
-            onClick={(e: MouseEvent) => onSelectOption(e, value)}
-          >
-            <ListItemComponent value={value} isTile />
-          </StyledDropdownListItem>
-        ))}
-      </DropdownListWrapper>
-    );
-  };
-
-  return LayerTypeDropdownList;
+    throw new Error("STUB");
 }
 
 export default LayerTypeDropdownListFactory;

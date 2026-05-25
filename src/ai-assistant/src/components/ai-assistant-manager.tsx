@@ -35,7 +35,7 @@ const StyledAiAssistantPanelContainer = styled.div`
 
 const StyledAiAssistantPanel = styled.div`
   top: 0;
-  background-color: ${props => props.theme.sidePanelBg};
+  background-color: ${props => { throw new Error("STUB"); }};
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -44,13 +44,13 @@ const StyledAiAssistantPanel = styled.div`
 
 const StyledAiAssistantPanelHeader = styled.div`
   padding: 16px 16px 4px 16px;
-  border-bottom: 1px solid ${props => props.theme.borderColor};
-  color: ${props => props.theme.subtextColorActive};
+  border-bottom: 1px solid ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
 `;
 
 const StyledAiAssistantPanelContent = styled.div`
-  ${props => props.theme.sidePanelScrollBar};
-  color: ${props => props.theme.subtextColorActive};
+  ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
   padding: 10px 0px 10px 0px;
   overflow-y: auto;
   display: flex;
@@ -74,46 +74,5 @@ export type State = {
 };
 
 export function AiAssistantPanel() {
-  const dispatch = useDispatch();
-  const aiAssistant = useSelector((state: State) => state.demo.aiAssistant);
-  const locale = useSelector((state: State) => state.demo.keplerGl.map.uiState.locale);
-
-  const onConfigButtonClick = useCallback(() => {
-    if (aiAssistant) {
-      // set aiAssistant.config.isReady to false so we can render the config component
-      dispatch(updateAiAssistantConfig({...aiAssistant.config, isReady: false}));
-    }
-  }, [aiAssistant, dispatch]);
-
-  // combine keplerGlMessages and messages
-  const combinedMessages = useMemo(() => {
-    return Object.keys(messages).reduce(
-      (acc, language) => ({
-        ...acc,
-        [language]: {
-          ...(messages[language] || {}),
-          ...(keplerGlMessages[language] || {})
-        }
-      }),
-      {}
-    );
-  }, []);
-
-  return (
-    <IntlProvider locale={locale} messages={flattenMessages(combinedMessages[locale])}>
-      <StyledAiAssistantPanelContainer className="ai-assistant-manager">
-        <StyledAiAssistantPanel>
-          <StyledAiAssistantPanelHeader>
-            <SidePanelTitle className="ai-assistant-manager-title" title="AI Assistant">
-              <Icons.Settings onClick={onConfigButtonClick} />
-            </SidePanelTitle>
-          </StyledAiAssistantPanelHeader>
-
-          <StyledAiAssistantPanelContent>
-            {!aiAssistant?.config.isReady ? <AiAssistantConfig /> : <AiAssistantComponent />}
-          </StyledAiAssistantPanelContent>
-        </StyledAiAssistantPanel>
-      </StyledAiAssistantPanelContainer>
-    </IntlProvider>
-  );
+    throw new Error("STUB");
 }

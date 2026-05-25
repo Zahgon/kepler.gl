@@ -30,50 +30,7 @@ function VisConfigByFieldSelectorFactory(
   InfoHelper: ReturnType<typeof InfoHelperFactory>,
   FieldSelector: ReturnType<typeof FieldSelectorFactory>
 ) {
-  const VisConfigByFieldSelector: React.FC<VisConfigByFieldSelectorProps> = ({
-    id,
-    property,
-    selectedField,
-    description,
-    label,
-    intl,
-    updateField,
-    fields,
-    placeholder,
-    disabled
-  }) => {
-    return (
-      <SidePanelSection disabled={disabled}>
-        <PanelLabelWrapper>
-          <PanelLabel>
-            {(label && <FormattedMessage id={label} />) || (
-              <FormattedMessage
-                id="layer.propertyBasedOn"
-                values={{
-                  property: intl.formatMessage({
-                    id: `property.${camelize(property)}`,
-                    defaultMessage: property
-                  })
-                }}
-              />
-            )}
-          </PanelLabel>
-          {description && (
-            <InfoHelper description={description} property={property} id={`${id}-${property}`} />
-          )}
-        </PanelLabelWrapper>
-        <FieldSelector
-          fields={fields}
-          value={selectedField && selectedField.name}
-          placeholder={placeholder}
-          onSelect={items => updateField(Array.isArray(items) ? items?.[0] : items)}
-          disabled={disabled}
-          erasable
-        />
-      </SidePanelSection>
-    );
-  };
-  return injectIntl(VisConfigByFieldSelector);
+    throw new Error("STUB");
 }
 
 export default VisConfigByFieldSelectorFactory;

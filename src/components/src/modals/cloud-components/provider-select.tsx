@@ -18,16 +18,4 @@ type ProviderSelectProps = {
   cloudProviders: Provider[];
 };
 
-export const ProviderSelect: React.FC<ProviderSelectProps> = ({cloudProviders = []}) => (
-  <div data-testid={dataTestIds.providerSelect}>
-    {cloudProviders.length ? (
-      <StyledProviderSection>
-        {cloudProviders.map(provider => (
-          <CloudTile key={provider.name} provider={provider} />
-        ))}
-      </StyledProviderSection>
-    ) : (
-      <p>No storage provider available</p>
-    )}
-  </div>
-);
+export const ProviderSelect: React.FC<ProviderSelectProps> = ({cloudProviders = []}) => { throw new Error("STUB"); };

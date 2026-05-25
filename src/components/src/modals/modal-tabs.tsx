@@ -21,8 +21,8 @@ const ModalTab = styled.div`
   }
 
   .load-data-modal__tab__item.active {
-    color: ${props => props.theme.textColorLT};
-    border-bottom: 3px solid ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
+    border-bottom: 3px solid ${props => { throw new Error("STUB"); }};
     font-weight: 500;
   }
 
@@ -38,7 +38,7 @@ const StyledLoadDataModalTabItem = styled.div`
   padding: 16px 0;
   font-size: 14px;
   font-weight: 400;
-  color: ${props => props.theme.subtextColorLT};
+  color: ${props => { throw new Error("STUB"); }};
 
   ${media.portable`
     margin-left: 16px;
@@ -51,12 +51,12 @@ const StyledLoadDataModalTabItem = styled.div`
   }
 
   &:hover {
-    color: ${props => props.theme.textColorLT};
+    color: ${props => { throw new Error("STUB"); }};
   }
 `;
 
 const noop = () => {
-  return;
+    throw new Error("STUB");
 };
 
 interface ModalTabItemProps {
@@ -75,44 +75,11 @@ export const ModalTabItem: React.FC<ModalTabItemProps> = ({
   method,
   toggleMethod
 }) => {
-  const onClick = useCallback(() => toggleMethod(method), [method, toggleMethod]);
-  const intl = useIntl();
-
-  return method.tabElementType ? (
-    <method.tabElementType onClick={onClick} intl={intl} />
-  ) : (
-    <StyledLoadDataModalTabItem
-      className={classnames('load-data-modal__tab__item', {
-        active: currentMethod && method.id === currentMethod
-      })}
-      onClick={onClick}
-    >
-      <div>{method.label ? <FormattedMessage id={method.label} /> : method.id}</div>
-    </StyledLoadDataModalTabItem>
-  );
+    throw new Error("STUB");
 };
 
 function ModalTabsFactory() {
-  const ModalTabs: React.FC<ModalTabProps> = ({
-    currentMethod,
-    toggleMethod = noop,
-    loadingMethods = []
-  }) => (
-    <ModalTab className="load-data-modal__tab">
-      <div className="load-data-modal__tab__inner">
-        {loadingMethods.map(method => (
-          <ModalTabItem
-            key={method.id}
-            method={method}
-            currentMethod={currentMethod}
-            toggleMethod={toggleMethod}
-          />
-        ))}
-      </div>
-    </ModalTab>
-  );
-
-  return ModalTabs;
+    throw new Error("STUB");
 }
 
 export default ModalTabsFactory;

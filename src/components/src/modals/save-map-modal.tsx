@@ -61,7 +61,7 @@ const StyledCompactExportSection = styled(StyledExportSection)`
 `;
 
 const nop = () => {
-  return;
+    throw new Error("STUB");
 };
 const TEXT_AREA_LIGHT_STYLE = {resize: 'none'};
 
@@ -97,172 +97,18 @@ export const MapInfoPanel: React.FC<MapInfoPanelProps> = ({
   characterLimits,
   onChangeInput
 }) => {
-  const {description = '', title = ''} = mapInfo;
-  return (
-    <div className="selection map-info-panel" data-testid={dataTestIds.providerMapInfoPanel}>
-      <StyledModalSection className="save-map-modal-name">
-        <div className="modal-section-title">Name*</div>
-        <div>
-          <InputLight
-            id="map-title"
-            type="text"
-            value={title}
-            onChange={e => onChangeInput('title', e)}
-            placeholder="Type map title"
-          />
-        </div>
-      </StyledModalSection>
-      <StyledModalSection>
-        <FlexContainer className="save-map-modal-description">
-          <div className="modal-section-title">Description</div>
-          <div className="modal-section-subtitle">(optional)</div>
-        </FlexContainer>
-        <div>
-          <TextAreaLight
-            rows={3}
-            id="map-description"
-            style={TEXT_AREA_LIGHT_STYLE as React.CSSProperties}
-            value={description}
-            onChange={e => onChangeInput('description', e)}
-            placeholder="Type map description"
-          />
-        </div>
-        <StyledModalInputFootnote
-          error={
-            Boolean(characterLimits?.description) &&
-            description.length > Number(characterLimits?.description)
-          }
-        >
-          {description.length}/{characterLimits?.description || MAP_INFO_CHARACTER.description}{' '}
-          characters
-        </StyledModalInputFootnote>
-      </StyledModalSection>
-    </div>
-  );
+    throw new Error("STUB");
 };
 
 const SaveMapHeader = ({cloudProviders}) => {
-  return (
-    <StyledExportSection>
-      <div className="description">
-        <div className="title">
-          <FormattedMessage id={'modal.saveMap.title'} />
-        </div>
-        <div className="subtitle">
-          <FormattedMessage id={'modal.saveMap.subtitle'} />
-        </div>
-      </div>
-      <ProviderSelect cloudProviders={cloudProviders} />
-    </StyledExportSection>
-  );
+    throw new Error("STUB");
 };
 
 const STYLED_EXPORT_SECTION_STYLE = {margin: '2px 0'};
 const PROVIDER_MANAGER_URL_STYLE = {textDecoration: 'underline'};
 
 function SaveMapModalFactory() {
-  const SaveMapModal: React.FC<SaveMapModalProps> = ({
-    mapInfo,
-    exportImage,
-    characterLimits = MAP_INFO_CHARACTER,
-    isProviderLoading,
-    providerError,
-    onUpdateImageSetting = nop,
-    cleanupExportImage,
-    onSetMapInfo,
-    onCancel,
-    onConfirm
-  }) => {
-    const {provider, cloudProviders} = useCloudListProvider();
-
-    const onChangeInput = (
-      key: string,
-      {target: {value}}: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
-    ) => {
-      onSetMapInfo({[key]: value});
-    };
-
-    const confirmButton = useMemo(
-      () => ({
-        large: true,
-        disabled: Boolean(!(provider && mapInfo.title)),
-        children: 'modal.button.save'
-      }),
-      [provider, mapInfo]
-    );
-
-    const confirm = useCallback(() => {
-      if (provider) {
-        onConfirm(provider);
-      }
-    }, [onConfirm, provider]);
-
-    return (
-      <ImageModalContainer
-        provider={provider}
-        onUpdateImageSetting={onUpdateImageSetting}
-        cleanupExportImage={cleanupExportImage}
-      >
-        <StyledSaveMapModal>
-          <StyledModalContent className="save-map-modal-content">
-            <SaveMapHeader cloudProviders={cloudProviders} />
-            {provider && (
-              <>
-                {provider.getManagementUrl ? (
-                  <StyledExportSection style={STYLED_EXPORT_SECTION_STYLE}>
-                    <div className="selection">
-                      <a
-                        key={1}
-                        href={provider.getManagementUrl()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={PROVIDER_MANAGER_URL_STYLE}
-                      >
-                        Go to your Kepler.gl {provider.displayName} page
-                      </a>
-                    </div>
-                  </StyledExportSection>
-                ) : null}
-                <StyledCompactExportSection>
-                  <div className="description image-preview-panel">
-                    <ImagePreview
-                      exportImage={exportImage}
-                      width={MAP_THUMBNAIL_DIMENSION.width}
-                      showDimension={false}
-                    />
-                  </div>
-                  {isProviderLoading ? (
-                    <div
-                      data-testid={dataTestIds.providerLoading}
-                      className="selection map-saving-animation"
-                    >
-                      <UploadAnimation icon={provider && provider.icon} />
-                    </div>
-                  ) : (
-                    <MapInfoPanel
-                      mapInfo={mapInfo}
-                      characterLimits={characterLimits}
-                      onChangeInput={onChangeInput}
-                    />
-                  )}
-                </StyledCompactExportSection>
-              </>
-            )}
-            {providerError ? (
-              <StatusPanel
-                isLoading={false}
-                error={providerError.message}
-                providerIcon={provider && provider.icon}
-              />
-            ) : null}
-          </StyledModalContent>
-        </StyledSaveMapModal>
-        <ModalFooter cancel={onCancel} confirm={confirm} confirmButton={confirmButton} />
-      </ImageModalContainer>
-    );
-  };
-
-  return SaveMapModal;
+    throw new Error("STUB");
 }
 
 export default SaveMapModalFactory;

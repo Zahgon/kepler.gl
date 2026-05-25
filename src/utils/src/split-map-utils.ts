@@ -18,23 +18,7 @@ export function addNewLayersToSplitMap(splitMaps, layers) {
 
   // add new layer to both maps,
   // don't override, if layer.id is already in splitMaps
-  return splitMaps.map(settings => ({
-    ...settings,
-    layers: {
-      ...settings.layers,
-      ...newLayers.reduce(
-        (accu, newLayer) =>
-          // @ts-ignore
-          newLayer.id in settings.layers || !newLayer.config.isVisible
-            ? accu
-            : {
-                ...accu,
-                [newLayer.id]: newLayer.config.isVisible
-              },
-        {}
-      )
-    }
-  }));
+  return splitMaps.map(settings => { throw new Error("STUB"); });
 }
 
 /**
@@ -44,17 +28,7 @@ export function addNewLayersToSplitMap(splitMaps, layers) {
  * @returns {Object} Maps of custom layer objects
  */
 export function removeLayerFromSplitMaps(splitMaps, layer) {
-  if (!splitMaps.length) {
-    return splitMaps;
-  }
-  return splitMaps.map(settings => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const {[layer.id]: _, ...newLayers} = settings.layers;
-    return {
-      ...settings,
-      layers: newLayers
-    };
-  });
+    throw new Error("STUB");
 }
 
 /**
@@ -65,12 +39,9 @@ export function removeLayerFromSplitMaps(splitMaps, layer) {
  */
 export function getInitialMapLayersForSplitMap(layers) {
   return layers
-    .filter(layer => layer.config.isVisible)
+    .filter(layer => { throw new Error("STUB"); })
     .reduce(
-      (newLayers, currentLayer) => ({
-        ...newLayers,
-        [currentLayer.id]: currentLayer.config.isVisible
-      }),
+      (newLayers, currentLayer) => { throw new Error("STUB"); },
       {}
     );
 }

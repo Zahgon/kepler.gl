@@ -77,29 +77,20 @@ export default class WMSLayer extends AbstractTileLayer<WMSTile, any[]> {
       layers?: WMSDatasetMetadata['layers'];
     }
   ) {
-    super(props);
-
-    const defaultWmsLayer = props.layers?.[0] ?? null;
-
-    this.registerVisConfig(wmsTileVisConfigs);
-    this.updateLayerVisConfig({
-      opacity: 0.8, // Default opacity
-      wmsLayer: defaultWmsLayer,
-      transparent: true
-    });
+      throw new Error("STUB");
   }
 
   // Properties
   get type() {
-    return LAYER_TYPES.wms;
+      throw new Error("STUB");
   }
 
   get name() {
-    return 'WMS Tile';
+      throw new Error("STUB");
   }
 
   get layerIcon() {
-    return WMSLayerIcon;
+      throw new Error("STUB");
   }
 
   // Static Methods
@@ -118,22 +109,16 @@ export default class WMSLayer extends AbstractTileLayer<WMSTile, any[]> {
 
   // Instance Methods
   get supportedDatasetTypes(): DatasetType[] {
-    return [DatasetType.WMS_TILE];
+      throw new Error("STUB");
   }
 
   protected initTileDataset() {
-    // Provide dummy accessors for raster/WMS
-    return new TileDataset<WMSTile, any[]>({
-      getTileId: tile => tile?.id || 'wms',
-      getIterable: _tile => [],
-      getRowCount: () => 0,
-      getRowValue: () => () => null
-    });
+      throw new Error("STUB");
   }
 
   accessRowValue(_field?: Field, _indexKey?: number | null) {
     // WMS layers are raster, so no row access; return a dummy accessor
-    return () => null;
+    return () => { throw new Error("STUB"); };
   }
 
   formatLayerData(datasets, oldLayerData, animationConfig): WMSLayerData {
@@ -184,15 +169,7 @@ export default class WMSLayer extends AbstractTileLayer<WMSTile, any[]> {
   }
 
   hasHoveredObject(objectInfo: any) {
-    // For WMS layers, we consider it hovered if the layer is picked
-    // The actual feature info will be retrieved via getHoverData
-    if (this.isLayerHovered(objectInfo)) {
-      return {
-        index: 0, // WMS layers don't have discrete data points, so we use index 0
-        ...objectInfo
-      };
-    }
-    return null;
+      throw new Error("STUB");
   }
 
   getHoverData(
@@ -235,33 +212,7 @@ export default class WMSLayer extends AbstractTileLayer<WMSTile, any[]> {
   }
 
   renderLayer(opts) {
-    const {visConfig} = this.config;
-    const {data, interactionConfig, layerCallbacks} = opts;
-    const wmsLayer = this._getCurrentServiceLayer();
-    if (!wmsLayer) {
-      return [];
-    }
-    const {name: wmsLayerName, queryable} = wmsLayer;
-    const defaultLayerProps = this.getDefaultDeckLayerProps(opts);
-    const pickable = interactionConfig?.tooltip?.enabled && queryable;
-
-    const deckLayer = new DeckWMSLayer({
-      id: `${this.id}-WMSLayer` as string,
-      idx: defaultLayerProps.idx,
-      serviceType: 'wms',
-      data: data.tilesetDataUrl,
-      layers: [wmsLayerName],
-      opacity: visConfig.opacity,
-      transparent: visConfig.transparent,
-      pickable,
-      // @ts-ignore
-      onClick: pickable ? this._onClick.bind(this, layerCallbacks) : null
-    });
-
-    // Store reference to the deck layer for feature info access
-    this.deckLayerRef = deckLayer;
-
-    return [deckLayer];
+      throw new Error("STUB");
   }
 
   protected async _onClick(layerCallbacks, {bitmap, coordinate}) {

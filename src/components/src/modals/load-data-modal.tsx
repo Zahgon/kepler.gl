@@ -18,17 +18,17 @@ import {FileLoading, FileLoadingProgress, LoadFiles} from '@kepler.gl/types';
 const StyledLoadDataModal = styled.div.attrs({
   className: 'load-data-modal'
 })`
-  padding: ${props => props.theme.modalPadding};
+  padding: ${props => { throw new Error("STUB"); }};
   min-height: 440px;
   display: flex;
   flex-direction: column;
 `;
 
 const noop = () => {
-  return;
+    throw new Error("STUB");
 };
 const getDefaultMethod = <T,>(methods: T[] = []) =>
-  Array.isArray(methods) ? get(methods, [0]) : null;
+  { throw new Error("STUB"); };
 export interface LoadingMethod {
   id: string;
   label: string;
@@ -72,66 +72,7 @@ export function LoadDataModalFactory(
   LoadStorageMap: ReturnType<typeof LoadStorageMapFactory>,
   LoadTileset: ReturnType<typeof LoadTilesetFactory>
 ) {
-  const defaultLoadingMethods = [
-    {
-      id: LOADING_METHODS.upload,
-      label: 'modal.loadData.upload',
-      elementType: FileUpload
-    },
-    {
-      id: LOADING_METHODS.tileset,
-      label: 'modal.loadData.tileset',
-      elementType: LoadTileset
-    },
-    {
-      id: LOADING_METHODS.storage,
-      label: 'modal.loadData.storage',
-      elementType: LoadStorageMap
-    }
-  ];
-
-  const LoadDataModal: React.FC<LoadDataModalProps> & {
-    defaultLoadingMethods: LoadDataModalProps['loadingMethods'];
-  } = ({
-    onFileUpload = noop,
-    onTilesetAdded = noop,
-    fileLoading = false,
-    loadingMethods = defaultLoadingMethods,
-    isCloudMapLoading,
-    ...restProps
-  }) => {
-    const intl = useIntl();
-    const currentModalProps = {
-      ...restProps,
-      onFileUpload,
-      onTilesetAdded,
-      fileLoading,
-      isCloudMapLoading
-    };
-    // const {loadingMethods, isCloudMapLoading} = props;
-    const [currentMethod, toggleMethod] = useState(getDefaultMethod(loadingMethods));
-
-    const ElementType = currentMethod?.elementType;
-
-    return (
-      <StyledLoadDataModal>
-        <ModalTabs
-          currentMethod={currentMethod?.id}
-          loadingMethods={loadingMethods}
-          toggleMethod={toggleMethod}
-        />
-        {isCloudMapLoading ? (
-          <LoadingDialog size={64} />
-        ) : (
-          ElementType && <ElementType key={currentMethod?.id} intl={intl} {...currentModalProps} />
-        )}
-      </StyledLoadDataModal>
-    );
-  };
-
-  LoadDataModal.defaultLoadingMethods = defaultLoadingMethods;
-
-  return LoadDataModal;
+    throw new Error("STUB");
 }
 
 export default LoadDataModalFactory;

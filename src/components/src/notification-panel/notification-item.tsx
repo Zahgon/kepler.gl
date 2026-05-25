@@ -18,7 +18,7 @@ const NotificationItemContentBlock = styled.div.attrs({
 })<NotificationItemContentBlockProps>`
   display: block;
   position: relative;
-  width: ${props => props.theme.notificationPanelItemWidth * (1 + Number(props.isExpanded))}px;
+  width: ${props => { throw new Error("STUB"); }}px;
   margin-left: auto;
 `;
 
@@ -28,17 +28,17 @@ interface NotificationItemContentProps {
 }
 
 const NotificationItemContent = styled.div<NotificationItemContentProps>`
-  background-color: ${props => props.theme.notificationColors[props.type] || '#000'};
+  background-color: ${props => { throw new Error("STUB"); }};
   color: #fff;
   display: flex;
   flex-direction: row;
-  width: ${props => props.theme.notificationPanelItemWidth * (1 + Number(props.isExpanded))}px;
-  height: ${props => props.theme.notificationPanelItemHeight * (1 + Number(props.isExpanded))}px;
+  width: ${props => { throw new Error("STUB"); }}px;
+  height: ${props => { throw new Error("STUB"); }}px;
   font-size: 11px;
   margin-bottom: 1rem;
   padding: 1em;
   border-radius: 4px;
-  box-shadow: ${props => props.theme.boxShadow};
+  box-shadow: ${props => { throw new Error("STUB"); }};
   cursor: pointer;
 `;
 
@@ -65,9 +65,9 @@ const NotificationCounter = styled.div.attrs({
   width: 20px;
   height: 20px;
   background-color: #ffffff;
-  border: 1px solid ${props => props.theme.notificationColors[props.type] || '#000'};
-  color: ${props => props.theme.notificationColors[props.type] || '#000'};
-  box-shadow: ${props => props.theme.boxShadow};
+  border: 1px solid ${props => { throw new Error("STUB"); }};
+  color: ${props => { throw new Error("STUB"); }};
+  box-shadow: ${props => { throw new Error("STUB"); }};
 `;
 
 interface NotificationMessageProps {
@@ -78,10 +78,10 @@ const NotificationMessage = styled.div.attrs({
   className: 'notification-item--message'
 })<NotificationMessageProps>`
   flex-grow: 2;
-  width: ${props => props.theme.notificationPanelItemWidth}px;
+  width: ${props => { throw new Error("STUB"); }}px;
   margin: 0 1em;
-  overflow: ${props => (props.isExpanded ? 'auto' : 'hidden')};
-  padding-right: ${props => (props.isExpanded ? '1em' : 0)};
+  overflow: ${props => { throw new Error("STUB"); }};
+  padding-right: ${props => { throw new Error("STUB"); }};
 
   p {
     margin-top: 0;
@@ -124,50 +124,6 @@ export default function NotificationItemFactory() {
     isExpanded: initialIsExpanded,
     theme
   }: NotificationItemProps) {
-    const [isExpanded, setIsExpanded] = useState(false);
-
-    useEffect(() => {
-      if (initialIsExpanded) {
-        setIsExpanded(true);
-      }
-    }, [initialIsExpanded]);
-
-    return (
-      <NotificationItemContentBlock isExpanded={isExpanded} theme={theme}>
-        {(notification.count || 0) > 1 ? (
-          <NotificationCounter type={notification.type} theme={theme}>
-            {notification.count}
-          </NotificationCounter>
-        ) : null}
-        <NotificationItemContent
-          className="notification-item"
-          type={notification.type}
-          isExpanded={isExpanded}
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          <NotificationIcon className="notification-item--icon">
-            {icons[notification.type]}
-          </NotificationIcon>
-          <NotificationMessage isExpanded={isExpanded} theme={theme}>
-            <Markdown
-              options={{
-                overrides: {
-                  a: {
-                    component: LinkRenderer
-                  }
-                }
-              }}
-            >
-              {notification.message}
-            </Markdown>
-          </NotificationMessage>
-          {typeof removeNotification === 'function' ? (
-            <div className="notification-item--action">
-              <DeleteIcon height="10px" onClick={() => removeNotification(notification.id)} />
-            </div>
-          ) : null}
-        </NotificationItemContent>
-      </NotificationItemContentBlock>
-    );
+      throw new Error("STUB");
   };
 }

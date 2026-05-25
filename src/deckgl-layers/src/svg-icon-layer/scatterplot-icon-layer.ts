@@ -13,21 +13,7 @@ export interface ScatterplotIconLayerProps extends ScatterplotLayerProps<any> {
 
 export default class ScatterplotIconLayer extends ScatterplotLayer<any, ScatterplotIconLayerProps> {
   _getModel() {
-    const {iconGeometry} = this.props;
-    const positions = iconGeometry ? new Float32Array(iconGeometry) : new Float32Array(DEFAULT_POS);
-
-    const geometry = new Geometry({
-      topology: iconGeometry ? TOPOLOGY.TRIANGLE_LIST : TOPOLOGY.TRIANGLE_STRIP,
-      attributes: {
-        positions: {size: 3, value: positions}
-      }
-    });
-
-    const model = super._getModel();
-    if (model) {
-      model.setGeometry(geometry);
-    }
-    return model;
+      throw new Error("STUB");
   }
 }
 

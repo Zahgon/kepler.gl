@@ -25,22 +25,6 @@ interface MapLayerSelectorProps {
 }
 
 /** @type {typeof import('./map-layer-selector').default} */
-const MapLayerSelector = ({layers, onMapToggleLayer}: MapLayerSelectorProps) => (
-  <MapLayerSelect className="map-layer-selector">
-    {layers.map(layer => (
-      <div key={layer.id} className="map-layer-selector__item">
-        <Checkbox
-          type="radio"
-          checked={layer.isVisible}
-          id={`${layer.id}-toggle-${generateHashId(4)}`}
-          label={layer.name}
-          onChange={() => {
-            onMapToggleLayer(layer.id);
-          }}
-        />
-      </div>
-    ))}
-  </MapLayerSelect>
-);
+const MapLayerSelector = ({layers, onMapToggleLayer}: MapLayerSelectorProps) => { throw new Error("STUB"); };
 
 export default MapLayerSelector;

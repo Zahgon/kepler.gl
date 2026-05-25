@@ -8,9 +8,9 @@ import {SidePanelSection} from '../../common/styled-components';
 import {FormattedMessage} from '@kepler.gl/localization';
 
 const LimitSwitchWrapper = styled.div`
-  color: ${props => props.theme.labelColor};
+  color: ${props => { throw new Error("STUB"); }};
   display: flex;
-  font-size: ${props => props.theme.inputFontSize};
+  font-size: ${props => { throw new Error("STUB"); }};
   justify-content: space-between;
   line-height: 11px;
   margin-bottom: 8px;
@@ -24,26 +24,7 @@ type GeocoderConfigProps = {
 };
 
 function GeocoderConfigFactory() {
-  const GeocoderConfig = ({config, onChange}: GeocoderConfigProps) => (
-    <SidePanelSection>
-      <LimitSwitchWrapper>
-        <FormattedMessage id="geocoder.limitSearch" />
-        <Switch
-          checked={config?.limitSearch ?? false}
-          id="limit-search-toggle"
-          onChange={() => {
-            onChange({
-              ...config,
-              limitSearch: !config?.limitSearch
-            });
-          }}
-          secondary
-        />
-      </LimitSwitchWrapper>
-    </SidePanelSection>
-  );
-
-  return GeocoderConfig;
+    throw new Error("STUB");
 }
 
 export default GeocoderConfigFactory;

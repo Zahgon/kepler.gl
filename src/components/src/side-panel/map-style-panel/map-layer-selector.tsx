@@ -24,7 +24,7 @@ import {
 import {MapStyle} from '@kepler.gl/reducers';
 
 function noop() {
-  return;
+    throw new Error("STUB");
 }
 
 const StyledInteractionPanel = styled.div`
@@ -49,66 +49,7 @@ function LayerGroupSelectorFactory(
   PanelHeaderAction: ReturnType<typeof PanelHeaderActionFactory>,
   LayerGroupItem: ReturnType<typeof LayerGroupItemFactory>
 ) {
-  const defaultActionIcons: LayerGroupItemActionIcons = {
-    visible: EyeSeen,
-    hidden: EyeUnseen,
-    top: Upload
-  };
-  const LayerGroupSelector = ({
-    layers,
-    editableLayers,
-    onChange,
-    topLayers,
-    threeDBuildingColor,
-    on3dBuildingColorChange,
-    backgroundColor,
-    onBackgroundColorChange,
-    actionIcons = defaultActionIcons
-  }: LayerGroupSelectorProps) => {
-    return (
-      <StyledInteractionPanel className="map-style__layer-group__selector">
-        <div className="layer-group__header">
-          <PanelLabel>
-            <FormattedMessage id={'mapLayers.title'} />
-          </PanelLabel>
-        </div>
-        <PanelContent className="map-style__layer-group">
-          {editableLayers.map(
-            ({slug, isVisibilityToggleAvailable, isMoveToTopAvailable, isColorPickerAvailable}) => (
-              <LayerGroupItem
-                key={slug}
-                PanelHeaderAction={PanelHeaderAction}
-                onChange={onChange}
-                slug={slug}
-                layers={layers}
-                topLayers={topLayers}
-                actionIcons={actionIcons}
-                isVisibilityToggleAvailable={isVisibilityToggleAvailable}
-                isMoveToTopAvailable={isMoveToTopAvailable}
-                isColorPickerAvailable={isColorPickerAvailable}
-                color={
-                  isColorPickerAvailable && slug === THREE_D_BUILDING_LAYER_GROUP_SLUG
-                    ? threeDBuildingColor
-                    : slug === BACKGROUND_LAYER_GROUP_SLUG
-                    ? backgroundColor
-                    : null
-                }
-                onColorChange={
-                  isColorPickerAvailable && slug === THREE_D_BUILDING_LAYER_GROUP_SLUG
-                    ? on3dBuildingColorChange
-                    : slug === BACKGROUND_LAYER_GROUP_SLUG
-                    ? onBackgroundColorChange
-                    : noop
-                }
-              />
-            )
-          )}
-        </PanelContent>
-      </StyledInteractionPanel>
-    );
-  };
-
-  return LayerGroupSelector;
+    throw new Error("STUB");
 }
 
 export default LayerGroupSelectorFactory;
